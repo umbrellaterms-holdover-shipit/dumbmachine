@@ -1,6 +1,6 @@
 # Dumbmachine V3 — implementation roadmap
 
-Status: approved architectural direction; implementation not started.
+Status: Wave 0 source implemented; target build/native verification pending. See docs/STATUS.md.
 
 ## Objective
 Build an offline sentence generation and experimental grammar acquisition laboratory. Discover the fragmentation of language and production constraints that maximize useful combinatorial productivity while minimizing invalid outputs, representation size, and acquisition cost. The LLM authors and revises theories offline; CLIPS executes them locally. Active learning determines which evidence to acquire. NPCs and dialogue management are out of scope.
@@ -69,6 +69,7 @@ Offline JavaFX app launches; actual CLIPS executes rules; corpus and evidence pe
 - [x] Architecture chosen: clean JavaFX + CLIPSJNI + SQLite, active learning central.
 - [x] Standalone repository identified.
 - [x] Roadmap written.
-- [ ] Wave 0: repository replacement, native and local build integration.
+- [x] Wave 0: tracked project replacement and integration source/scripts.
+- [ ] Wave 0: local build and actual native smoke verification.
 - [ ] Waves 1–8.
-No runtime code changed by this roadmap commit; existing Python files will be removed in Wave 0.
+Wave 0 replaces tracked Python files with Java source. See docs/STATUS.md for verification and blockers.

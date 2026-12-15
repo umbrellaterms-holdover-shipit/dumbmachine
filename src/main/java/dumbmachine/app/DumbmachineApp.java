@@ -1,0 +1,103 @@
+package dumbmachine.app;
+
+import dumbmachine.clips.NativeSmoke;
+import dumbmachine.persistence.Database;
+import javafx.application.Application;
+import javafx.concurrent.Task;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public final class DumbmachineApp extends Application {
+    private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "foundation-diagnostics");
+        t.setDaemon(true);
+        return t;
+    });
+    private final TextArea diagnostics = new TextArea();
+    private final Label status = new Label("Not checked");
+    private final Button run = new Button("Run foundation checks");
+
+    @Override public void start(Stage stage) {
+        var nav = new ListView<String>();
+        nav.getItems().addAll("Overview", "Corpus", "Vocabulary / Colors", "Fragments",
+                "Productions / Versions", "Generator", "Active Learning", "Experiments",
+                "Performance", "Theory Author", "Settings");
+        nav.setPrefWidth(200);
+        var title = new Label("Overview");
+        title.getStyleClass().add("heading");
+        var subtitle = new Label("Wave 0 — native integration and local persistence");
+        var placeholder = new Label();
+        placeholder.setWrapText(true);
+        diagnostics.setEditable(false);
+        diagnostics.setWrapText(true);
+        diagnostics.setPrefRowCount(12);
+        var overview = new VBox(12, subtitle, status, run, diagnostics);
+        var body = new VBox(16, title, overview, placeholder);
+        body.setPadding(new Insets(24));
+        nav.getSelectionModel().selectedItemProperty().addListener((obs, previous, selected) -> {
+            if (selected == null) return;
+            title.setText(selected);
+            boolean isOverview = selected.equals("Overview");
+            overview.setVisible(isOverview);
+            overview.setManaged(isOverview);
+            placeholder.setVisible(!isOverview);
+            placeholder.setManaged(!isOverview);
+            placeholder.setText(selected + " is planned in BUILD_PLAN.md; not implemented yet.");
+        });
+        nav.getSelectionModel().selectFirst();
+        var root = new BorderPane(body, null, null, null, nav);
+        var scene = new Scene(root, 1000, 640);
+        var css = getClass().getResource("/dumbmachine.css");
+        if (css != null) scene.getStylesheets().add(css.toExternalForm());
+        stage.setScene(scene);
+        stage.setTitle("Dumbmachine — Grammar Laboratory");
+        run.setOnAction(e -> check());
+        stage.show();
+        check();
+    }
+
+    private void check() {
+        run.setDisable(true);
+        status.setText("Checking local dependencies…");
+        var task = new Task<String>() {
+            @Override protected String call() {
+                StringBuilder report = new StringBuilder();
+                try (var db = Database.open(Path.of("data", "dumbmachine.db"))) {
+                    report.append("PASS: ").append(Database.verify(db)).append('\n');
+                } catch (Exception | LinkageError e) {
+                    report.append("FAIL: SQLite: ").append(e).append('\n');
+                }
+                try {
+                    report.append("PASS: ").append(NativeSmoke.run(Duration.ofSeconds(15))).append('\n');
+                } catch (Exception | LinkageError e) {
+                    report.append("FAIL: CLIPS: ").append(e).append('\n');
+                }
+                return report.toString();
+            }
+        };
+        task.setOnSucceeded(e -> {
+            diagnostics.setText(task.getValue());
+            status.setText(task.getValue().contains("FAIL:") ? "Integration check failed" : "Foundation checks passed");
+            run.setDisable(false);
+        });
+        task.setOnFailed(e -> {
+            diagnostics.setText(String.valueOf(task.getException()));
+            status.setText("Integration check failed");
+            run.setDisable(false);
+        });
+        worker.execute(task);
+    }
+
+    @Override public void stop() { worker.shutdownNow(); }
+}

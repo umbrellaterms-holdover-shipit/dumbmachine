@@ -1,0 +1,5 @@
+.root { -fx-font-family: "Segoe UI"; -fx-font-size: 13px; -fx-background-color: #f5f6f8; }
+.heading { -fx-font-size: 24px; -fx-font-weight: bold; }
+.list-view { -fx-background-color: #e8edf0; -fx-padding: 8px; }
+.list-cell { -fx-padding: 10px; }
+.button { -fx-cursor: hand; }

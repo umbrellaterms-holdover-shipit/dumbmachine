@@ -1,0 +1,16 @@
+. "$PSScriptRoot\common.ps1"
+& "$PSScriptRoot\build.ps1"
+$d = Get-Dependencies
+$java = Get-JavaTool 'java'
+$javac = Get-JavaTool 'javac'
+$out = Join-Path $Root 'out\test'
+New-Item -ItemType Directory -Path $out -Force | Out-Null
+$cp = "$Root\out\classes;$($d.Classpath)"
+$sources = @(Get-ChildItem -LiteralPath "$Root\src\test\java" -Recurse -Filter '*.java' -File | ForEach-Object FullName)
+& $javac --release 21 -encoding UTF-8 -classpath $cp -d $out @sources
+Assert-Exit 'Test compilation'
+Push-Location $Root
+try {
+    & $java "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.FoundationTest
+    Assert-Exit 'Foundation tests'
+} finally { Pop-Location }
