@@ -125,6 +125,7 @@ public final class LibraryViews {
                                 index++;
                                 String prefix="["+index+"/"+selected.size()+"] "+file.getName();
                                 updateMessage(prefix+" — reading…");
+                                dumbmachine.telemetry.SessionTelemetry.event("corpus.import.start",Map.of("file",file.getName(),"bytes",file.length(),"split",partition.name()));
                                 try{
                                     if(file.getName().toLowerCase(Locale.ROOT).endsWith(".zip")){
                                         var result=new ArchiveImporter(c).importFile(file.toPath(),partition,p->updateMessage(prefix+" — "+p.messages()+" messages; "+p.duplicates()+" duplicate messages; "+p.newSentences()+" new utterances"));
@@ -136,10 +137,12 @@ public final class LibraryViews {
                                     }
                                 }catch(Exception failure){
                                     summary.add(file.getName()+": failed — "+failure.getMessage());
+                                    dumbmachine.telemetry.SessionTelemetry.error("corpus.import",failure);
                                     if(Thread.currentThread().isInterrupted())break;
                                 }
                             }
                         }
+                        dumbmachine.telemetry.SessionTelemetry.event("corpus.import.end",Map.of("split",partition.name(),"summary",summary));
                         return String.join("\n",summary);
                     }
                 };

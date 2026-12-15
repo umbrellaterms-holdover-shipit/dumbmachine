@@ -29,6 +29,8 @@ public final class Generator {
     }
     /** Ablation excludes rules without changing the sealed source version. */
     public Result generate(Request r,Set<Long> excludedRules,boolean composedOnly)throws Exception{
+        long telemetryStart=System.nanoTime();
+        dumbmachine.telemetry.SessionTelemetry.event("generation.start",Map.of("version",r.version(),"seed",r.seed(),"pool",r.pool(),"depth",r.depth(),"minTokens",r.minTokens(),"maxTokens",r.maxTokens(),"excludedRules",excludedRules,"composedOnly",composedOnly));
         if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",r.version())!=1)throw new IllegalArgumentException("Unknown grammar version");
         var rules=new ArrayList<CompositionRule>();
         var byId=new HashMap<Long,CompositionRule>();
@@ -103,6 +105,8 @@ public final class Generator {
             if(newCount==0)break;
         }
         if(outputs.size()>=r.resultCap()||fired>=r.firingCap())truncated=true;
+        dumbmachine.telemetry.SessionTelemetry.event("generation.result",Map.of("version",r.version(),"seed",r.seed(),"firings",fired,"derivations",candidates,"unique",surfaces.size(),"truncated",truncated,"elapsedMs",(System.nanoTime()-telemetryStart)/1_000_000));
+        for(var output:outputs.values())dumbmachine.telemetry.SessionTelemetry.event("generation.output",Map.of("version",r.version(),"surface",output.surface(),"fragment",output.fragment(),"derived",output.derivation()!=null,"color",output.color()));
         return new Result(List.copyOf(outputs.values()),fired,candidates,surfaces.size(),truncated,
             outputs.isEmpty()?"No match within bounded search (not evidence of invalidity)":"Generated locally; validity not yet judged");
     }

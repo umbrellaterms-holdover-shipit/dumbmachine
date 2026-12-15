@@ -28,6 +28,7 @@ public final class DumbmachineApp extends Application {
         t.setDaemon(true);
         return t;
     });
+    private javafx.animation.Timeline telemetrySamples;
     private final TextArea diagnostics = new TextArea();
     private final Label status = new Label("Not checked");
     private final Button run = new Button("Run foundation checks");
@@ -110,6 +111,8 @@ public final class DumbmachineApp extends Application {
         stage.setTitle("Dumbmachine — Grammar Laboratory");
         run.setOnAction(e -> check());
         stage.show();
+        telemetrySamples=new javafx.animation.Timeline(new javafx.animation.KeyFrame(javafx.util.Duration.seconds(30),sampleEvent->dumbmachine.telemetry.SessionTelemetry.sample()));
+        telemetrySamples.setCycleCount(javafx.animation.Animation.INDEFINITE);telemetrySamples.play();
         check();
     }
 
@@ -148,5 +151,5 @@ public final class DumbmachineApp extends Application {
         worker.execute(task);
     }
 
-    @Override public void stop() { worker.shutdownNow(); dumbmachine.telemetry.SessionTelemetry.stop(); }
+    @Override public void stop() { if(telemetrySamples!=null)telemetrySamples.stop(); worker.shutdownNow(); dumbmachine.telemetry.SessionTelemetry.stop(); }
 }

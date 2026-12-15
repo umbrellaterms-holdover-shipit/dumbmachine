@@ -57,6 +57,7 @@ public final class OracleQueue {
                 Sql.update(c,"INSERT INTO candidate_predictions SELECT id,?,CASE WHEN reason='mutation probe' THEN 'FORBID' ELSE 'ALLOW' END FROM experiment_candidates WHERE experiment_id=?",restrictive,experiment);
             }
             if(Sql.number(c,"SELECT COUNT(*) FROM experiment_candidates WHERE experiment_id=?",experiment)==0)throw new SQLException("No eligible candidates");
+            dumbmachine.telemetry.SessionTelemetry.event("experiment.created",Map.of("experiment",experiment,"version",version,"oracle",config.oracleVersion(),"selector",config.selector(),"requests",config.requests(),"spendLimit",config.spendLimit(),"candidateCount",candidates.size(),"seed",seed));
             return experiment;
         }
     }
@@ -102,6 +103,7 @@ public final class OracleQueue {
             for(var candidate:selector.select(pool,(int)allowance,seed)){
                 long id=Sql.insert(c,"INSERT INTO oracle_attempts(candidate_id,query_id,experiment_id,state,reserved_micros,selection_reason,selection_score) VALUES(?,?,?,'IN_FLIGHT',?,?,?) RETURNING id",candidate.id(),candidate.query(),experiment,cfg.reserve(),cfg.selector()+" | "+candidate.reason(),candidate.information()*candidate.reach()/candidate.cost());
                 Sql.update(c,"UPDATE experiment_candidates SET state='RESERVED' WHERE id=?",candidate.id());
+                dumbmachine.telemetry.SessionTelemetry.event("oracle.reservation",Map.of("experiment",experiment,"attempt",id,"candidate",candidate.id(),"query",candidate.query(),"information",candidate.information(),"reach",candidate.reach(),"estimatedCost",candidate.cost(),"reason",candidate.reason(),"reservedMicros",cfg.reserve()));
                 try(var p=Sql.prepare(c,"SELECT kind,candidate,context,criterion,oracle_version FROM queries WHERE id=?",candidate.query());var r=p.executeQuery()){
                     if(!r.next())throw new SQLException("Missing query");
                     jobs.add(new Job(id,candidate.id(),candidate.query(),new EvidenceStore.Query(r.getString(1),r.getString(2),r.getString(3),r.getString(4),r.getString(5))));
@@ -113,6 +115,8 @@ public final class OracleQueue {
     private void finish(Answer a)throws SQLException{
         Sql.transaction(c,()->{
             var j=a.job();var o=a.observation();
+            var telemetry=new LinkedHashMap<String,Object>();telemetry.put("attempt",j.id());telemetry.put("query",j.query());telemetry.put("candidate",j.question().candidate());telemetry.put("judgment",o==null?"AMBIGUOUS":o.judgment().name());telemetry.put("error",a.error());if(o!=null){telemetry.put("costMicros",o.costMicros());telemetry.put("inputTokens",o.inputTokens());telemetry.put("outputTokens",o.outputTokens());telemetry.put("requestId",o.requestId());}
+            dumbmachine.telemetry.SessionTelemetry.event("oracle.outcome",telemetry);
             if(o==null){
                 Sql.update(c,"UPDATE oracle_attempts SET state='AMBIGUOUS',error=?,finished_at=CURRENT_TIMESTAMP WHERE id=? AND state='IN_FLIGHT'",a.error(),j.id());
                 Sql.update(c,"UPDATE experiment_candidates SET state='FAILED' WHERE id=?",j.candidate());
@@ -147,6 +151,8 @@ public final class OracleQueue {
         var p=progress(experiment,"");
         String status=p.unresolved()>0?"Unresolved attempt: review ledger; no automatic replay":p.pending()==0?"Complete":pause.getAsBoolean()?"Paused":"Budget or eligible candidates exhausted";
         Sql.update(c,"UPDATE experiments SET state=? WHERE id=? AND state='OPEN'",p.pending()==0&&p.unresolved()==0?"COMPLETE":"PAUSED",experiment);
-        return progress(experiment,status);
+        var result=progress(experiment,status);
+        dumbmachine.telemetry.SessionTelemetry.event("experiment.end",Map.of("experiment",experiment,"attempts",result.attempts(),"completed",result.completed(),"pending",result.pending(),"unresolved",result.unresolved(),"accountedMicros",result.accountedMicros(),"status",result.status()));
+        return result;
     }
 }

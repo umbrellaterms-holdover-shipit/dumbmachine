@@ -83,6 +83,7 @@ public final class AuthorStore {
             if(names.size()>128)throw new IllegalArgumentException("Trial exceeds rule limit");
             long trial=grammar.forkInTransaction(run.parent(),"Author trial "+id,rules,p.remove(),changes);
             Sql.update(c,"UPDATE author_runs SET state='STAGED',trial_version=? WHERE id=?",trial,id);
+            dumbmachine.telemetry.SessionTelemetry.event("author.staged",Map.of("run",id,"parent",run.parent(),"trial",trial,"colors",p.colors().size(),"spans",p.spans().size(),"memberships",changes.size(),"newRules",rules.size(),"removedRules",p.remove()));
             return trial;
         });
     }

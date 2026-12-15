@@ -73,6 +73,8 @@ public final class Benchmark {
                 for(var s:all){p.setLong(1,id);p.setString(2,s.text());p.setInt(3,s.novel()?1:0);p.setInt(4,s.heldout()?1:0);p.setInt(5,sample.contains(s.text())?1:0);p.addBatch();}
                 p.executeBatch();
             }
+            var event=new LinkedHashMap<String,Object>();event.put("benchmark",id);event.put("version",config.version());event.put("excludedRule",config.excludedRule());event.put("seed",config.seed());event.put("experiment",experiment);event.put("outputs",all.size());event.put("eligible",eligible.size());event.put("sample",sample);event.put("payloadBytes",size.bytes());event.put("bounded",bounded);
+            dumbmachine.telemetry.SessionTelemetry.event("benchmark.prepared",event);
             return id;
         });
     }

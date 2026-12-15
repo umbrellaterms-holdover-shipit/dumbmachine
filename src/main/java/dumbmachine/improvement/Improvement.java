@@ -68,7 +68,7 @@ public final class Improvement {
     }
     private void state(long id,String value,String detail)throws SQLException{
         Sql.update(c,"UPDATE improvement_sessions SET state=?,detail=? WHERE id=?",value,detail,id);
-        SessionTelemetry.event("improvement.state",Map.of("session",id,"state",value));
+        SessionTelemetry.event("improvement.state",Map.of("session",id,"state",value,"detail",detail));
     }
     private void say(long id,String detail,Consumer<Progress> update)throws SQLException{
         state(id,"RUNNING",detail);var p=progress(id);SessionTelemetry.event("improvement.progress",Map.of("session",id,"version",p.version(),"cycles",p.finished(),"accountedMicros",p.accounted(),"phase",detail.split(":",2)[0]));update.accept(p);
@@ -78,6 +78,7 @@ public final class Improvement {
         return history.isEmpty()?null:history.get(history.size()-1);
     }
     private void finish(long session,Cycle cycle,Long promoted,Promotion.Decision decision)throws SQLException{
+        SessionTelemetry.event("improvement.decision",Map.of("session",session,"cycle",cycle.ordinal(),"parent",cycle.parent(),"outcome",decision.outcome(),"reason",decision.reason(),"promoted",promoted==null?0:promoted));
         Sql.transaction(c,()->{
             if(Sql.update(c,"UPDATE improvement_cycles SET outcome=?,detail=? WHERE id=? AND outcome IS NULL",decision.outcome(),decision.reason(),cycle.id())!=1)throw new SQLException("Cycle already finished");
             if(promoted!=null)Sql.update(c,"UPDATE improvement_sessions SET current_version=? WHERE id=?",promoted,session);
@@ -157,6 +158,7 @@ public final class Improvement {
                     say(id,"Staging author proposal "+proposal.id(),update);
                     try{store.stage(proposal.id());}
                     catch(IllegalArgumentException|SQLException invalid){
+                        SessionTelemetry.error("author.stage",invalid);
                         // Preserve raw response for inspection; do not activate bad rules.
                         store.reject(proposal.id());finish(id,cycle,null,new Promotion.Decision("RETAINED","Proposal failed staging: "+invalid.getMessage()));continue;
                     }
