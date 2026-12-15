@@ -72,7 +72,7 @@ public final class SessionTelemetry {
         try{
             var row=new LinkedHashMap<String,Object>();
             row.put("seq",++sequence);row.put("time",Instant.now().toString());row.put("elapsedMs",(System.nanoTime()-started)/1_000_000);row.put("event",name);row.put("thread",Thread.currentThread().getName());row.put("data",data);
-            byte[] bytes=(json(row)+"\n").getBytes(StandardCharsets.UTF_8);
+            byte[] bytes=(redact(json(row),"")+"\n").getBytes(StandardCharsets.UTF_8);
             if((transcript?exchangeBytes:eventBytes)+bytes.length>(transcript?EXCHANGE_LIMIT:EVENT_LIMIT)){dropped++;return;}
             Files.write(file,bytes,StandardOpenOption.APPEND);
             if(transcript)exchangeBytes+=bytes.length;else eventBytes+=bytes.length;
@@ -80,12 +80,15 @@ public final class SessionTelemetry {
     }
     public static synchronized void stop(){event("session.end",Map.of("dropped",dropped,"recordingError",failure));}
     /** Capture both files consistently while dispatch threads append. */
-    static synchronized void copyJournal(java.util.zip.ZipOutputStream out,boolean detailed)throws IOException{
+    static synchronized void copyJournal(BufferedWriter out,boolean detailed)throws IOException{
         if(events==null)return;
         for(Path p:detailed?List.of(events,exchanges):List.of(events)){
-            out.putNextEntry(new java.util.zip.ZipEntry(p.getFileName().toString()));Files.copy(p,out);out.closeEntry();
+            try(var reader=Files.newBufferedReader(p,StandardCharsets.UTF_8)){
+                String line;while((line=reader.readLine())!=null){
+                    out.write(line);out.newLine();
+                }
+            }
         }
-        out.putNextEntry(new java.util.zip.ZipEntry("journal-status.json"));
-        out.write(json(Map.of("dropped",dropped,"recordingError",failure)).getBytes(StandardCharsets.UTF_8));out.closeEntry();
+        TelemetryExport.entry(out,"journal-status",Map.of("dropped",dropped,"recordingError",failure));
     }
 }

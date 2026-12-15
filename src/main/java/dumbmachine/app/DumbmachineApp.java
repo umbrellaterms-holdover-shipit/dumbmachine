@@ -33,6 +33,9 @@ public final class DumbmachineApp extends Application {
     private final Button run = new Button("Run foundation checks");
 
     @Override public void start(Stage stage) {
+        try{dumbmachine.telemetry.SessionTelemetry.start(Path.of(System.getProperty("user.home"),"Documents","Dumbmachine","Telemetry"));}
+        catch(java.io.IOException ex){System.err.println("Telemetry unavailable: "+ex.getClass().getSimpleName());}
+        Thread.setDefaultUncaughtExceptionHandler((thread,error)->{dumbmachine.telemetry.SessionTelemetry.error("uncaught",error);error.printStackTrace();});
         var nav = new ListView<String>();
         var basic = java.util.List.of("Learn","Corpus","Performance","Settings");
         var advanced = java.util.List.of("Learn","Corpus","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments","Theory Author","Improvement");
@@ -69,6 +72,7 @@ public final class DumbmachineApp extends Application {
         nav.getSelectionModel().selectedItemProperty().addListener((obs, previous, selected) -> {
             if (selected == null) return;
             title.setText(selected);
+            dumbmachine.telemetry.SessionTelemetry.event("ui.navigation",java.util.Map.of("view",selected));
             Node view;
             if (selected.equals("Learn")) {
                 if(learnView[0]==null)learnView[0]=dumbmachine.ui.LearnView.open(worker,Path.of("data","dumbmachine.db"),navigate);
@@ -97,7 +101,7 @@ public final class DumbmachineApp extends Application {
             VBox.setVgrow(view, Priority.ALWAYS);
         });
         nav.getSelectionModel().selectFirst();
-        var sidebar=new VBox(8,nav,laboratory);VBox.setVgrow(nav,Priority.ALWAYS);sidebar.setPadding(new Insets(8));
+        var sidebar=new VBox(8,nav,laboratory,dumbmachine.ui.TelemetryControls.create(stage,Path.of("data","dumbmachine.db")));VBox.setVgrow(nav,Priority.ALWAYS);sidebar.setPadding(new Insets(8));
         var root = new BorderPane(body, null, null, null, sidebar);
         var scene = new Scene(root, 1000, 640);
         var css = getClass().getResource("/dumbmachine.css");
@@ -133,6 +137,7 @@ public final class DumbmachineApp extends Application {
         task.setOnSucceeded(e -> {
             diagnostics.setText(task.getValue());
             status.setText(task.getValue().contains("FAIL:") ? "Integration check failed" : "Foundation checks passed");
+            dumbmachine.telemetry.SessionTelemetry.event("foundation.result",java.util.Map.of("pass",!task.getValue().contains("FAIL:")));
             run.setDisable(false);
         });
         task.setOnFailed(e -> {
@@ -143,5 +148,5 @@ public final class DumbmachineApp extends Application {
         worker.execute(task);
     }
 
-    @Override public void stop() { worker.shutdownNow(); }
+    @Override public void stop() { worker.shutdownNow(); dumbmachine.telemetry.SessionTelemetry.stop(); }
 }

@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.sql.*;
 import java.util.*;
-import java.util.zip.*;
+import java.util.concurrent.TimeUnit;
 
 /** Bounded diagnostic snapshot. Never copies database files, credentials or the corpus itself. */
 public final class TelemetryExport {
@@ -15,11 +15,14 @@ public final class TelemetryExport {
     public static Path export(Path db,Path destination,boolean detailed)throws Exception{
         Path target=destination.toAbsolutePath(),dir=target.getParent();
         Files.createDirectories(dir);
-        Path temp=Files.createTempFile(dir,"telemetry-",".zip");
+        boolean compressed=target.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".7z");
+        if(!compressed&&!target.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".jsonl"))throw new IllegalArgumentException("Use .7z or .jsonl");
+        Path work=Files.createTempDirectory(dir,"telemetry-");
+        Path temp=work.resolve("telemetry.jsonl");Path packed=work.resolve("telemetry.7z");
         try{
-            try(var out=new ZipOutputStream(Files.newOutputStream(temp));var c=Database.open(db)){
+            try(var out=Files.newBufferedWriter(temp,StandardCharsets.UTF_8);var c=Database.open(db)){
                 c.setAutoCommit(false);
-                entry(out,"manifest.json",SessionTelemetry.json(Map.of("schema",1,"detailed",detailed,"databaseSchema",Database.SCHEMA_VERSION,"note","Bounded recent records; no database, keys or corpus archive included. Detailed exports contain private model-visible text and generated examples.")));
+                entry(out,"manifest",Map.of("schema",1,"detailed",detailed,"databaseSchema",Database.SCHEMA_VERSION,"note","Bounded recent records; no database, keys or corpus archive included. Detailed exports contain private model-visible text and generated examples."));
                 String credential=ModelSettings.credential();
                 table(c,out,"corpus-counts","SELECT split,COUNT(*) AS sentences FROM sentences GROUP BY split",100,credential);
                 table(c,out,"versions","SELECT id,sealed,created_at,(SELECT COUNT(*) FROM version_productions WHERE version_id=g.id) AS rules,(SELECT COUNT(*) FROM version_memberships WHERE version_id=g.id) AS memberships FROM grammar_versions g ORDER BY id DESC",200,credential);
@@ -41,15 +44,15 @@ public final class TelemetryExport {
                 c.rollback();
                 SessionTelemetry.copyJournal(out,detailed);
             }
-            Files.move(temp,target,StandardCopyOption.REPLACE_EXISTING);
+            if(compressed){compress(temp,packed);Files.move(packed,target,StandardCopyOption.REPLACE_EXISTING);}
+            else Files.move(temp,target,StandardCopyOption.REPLACE_EXISTING);
             return target;
-        }finally{Files.deleteIfExists(temp);}
+        }finally{Files.deleteIfExists(temp);Files.deleteIfExists(packed);Files.deleteIfExists(work);}
     }
-    private static void entry(ZipOutputStream out,String name,String text)throws IOException{
-        out.putNextEntry(new ZipEntry(name));out.write(text.getBytes(StandardCharsets.UTF_8));out.closeEntry();
+    static void entry(BufferedWriter out,String name,Object data)throws IOException{
+        out.write(SessionTelemetry.json(Map.of("section",name,"data",data)));out.newLine();
     }
-    private static void table(Connection c,ZipOutputStream out,String name,String sql,int limit,String credential)throws Exception{
-        out.putNextEntry(new ZipEntry(name+".jsonl"));
+    private static void table(Connection c,BufferedWriter out,String name,String sql,int limit,String credential)throws Exception{
         try(var p=c.prepareStatement(sql);var r=p.executeQuery()){
             var meta=r.getMetaData();int count=0;long bytes=0;
             while(count<limit&&r.next()){
@@ -62,11 +65,34 @@ public final class TelemetryExport {
                     }
                     row.put(meta.getColumnLabel(i),value);
                 }
-                byte[] line=(SessionTelemetry.json(row)+"\n").getBytes(StandardCharsets.UTF_8);
-                if(bytes+line.length>8L*1024*1024)break;
-                out.write(line);bytes+=line.length;count++;
+                String line=SessionTelemetry.json(Map.of("section",name,"data",row));
+                int length=line.getBytes(StandardCharsets.UTF_8).length+1;
+                if(bytes+length>8L*1024*1024)break;
+                out.write(line);out.newLine();bytes+=length;count++;
             }
         }
-        out.closeEntry();
+    }
+    /** Prefer installed 7-Zip, without adding a Java dependency or downloading anything. */
+    public static Optional<String> sevenZip(){
+        var candidates=new ArrayList<String>();
+        for(String env:List.of("ProgramFiles","ProgramFiles(x86)","ProgramW6432")){
+            String root=System.getenv(env);
+            if(root!=null&&!root.isBlank())candidates.add(Path.of(root,"7-Zip","7z.exe").toString());
+        }
+        String path=System.getenv("PATH");
+        if(path!=null)for(String dir:path.split(java.util.regex.Pattern.quote(File.pathSeparator))){
+            if(dir.isBlank())continue;
+            for(String name:List.of("7z.exe","7z","7zz","7za.exe","7za"))candidates.add(Path.of(dir,name).toString());
+        }
+        return candidates.stream().filter(x->Files.isRegularFile(Path.of(x))&&Files.isExecutable(Path.of(x))).findFirst();
+    }
+    private static void compress(Path input,Path output)throws Exception{
+        String exe=sevenZip().orElseThrow(()->new IOException("7-Zip not found; choose JSONL"));
+        var process=new ProcessBuilder(exe,"a","-t7z","-mx=7","-mmt=2","-md=16m","-y",output.toAbsolutePath().toString(),input.getFileName().toString())
+            .directory(input.getParent().toFile()).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
+        try{
+            if(!process.waitFor(120,TimeUnit.SECONDS))throw new IOException("7-Zip compression timed out; choose JSONL");
+            if(process.exitValue()!=0||!Files.isRegularFile(output))throw new IOException("7-Zip compression failed; choose JSONL");
+        }finally{if(process.isAlive())process.destroyForcibly();}
     }
 }
