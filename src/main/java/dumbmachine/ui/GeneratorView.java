@@ -71,12 +71,12 @@ public final class GeneratorView {
             var parallel=new TextField("4");
             var selector=new ComboBox<String>();selector.getItems().addAll("RANDOM","IMPACT");selector.setValue("IMPACT");
             var explore=new CheckBox("Explore adjacent-token rearrangements");explore.setSelected(true);
-            var fields=new GridPane();fields.setHgap(8);fields.setVgap(8);
+            var dialogFields=new GridPane();dialogFields.setHgap(8);dialogFields.setVgap(8);
             String[] names={"Oracle","Model","Request cap (0 unlimited)","Spend cap (µ$, -1 unlimited)","Reservation per call (µ$)","Parallelism","Selector"};
             javafx.scene.Node[] values={provider,model,requests,spend,reserve,parallel,selector};
-            for(int i=0;i<names.length;i++){fields.add(new Label(names[i]),0,i);fields.add(values[i],1,i);}
+            for(int i=0;i<names.length;i++){dialogFields.add(new Label(names[i]),0,i);dialogFields.add(values[i],1,i);}
             var note=new Label("1,000 µ$ = $0.001. Spend cap uses estimates; provider charges can exceed reservations. No calls until Run / resume in Experiments.");note.setWrapText(true);
-            dialog.getDialogPane().setContent(new VBox(10,fields,explore,note));
+            dialog.getDialogPane().setContent(new VBox(10,dialogFields,explore,note));
             dialog.setResultConverter(button->{
                 if(button!=ButtonType.OK)return null;
                 try{
