@@ -23,3 +23,6 @@ JavaFX only. No Python, Maven or Gradle. CLIPSJNI is the actual inference engine
 
 ## First generation experiment
 Open Generator, click Install demonstration grammar, then Generate locally. It should compose eight three-token sentences from two adjectives, two nouns and two verbs, using actual CLIPS rules. The fixture is hand-authored and is not evidence of learning. The initial production subset is restricted binary composition; arbitrary CLIPS and complete recognition are not enabled. Shared configurations are located in .idea/runConfigurations.
+
+## Oracle experiments
+After generating sentences, click Queue outputs for validation. Synthetic demo uses a fixed synthetic label set, not an English-language authority. OpenRouter uses the configured exact model ID and a key entered in Experiments or OPENROUTER_API_KEY. No calls occur until Run / resume. Budget units are microdollars; reservations estimate cost and cannot guarantee a hard provider-side spending cap. Ambiguous calls are retained without automatic replay.

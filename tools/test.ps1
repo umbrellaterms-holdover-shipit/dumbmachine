@@ -17,4 +17,6 @@ try {
     Assert-Exit 'Persistence tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GenerationTest
     Assert-Exit 'Generation tests'
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.OracleTest
+    Assert-Exit 'Oracle tests'
 } finally { Pop-Location }

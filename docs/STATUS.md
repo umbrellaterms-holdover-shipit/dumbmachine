@@ -30,3 +30,9 @@ Next: extend production protocol and introduce persistent oracle/experiment disp
 
 ## Environment alignment
 Project SDK is 27, project/module language level and command-line release are 17, matching AnaCat. Keep the existing JavaFX SDK; support DLLs in lib/javafx or lib/javafx/bin. Local native-access flags include JavaFX graphics and unnamed JNI/JDBC modules. Windows verification remains pending.
+
+## Wave 3 — initial persistent oracle vertical slice
+- Schema v3: oracle configuration and durable attempt ledger; atomic claim before dispatch, bounded concurrent calls, cache reuse across experiments, pause after batch and resume; unknown/uncertain/failure separated. Unresolved attempts block automatic replay; recovery/reconciliation UI and explicit retry policy still outstanding.
+- OpenRouter exact-label client, independent configurable model, credentials environment or transient UI, synthetic fixture oracle, response usage/cost decoding. No live calls tested. Reserve-based spend controls are estimates, not guaranteed provider-side hard limits; unknown costs retain reservations, actual reported costs may exceed them.
+- Generator can queue distinct results without sending requests. Experiments screen lists saved experiments and attempt ledger and can run/pause/resume. Initial selector scores for generated outputs are equal; actual disagreement scoring and statistical learning are Wave 4. Holdout protection is exact-string only.
+- Test fixtures for budget/caching/pause/resume/error/decoding. Target compilation and tests still pending. No automatic provider retry/backoff or full failure reconciliation yet.
