@@ -3,7 +3,7 @@
 A clean JavaFX laboratory for active learning of compositional natural language production rules executed by CLIPS. This replaces the old Python project; see BUILD_PLAN.md for the roadmap and docs/STATUS.md for implemented scope.
 
 ## Run locally (Windows x64)
-1. Install/select JDK 21 x64, with JAVA_HOME pointing to it (or java and javac on PATH).
+1. Use the same JDK 27 x64 as AnaCat, with JAVA_HOME pointing to it (or java and javac on PATH).
 2. Place the downloaded libraries in lib/ as described in lib/README.md.
 3. From the repository root run:
    ```powershell
@@ -12,11 +12,11 @@ A clean JavaFX laboratory for active learning of compositional natural language 
    .\tools\run.ps1
    ```
    No script downloads anything. If your PowerShell execution policy blocks a local script, invoke it using powershell -ExecutionPolicy Bypass -File tools/run.ps1.
-4. Alternatively open this folder as an IntelliJ IDEA project, set the project SDK to your installed JDK 21, and select the shared Dumbmachine or Foundation Smoke configuration.
+4. Alternatively open this folder as an IntelliJ IDEA project, select the existing SDK named 27, just as in AnaCat, and select the shared Dumbmachine or Foundation Smoke configuration.
 
 The app currently offers real dependency checks and an isolated CLIPS smoke test. A SQLite database at data/dumbmachine.db stores the foundation schema marker. The Wave 1 persistence core supports UTF-8 line corpus imports, structural fragments, versioned grammar snapshots and experimental evidence via Java APIs. JavaFX includes corpus import and bounded read-only laboratory inspectors. Author and generation are not implemented yet. The app works without credentials or network access.
 
-Build with tools/build.ps1. Test with tools/test.ps1. Package a runnable folder with tools/package.ps1; Java 21 must still be available on the target, and dependencies must be locally supplied before packaging.
+Build with tools/build.ps1. Test with tools/test.ps1. Package a runnable folder with tools/package.ps1; Java 27 (Java 17 source level) must still be available on the target, and dependencies must be locally supplied before packaging.
 
 ## Conventions
 JavaFX only. No Python, Maven or Gradle. CLIPSJNI is the actual inference engine. No secret keys or runtime databases committed. The previous implementation is available only in Git history.

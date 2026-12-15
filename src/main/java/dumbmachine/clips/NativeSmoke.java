@@ -17,7 +17,7 @@ public final class NativeSmoke {
         Path log = Files.createTempFile("dumbmachine-clips-smoke-", ".log");
         Process process = null;
         try {
-            process = new ProcessBuilder(java.toString(), "-Xmx128m",
+            process = new ProcessBuilder(java.toString(), "-Xmx128m", "--enable-native-access=ALL-UNNAMED",
                     "-Djava.library.path=" + System.getProperty("java.library.path"),
                     "-cp", System.getProperty("java.class.path"), SmokeWorker.class.getName())
                     .redirectErrorStream(true).redirectOutput(log.toFile()).start();

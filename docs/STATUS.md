@@ -8,7 +8,7 @@
 - SQLite transactional schema bootstrap and in-memory round-trip smoke.
 - Actual CLIPSJNI rule firing and result assertion in a disposable JVM, supervised with a wall-clock timeout. Trusted fixture only; not yet a sandbox for arbitrary authored rules.
 
-**Verification:** source written against public CLIPSJNI 6.4 API; no installed Windows JDK/JavaFX/JDBC/JNI binaries accessible in this session. Compilation, launch and native tests are unverified until run locally. No binaries downloaded or committed. Packaging is a folder distribution requiring JDK 21, not a bundled runtime.
+**Verification:** source written against public CLIPSJNI 6.4 API; no installed Windows JDK/JavaFX/JDBC/JNI binaries accessible in this session. Compilation, launch and native tests are unverified until run locally. No binaries downloaded or committed. Packaging is a folder distribution requiring JDK 27, not a bundled runtime.
 
 ## Wave 1 — persistence core implemented; verification pending
 - Transactional schema v2, corpus import (one UTF-8 utterance per line), normalized dedup and cross-split rejection. Only training tokens populate the lexicon.
@@ -27,3 +27,6 @@ Next: Wave 2 native production protocol and bounded generation. Windows build an
 - Current limitations: binary composition only, bounded seeded heuristic search (not complete goal-directed search); recognition and general rule validation, cancellation UI, wider constraint support, and exhaustive counting remain outstanding. Timeout aborts generation; committed derivations may remain. Seed membership retrieval limited to first 10,000 rows. No runtime LLM.
 - Generation integration tests added; target JDK/JNI/JDBC execution not verified here.
 Next: extend production protocol and introduce persistent oracle/experiment dispatch (Wave 3).
+
+## Environment alignment
+Project SDK is 27, project/module language level and command-line release are 17, matching AnaCat. Keep the existing JavaFX SDK; support DLLs in lib/javafx or lib/javafx/bin. Local native-access flags include JavaFX graphics and unnamed JNI/JDBC modules. Windows verification remains pending.

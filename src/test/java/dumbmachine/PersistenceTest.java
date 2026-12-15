@@ -52,7 +52,7 @@ public final class PersistenceTest {
             long q2=e.query(new EvidenceStore.Query("composition","dog red","","natural","fake/1"));
             jobs.propose(experiment,q2,.2,1,1,"explore");
             var pool=jobs.pending(experiment,10);
-            check(AcquisitionSelector.impact().select(pool,1,42).getFirst().id()==candidate,"Impact rank");
+            check(AcquisitionSelector.impact().select(pool,1,42).get(0).id()==candidate,"Impact rank");
             check(AcquisitionSelector.random().select(pool,2,42).equals(AcquisitionSelector.random().select(pool,2,42)),"Seed");
             var obs=new EvidenceStore.Observation(EvidenceStore.Judgment.VALID,"VALID","test",null,0,0,null,0);
             check(e.record(query,obs)&&!e.record(query,obs),"Observation cache");

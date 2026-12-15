@@ -7,10 +7,10 @@ Build an offline sentence generation and experimental grammar acquisition labora
 
 ## Non-negotiable architecture
 - Clean replacement of the Python implementation on main. No migration or backward compatibility required; do not delete untracked user data.
-- Java 21, JavaFX (not Swing), CLIPSJNI as the actual production/inference engine (not a custom competing engine), SQLite JDBC, OpenRouter with independently configurable author and oracle.
+- Java 27 (Java 17 source level), JavaFX (not Swing), CLIPSJNI as the actual production/inference engine (not a custom competing engine), SQLite JDBC, OpenRouter with independently configurable author and oracle.
 - Windows x64 first. Local vendored libraries in lib/; no Maven, Gradle dependency downloads, Python runtime, or separate CLIPS installation. IntelliJ project and run configurations; offline PowerShell build/test/package scripts. Missing dependencies must fail with actionable instructions rather than downloading.
 - Java owns scheduling, persistence, experimental sampling, budgets, process boundaries, and UI. No network or inference on the FX thread. Offline generation and inspection must work without credentials.
-- User has downloaded CLIPSJNI; verify installed JAR/DLL and actual API before coding native integration. SQLite: https://github.com/xerial/sqlite-jdbc/releases (standard bundled-native JAR). JavaFX 21-compatible distribution required. Pin/checksum dependency versions after inspecting actual files. Never commit secrets or local databases.
+- User has downloaded CLIPSJNI; verify installed JAR/DLL and actual API before coding native integration. SQLite: https://github.com/xerial/sqlite-jdbc/releases (standard bundled-native JAR). Use the same JavaFX SDK as AnaCat. Pin/checksum dependency versions after inspecting actual files. Never commit secrets or local databases.
 
 ## Data contracts
 Use stable IDs and immutable/versioned records; SQLite is authoritative (WAL, foreign keys, transactional writes, migrations). Core tables: corpus_sources, sentences, tokens, sentence_tokens, fragments, fragment_children, colors, memberships, productions, grammar_versions, version_productions, version_memberships, derivations, derivation_children, queries, observations, hypotheses, experiments, experiment_candidates, oracle_jobs, benchmarks, benchmark_runs, metrics, author_runs, settings.

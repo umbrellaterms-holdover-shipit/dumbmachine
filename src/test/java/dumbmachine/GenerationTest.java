@@ -18,7 +18,7 @@ public final class GenerationTest {
             check(result.outputs().stream().allMatch(x->x.derivation()!=null&&x.tokens().size()==3),"Derivation missing");
             check(Sql.number(c,"SELECT COUNT(*) FROM derivation_children")>=24,"Lineage missing");
             var directed=g.generate(new Generator.Request(demo.version(),42,64,3,3,3,500,100,demo.sentenceColor(),List.of("dogs","run"),Map.of(1,"red"),Duration.ofSeconds(30)));
-            check(directed.outputs().size()==1&&directed.outputs().getFirst().surface().equals("red dogs run"),"Directed constraints");
+            check(directed.outputs().size()==1&&directed.outputs().get(0).surface().equals("red dogs run"),"Directed constraints");
             check(g.generate(new Generator.Request(demo.version(),42,64,3,3,3,500,100,demo.sentenceColor(),List.of("dogs","dogs"),Map.of(),Duration.ofSeconds(30))).outputs().isEmpty(),"Repeated required word incorrectly satisfied");
             check(g.generate(req).outputs().stream().map(Generator.Output::surface).toList().equals(result.outputs().stream().map(Generator.Output::surface).toList()),"Seed repeatability");
             try{CompositionRule.parse(1,"bad","(defrule bad => (system \"dir\"))");throw new AssertionError("Unsafe rule accepted");}catch(IllegalArgumentException expected){}

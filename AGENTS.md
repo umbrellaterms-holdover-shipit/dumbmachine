@@ -1,6 +1,6 @@
 # Engineering rules
 
-Read BUILD_PLAN.md and docs/STATUS.md first. This is a clean Java 21 / JavaFX / CLIPSJNI / SQLite project. Do not reintroduce Python, Swing, automatic dependency downloads, or a replacement inference engine. Keep changes small and testable. Never claim a test ran when dependencies or target environment are unavailable.
+Read BUILD_PLAN.md and docs/STATUS.md first. This is a clean Java 27 (Java 17 source level) / JavaFX / CLIPSJNI / SQLite project. Do not reintroduce Python, Swing, automatic dependency downloads, or a replacement inference engine. Keep changes small and testable. Never claim a test ran when dependencies or target environment are unavailable.
 
 - UI operations must be nonblocking; use background work and FX-thread updates.
 - CLIPS environments belong to their owning worker; generated rules must not run unsandboxed in the GUI process. The current smoke worker runs only hardcoded trusted constructs, not arbitrary rules.

@@ -22,7 +22,7 @@ public final class CompositionRunner {
             for(var f:facts)lines.add("F\t"+f.handle()+"\t"+f.color());
             Files.write(input,lines);
             String java=Path.of(System.getProperty("java.home"),"bin",System.getProperty("os.name").startsWith("Windows")?"java.exe":"java").toString();
-            process=new ProcessBuilder(java,"-Xmx128m","-Djava.library.path="+System.getProperty("java.library.path"),"-cp",System.getProperty("java.class.path"),CompositionWorker.class.getName(),input.toString())
+            process=new ProcessBuilder(java,"-Xmx128m","--enable-native-access=ALL-UNNAMED","-Djava.library.path="+System.getProperty("java.library.path"),"-cp",System.getProperty("java.class.path"),CompositionWorker.class.getName(),input.toString())
                 .redirectErrorStream(true).redirectOutput(log.toFile()).start();
             if(!process.waitFor(Math.max(1,timeout.toMillis()),TimeUnit.MILLISECONDS))throw new IOException("CLIPS composition timed out");
             var output=Files.readAllLines(log);

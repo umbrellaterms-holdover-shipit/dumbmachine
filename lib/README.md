@@ -1,8 +1,8 @@
 # Local dependencies (never downloaded by build)
 
-Use JDK 21 x64 and Windows x64 binaries.
+Use JDK 27 x64 and Windows x64 binaries.
 
-- lib/javafx/: copy the contents of the JavaFX 21 SDK's lib directory (all JARs and DLLs). https://gluonhq.com/products/javafx/
+- lib/javafx/: reuse the same JavaFX SDK as AnaCat; copy its lib contents (JARs and DLLs), with matching native DLLs either here or in bin/. https://gluonhq.com/products/javafx/
 - lib/clips/: CLIPSJNI.jar and CLIPSJNI.dll from the same CLIPS 6.4.2 distribution. https://sourceforge.net/projects/clipsrules/files/CLIPS/6.4.2/
 - lib/sqlite/: one standard sqlite-jdbc-*.jar (with embedded natives). https://github.com/xerial/sqlite-jdbc/releases . If the selected version needs SLF4J, add matching slf4j-api and optionally slf4j-nop JARs here.
 

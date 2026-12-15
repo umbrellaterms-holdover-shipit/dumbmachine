@@ -7,14 +7,14 @@ $out = Join-Path $Root 'out\test'
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 $cp = "$Root\out\classes;$($d.Classpath)"
 $sources = @(Get-ChildItem -LiteralPath "$Root\src\test\java" -Recurse -Filter '*.java' -File | ForEach-Object FullName)
-& $javac --release 21 -encoding UTF-8 -classpath $cp -d $out @sources
+& $javac --release 17 -encoding UTF-8 -classpath $cp -d $out @sources
 Assert-Exit 'Test compilation'
 Push-Location $Root
 try {
-    & $java "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.FoundationTest
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.FoundationTest
     Assert-Exit 'Foundation tests'
-    & $java -classpath "$out;$cp" dumbmachine.PersistenceTest
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.PersistenceTest
     Assert-Exit 'Persistence tests'
-    & $java "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GenerationTest
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GenerationTest
     Assert-Exit 'Generation tests'
 } finally { Pop-Location }

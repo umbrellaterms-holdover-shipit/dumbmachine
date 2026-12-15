@@ -10,7 +10,7 @@ public final class CompositionWorker {
         if(args.length!=1)throw new IllegalArgumentException("Request file required");
         var lines=Files.readAllLines(Path.of(args[0]));
         if(lines.isEmpty()||lines.size()>4096)throw new IllegalArgumentException("Invalid request size");
-        int limit=Integer.parseInt(lines.getFirst());
+        int limit=Integer.parseInt(lines.get(0));
         if(limit<1||limit>1000)throw new IllegalArgumentException("Invalid firing cap");
         var clips=new Environment();
         try{
