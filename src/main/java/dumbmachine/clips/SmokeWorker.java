@@ -6,7 +6,10 @@ import net.sf.clipsrules.jni.Environment;
 public final class SmokeWorker {
     public static void main(String[] args) throws Exception {
         Environment clips = new Environment();
-        try {
+        // This JVM owns exactly one native environment. OS process teardown reclaims it.
+        // CLIPSJNI destroy() can throw while deleting its internal BaseRouter.
+        // Do not let teardown obscure a rule or assertion failure.
+        {
             clips.build("(deftemplate fragment (slot id) (slot color))");
             clips.build("(deftemplate candidate (slot left) (slot right) (slot color))");
             clips.build("""
@@ -24,8 +27,6 @@ public final class SmokeWorker {
             if (fired != 1 || !"TRUE".equals(result)) {
                 throw new IllegalStateException("Expected one green composition; fired=" + fired + ", result=" + result);
             }
-        } finally {
-            clips.destroy();
         }
         System.out.println("CLIPS_SMOKE_OK");
     }

@@ -85,12 +85,14 @@ public final class DumbmachineApp extends Application {
             @Override protected String call() {
                 StringBuilder report = new StringBuilder();
                 try (var db = Database.open(Path.of("data", "dumbmachine.db"))) {
-                    report.append("PASS: ").append(Database.verify(db)).append('\n');
+                    String result = Database.verify(db);
+                    report.append("PASS: ").append(result).append('\n');
                 } catch (Exception | LinkageError e) {
                     report.append("FAIL: SQLite: ").append(e).append('\n');
                 }
                 try {
-                    report.append("PASS: ").append(NativeSmoke.run(Duration.ofSeconds(15))).append('\n');
+                    String result = NativeSmoke.run(Duration.ofSeconds(15));
+                    report.append("PASS: ").append(result).append('\n');
                 } catch (Exception | LinkageError e) {
                     report.append("FAIL: CLIPS: ").append(e).append('\n');
                 }

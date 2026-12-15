@@ -13,7 +13,10 @@ public final class CompositionWorker {
         int limit=Integer.parseInt(lines.get(0));
         if(limit<1||limit>1000)throw new IllegalArgumentException("Invalid firing cap");
         var clips=new Environment();
-        try{
+        // This JVM owns exactly one native environment. OS process teardown reclaims it.
+        // CLIPSJNI destroy() can throw while deleting its internal BaseRouter.
+        // Do not let teardown obscure a rule or assertion failure.
+        {
             clips.build("(deftemplate candidate (slot left) (slot right) (slot color) (slot production))");
             var facts=new ArrayList<long[]>();
             var rules=new HashMap<String,Long>();
@@ -43,7 +46,7 @@ public final class CompositionWorker {
                 System.out.println("C\t"+a+"\t"+b+"\t"+color+"\t"+rule);
             }
             System.out.println("DONE\t"+fired);
-        }finally{clips.destroy();}
+        }
     }
     private static String slot(Environment clips,String fact,String slot) throws net.sf.clipsrules.jni.CLIPSException {
         return clips.eval("(fact-slot-value "+fact+" "+slot+")").toString();
