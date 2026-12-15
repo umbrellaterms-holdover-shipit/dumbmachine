@@ -1,0 +1,48 @@
+package dumbmachine;
+
+import dumbmachine.author.*;
+import dumbmachine.corpus.*;
+import dumbmachine.oracle.*;
+import dumbmachine.persistence.*;
+import java.nio.file.*;
+import java.util.*;
+
+public final class AuthorTest {
+    private static void check(boolean ok,String message){if(!ok)throw new AssertionError(message);}
+    public static void main(String[] args)throws Exception{
+        Path dir=Files.createTempDirectory("dm-author-test-");
+        try(var c=Database.memory()){
+            Path text=dir.resolve("train.txt"),held=dir.resolve("hold.txt");
+            Files.writeString(text,"red dogs run\nblue cats sleep\n");Files.writeString(held,"Secret holdout.\n");
+            var importer=new CorpusImporter(c);importer.importFile(text,CorpusImporter.Split.TRAIN);importer.importFile(held,CorpusImporter.Split.TEST);
+            String context=AuthorContext.build(c,1,0);
+            check(context.contains("red")&&!context.contains("Secret"),"Context isolation");
+            long sentence=Sql.number(c,"SELECT id FROM sentences WHERE surface='red dogs run'");
+            String raw="""
+                {"explanation":"Test reusable spans","colors":[{"alias":"phrase","name":"fixture phrase","description":"adjective plus noun"},{"alias":"verb","name":"fixture verb","description":"predicate"},{"alias":"sentence","name":"fixture sentence","description":"complete utterance"}],
+                "spans":[{"alias":"pair","sentence":%d,"start":1,"length":2},{"alias":"action","sentence":%d,"start":3,"length":1}],
+                "memberships":[{"fragment":"pair","color":"phrase"},{"fragment":"action","color":"verb"}],
+                "rules":[{"name":"join","clips":"(defrule join (has-color ?a @phrase) (has-color ?b @verb) => (assert (candidate (left ?a) (right ?b) (color @sentence) (production join))))"}],"remove":[]}
+                """.formatted(sentence,sentence);
+            var s=new AuthorStore(c);long run=s.begin(1,"offline",context);
+            s.complete(run,raw,0,0,0L,null);
+            long trial=s.stage(run);
+            check(trial>1&&s.get(run).state().equals("STAGED"),"Staging");
+            check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=1")==0,"Parent mutated");
+            check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=? AND basis='INFERRED'",trial)==2,"Conjectures not recorded");
+            check(Sql.number(c,"SELECT COUNT(*) FROM fragments WHERE surface='red dogs'")==1,"Span not extracted");
+            var runner=new TrialRunner(c);var fake=new FakeOracle();
+            var comparison=runner.register(run,new OracleQueue.Config(fake.version(),0,0,0,"RANDOM",1),42,Set.of("red dogs run"),Set.of("red dogs run","blue cats sleep"),false,false);
+            check(comparison.shared()==1&&comparison.newOutputs()==1,"Comparison incorrect");
+            new OracleQueue(c).run(comparison.experiment(),fake,()->false,p->{});
+            check(runner.report(run).contains("Trial only: VALID 1"),"Evidence not linked");
+            String unsafe=raw.replace("(assert (candidate (left ?a) (right ?b) (color @sentence) (production join)))","(system \"dir\")");
+            long bad=s.begin(1,"offline",context);s.complete(bad,unsafe,0,0,0L,null);
+            long before=Sql.number(c,"SELECT COUNT(*) FROM grammar_versions");
+            try{s.stage(bad);throw new AssertionError("Unsafe rule accepted");}catch(IllegalArgumentException expected){}
+            check(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions")==before,"Invalid proposal not rolled back");
+            s.reject(bad);check(s.get(bad).state().equals("REJECTED"),"Reject");
+        }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
+        System.out.println("PASS: author context, offline proposal, fragment extraction, staged rules, evidence comparison and rejection");
+    }
+}

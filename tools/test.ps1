@@ -23,4 +23,6 @@ try {
     Assert-Exit 'Active learning tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ArchiveTest
     Assert-Exit 'Archive tests'
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.AuthorTest
+    Assert-Exit 'Author tests'
 } finally { Pop-Location }
