@@ -12,7 +12,7 @@ public final class OpenRouterAuthor {
     private final String model,key;
     private final int maxTokens;
     public OpenRouterAuthor(String model,String key,int maxTokens){
-        if(model==null||model.isBlank()||key==null||key.isBlank()||maxTokens<128||maxTokens>8192)
+        if(!dumbmachine.settings.ModelSettings.compatibleModel(model==null?null:model.strip())||key==null||key.isBlank()||maxTokens<128||maxTokens>8192)
             throw new IllegalArgumentException("Author model, credentials and 128–8192 output tokens required");
         this.model=model.strip();this.key=key;this.maxTokens=maxTokens;
     }

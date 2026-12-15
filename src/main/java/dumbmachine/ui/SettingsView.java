@@ -8,11 +8,12 @@ public final class SettingsView {
     private SettingsView(){}
     public static VBox open(){
         var settings=ModelSettings.current();
-        var key=new PasswordField();key.setText(settings.key());key.setPromptText("Local OpenRouter API key");
+        var key=new PasswordField();key.setText(settings.key());
+        if(ModelSettings.keySource().startsWith("AnaCat"))key.setText(ModelSettings.credential());key.setPromptText("Local OpenRouter API key");
         var author=new ModelPicker(settings.authorModel(),false);
         var oracle=new ModelPicker(settings.oracleModel(),false);
         var status=new Label("Key source: "+ModelSettings.keySource());status.setWrapText(true);
-        var note=new Label("Saved locally in Documents/Dumbmachine/Settings/model.properties. The key is not encrypted. Before the first save, AnaCat settings are a read-only fallback. An environment key also works. Existing experiments and sessions keep their original models; new views use these defaults.");note.setWrapText(true);
+        var note=new Label("Saved locally in Documents/Dumbmachine/Settings/model.properties. The key is not encrypted. Before the first save, AnaCat settings are a read-only fallback; an inherited key displayed here is copied locally only if you save. An environment key also works. Existing experiments and sessions keep their original models; new views use these defaults.");note.setWrapText(true);
         var save=new Button("Save OpenRouter settings");
         var inherit=new Button("Copy AnaCat settings");
         var clear=new Button("Clear saved key");

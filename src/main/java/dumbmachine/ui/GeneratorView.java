@@ -1,5 +1,7 @@
 package dumbmachine.ui;
 
+import dumbmachine.settings.ModelSettings;
+
 import dumbmachine.generation.*;
 import dumbmachine.corpus.Tokenizer;
 import dumbmachine.persistence.Database;
@@ -64,9 +66,9 @@ public final class GeneratorView {
             dialog.setTitle("Create validation experiment");
             dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK,ButtonType.CANCEL);
             var provider=new ComboBox<String>();provider.getItems().addAll("Synthetic demo (free)","OpenRouter");provider.setValue("Synthetic demo (free)");
-            var model=new TextField();model.setPromptText("Exact OpenRouter model ID");
+            var model=new ModelPicker(ModelSettings.current().oracleModel(),false);
             var requests=new TextField("100");
-            var spend=new TextField("0");
+            var spend=new TextField("30000");
             var reserve=new TextField("1000");
             var parallel=new TextField("4");
             var selector=new ComboBox<String>();selector.getItems().addAll("RANDOM","IMPACT");selector.setValue("IMPACT");
@@ -81,8 +83,8 @@ public final class GeneratorView {
                 if(button!=ButtonType.OK)return null;
                 try{
                     boolean fake=provider.getValue().startsWith("Synthetic");
-                    if(!fake&&model.getText().isBlank())throw new IllegalArgumentException("Model ID required");
-                    return new OracleQueue.Config(fake?new FakeOracle().version():OpenRouterOracle.versionFor(model.getText()),Integer.parseInt(requests.getText()),Long.parseLong(spend.getText()),fake?0:Long.parseLong(reserve.getText()),selector.getValue(),Integer.parseInt(parallel.getText()));
+                    if(!fake&&!ModelSettings.compatibleModel(model.value()))throw new IllegalArgumentException("Choose a valid OpenRouter route");
+                    return new OracleQueue.Config(fake?new FakeOracle().version():OpenRouterOracle.versionFor(model.value()),Integer.parseInt(requests.getText()),Long.parseLong(spend.getText()),fake?0:Long.parseLong(reserve.getText()),selector.getValue(),Integer.parseInt(parallel.getText()));
                 }catch(RuntimeException x){status.setText("Invalid experiment settings: "+x.getMessage());return null;}
             });
             var config=dialog.showAndWait();if(config.isEmpty())return;

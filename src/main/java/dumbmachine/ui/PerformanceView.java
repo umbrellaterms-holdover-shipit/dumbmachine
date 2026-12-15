@@ -1,5 +1,7 @@
 package dumbmachine.ui;
 
+import dumbmachine.settings.ModelSettings;
+
 import dumbmachine.evaluation.Benchmark;
 import dumbmachine.oracle.*;
 import dumbmachine.persistence.Database;
@@ -24,7 +26,7 @@ public final class PerformanceView {
         var excluded=new TextField();excluded.setPromptText("Optional rule ID");excluded.setPrefColumnCount(8);
         var pool=new TextField("64");var depth=new TextField("4");var min=new TextField("3");var max=new TextField("24");
         var firings=new TextField("1000");var outputs=new TextField("200");var sample=new TextField("30");var timeout=new TextField("45");
-        var model=new TextField();model.setPromptText("Oracle model ID or fake/demo-v1");
+        var model=new ModelPicker(ModelSettings.current().oracleModel(),true);
         var spend=new TextField("30000");var reserve=new TextField("1000");
         var prepare=new Button("Prepare benchmark");var refresh=new Button("Refresh measurements");
         var status=new Label("Local generation only. Run the saved random validation sample in Experiments to obtain judgments.");status.setWrapText(true);
@@ -134,7 +136,7 @@ public final class PerformanceView {
         prepare.setOnAction(e->{
             final Benchmark.Config config;
             try{
-                String m=model.getText().strip();if(m.isBlank())throw new IllegalArgumentException("Oracle model ID required");
+                String m=model.value();if(!ModelSettings.compatibleModel(m))throw new IllegalArgumentException("Choose a valid oracle route");
                 boolean fake=m.equals(new FakeOracle().version());
                 var oracle=new OracleQueue.Config(fake?m:OpenRouterOracle.versionFor(m),0,Long.parseLong(spend.getText().strip()),fake?0:Long.parseLong(reserve.getText().strip()),"RANDOM",4);
                 config=new Benchmark.Config(Long.parseLong(version.getText().strip()),excluded.getText().isBlank()?null:Long.parseLong(excluded.getText().strip()),Long.parseLong(seed.getText().strip()),Integer.parseInt(pool.getText().strip()),Integer.parseInt(depth.getText().strip()),Integer.parseInt(min.getText().strip()),Integer.parseInt(max.getText().strip()),Integer.parseInt(firings.getText().strip()),Integer.parseInt(outputs.getText().strip()),Integer.parseInt(sample.getText().strip()),Duration.ofSeconds(Long.parseLong(timeout.getText().strip())),oracle);

@@ -1,5 +1,7 @@
 package dumbmachine.ui;
 
+import dumbmachine.settings.ModelSettings;
+
 import dumbmachine.author.*;
 import dumbmachine.oracle.*;
 import dumbmachine.persistence.*;
@@ -17,11 +19,11 @@ public final class AuthorView {
     public static VBox open(Executor worker,Path db){
         var parent=new TextField("1");parent.setPrefColumnCount(5);
         var offset=new TextField("0");offset.setPrefColumnCount(5);
-        var model=new TextField();model.setPromptText("Author model ID");
-        var key=new PasswordField();key.setPromptText("Key or OPENROUTER_API_KEY");
+        var model=new ModelPicker(ModelSettings.current().authorModel(),false);
+        var keyStatus=new Label("Key source: "+ModelSettings.keySource());
         var maxTokens=new TextField("4096");maxTokens.setPrefColumnCount(6);
         var runId=new TextField();runId.setPromptText("Saved author run ID");runId.setPrefColumnCount(7);
-        var oracleModel=new TextField();oracleModel.setPromptText("Validation model ID");
+        var oracleModel=new ModelPicker(ModelSettings.current().oracleModel(),true);
         var requests=new TextField("30");requests.setPrefColumnCount(6);
         var spend=new TextField("30000");spend.setPrefColumnCount(8);
         var reserve=new TextField("1000");reserve.setPrefColumnCount(7);
@@ -42,12 +44,12 @@ public final class AuthorView {
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         VBox.setVgrow(tabs,Priority.ALWAYS);
         var row1=new HBox(8,new Label("Parent"),parent,new Label("Corpus offset"),offset,preview);
-        var row2=new HBox(8,model,new Label("Output tokens"),maxTokens,propose);
+        var row2=new HBox(8,new Label("Author"),model,new Label("Output tokens"),maxTokens,propose);
         HBox.setHgrow(model,Priority.ALWAYS);
         var row3=new HBox(8,runId,saved,load,save,stage,reject);
-        var row4=new HBox(8,oracleModel,new Label("Requests"),requests,new Label("Cap µ$"),spend,new Label("Reserve µ$"),reserve,test);
+        var row4=new HBox(8,new Label("Oracle"),oracleModel,new Label("Requests"),requests,new Label("Cap µ$"),spend,new Label("Reserve µ$"),reserve,test);
         HBox.setHgrow(oracleModel,Priority.ALWAYS);
-        var box=new VBox(9,row1,row2,key,row3,row4,report,status,tabs);
+        var box=new VBox(9,row1,row2,keyStatus,row3,row4,report,status,tabs);
         var buttons=List.of(preview,propose,save,load,stage,reject,test,report);
         var previewParent=new long[]{0};
         var busy=new boolean[]{false};
@@ -90,7 +92,7 @@ public final class AuthorView {
             controller.execute("Building local context…",()->{try(var c=Database.open(db)){return AuthorContext.build(c,p,off);}},text->{context.setText(text);previewParent[0]=p;tabs.getSelectionModel().select(0);status.setText("Review the excerpts before sending. "+text.length()+" characters.");});
         });
         propose.setOnAction(e->{
-            final String m=model.getText().strip(),prompt=context.getText(),credential=key.getText().isBlank()?System.getenv("OPENROUTER_API_KEY"):key.getText();
+            final String m=model.value(),prompt=context.getText(),credential=ModelSettings.credential();
             final long p=previewParent[0];final OpenRouterAuthor author;
             try{author=new OpenRouterAuthor(m,credential,Integer.parseInt(maxTokens.getText().strip()));}catch(RuntimeException x){status.setText(x.getMessage());return;}
             var confirm=new Alert(Alert.AlertType.CONFIRMATION,"Send the displayed training/evidence excerpt to OpenRouter for one potentially billable author request?",ButtonType.OK,ButtonType.CANCEL);
@@ -117,8 +119,8 @@ public final class AuthorView {
         test.setOnAction(e->{
             final long id;final OracleQueue.Config cfg;
             try{
-                id=controller.id();String m=oracleModel.getText().strip();
-                if(m.isEmpty())throw new IllegalArgumentException("Validation model ID required (use fake/demo-v1 for demo only)");
+                id=controller.id();String m=oracleModel.value();
+                if(!ModelSettings.compatibleModel(m))throw new IllegalArgumentException("Choose a valid validation route");
                 boolean fake=m.equals(new FakeOracle().version());
                 cfg=new OracleQueue.Config(fake?m:OpenRouterOracle.versionFor(m),Integer.parseInt(requests.getText().strip()),Long.parseLong(spend.getText().strip()),fake?0:Long.parseLong(reserve.getText().strip()),"IMPACT",4);
             }catch(RuntimeException x){status.setText(x.getMessage());return;}

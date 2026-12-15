@@ -1,5 +1,7 @@
 package dumbmachine.ui;
 
+import dumbmachine.settings.ModelSettings;
+
 import dumbmachine.author.OpenRouterAuthor;
 import dumbmachine.improvement.Improvement;
 import dumbmachine.oracle.OpenRouterOracle;
@@ -20,13 +22,14 @@ public final class ImprovementView {
     private record Snapshot(Improvement.Progress progress,List<Improvement.Cycle> cycles){}
     public static VBox open(Executor worker,Path db){
         var parent=new TextField("1");var limit=new TextField("3");var offset=new TextField("0");var seed=new TextField("42");
-        var authorModel=new TextField();authorModel.setPromptText("Author model ID");
-        var oracleModel=new TextField();oracleModel.setPromptText("Validation model ID");
+        var authorModel=new ModelPicker(ModelSettings.current().authorModel(),false);
+        var oracleModel=new ModelPicker(ModelSettings.current().oracleModel(),false);
         var authorTokens=new TextField("4096");var authorReserve=new TextField("10000");
         var activeRequests=new TextField("20");var activeSpend=new TextField("10000");
         var sample=new TextField("20");var benchmarkSpend=new TextField("20000");
         var oracleReserve=new TextField("1000");var total=new TextField("100000");
-        var key=new PasswordField();key.setPromptText("Key or OPENROUTER_API_KEY");
+        var keyStatus=new Label("Key source: "+ModelSettings.keySource());
+        var defaults=new Button("Use saved model defaults");defaults.setOnAction(e->{var s=ModelSettings.current();authorModel.select(s.authorModel());oracleModel.select(s.oracleModel());keyStatus.setText("Key source: "+ModelSettings.keySource());});
         var session=new TextField();session.setPromptText("Existing session ID");session.setPrefColumnCount(8);
         var recent=new ComboBox<String>();recent.setPromptText("Saved sessions");
         var create=new Button("Create session");var run=new Button("Run / resume");var pause=new Button("Pause");var refresh=new Button("Refresh");
@@ -38,8 +41,9 @@ public final class ImprovementView {
         String[] names={"Parent version","Cycle cap","Corpus offset","Seed","Author tokens","Author reserve µ$","Active requests","Active cap µ$","Sample / version","Benchmark cap µ$","Oracle reserve µ$","Session cap µ$"};
         TextField[] controls={parent,limit,offset,seed,authorTokens,authorReserve,activeRequests,activeSpend,sample,benchmarkSpend,oracleReserve,total};
         for(int j=0;j<controls.length;j++){controls[j].setPrefColumnCount(7);grid.add(new Label(names[j]),(j%3)*2,j/3);grid.add(controls[j],(j%3)*2+1,j/3);}
-        var models=new HBox(8,authorModel,oracleModel);HBox.setHgrow(authorModel,Priority.ALWAYS);HBox.setHgrow(oracleModel,Priority.ALWAYS);
-        var box=new VBox(9,grid,models,key,note,new HBox(8,create,session,recent,run,pause,refresh),status,log);
+        var authorBox=new VBox(4,new Label("Theory author"),authorModel);var oracleBox=new VBox(4,new Label("Validation oracle"),oracleModel);
+        var models=new HBox(8,authorBox,oracleBox);HBox.setHgrow(authorBox,Priority.ALWAYS);HBox.setHgrow(oracleBox,Priority.ALWAYS);
+        var box=new VBox(9,grid,models,new HBox(8,keyStatus,defaults),note,new HBox(8,create,session,recent,run,pause,refresh),status,log);
         VBox.setVgrow(log,Priority.ALWAYS);
         var stop=new AtomicBoolean();
         class Controller{
@@ -84,8 +88,8 @@ public final class ImprovementView {
         create.setOnAction(e->{
             final Improvement.Config config;
             try{
-                String a=authorModel.getText().strip(),o=oracleModel.getText().strip();
-                if(a.isBlank()||o.isBlank()||a.equals("offline/scripted")||o.startsWith("fake/"))throw new IllegalArgumentException("Enter real author and validation model IDs");
+                String a=authorModel.value(),o=oracleModel.value();
+                if(!ModelSettings.compatibleModel(a)||!ModelSettings.compatibleModel(o)||a.equals("offline/scripted")||o.startsWith("fake/"))throw new IllegalArgumentException("Enter real author and validation model IDs");
                 config=new Improvement.Config(number(parent),a,OpenRouterOracle.versionFor(o),integer(limit),integer(authorTokens),number(authorReserve),integer(activeRequests),number(activeSpend),integer(sample),number(benchmarkSpend),number(oracleReserve),number(total),number(seed),integer(offset));
             }catch(RuntimeException failure){status.setText(failure.getMessage());return;}
             controller.execute("Creating local session…",false,()->{
@@ -98,7 +102,7 @@ public final class ImprovementView {
         run.setOnAction(e->{
             final long id;
             try{id=controller.id();}catch(RuntimeException x){status.setText("Enter a session ID");return;}
-            String credential=key.getText().isBlank()?System.getenv("OPENROUTER_API_KEY"):key.getText();
+            String credential=ModelSettings.credential();keyStatus.setText("Key source: "+ModelSettings.keySource());
             if(credential==null||credential.isBlank()){status.setText("OpenRouter credential required");return;}
             var confirm=new Alert(Alert.AlertType.CONFIRMATION,"Run the saved session using its stored models and budgets? Training excerpts and candidate utterances will be sent to OpenRouter. Costs are estimated; pause stops future dispatch at checkpoints.",ButtonType.OK,ButtonType.CANCEL);
             if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;

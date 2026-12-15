@@ -1,5 +1,7 @@
 package dumbmachine.ui;
 
+import dumbmachine.settings.ModelSettings;
+
 import dumbmachine.oracle.*;
 import dumbmachine.persistence.*;
 import javafx.application.Platform;
@@ -11,17 +13,17 @@ import java.util.*;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Persistent experiment control; credentials stay in environment or current view memory. */
+/** Persistent experiment control; reads application-wide credentials at dispatch. */
 public final class OracleView {
     private OracleView(){}
     public static VBox open(Executor executor,Path db){
         var id=new TextField();id.setPromptText("Existing experiment ID");
-        var key=new PasswordField();key.setPromptText("Optional key (otherwise OPENROUTER_API_KEY)");
+        var keyStatus=new Label("Key source: "+ModelSettings.keySource());keyStatus.setWrapText(true);
         var refresh=new Button("Refresh ledger");var run=new Button("Run / resume");var pause=new Button("Pause after batch");pause.setDisable(true);
         var status=new Label("Enter an experiment ID, or select one below.");status.setWrapText(true);
         var ledger=new ListView<String>();var experiments=new ListView<String>();
         var running=new AtomicBoolean();var pauseRequested=new AtomicBoolean();
-        var pane=new VBox(10,new HBox(8,id,refresh,run,pause),key,status,new Label("Saved oracle experiments"),experiments,new Label("Attempt ledger"),ledger);
+        var pane=new VBox(10,new HBox(8,id,refresh,run,pause),keyStatus,status,new Label("Saved oracle experiments"),experiments,new Label("Attempt ledger"),ledger);
         VBox.setVgrow(experiments,Priority.ALWAYS);VBox.setVgrow(ledger,Priority.ALWAYS);
         experiments.getSelectionModel().selectedItemProperty().addListener((o,a,x)->{if(x!=null&&!running.get()){id.setText(x.split(" ",2)[0]);refresh.fire();}});
         Runnable load=()->{
@@ -53,7 +55,7 @@ public final class OracleView {
         run.setOnAction(e->{
             final long experiment;
             try{experiment=Long.parseLong(id.getText().strip());}catch(NumberFormatException x){status.setText("Enter a valid experiment ID");return;}
-            String supplied=key.getText();String credential=supplied.isBlank()?System.getenv("OPENROUTER_API_KEY"):supplied;
+            String credential=ModelSettings.credential();keyStatus.setText("Key source: "+ModelSettings.keySource());
             if(!running.compareAndSet(false,true))return;
             pauseRequested.set(false);run.setDisable(true);refresh.setDisable(true);pause.setDisable(false);status.setText("Starting…");
             var task=new Task<OracleQueue.Progress>(){

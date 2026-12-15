@@ -65,6 +65,7 @@ public final class DumbmachineApp extends Application {
                 if (improvementView[0] == null) improvementView[0] = dumbmachine.ui.ImprovementView.open(worker, Path.of("data", "dumbmachine.db"));
                 view = improvementView[0];
             }
+            else if (selected.equals("Settings")) view = dumbmachine.ui.SettingsView.open();
             else if (library.supports(selected)) view = library.open(selected);
             else {
                 placeholder.setText(selected + " is planned in BUILD_PLAN.md; not implemented yet.");

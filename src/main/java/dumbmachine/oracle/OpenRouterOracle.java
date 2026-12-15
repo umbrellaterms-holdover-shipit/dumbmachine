@@ -12,7 +12,7 @@ public final class OpenRouterOracle implements Oracle {
     private final String model,key;
     private final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
     public OpenRouterOracle(String model,String key){
-        if(model==null||model.isBlank()||key==null||key.isBlank())throw new IllegalArgumentException("Model and OPENROUTER_API_KEY required");
+        if(!dumbmachine.settings.ModelSettings.compatibleModel(model==null?null:model.strip())||key==null||key.isBlank())throw new IllegalArgumentException("Model and OPENROUTER_API_KEY required");
         this.model=model.strip();this.key=key;
     }
     public static String versionFor(String model){return "openrouter/"+model.strip()+"/natural-v1";}
