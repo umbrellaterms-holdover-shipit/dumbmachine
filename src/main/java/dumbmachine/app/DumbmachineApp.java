@@ -35,11 +35,11 @@ public final class DumbmachineApp extends Application {
         var nav = new ListView<String>();
         nav.getItems().addAll("Overview", "Corpus", "Vocabulary / Colors", "Fragments",
                 "Productions / Versions", "Generator", "Active Learning", "Experiments",
-                "Performance", "Theory Author", "Settings");
+                "Performance", "Theory Author", "Improvement", "Settings");
         nav.setPrefWidth(200);
         var title = new Label("Overview");
         title.getStyleClass().add("heading");
-        var subtitle = new Label("Wave 6 — combinatorial performance laboratory");
+        var subtitle = new Label("Wave 7 — autonomous grammar improvement");
         var placeholder = new Label();
         placeholder.setWrapText(true);
         diagnostics.setEditable(false);
@@ -50,6 +50,7 @@ public final class DumbmachineApp extends Application {
         VBox.setVgrow(content, Priority.ALWAYS);
         var library = new LibraryViews(worker, stage, Path.of("data", "dumbmachine.db"));
         var body = new VBox(16, title, content);
+        var improvementView = new Node[1];
         body.setPadding(new Insets(24));
         nav.getSelectionModel().selectedItemProperty().addListener((obs, previous, selected) -> {
             if (selected == null) return;
@@ -60,6 +61,10 @@ public final class DumbmachineApp extends Application {
             else if (selected.equals("Experiments")) view = dumbmachine.ui.OracleView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Theory Author")) view = dumbmachine.ui.AuthorView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Performance")) view = dumbmachine.ui.PerformanceView.open(worker, Path.of("data", "dumbmachine.db"));
+            else if (selected.equals("Improvement")) {
+                if (improvementView[0] == null) improvementView[0] = dumbmachine.ui.ImprovementView.open(worker, Path.of("data", "dumbmachine.db"));
+                view = improvementView[0];
+            }
             else if (library.supports(selected)) view = library.open(selected);
             else {
                 placeholder.setText(selected + " is planned in BUILD_PLAN.md; not implemented yet.");

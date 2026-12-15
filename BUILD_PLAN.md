@@ -84,7 +84,9 @@ Offline JavaFX app launches; actual CLIPS executes rules; corpus and evidence pe
 - [ ] Wave 5: iterative tool-driven author, promotion policy and target verification.
 - [x] Wave 6: fixed-budget measurements, frozen validation sampling, novelty, single-rule ablation and graphs.
 - [ ] Wave 6: exhaustive counting, directed coverage, controlled acquisition curves, interaction ablations and target verification.
-- [ ] Waves 7–8.
+- [x] Wave 7: initial persistent author/acquisition/benchmark/promotion loop and JavaFX controls.
+- [ ] Wave 7: crash recovery, richer author tools and target verification.
+- [ ] Wave 8: performance and packaging.
 Wave 0 replaces tracked Python files with Java source. See docs/STATUS.md for verification and blockers.
 
 ### Corpus archive extension

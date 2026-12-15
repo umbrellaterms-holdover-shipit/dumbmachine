@@ -27,4 +27,6 @@ try {
     Assert-Exit 'Author tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.BenchmarkTest
     Assert-Exit 'Benchmark tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ImprovementTest
+    Assert-Exit 'Improvement tests'
 } finally { Pop-Location }

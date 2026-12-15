@@ -21,7 +21,8 @@ public final class Improvement {
                 activeSpend<0||sampleCap<1||sampleCap>500||benchmarkSpend<0||oracleReserve<0||totalCap<0||
                 totalCap>1_000_000_000L||offset<0||authorReserve>totalCap||activeSpend>totalCap||benchmarkSpend>totalCap||
                 (!authorModel.equals("offline/scripted")&&authorReserve==0)||
-                (!oracleVersion.startsWith("fake/")&&oracleReserve==0))
+                (!oracleVersion.startsWith("fake/")&&oracleReserve==0)||
+                (oracleVersion.startsWith("fake/")&&!authorModel.equals("offline/scripted")))
                 throw new IllegalArgumentException("Invalid session bounds");
             if(authorReserve+activeSpend+2*benchmarkSpend>totalCap)throw new IllegalArgumentException("Total cap must cover one cycle's reservations");
         }
@@ -123,8 +124,11 @@ public final class Improvement {
                 if(cycle.author()==null){
                     if(!enough(id,x.authorReserve())){state(id,"BLOCKED","Author reservation exceeds remaining cap");break;}
                     say(id,"Preparing author cycle "+cycle.ordinal(),update);
-                    int offset=Math.toIntExact((long)x.offset()+32L*(cycle.ordinal()-1));
-                    String context=AuthorContext.build(c,cycle.parent(),offset);
+                    long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
+                    if(count==0){state(id,"BLOCKED","Import a training corpus first");break;}
+                    int offset=(int)Math.min(Integer.MAX_VALUE,((long)x.offset()+32L*(cycle.ordinal()-1))%count);
+                    String prior=cycles(id).stream().filter(z->z.outcome()!=null).reduce((a,b)->b).map(z->"\nPrevious development decision: "+z.outcome()+" | "+z.detail()).orElse("");
+                    String context=AuthorContext.build(c,cycle.parent(),offset)+prior;
                     final long cid=cycle.id(),parent=cycle.parent();
                     long aid=Sql.transaction(c,()->{
                         long a=new AuthorStore(c).begin(parent,x.authorModel(),context);
@@ -184,6 +188,7 @@ public final class Improvement {
                 say(id,"Validating fixed benchmark samples",update);
                 if(!validate(id,bench.read(cycle.base()).experiment(),oracle,pause,update))break;
                 if(!validate(id,bench.read(cycle.trial()).experiment(),oracle,pause,update))break;
+                if(!enough(id,0)){state(id,"BLOCKED","Reported costs exceeded the estimated cap; no promotion");break;}
                 var decision=Promotion.decide(bench.read(cycle.base()),bench.read(cycle.trial()));
                 finish(id,cycle,decision.outcome().equals("PROMOTED")?proposal.trial():null,decision);
                 say(id,decision.outcome()+": "+decision.reason(),update);
