@@ -1,0 +1,40 @@
+package dumbmachine.ui;
+
+import dumbmachine.settings.ModelSettings;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+
+public final class SettingsView {
+    private SettingsView(){}
+    public static VBox open(){
+        var settings=ModelSettings.current();
+        var key=new PasswordField();key.setText(settings.key());key.setPromptText("Local OpenRouter API key");
+        var author=new ModelPicker(settings.authorModel(),false);
+        var oracle=new ModelPicker(settings.oracleModel(),false);
+        var status=new Label("Key source: "+ModelSettings.keySource());status.setWrapText(true);
+        var note=new Label("Saved locally in Documents/Dumbmachine/Settings/model.properties. The key is not encrypted. Before the first save, AnaCat settings are a read-only fallback. An environment key also works. Existing experiments and sessions keep their original models; new views use these defaults.");note.setWrapText(true);
+        var save=new Button("Save OpenRouter settings");
+        var inherit=new Button("Copy AnaCat settings");
+        var clear=new Button("Clear saved key");
+        save.setOnAction(e->{
+            try{
+                new ModelSettings(key.getText(),author.value(),oracle.value()).write(ModelSettings.path());
+                status.setText("Settings saved. Key source: "+ModelSettings.keySource());
+            }catch(Exception ex){status.setText("Could not save model settings: "+ex.getClass().getSimpleName());}
+        });
+        inherit.setOnAction(e->{
+            try{
+                if(!java.nio.file.Files.isRegularFile(ModelSettings.anaCatPath()))throw new java.io.IOException("No AnaCat settings found");
+                var p=new java.util.Properties();
+                if(java.nio.file.Files.size(ModelSettings.anaCatPath())>32768)throw new java.io.IOException("Settings too large");
+                try(var reader=java.nio.file.Files.newBufferedReader(ModelSettings.anaCatPath())){p.load(reader);}
+                var model=p.getProperty("model",ModelSettings.DEFAULT_MODEL);
+                var copy=new ModelSettings(p.getProperty("key",""),model,model);
+                key.setText(copy.key());author.select(copy.authorModel());oracle.select(copy.oracleModel());
+                status.setText("AnaCat values loaded into form. Save to apply locally; AnaCat remains unchanged.");
+            }catch(Exception ex){status.setText("Could not load AnaCat settings.");}
+        });
+        clear.setOnAction(e->{key.clear();status.setText("Key cleared from form. Save to remove the local key and disable AnaCat fallback; environment key still works.");});
+        return new VBox(10,new Label("OpenRouter settings"),new Label("API key"),key,new Label("Default theory author model"),author,new Label("Default validation / oracle model"),oracle,new HBox(8,save,inherit,clear),status,note);
+    }
+}
