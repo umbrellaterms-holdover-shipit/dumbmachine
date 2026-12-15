@@ -45,7 +45,7 @@ public final class CompositionWorker {
             System.out.println("DONE\t"+fired);
         }finally{clips.destroy();}
     }
-    private static String slot(Environment clips,String fact,String slot){
+    private static String slot(Environment clips,String fact,String slot) throws net.sf.clipsrules.jni.CLIPSException {
         return clips.eval("(fact-slot-value "+fact+" "+slot+")").toString();
     }
 }
