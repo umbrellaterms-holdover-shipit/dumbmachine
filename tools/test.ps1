@@ -33,4 +33,6 @@ try {
     Assert-Exit 'Model settings tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.QuickLearningTest
     Assert-Exit 'Quick learning tests'
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.TelemetryTest
+    Assert-Exit 'Telemetry tests'
 } finally { Pop-Location }

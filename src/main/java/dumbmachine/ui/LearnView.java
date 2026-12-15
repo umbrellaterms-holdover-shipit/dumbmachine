@@ -25,6 +25,7 @@ public final class LearnView {
         var learn=new Button("Start learning");learn.getStyleClass().add("primary-button");learn.setDisable(true);
         var pause=new Button("Pause");pause.setDisable(true);
         var refresh=new Button("Refresh");
+        var endBlocked=new Button("End blocked session");endBlocked.setVisible(false);endBlocked.managedProperty().bind(endBlocked.visibleProperty());
         var importButton=new Button("Import corpus");importButton.setOnAction(e->navigate.accept("Corpus"));
         var settings=new Button("Model settings");settings.setOnAction(e->navigate.accept("Settings"));
         var status=new Label("Loading…");status.setWrapText(true);
@@ -35,7 +36,7 @@ public final class LearnView {
         var estimate=new Label();estimate.setWrapText(true);
         Runnable budget=()->estimate.setText(String.format(Locale.ROOT,"Up to $%.2f estimated session budget for %d cycle(s). Provider costs may exceed reservations.",QuickLearning.CYCLE_CAP*count.getValue()/1e6,count.getValue()));
         count.valueProperty().addListener((o,a,n)->budget.run());budget.run();
-        var box=new VBox(10,heading,intro,corpus,models,new HBox(8,importButton,settings),new HBox(8,learn,pause,new Label("Cycles"),count,refresh),estimate,status,progress,new Label("Generated examples and oracle judgments"),output,new HBox(8,chart,advanced));
+        var box=new VBox(10,heading,intro,corpus,models,new HBox(8,importButton,settings),new HBox(8,learn,pause,new Label("Cycles"),count,refresh),estimate,status,progress,new Label("Generated examples and oracle judgments"),output,new HBox(8,chart,advanced,endBlocked));
         VBox.setVgrow(output,Priority.ALWAYS);
         var stop=new AtomicBoolean();
         class Controller{
@@ -54,6 +55,7 @@ public final class LearnView {
                 boolean review=current!=null&&(current.state().equals("BLOCKED")||current.state().equals("RUNNING"));
                 boolean resume=current!=null&&(current.state().equals("READY")||current.state().equals("PAUSED"));
                 learn.setDisable(busy||loading||current==null||current.sentences()==0||review||ModelSettings.credential().isBlank());
+                endBlocked.setVisible(current!=null&&current.state().equals("BLOCKED"));endBlocked.setDisable(busy||loading);
                 count.setDisable(busy||resume);refresh.setDisable(busy||loading);pause.setDisable(!busy);
                 if(resume)estimate.setText("Resume uses the saved session's original models and budget; see session summary.");else budget.run();
             }
@@ -71,6 +73,19 @@ public final class LearnView {
         var controller=new Controller();
         refresh.setOnAction(e->controller.reload());
         pause.setOnAction(e->{stop.set(true);status.setText("Pausing at next checkpoint; current requests may finish.");});
+        endBlocked.setOnAction(endEvent->{
+            var s=controller.current;
+            if(controller.busy||controller.loading||s==null||s.session()==null||!s.state().equals("BLOCKED"))return;
+            var confirm=new Alert(Alert.AlertType.CONFIRMATION,"End this blocked session without resending its requests? Prior attempts and charges stay in the ledger. The next Start learning creates a new session with a new budget. Unknown charges may still settle.",ButtonType.OK,ButtonType.CANCEL);
+            if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;
+            controller.busy=true;controller.controls();pause.setDisable(true);
+            var task=new Task<QuickLearning.Snapshot>(){@Override protected QuickLearning.Snapshot call()throws Exception{
+                try(var c=Database.open(db)){var quick=new QuickLearning(c);quick.endBlocked(s.session());return quick.read();}
+            }};
+            task.setOnSucceeded(done->{controller.busy=false;controller.display(task.getValue());});
+            task.setOnFailed(failed->{controller.busy=false;controller.controls();status.setText("Could not end session: "+task.getException().getMessage());});
+            worker.execute(task);
+        });
         learn.setOnAction(learnEvent->{
             if(controller.busy||controller.loading||controller.current==null)return;
             var s=ModelSettings.current();String key=ModelSettings.credential();
@@ -98,7 +113,7 @@ public final class LearnView {
                 }
             }};
             task.setOnSucceeded(successEvent->{controller.busy=false;controller.display(task.getValue());});
-            task.setOnFailed(failureEvent->{controller.busy=false;controller.controls();String error=task.getException().getMessage();status.setText("Learning stopped: "+error);var alert=new Alert(Alert.AlertType.ERROR,java.util.Objects.toString(error,"Learning failed"));alert.setHeaderText("Learning stopped");alert.show();controller.reload();});
+            task.setOnFailed(failureEvent->{controller.busy=false;controller.controls();dumbmachine.telemetry.SessionTelemetry.error("learn.task",task.getException());String error=task.getException().getMessage();status.setText("Learning stopped: "+error);var alert=new Alert(Alert.AlertType.ERROR,java.util.Objects.toString(error,"Learning failed"));alert.setHeaderText("Learning stopped");alert.show();controller.reload();});
             worker.execute(task);
         });
         // Cached view is reattached after navigation; refresh settings and counts when shown again.

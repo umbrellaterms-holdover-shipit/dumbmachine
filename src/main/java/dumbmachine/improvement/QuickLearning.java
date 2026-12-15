@@ -52,6 +52,18 @@ public final class QuickLearning {
             return id;
         });
     }
+    /** Explicitly end a blocked session; preserve all attempts and accounted charges. */
+    public void endBlocked(long id)throws SQLException{
+        Sql.transaction(c,()->{
+            Long active=session();
+            if(active==null||active!=id)throw new IllegalStateException("Session selection changed");
+            if(Sql.update(c,"UPDATE improvement_sessions SET state='COMPLETE',detail='Ended by operator after a block; unresolved charges retained, no replay' WHERE id=? AND state='BLOCKED'",id)!=1)
+                throw new IllegalStateException("Only a blocked session may be ended here");
+            Sql.update(c,"UPDATE improvement_cycles SET outcome='INCONCLUSIVE',detail='Operator ended blocked session; no replay or promotion' WHERE session_id=? AND outcome IS NULL",id);
+            return null;
+        });
+        dumbmachine.telemetry.SessionTelemetry.event("improvement.endBlocked",Map.of("session",id));
+    }
     public Snapshot read()throws SQLException{
         long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
         long words=Sql.number(c,"SELECT COUNT(*) FROM tokens");
@@ -65,6 +77,12 @@ public final class QuickLearning {
         details.append("Saved author: ").append(s.config().authorModel()).append("\nSaved oracle: ").append(s.config().oracleVersion()).append('\n');
         details.append(s.detail()).append('\n');
         var history=loop.cycles(id);
+        for(var cycle:history){
+            if(cycle.author()!=null){
+                var author=new dumbmachine.author.AuthorStore(c).get(cycle.author());
+                if(author.error()!=null)details.append("Author run ").append(author.id()).append(": ").append(author.error()).append('\n');
+            }
+        }
         for(var cycle:history){
             if(cycle.outcome()!=null)details.append("Cycle ").append(cycle.ordinal()).append(": ").append(cycle.outcome()).append(" — ").append(cycle.detail()).append('\n');
         }
