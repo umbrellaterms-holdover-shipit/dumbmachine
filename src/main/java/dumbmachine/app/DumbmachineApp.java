@@ -51,6 +51,8 @@ public final class DumbmachineApp extends Application {
         var library = new LibraryViews(worker, stage, Path.of("data", "dumbmachine.db"));
         var body = new VBox(16, title, content);
         var improvementView = new Node[1];
+        // Preserve the corpus import task, progress, and controls across navigation.
+        var corpusView = new Node[1];
         body.setPadding(new Insets(24));
         nav.getSelectionModel().selectedItemProperty().addListener((obs, previous, selected) -> {
             if (selected == null) return;
@@ -66,6 +68,10 @@ public final class DumbmachineApp extends Application {
                 view = improvementView[0];
             }
             else if (selected.equals("Settings")) view = dumbmachine.ui.SettingsView.open();
+            else if (selected.equals("Corpus")) {
+                if (corpusView[0] == null) corpusView[0] = library.open(selected);
+                view = corpusView[0];
+            }
             else if (library.supports(selected)) view = library.open(selected);
             else {
                 placeholder.setText(selected + " is planned in BUILD_PLAN.md; not implemented yet.");
