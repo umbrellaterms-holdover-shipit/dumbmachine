@@ -1,0 +1,133 @@
+package dumbmachine.oracle;
+
+import dumbmachine.learning.*;
+import dumbmachine.persistence.Sql;
+import java.sql.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+
+/** Coordinator owns JDBC; only oracle calls run concurrently. A reserved attempt is never blindly resent. */
+public final class OracleQueue {
+    public record Config(String oracleVersion,int requests,long spendLimit,long reserve,String selector,int parallelism){
+        public Config {
+            if(requests<0||spendLimit< -1||reserve<0||parallelism<1||parallelism>16||
+               !Set.of("RANDOM","IMPACT").contains(selector)||oracleVersion.isBlank()||
+               (spendLimit>=0&&!oracleVersion.startsWith("fake/")&&reserve==0))
+                throw new IllegalArgumentException("Invalid budget or selector; paid finite budgets require a positive reservation");
+        }
+    }
+    public record Progress(long experiment,long attempts,long completed,long unresolved,long accountedMicros,long knownCostMicros,long pending,String status){}
+    private record Job(long id,long candidate,long query,EvidenceStore.Query question){}
+    private record Answer(Job job,EvidenceStore.Observation observation,String error){}
+    private final Connection c;
+    public OracleQueue(Connection c){this.c=c;}
+
+    public long create(long version,Collection<String> sentences,Config config,long seed)throws SQLException{
+        if(sentences.isEmpty()||sentences.size()>10000)throw new IllegalArgumentException("Provide 1–10000 candidates");
+        return Sql.transaction(c,()->{
+            long experiment=Sql.insert(c,"INSERT INTO experiments(version_id,game,seed,budget) VALUES(?,'COMPOSITION',?,?) RETURNING id",version,seed,config.requests());
+            Sql.update(c,"INSERT INTO oracle_configs VALUES(?,?,?,?,?,?)",experiment,config.oracleVersion(),config.spendLimit(),config.reserve(),config.selector(),config.parallelism());
+            for(String sentence:new LinkedHashSet<>(sentences)){
+                if(sentence.isBlank()||sentence.length()>4096)throw new SQLException("Empty or oversized candidate");
+                String criterion=config.oracleVersion().startsWith("fake/")?"synthetic-demo-v1":OpenRouterOracle.CRITERION;
+                // Prevent exact final holdout targets from entering the acquisition queue.
+                if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",sentence)!=0)continue;
+                Sql.update(c,"INSERT OR IGNORE INTO queries(kind,candidate,context,criterion,oracle_version) VALUES('composition',?,'',?,?)",sentence,criterion,config.oracleVersion());
+                long q=Sql.number(c,"SELECT id FROM queries WHERE kind='composition' AND candidate=? AND context='' AND criterion=? AND oracle_version=?",sentence,criterion,config.oracleVersion());
+                Sql.update(c,"INSERT OR IGNORE INTO experiment_candidates(experiment_id,query_id,information,reach,estimated_cost,reason) VALUES(?,?,0,1,1,'generated output')",experiment,q);
+            }
+            if(Sql.number(c,"SELECT COUNT(*) FROM experiment_candidates WHERE experiment_id=?",experiment)==0)throw new SQLException("No eligible candidates");
+            return experiment;
+        });
+    }
+    public Config config(long experiment)throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT o.oracle_version,e.budget,o.spend_limit,o.reserve_micros,o.selector,o.parallelism FROM oracle_configs o JOIN experiments e ON e.id=o.experiment_id WHERE experiment_id=?",experiment);var r=p.executeQuery()){
+            if(!r.next())throw new SQLException("Unknown oracle experiment");
+            return new Config(r.getString(1),r.getInt(2),r.getLong(3),r.getLong(4),r.getString(5),r.getInt(6));
+        }
+    }
+    public Progress progress(long experiment,String status)throws SQLException{
+        long attempts=Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=?",experiment);
+        long completed=Sql.number(c,"SELECT COUNT(*) FROM experiment_candidates ec JOIN observations o ON o.query_id=ec.query_id WHERE ec.experiment_id=?",experiment);
+        long unresolved=Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=? AND state!='COMPLETE'",experiment);
+        long accounted=Sql.number(c,"SELECT COALESCE(SUM(COALESCE(actual_micros,reserved_micros)),0) FROM oracle_attempts WHERE experiment_id=?",experiment);
+        long known=Sql.number(c,"SELECT COALESCE(SUM(actual_micros),0) FROM oracle_attempts WHERE experiment_id=?",experiment);
+        long pending=Sql.number(c,"SELECT COUNT(*) FROM experiment_candidates ec WHERE experiment_id=? AND state='PENDING' AND NOT EXISTS(SELECT 1 FROM observations o WHERE o.query_id=ec.query_id)",experiment);
+        return new Progress(experiment,attempts,completed,unresolved,accounted,known,pending,status);
+    }
+    private List<Job> reserve(long experiment,Config cfg)throws SQLException{
+        return Sql.transaction(c,()->{
+            // Write first: acquire SQLite writer lock before checking budgets or claims.
+            Sql.update(c,"UPDATE experiments SET state='OPEN' WHERE id=? AND state IN ('OPEN','PAUSED')",experiment);
+            if(!Sql.string(c,"SELECT state FROM experiments WHERE id=?",experiment).equals("OPEN"))return List.of();
+            Sql.update(c,"UPDATE experiment_candidates SET state='COMPLETE' WHERE experiment_id=? AND EXISTS(SELECT 1 FROM observations o WHERE o.query_id=experiment_candidates.query_id)",experiment);
+            var progress=progress(experiment,"");
+            // A prior crashed coordinator's uncertain requests must be reviewed, not replayed.
+            if(progress.unresolved()>0)return List.of();
+            long allowance=cfg.requests()==0?cfg.parallelism():Math.min(cfg.parallelism(),cfg.requests()-progress.attempts());
+            if(cfg.spendLimit()>=0){
+                long remaining=cfg.spendLimit()-progress.accountedMicros();
+                if(remaining<0)return List.of();
+                if(cfg.reserve()>0)allowance=Math.min(allowance,remaining/cfg.reserve());
+            }
+            if(allowance<=0)return List.of();
+            List<ExperimentStore.Candidate> pool=new ArrayList<>();
+            try(var p=Sql.prepare(c,"SELECT ec.id,ec.query_id,ec.information,ec.reach,ec.estimated_cost,ec.reason FROM experiment_candidates ec WHERE experiment_id=? AND ec.state='PENDING' AND NOT EXISTS(SELECT 1 FROM observations o WHERE o.query_id=ec.query_id) AND NOT EXISTS(SELECT 1 FROM oracle_attempts a WHERE a.query_id=ec.query_id AND a.state IN ('IN_FLIGHT','AMBIGUOUS')) ORDER BY ec.id LIMIT 10000",experiment);var r=p.executeQuery()){
+                while(r.next())pool.add(new ExperimentStore.Candidate(r.getLong(1),r.getLong(2),r.getDouble(3),r.getDouble(4),r.getDouble(5),r.getString(6)));
+            }
+            long seed=Sql.number(c,"SELECT seed FROM experiments WHERE id=?",experiment)+progress.attempts();
+            var selector=cfg.selector().equals("RANDOM")?AcquisitionSelector.random():AcquisitionSelector.impact();
+            List<Job> jobs=new ArrayList<>();
+            for(var candidate:selector.select(pool,(int)allowance,seed)){
+                long id=Sql.insert(c,"INSERT INTO oracle_attempts(candidate_id,query_id,experiment_id,state,reserved_micros) VALUES(?,?,?,'IN_FLIGHT',?) RETURNING id",candidate.id(),candidate.query(),experiment,cfg.reserve());
+                Sql.update(c,"UPDATE experiment_candidates SET state='RESERVED' WHERE id=?",candidate.id());
+                try(var p=Sql.prepare(c,"SELECT kind,candidate,context,criterion,oracle_version FROM queries WHERE id=?",candidate.query());var r=p.executeQuery()){
+                    if(!r.next())throw new SQLException("Missing query");
+                    jobs.add(new Job(id,candidate.id(),candidate.query(),new EvidenceStore.Query(r.getString(1),r.getString(2),r.getString(3),r.getString(4),r.getString(5))));
+                }
+            }
+            return jobs;
+        });
+    }
+    private void finish(Answer a)throws SQLException{
+        Sql.transaction(c,()->{
+            var j=a.job();var o=a.observation();
+            if(o==null){
+                Sql.update(c,"UPDATE oracle_attempts SET state='AMBIGUOUS',error=?,finished_at=CURRENT_TIMESTAMP WHERE id=? AND state='IN_FLIGHT'",a.error(),j.id());
+                Sql.update(c,"UPDATE experiment_candidates SET state='FAILED' WHERE id=?",j.candidate());
+            }else{
+                Sql.update(c,"INSERT INTO observations(query_id,judgment,raw_answer,provenance,request_id,input_tokens,output_tokens,cost_micros,elapsed_ms) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(query_id) DO NOTHING",j.query(),o.judgment().name(),o.raw(),o.provenance(),o.requestId(),o.inputTokens(),o.outputTokens(),o.costMicros(),o.elapsedMs());
+                if(!o.judgment().name().equals(Sql.string(c,"SELECT judgment FROM observations WHERE query_id=?",j.query())))throw new SQLException("Conflicting observation");
+                Sql.update(c,"UPDATE oracle_attempts SET state='COMPLETE',actual_micros=?,finished_at=CURRENT_TIMESTAMP WHERE id=? AND state='IN_FLIGHT'",o.costMicros(),j.id());
+                Sql.update(c,"UPDATE experiment_candidates SET state='COMPLETE' WHERE query_id=?",j.query());
+            }
+            return null;
+        });
+    }
+    public Progress run(long experiment,Oracle oracle,BooleanSupplier pause,Consumer<Progress> updates)throws Exception{
+        Config cfg=config(experiment);
+        if(!cfg.oracleVersion().equals(oracle.version()))throw new IllegalArgumentException("Oracle identity differs from experiment");
+        ExecutorService workers=Executors.newFixedThreadPool(cfg.parallelism(),r->{Thread t=new Thread(r,"oracle-http");t.setDaemon(true);return t;});
+        try{
+            while(!pause.getAsBoolean()&&!Thread.currentThread().isInterrupted()){
+                var jobs=reserve(experiment,cfg);
+                if(jobs.isEmpty())break;
+                var completion=new ExecutorCompletionService<Answer>(workers);
+                for(var job:jobs)completion.submit(()->{
+                    try{return new Answer(job,Objects.requireNonNull(oracle.judge(job.question())),null);}
+                    catch(Exception failure){return new Answer(job,null,failure.getClass().getSimpleName());}
+                });
+                for(int i=0;i<jobs.size();i++){
+                    finish(completion.take().get());
+                    updates.accept(progress(experiment,"Running"));
+                }
+            }
+        }finally{workers.shutdownNow();}
+        var p=progress(experiment,"");
+        String status=p.unresolved()>0?"Unresolved attempt: review ledger; no automatic replay":p.pending()==0?"Complete":pause.getAsBoolean()?"Paused":"Budget or eligible candidates exhausted";
+        Sql.update(c,"UPDATE experiments SET state=? WHERE id=? AND state='OPEN'",p.pending()==0&&p.unresolved()==0?"COMPLETE":"PAUSED",experiment);
+        return progress(experiment,status);
+    }
+}

@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.sql.*;
 
 public final class Database {
-    public static final int SCHEMA_VERSION = 2;
+    public static final int SCHEMA_VERSION = 3;
     private Database() {}
 
     public static Connection open(Path path) throws SQLException, IOException {
@@ -51,15 +51,15 @@ public final class Database {
                 s.execute("INSERT OR IGNORE INTO schema_migrations(version) VALUES (1)");
                 long version = Sql.number(c,"SELECT MAX(version) FROM schema_migrations");
                 if (version > SCHEMA_VERSION) throw new SQLException("Database schema is newer than this build");
-                if (version < 2) {
-                    try (var in = Database.class.getResourceAsStream("/schema/v2.sql")) {
-                        if (in == null) throw new SQLException("Missing schema/v2.sql");
+                for (long next = version + 1; next <= SCHEMA_VERSION; next++) {
+                    try (var in = Database.class.getResourceAsStream("/schema/v" + next + ".sql")) {
+                        if (in == null) throw new SQLException("Missing migration " + next);
                         // Migration contains plain statements only; no trigger bodies.
                         for (String statement : new String(in.readAllBytes(), StandardCharsets.UTF_8).split(";")) {
                             if (!statement.isBlank()) s.execute(statement);
                         }
                     } catch (IOException e) { throw new SQLException("Reading migration", e); }
-                    s.execute("INSERT INTO schema_migrations(version) VALUES (2)");
+                    s.execute("INSERT INTO schema_migrations(version) VALUES (" + next + ")");
                 }
             }
             return null;
