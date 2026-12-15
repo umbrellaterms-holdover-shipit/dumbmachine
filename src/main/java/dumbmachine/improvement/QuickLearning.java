@@ -1,0 +1,82 @@
+package dumbmachine.improvement;
+
+import dumbmachine.settings.ModelSettings;
+import dumbmachine.oracle.OpenRouterOracle;
+import dumbmachine.persistence.Sql;
+import dumbmachine.evaluation.Benchmark;
+import java.sql.*;
+import java.util.*;
+
+/** The normal learning workflow. Manual lab experiments are not implicitly adopted. */
+public final class QuickLearning {
+    public static final long CYCLE_CAP=60_000;
+    private static final String SESSION_KEY="quick-learning-session";
+    public record Snapshot(long sentences,long vocabulary,long version,Long session,String state,
+                           String summary,String examples){}
+    private final Connection c;
+    public QuickLearning(Connection c){this.c=c;}
+    public Long session()throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT value FROM settings WHERE key=?",SESSION_KEY);var r=p.executeQuery()){
+            return r.next()?Long.parseLong(r.getString(1)):null;
+        }
+    }
+    public long startOrResume(ModelSettings models,int cycles)throws SQLException{
+        if(cycles!=1&&cycles!=3&&cycles!=10)throw new IllegalArgumentException("Choose 1, 3 or 10 cycles");
+        return Sql.transaction(c,()->{
+            // Serialize creation, including from two application windows.
+            Sql.update(c,"INSERT OR IGNORE INTO settings(key,value) VALUES('quick-learning-lock','1')");
+            if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'")==0)throw new IllegalStateException("Import a training corpus first");
+            var loop=new Improvement(c);
+            Long previous=session();
+            long version=Sql.number(c,"SELECT MIN(id) FROM grammar_versions"),seed=42;
+            int offset=0;
+            if(previous!=null){
+                var last=loop.get(previous);
+                if(Set.of("READY","PAUSED").contains(last.state()))return previous;
+                if(!last.state().equals("COMPLETE"))throw new IllegalStateException("Previous learning session requires review: "+last.state());
+                version=last.version();
+                long completed=loop.progress(previous).finished();
+                long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
+                offset=(int)Math.min(Integer.MAX_VALUE,((long)last.config().offset()+32*Math.max(1,completed))%count);
+                seed=last.config().seed()+Math.max(1,completed);
+            }
+            if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE state='RUNNING'")!=0)
+                throw new IllegalStateException("Another improvement session is marked running");
+            long id=loop.create(new Improvement.Config(version,models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
+                cycles,4096,10_000,10,10_000,20,20_000,1000,CYCLE_CAP*cycles,seed,offset));
+            Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
+            return id;
+        });
+    }
+    public Snapshot read()throws SQLException{
+        long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
+        long words=Sql.number(c,"SELECT COUNT(*) FROM tokens");
+        long version=Sql.number(c,"SELECT MIN(id) FROM grammar_versions");
+        Long id=session();
+        if(id==null)return new Snapshot(count,words,version,null,"NEW","Ready for the first learning cycle.","No learned examples yet.");
+        var loop=new Improvement(c);var s=loop.get(id);var progress=loop.progress(id);
+        version=s.version();
+        StringBuilder details=new StringBuilder("Session "+id+" · "+s.state()+" · "+progress.finished()+"/"+s.config().cycles()+" cycles\n");
+        details.append(String.format(Locale.ROOT,"Accounted $%.4f / $%.2f estimated cap\n",progress.accounted()/1e6,s.config().totalCap()/1e6));
+        details.append(s.detail()).append('\n');
+        var history=loop.cycles(id);
+        for(var cycle:history){
+            if(cycle.outcome()!=null)details.append("Cycle ").append(cycle.ordinal()).append(": ").append(cycle.outcome()).append(" — ").append(cycle.detail()).append('\n');
+        }
+        StringBuilder examples=new StringBuilder();
+        // Show the latest trial even if it was not promoted, explicitly labeled.
+        for(int i=history.size()-1;i>=0;i--){
+            var cycle=history.get(i);
+            if(cycle.trial()==null)continue;
+            var m=new Benchmark(c).read(cycle.trial());
+            examples.append("Latest trial version ").append(m.version()).append(m.version()==version?" (current grammar)":" (not current grammar)").append('\n');
+            examples.append(m.eligible()).append(" observed composed outputs; ").append(m.valid()).append(" valid, ").append(m.invalid()).append(" invalid, ").append(m.uncertain()).append(" uncertain, ").append(m.unknown()).append(" unjudged in sample.\n\n");
+            try(var p=Sql.prepare(c,"SELECT s.surface,COALESCE(o.judgment,'UNJUDGED'),s.novel FROM benchmark_surfaces s LEFT JOIN queries q ON q.kind='composition' AND q.candidate=s.surface AND q.context='' AND q.criterion='natural-english-v1' AND q.oracle_version=? LEFT JOIN observations o ON o.query_id=q.id WHERE s.run_id=? AND s.heldout=0 ORDER BY CASE o.judgment WHEN 'VALID' THEN 0 WHEN 'INVALID' THEN 1 ELSE 2 END,s.novel DESC,s.surface LIMIT 30",m.oracleVersion(),m.id());var r=p.executeQuery()){
+                while(r.next())examples.append('[').append(r.getString(2)).append(r.getInt(3)==1?", novel":"").append("] ").append(r.getString(1)).append('\n');
+            }
+            break;
+        }
+        if(examples.length()==0)examples.append("No evaluated trial yet. The learner is building or testing a theory.");
+        return new Snapshot(count,words,version,id,s.state(),details.toString(),examples.toString());
+    }
+}

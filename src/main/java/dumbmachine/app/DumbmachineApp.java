@@ -7,10 +7,11 @@ import javafx.concurrent.Task;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.Node;
@@ -33,9 +34,19 @@ public final class DumbmachineApp extends Application {
 
     @Override public void start(Stage stage) {
         var nav = new ListView<String>();
-        nav.getItems().addAll("Overview", "Corpus", "Vocabulary / Colors", "Fragments",
-                "Productions / Versions", "Generator", "Active Learning", "Experiments",
-                "Performance", "Theory Author", "Improvement", "Settings");
+        var basic = java.util.List.of("Learn","Corpus","Performance","Settings");
+        var advanced = java.util.List.of("Learn","Corpus","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments","Theory Author","Improvement");
+        nav.getItems().setAll(basic);
+        var laboratory = new CheckBox("Laboratory tools");
+        laboratory.setOnAction(e -> {
+            String selected = nav.getSelectionModel().getSelectedItem();
+            nav.getItems().setAll(laboratory.isSelected()?advanced:basic);
+            nav.getSelectionModel().select(nav.getItems().contains(selected)?selected:"Learn");
+        });
+        java.util.function.Consumer<String> navigate = name -> {
+            if(!nav.getItems().contains(name)){laboratory.setSelected(true);nav.getItems().setAll(advanced);}
+            nav.getSelectionModel().select(name);
+        };
         nav.setPrefWidth(200);
         var title = new Label("Overview");
         title.getStyleClass().add("heading");
@@ -51,6 +62,7 @@ public final class DumbmachineApp extends Application {
         var library = new LibraryViews(worker, stage, Path.of("data", "dumbmachine.db"));
         var body = new VBox(16, title, content);
         var improvementView = new Node[1];
+        var learnView = new Node[1];
         // Preserve the corpus import task, progress, and controls across navigation.
         var corpusView = new Node[1];
         body.setPadding(new Insets(24));
@@ -58,7 +70,11 @@ public final class DumbmachineApp extends Application {
             if (selected == null) return;
             title.setText(selected);
             Node view;
-            if (selected.equals("Overview")) view = overview;
+            if (selected.equals("Learn")) {
+                if(learnView[0]==null)learnView[0]=dumbmachine.ui.LearnView.open(worker,Path.of("data","dumbmachine.db"),navigate);
+                view=learnView[0];
+            }
+            else if (selected.equals("Overview")) view = overview;
             else if (selected.equals("Generator")) view = dumbmachine.ui.GeneratorView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Experiments")) view = dumbmachine.ui.OracleView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Theory Author")) view = dumbmachine.ui.AuthorView.open(worker, Path.of("data", "dumbmachine.db"));
@@ -81,7 +97,8 @@ public final class DumbmachineApp extends Application {
             VBox.setVgrow(view, Priority.ALWAYS);
         });
         nav.getSelectionModel().selectFirst();
-        var root = new BorderPane(body, null, null, null, nav);
+        var sidebar=new VBox(8,nav,laboratory);VBox.setVgrow(nav,Priority.ALWAYS);sidebar.setPadding(new Insets(8));
+        var root = new BorderPane(body, null, null, null, sidebar);
         var scene = new Scene(root, 1000, 640);
         var css = getClass().getResource("/dumbmachine.css");
         if (css != null) scene.getStylesheets().add(css.toExternalForm());
