@@ -2,10 +2,10 @@ package dumbmachine.oracle;
 import java.math.BigDecimal;
 import java.util.*;
 /** Dependency-free JSON reader for the provider boundary. */
-final class Json {
+public final class Json {
     private final String s; private int i;
     private Json(String s){this.s=s;}
-    static Object parse(String s){var p=new Json(s);Object v=p.value(0);p.ws();if(p.i!=s.length())throw p.bad();return v;}
+    public static Object parse(String s){var p=new Json(s);Object v=p.value(0);p.ws();if(p.i!=s.length())throw p.bad();return v;}
     static String quote(String s){
         var b=new StringBuilder("\"");
         for(int i=0;i<s.length();i++){char c=s.charAt(i);switch(c){
