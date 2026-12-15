@@ -39,7 +39,7 @@ public final class DumbmachineApp extends Application {
         nav.setPrefWidth(200);
         var title = new Label("Overview");
         title.getStyleClass().add("heading");
-        var subtitle = new Label("Wave 5 — theory author and experimental grammar versions");
+        var subtitle = new Label("Wave 6 — combinatorial performance laboratory");
         var placeholder = new Label();
         placeholder.setWrapText(true);
         diagnostics.setEditable(false);
@@ -59,6 +59,7 @@ public final class DumbmachineApp extends Application {
             else if (selected.equals("Generator")) view = dumbmachine.ui.GeneratorView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Experiments")) view = dumbmachine.ui.OracleView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Theory Author")) view = dumbmachine.ui.AuthorView.open(worker, Path.of("data", "dumbmachine.db"));
+            else if (selected.equals("Performance")) view = dumbmachine.ui.PerformanceView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (library.supports(selected)) view = library.open(selected);
             else {
                 placeholder.setText(selected + " is planned in BUILD_PLAN.md; not implemented yet.");

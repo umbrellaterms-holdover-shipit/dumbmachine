@@ -82,7 +82,9 @@ Offline JavaFX app launches; actual CLIPS executes rules; corpus and evidence pe
 - [ ] Wave 4: full executable grammar committee, endpoint adaptation, richer learning games and target verification.
 - [x] Wave 5: bounded theory author context, proposal/staging, OpenRouter and parent/trial experiment UI.
 - [ ] Wave 5: iterative tool-driven author, promotion policy and target verification.
-- [ ] Waves 6–8.
+- [x] Wave 6: fixed-budget measurements, frozen validation sampling, novelty, single-rule ablation and graphs.
+- [ ] Wave 6: exhaustive counting, directed coverage, controlled acquisition curves, interaction ablations and target verification.
+- [ ] Waves 7–8.
 Wave 0 replaces tracked Python files with Java source. See docs/STATUS.md for verification and blockers.
 
 ### Corpus archive extension
