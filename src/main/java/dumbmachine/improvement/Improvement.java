@@ -100,7 +100,12 @@ public final class Improvement {
         var cfg=q.config(experiment);
         long remaining=Math.max(0,cfg.spendLimit()-before.accountedMicros());
         if(!enough(session,remaining)){state(session,"BLOCKED","Session cap cannot cover remaining experiment reservation");return false;}
-        var result=q.run(experiment,oracle,pause,p->{});
+        var result=q.run(experiment,oracle,pause,p->{
+            if(p.attempts()%4==0||p.pending()==0){
+                try{say(session,"Experiment "+experiment+": "+p.completed()+" judged, "+p.pending()+" pending",update);}
+                catch(SQLException failure){throw new IllegalStateException("Could not report experiment progress",failure);}
+            }
+        });
         if(result.unresolved()>0){state(session,"BLOCKED","Unresolved oracle attempts in experiment "+experiment);return false;}
         update.accept(progress(session));
         return !pause.getAsBoolean();

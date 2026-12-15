@@ -39,7 +39,7 @@ public final class LearnView {
         VBox.setVgrow(output,Priority.ALWAYS);
         var stop=new AtomicBoolean();
         class Controller{
-            boolean busy;
+            boolean busy,loading;
             QuickLearning.Snapshot current;
             void updateModels(){var s=ModelSettings.current();models.setText("Author: "+s.authorModel()+"\nOracle: "+s.oracleModel()+" · "+ModelSettings.keySource());}
             void display(QuickLearning.Snapshot s){
@@ -53,18 +53,18 @@ public final class LearnView {
             void controls(){
                 boolean review=current!=null&&(current.state().equals("BLOCKED")||current.state().equals("RUNNING"));
                 boolean resume=current!=null&&(current.state().equals("READY")||current.state().equals("PAUSED"));
-                learn.setDisable(busy||current==null||current.sentences()==0||review||ModelSettings.credential().isBlank());
-                count.setDisable(busy||resume);refresh.setDisable(busy);pause.setDisable(!busy);
+                learn.setDisable(busy||loading||current==null||current.sentences()==0||review||ModelSettings.credential().isBlank());
+                count.setDisable(busy||resume);refresh.setDisable(busy||loading);pause.setDisable(!busy);
                 if(resume)estimate.setText("Resume uses the saved session's original models and budget; see session summary.");else budget.run();
             }
             void reload(){
-                if(busy)return;
-                refresh.setDisable(true);
+                if(busy||loading)return;
+                loading=true;controls();
                 var task=new Task<QuickLearning.Snapshot>(){@Override protected QuickLearning.Snapshot call()throws Exception{
                     try(var c=Database.open(db)){return new QuickLearning(c).read();}
                 }};
-                task.setOnSucceeded(e->display(task.getValue()));
-                task.setOnFailed(e->{refresh.setDisable(false);status.setText("Could not read learning state: "+task.getException().getMessage());});
+                task.setOnSucceeded(e->{loading=false;display(task.getValue());});
+                task.setOnFailed(e->{loading=false;controls();status.setText("Could not read learning state: "+task.getException().getMessage());});
                 worker.execute(task);
             }
         }
@@ -72,7 +72,7 @@ public final class LearnView {
         refresh.setOnAction(e->controller.reload());
         pause.setOnAction(e->{stop.set(true);status.setText("Pausing at next checkpoint; current requests may finish.");});
         learn.setOnAction(e->{
-            if(controller.busy||controller.current==null)return;
+            if(controller.busy||controller.loading||controller.current==null)return;
             var s=ModelSettings.current();String key=ModelSettings.credential();
             if(key.isBlank()){navigate.accept("Settings");return;}
             int cycles=count.getValue();
@@ -98,7 +98,7 @@ public final class LearnView {
                 }
             }};
             task.setOnSucceeded(e->{controller.busy=false;controller.display(task.getValue());});
-            task.setOnFailed(e->{controller.busy=false;controller.controls();status.setText("Learning stopped: "+task.getException().getMessage());controller.reload();});
+            task.setOnFailed(e->{controller.busy=false;controller.controls();String error=task.getException().getMessage();status.setText("Learning stopped: "+error);var alert=new Alert(Alert.AlertType.ERROR,java.util.Objects.toString(error,"Learning failed"));alert.setHeaderText("Learning stopped");alert.show();controller.reload();});
             worker.execute(task);
         });
         // Cached view is reattached after navigation; refresh settings and counts when shown again.

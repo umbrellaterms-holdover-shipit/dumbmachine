@@ -32,7 +32,10 @@ public final class QuickLearning {
             int offset=0;
             if(previous!=null){
                 var last=loop.get(previous);
-                if(Set.of("READY","PAUSED").contains(last.state()))return previous;
+                if(Set.of("READY","PAUSED").contains(last.state())){
+                    if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE state='RUNNING' AND id!=?",previous)!=0)throw new IllegalStateException("Another improvement session is marked running");
+                    return previous;
+                }
                 if(!last.state().equals("COMPLETE"))throw new IllegalStateException("Previous learning session requires review: "+last.state());
                 version=last.version();
                 long completed=loop.progress(previous).finished();
@@ -42,6 +45,7 @@ public final class QuickLearning {
             }
             if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE state='RUNNING'")!=0)
                 throw new IllegalStateException("Another improvement session is marked running");
+            if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
             long id=loop.create(new Improvement.Config(version,models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
                 cycles,4096,10_000,10,10_000,20,20_000,1000,CYCLE_CAP*cycles,seed,offset));
             Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
@@ -58,6 +62,7 @@ public final class QuickLearning {
         version=s.version();
         StringBuilder details=new StringBuilder("Session "+id+" · "+s.state()+" · "+progress.finished()+"/"+s.config().cycles()+" cycles\n");
         details.append(String.format(Locale.ROOT,"Accounted $%.4f / $%.2f estimated cap\n",progress.accounted()/1e6,s.config().totalCap()/1e6));
+        details.append("Saved author: ").append(s.config().authorModel()).append("\nSaved oracle: ").append(s.config().oracleVersion()).append('\n');
         details.append(s.detail()).append('\n');
         var history=loop.cycles(id);
         for(var cycle:history){
