@@ -21,8 +21,12 @@ public final class Fragments {
         return Sql.number(c,"SELECT id FROM fragments WHERE structural_key=?",key);
     }
     public long compose(List<Long> children) throws SQLException {
+        return Sql.transaction(c,()->composeInTransaction(children));
+    }
+    public long composeInTransaction(List<Long> children)throws SQLException {
+        if (c.getAutoCommit()) throw new SQLException("Transaction required");
         if (children.size()<2) throw new IllegalArgumentException("Composition requires two or more children");
-        return Sql.transaction(c,()->{
+        {
             String key="c:"+children.stream().map(String::valueOf).collect(Collectors.joining(","));
             try (var p=Sql.prepare(c,"SELECT id FROM fragments WHERE structural_key=?",key); var r=p.executeQuery()) {
                 if(r.next()) return r.getLong(1);
@@ -41,7 +45,7 @@ public final class Fragments {
             long id=Sql.insert(c,"INSERT INTO fragments(structural_key,surface,token_count,depth) VALUES(?,?,?,?) RETURNING id",key,Tokenizer.render(tokens),count,depth);
             for(int i=0;i<children.size();i++) Sql.update(c,"INSERT INTO fragment_children VALUES(?,?,?)",id,i,children.get(i));
             return id;
-        });
+        }
     }
     public List<String> tokens(long id) throws SQLException {
         List<String> out=new ArrayList<>();

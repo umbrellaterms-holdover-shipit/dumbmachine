@@ -6,7 +6,7 @@ public final class Json {
     private final String s; private int i;
     private Json(String s){this.s=s;}
     public static Object parse(String s){var p=new Json(s);Object v=p.value(0);p.ws();if(p.i!=s.length())throw p.bad();return v;}
-    static String quote(String s){
+    public static String quote(String s){
         var b=new StringBuilder("\"");
         for(int i=0;i<s.length();i++){char c=s.charAt(i);switch(c){
             case '"' -> b.append("\\\"");
@@ -55,7 +55,7 @@ public final class Json {
         }
         throw bad();
     }
-    static Map<?,?> object(Object x){if(x instanceof Map<?,?> m)return m;throw new IllegalArgumentException("Expected JSON object");}
-    static String text(Object x){if(x instanceof String s)return s;throw new IllegalArgumentException("Expected JSON string");}
-    static BigDecimal number(Object x){if(x instanceof BigDecimal n)return n;throw new IllegalArgumentException("Expected JSON number");}
+    public static Map<?,?> object(Object x){if(x instanceof Map<?,?> m)return m;throw new IllegalArgumentException("Expected JSON object");}
+    public static String text(Object x){if(x instanceof String s)return s;throw new IllegalArgumentException("Expected JSON string");}
+    public static BigDecimal number(Object x){if(x instanceof BigDecimal n)return n;throw new IllegalArgumentException("Expected JSON number");}
 }

@@ -14,16 +14,24 @@ public final class GrammarStore {
     public GrammarStore(Connection c){this.c=c;}
     public long root()throws SQLException{return Sql.number(c,"SELECT MIN(id) FROM grammar_versions");}
     public long color(String name,String description)throws SQLException{
+        return Sql.transaction(c,()->colorInTransaction(name,description));
+    }
+    public long colorInTransaction(String name,String description)throws SQLException{
         if(name.isBlank())throw new IllegalArgumentException("Empty color");
-        return Sql.transaction(c,()->{
+        if(c.getAutoCommit())throw new SQLException("Transaction required");
+        {
             Sql.update(c,"INSERT OR IGNORE INTO colors(name,description) VALUES(?,?)",name,description);
             if(!description.equals(Sql.string(c,"SELECT description FROM colors WHERE name=?",name)))
                 throw new SQLException("Color name already has another definition; create a new color");
             return Sql.number(c,"SELECT id FROM colors WHERE name=?",name);
-        });
+        }
     }
     public long fork(long parent,String label,List<Rule> additions,List<Long> removals,List<Membership> changes)throws SQLException{
-        return Sql.transaction(c,()->{
+        return Sql.transaction(c,()->forkInTransaction(parent,label,additions,removals,changes));
+    }
+    public long forkInTransaction(long parent,String label,List<Rule> additions,List<Long> removals,List<Membership> changes)throws SQLException{
+        if(c.getAutoCommit())throw new SQLException("Transaction required");
+        {
             if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",parent)!=1)throw new SQLException("Parent not sealed");
             long id=Sql.insert(c,"INSERT INTO grammar_versions(label) VALUES(?) RETURNING id",label);
             Sql.update(c,"INSERT INTO version_parents VALUES(?,?)",id,parent);
@@ -42,7 +50,7 @@ public final class GrammarStore {
             }
             Sql.update(c,"UPDATE grammar_versions SET sealed=1 WHERE id=?",id);
             return id;
-        });
+        }
     }
     public String membership(long version,long fragment,long color)throws SQLException{
         try(var p=Sql.prepare(c,"SELECT state FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?",version,fragment,color);var r=p.executeQuery()){

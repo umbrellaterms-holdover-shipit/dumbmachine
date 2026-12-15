@@ -1,0 +1,60 @@
+package dumbmachine.author;
+
+import dumbmachine.oracle.Json;
+import java.util.*;
+import java.util.regex.Pattern;
+
+/** Strict, bounded author response. Actual CLIPS syntax is validated after resolving aliases. */
+public record Proposal(String explanation,List<Color> colors,List<Span> spans,List<Membership> memberships,List<Rule> rules,List<Long> remove) {
+    public record Color(String alias,String name,String description){}
+    public record Span(String alias,long sentence,int start,int length){}
+    public record Membership(String fragment,String color){}
+    public record Rule(String name,String clips){}
+    static final Pattern ALIAS=Pattern.compile("[A-Za-z][A-Za-z0-9_-]{0,47}");
+    public static Proposal parse(String raw){
+        if(raw==null||raw.length()>64000)throw new IllegalArgumentException("Proposal too large");
+        var root=Json.object(Json.parse(raw));
+        keys(root,"explanation","colors","spans","memberships","rules","remove");
+        var colors=new ArrayList<Color>();var spans=new ArrayList<Span>();var memberships=new ArrayList<Membership>();var rules=new ArrayList<Rule>();var remove=new ArrayList<Long>();
+        var colorNames=new HashSet<String>();var fragmentNames=new HashSet<String>();var ruleNames=new HashSet<String>();
+        for(var x:array(root,"colors",24)){
+            var m=Json.object(x);keys(m,"alias","name","description");String a=alias(m,"alias");
+            if(!colorNames.add(a))throw new IllegalArgumentException("Duplicate color alias");
+            colors.add(new Color(a,string(m,"name",80),string(m,"description",500)));
+        }
+        for(var x:array(root,"spans",128)){
+            var m=Json.object(x);keys(m,"alias","sentence","start","length");String a=alias(m,"alias");
+            if(!fragmentNames.add(a))throw new IllegalArgumentException("Duplicate fragment alias");
+            long sentence=positive(m.get("sentence"));int start=Math.toIntExact(positive(m.get("start"))),length=Math.toIntExact(positive(m.get("length")));
+            if(start>4096||length>16)throw new IllegalArgumentException("Span bounds");
+            spans.add(new Span(a,sentence,start,length));
+        }
+        for(var x:array(root,"memberships",256)){
+            var m=Json.object(x);keys(m,"fragment","color");
+            memberships.add(new Membership(reference(m,"fragment"),reference(m,"color")));
+        }
+        for(var x:array(root,"rules",32)){
+            var m=Json.object(x);keys(m,"name","clips");String name=alias(m,"name");
+            if(!ruleNames.add(name))throw new IllegalArgumentException("Duplicate rule name");
+            rules.add(new Rule(name,string(m,"clips",2048)));
+        }
+        for(var x:array(root,"remove",32))remove.add(positive(x));
+        if(rules.isEmpty()&&memberships.isEmpty()&&remove.isEmpty())throw new IllegalArgumentException("No grammatical change proposed");
+        return new Proposal(string(root,"explanation",4000),List.copyOf(colors),List.copyOf(spans),List.copyOf(memberships),List.copyOf(rules),List.copyOf(remove));
+    }
+    private static void keys(Map<?,?> m,String... expected){
+        if(!m.keySet().equals(Set.of(expected)))throw new IllegalArgumentException("Expected fields "+String.join(", ",expected));
+    }
+    private static List<?> array(Map<?,?> m,String name,int max){
+        if(!(m.get(name) instanceof List<?> a)||a.size()>max)throw new IllegalArgumentException("Invalid array "+name);
+        return a;
+    }
+    private static String string(Map<?,?> m,String name,int max){
+        String s=Json.text(m.get(name)).strip();if(s.isEmpty()||s.length()>max)throw new IllegalArgumentException("Invalid "+name);return s;
+    }
+    private static String alias(Map<?,?> m,String name){String s=string(m,name,48);if(!ALIAS.matcher(s).matches())throw new IllegalArgumentException("Invalid alias "+s);return s;}
+    private static String reference(Map<?,?> m,String name){
+        String s=string(m,name,64);if(!s.matches("[1-9][0-9]*")&&!ALIAS.matcher(s).matches())throw new IllegalArgumentException("Invalid reference");return s;
+    }
+    private static long positive(Object v){long n=Json.number(v).longValueExact();if(n<=0)throw new IllegalArgumentException("Positive ID required");return n;}
+}
