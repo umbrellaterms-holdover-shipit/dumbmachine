@@ -1,0 +1,49 @@
+package dumbmachine.persistence;
+
+import java.sql.*;
+
+public final class Sql {
+    private Sql() {}
+    @FunctionalInterface public interface Work<T> { T run() throws SQLException; }
+
+    public static <T> T transaction(Connection c, Work<T> work) throws SQLException {
+        if (!c.getAutoCommit()) throw new SQLException("Nested transaction not allowed");
+        c.setAutoCommit(false);
+        try {
+            T result = work.run();
+            c.commit();
+            return result;
+        } catch (SQLException | RuntimeException e) {
+            try { c.rollback(); } catch (SQLException rollback) { e.addSuppressed(rollback); }
+            throw e;
+        } finally { c.setAutoCommit(true); }
+    }
+    public static PreparedStatement prepare(Connection c, String sql, Object... args) throws SQLException {
+        PreparedStatement p = c.prepareStatement(sql);
+        try {
+            for (int i=0; i<args.length; i++) p.setObject(i+1,args[i]);
+            return p;
+        } catch (SQLException e) { p.close(); throw e; }
+    }
+    public static int update(Connection c, String sql, Object... args) throws SQLException {
+        try (var p = prepare(c,sql,args)) { return p.executeUpdate(); }
+    }
+    public static long number(Connection c, String sql, Object... args) throws SQLException {
+        try (var p = prepare(c,sql,args); var r = p.executeQuery()) {
+            if (!r.next()) throw new SQLException("Expected a row");
+            return r.getLong(1);
+        }
+    }
+    public static String string(Connection c, String sql, Object... args) throws SQLException {
+        try (var p = prepare(c,sql,args); var r = p.executeQuery()) {
+            if (!r.next()) throw new SQLException("Expected a row");
+            return r.getString(1);
+        }
+    }
+    public static long insert(Connection c, String sql, Object... args) throws SQLException {
+        try (var p = prepare(c,sql,args); var r = p.executeQuery()) {
+            if (!r.next()) throw new SQLException("INSERT must return id");
+            return r.getLong(1);
+        }
+    }
+}

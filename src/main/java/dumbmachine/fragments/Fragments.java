@@ -1,0 +1,62 @@
+package dumbmachine.fragments;
+
+import dumbmachine.corpus.Tokenizer;
+import dumbmachine.persistence.Sql;
+import java.sql.*;
+import java.util.*;
+import java.util.stream.Collectors;
+
+/** Stable structural identities. Identical surface forms may have distinct structures. */
+public final class Fragments {
+    private final Connection c;
+    public Fragments(Connection c) { this.c=c; }
+    public long atom(Tokenizer.Token token) throws SQLException {
+        return Sql.transaction(c, () -> atomInTransaction(token));
+    }
+    public long atomInTransaction(Tokenizer.Token token) throws SQLException {
+        Sql.update(c,"INSERT OR IGNORE INTO tokens(surface,kind) VALUES(?,?)",token.surface(),token.word()?"WORD":"PUNCT");
+        long tid=Sql.number(c,"SELECT id FROM tokens WHERE surface=?",token.surface());
+        String key="t:"+tid;
+        Sql.update(c,"INSERT OR IGNORE INTO fragments(structural_key,surface,token_id,token_count,depth) VALUES(?,?,?,1,0)",key,token.surface(),tid);
+        return Sql.number(c,"SELECT id FROM fragments WHERE structural_key=?",key);
+    }
+    public long compose(List<Long> children) throws SQLException {
+        if (children.size()<2) throw new IllegalArgumentException("Composition requires two or more children");
+        return Sql.transaction(c,()->{
+            String key="c:"+children.stream().map(String::valueOf).collect(Collectors.joining(","));
+            try (var p=Sql.prepare(c,"SELECT id FROM fragments WHERE structural_key=?",key); var r=p.executeQuery()) {
+                if(r.next()) return r.getLong(1);
+            }
+            List<String> tokens=new ArrayList<>();
+            int count=0, depth=0;
+            for(long child:children) {
+                try(var p=Sql.prepare(c,"SELECT token_count,depth FROM fragments WHERE id=?",child);var r=p.executeQuery()){
+                    if(!r.next()) throw new SQLException("Unknown child "+child);
+                    count=Math.addExact(count,r.getInt(1));
+                    depth=Math.max(depth,r.getInt(2)+1);
+                }
+                if(count>4096 || depth>64) throw new SQLException("Fragment storage bound exceeded");
+                appendTokens(child,tokens);
+            }
+            long id=Sql.insert(c,"INSERT INTO fragments(structural_key,surface,token_count,depth) VALUES(?,?,?,?) RETURNING id",key,Tokenizer.render(tokens),count,depth);
+            for(int i=0;i<children.size();i++) Sql.update(c,"INSERT INTO fragment_children VALUES(?,?,?)",id,i,children.get(i));
+            return id;
+        });
+    }
+    public List<String> tokens(long id) throws SQLException {
+        List<String> out=new ArrayList<>();
+        appendTokens(id,out);
+        return List.copyOf(out);
+    }
+    private void appendTokens(long id,List<String> out)throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT token_id,surface FROM fragments WHERE id=?",id);var r=p.executeQuery()){
+            if(!r.next())throw new SQLException("Unknown fragment "+id);
+            if(r.getObject(1)!=null){out.add(r.getString(2));return;}
+        }
+        List<Long> children=new ArrayList<>();
+        try(var p=Sql.prepare(c,"SELECT child_id FROM fragment_children WHERE fragment_id=? ORDER BY position",id);var r=p.executeQuery()){
+            while(r.next())children.add(r.getLong(1));
+        }
+        for(long child:children)appendTokens(child,out);
+    }
+}

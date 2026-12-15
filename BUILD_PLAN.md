@@ -71,5 +71,7 @@ Offline JavaFX app launches; actual CLIPS executes rules; corpus and evidence pe
 - [x] Roadmap written.
 - [x] Wave 0: tracked project replacement and integration source/scripts.
 - [ ] Wave 0: local build and actual native smoke verification.
-- [ ] Waves 1–8.
+- [x] Wave 1: persistence core, corpus, fragments, snapshots, evidence and acquisition contracts.
+- [ ] Wave 1: laboratory views and target verification.
+- [ ] Waves 2–8.
 Wave 0 replaces tracked Python files with Java source. See docs/STATUS.md for verification and blockers.

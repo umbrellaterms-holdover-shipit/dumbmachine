@@ -8,7 +8,7 @@ import java.time.Duration;
 public final class FoundationTest {
     public static void main(String[] args) throws Exception {
         try (var db = Database.memory()) {
-            if (!Database.verify(db).contains("schema 1")) throw new AssertionError("Schema verification failed");
+            if (!Database.verify(db).contains("schema " + Database.SCHEMA_VERSION)) throw new AssertionError("Schema verification failed");
             try (var statement = db.createStatement()) {
                 statement.execute("CREATE TABLE smoke (id INTEGER PRIMARY KEY, value TEXT NOT NULL)");
                 statement.execute("INSERT INTO smoke VALUES (1, 'persisted')");

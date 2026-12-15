@@ -1,78 +1,75 @@
 package dumbmachine.persistence;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 public final class Database {
+    public static final int SCHEMA_VERSION = 2;
     private Database() {}
 
     public static Connection open(Path path) throws SQLException, IOException {
         Path absolute = path.toAbsolutePath().normalize();
         Files.createDirectories(absolute.getParent());
-        Connection connection = DriverManager.getConnection("jdbc:sqlite:" + absolute);
-        try {
-            configure(connection, true);
-            migrate(connection);
-            return connection;
-        } catch (SQLException | RuntimeException e) {
-            try { connection.close(); } catch (SQLException close) { e.addSuppressed(close); }
-            throw e;
-        }
+        return connect("jdbc:sqlite:" + absolute, true);
     }
 
     public static Connection memory() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:sqlite::memory:");
+        return connect("jdbc:sqlite::memory:", false);
+    }
+
+    private static Connection connect(String url, boolean disk) throws SQLException {
+        Connection c = DriverManager.getConnection(url);
         try {
-            configure(connection, false);
-            migrate(connection);
-            return connection;
-        } catch (SQLException | RuntimeException e) {
-            try { connection.close(); } catch (SQLException close) { e.addSuppressed(close); }
-            throw e;
-        }
-    }
-
-    private static void configure(Connection connection, boolean disk) throws SQLException {
-        try (Statement s = connection.createStatement()) {
-            s.execute("PRAGMA foreign_keys=ON");
-            s.execute("PRAGMA busy_timeout=5000");
-            if (disk) {
-                s.execute("PRAGMA journal_mode=WAL");
-                s.execute("PRAGMA synchronous=NORMAL");
+            try (Statement s = c.createStatement()) {
+                s.execute("PRAGMA foreign_keys=ON");
+                s.execute("PRAGMA busy_timeout=5000");
+                if (disk) {
+                    s.execute("PRAGMA journal_mode=WAL");
+                    s.execute("PRAGMA synchronous=NORMAL");
+                }
             }
-        }
-    }
-
-    private static void migrate(Connection connection) throws SQLException {
-        connection.setAutoCommit(false);
-        try (Statement s = connection.createStatement()) {
-            s.execute("""
-                CREATE TABLE IF NOT EXISTS schema_migrations (
-                    version INTEGER PRIMARY KEY,
-                    applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-                )
-                """);
-            s.execute("INSERT OR IGNORE INTO schema_migrations(version) VALUES (1)");
-            connection.commit();
+            migrate(c);
+            return c;
         } catch (SQLException | RuntimeException e) {
-            connection.rollback();
+            try { c.close(); } catch (SQLException close) { e.addSuppressed(close); }
             throw e;
-        } finally {
-            connection.setAutoCommit(true);
         }
     }
 
-    public static String verify(Connection connection) throws SQLException {
-        try (Statement s = connection.createStatement();
+    private static void migrate(Connection c) throws SQLException {
+        Sql.transaction(c, () -> {
+            try (Statement s = c.createStatement()) {
+                s.execute("""
+                    CREATE TABLE IF NOT EXISTS schema_migrations (
+                        version INTEGER PRIMARY KEY,
+                        applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                    )
+                    """);
+                s.execute("INSERT OR IGNORE INTO schema_migrations(version) VALUES (1)");
+                long version = Sql.number(c,"SELECT MAX(version) FROM schema_migrations");
+                if (version > SCHEMA_VERSION) throw new SQLException("Database schema is newer than this build");
+                if (version < 2) {
+                    try (var in = Database.class.getResourceAsStream("/schema/v2.sql")) {
+                        if (in == null) throw new SQLException("Missing schema/v2.sql");
+                        // Migration contains plain statements only; no trigger bodies.
+                        for (String statement : new String(in.readAllBytes(), StandardCharsets.UTF_8).split(";")) {
+                            if (!statement.isBlank()) s.execute(statement);
+                        }
+                    } catch (IOException e) { throw new SQLException("Reading migration", e); }
+                    s.execute("INSERT INTO schema_migrations(version) VALUES (2)");
+                }
+            }
+            return null;
+        });
+    }
+
+    public static String verify(Connection c) throws SQLException {
+        try (Statement s = c.createStatement();
              var rows = s.executeQuery("SELECT sqlite_version(), (SELECT MAX(version) FROM schema_migrations)")) {
-            if (!rows.next() || rows.getInt(2) != 1) {
-                throw new SQLException("Missing or unsupported foundation schema.");
-            }
+            if (!rows.next() || rows.getInt(2) != SCHEMA_VERSION) throw new SQLException("Unsupported schema");
             return "SQLite " + rows.getString(1) + " / schema " + rows.getInt(2);
         }
     }
