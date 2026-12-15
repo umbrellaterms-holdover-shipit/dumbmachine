@@ -26,7 +26,7 @@ public final class TelemetryTest {
             try(var lines=Files.lines(snapshot)){lines.forEach(Json::parse);}
             check(SessionTelemetry.path().getParent().equals(dir.resolve("journals")),"Session file location");
             Path packed=TelemetryExport.exportCurrent();
-            if(TelemetryExport.sevenZip().isPresent()){
+            if(TelemetryExport.sevenZip().isPresent()||TelemetryExport.windowsTar().isPresent()){
                 byte[] bytes=Files.readAllBytes(packed);
                 check(bytes.length>6&&bytes[0]==0x37&&bytes[1]==0x7a&&bytes[2]==(byte)0xbc,"7z signature");
             }else check(packed.equals(SessionTelemetry.path()),"JSONL fallback");

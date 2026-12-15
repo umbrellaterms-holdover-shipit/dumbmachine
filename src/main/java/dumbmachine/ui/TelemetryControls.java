@@ -13,12 +13,12 @@ public final class TelemetryControls {
         var export=new Button("Pack session telemetry");export.setMaxWidth(Double.MAX_VALUE);
         var folder=new Button("Telemetry folder");folder.setMaxWidth(Double.MAX_VALUE);
         var status=new Label("Detailed recording is automatic.");status.setWrapText(true);
-        export.setTooltip(new Tooltip("Compress the current detailed session as 7z, or use its JSONL when 7-Zip is unavailable. Includes private model exchanges; review before sharing."));
+        export.setTooltip(new Tooltip("Compress the current detailed session using 7-Zip or Windows built-in tar.exe; otherwise use JSONL. Includes private model exchanges; review before sharing."));
         folder.setOnAction(openEvent->openFolder());
         export.setOnAction(exportEvent->{
             export.setDisable(true);status.setText("Packing current session…");
             var task=new Task<Path>(){@Override protected Path call()throws Exception{return TelemetryExport.exportCurrent();}};
-            task.setOnSucceeded(done->{export.setDisable(false);status.setText("Ready: "+task.getValue().getFileName());openFolder();});
+            task.setOnSucceeded(done->{export.setDisable(false);status.setText((task.getValue().toString().endsWith(".7z")?"Packed: ":"No compressor found; JSONL: ")+task.getValue().getFileName());openFolder();});
             task.setOnFailed(failed->{export.setDisable(false);status.setText("Packing failed; original JSONL retained.");SessionTelemetry.error("telemetry.pack",task.getException());openFolder();});
             var worker=new Thread(task,"telemetry-pack");worker.setDaemon(true);worker.start();
         });
