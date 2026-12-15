@@ -8,87 +8,163 @@ import java.nio.file.*;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.concurrent.*;
 import java.util.regex.Pattern;
 
-/** Local append-only process journal. Model transcripts are separate and optional in exports. */
+/** AnaCat-style, always detailed, append-only JSONL for one application process.
+ * Bounded asynchronous disk writer; model exchange text is chunked, not summarized. */
 public final class SessionTelemetry {
-    private static final long EVENT_LIMIT=8L*1024*1024, EXCHANGE_LIMIT=32L*1024*1024;
-    private static final Pattern SECRET=Pattern.compile("(?i)sk-or-v1-[a-z0-9_-]+|sk-[a-z0-9_-]{12,}|Bearer\\s+[a-z0-9._~+/=-]+");
+    private static final long EVENT_LIMIT=32L*1024*1024, EXCHANGE_LIMIT=256L*1024*1024;
+    private static final int CHUNK=12000;
+    private static final Pattern SECRET=Pattern.compile("(?i)sk-or-v1-[a-z0-9_-]+|sk-[a-z0-9_-]{12,}|Bearer\\s+[a-z0-9._~+/=-]+|(?:api[_ -]?key|password|access[_ -]?token|refresh[_ -]?token|authorization|cookie)\\s*[:=]\\s*[^\\s,;\"}]+");
+    private static final Set<String> SECRET_FIELDS=Set.of("authorization","apikey","key","password","cookie","cookies","token","accesstoken","refreshtoken","secret","headers","requestheaders","responseheaders");
     private static final String[] COLORS={"Purple","Amber","Jade","Blue","Silver","Crimson","Copper","Indigo","Ivory","Teal","Golden","Rose"};
     private static final String[] ANIMALS={"Unicorn","Otter","Fox","Moth","Raven","Axolotl","Owl","Lynx","Heron","Panda","Gecko","Badger"};
-    private static Path folder,events,exchanges;
-    private static long sequence,started,eventBytes,exchangeBytes,dropped;
-    private static String failure="";
+    private static final ArrayBlockingQueue<Object> queue=new ArrayBlockingQueue<>(512);
+    private static final Map<String,Long> counts=new TreeMap<>();
+    private static Path path;
+    private static Thread disk;
+    private static String session,credential="";
+    private static long sequence,started,eventBytes,exchangeBytes,dropped,transcriptDropped;
+    private static volatile boolean finishing;
+    private static volatile String failure="";
     private SessionTelemetry(){}
     public static synchronized void start(Path root)throws IOException{
-        if(events!=null)return;
+        if(path!=null)return;
         Files.createDirectories(root);
         var random=new Random();
-        String name=LocalDateTime.now().format(DateTimeFormatter.ofPattern("uuuu-MM-dd h.mma",Locale.US))+" "+COLORS[random.nextInt(COLORS.length)]+" "+ANIMALS[random.nextInt(ANIMALS.length)];
-        folder=Files.createTempDirectory(root,name+" ");
-        events=Files.createFile(folder.resolve("events.jsonl"));exchanges=Files.createFile(folder.resolve("model-exchanges.jsonl"));
-        started=System.nanoTime();
-        event("session.start",Map.of("schema",1,"java",System.getProperty("java.version",""),"os",System.getProperty("os.name",""),"arch",System.getProperty("os.arch",""),"processors",Runtime.getRuntime().availableProcessors(),"maxHeapBytes",Runtime.getRuntime().maxMemory()));
+        String stem=LocalDateTime.now().format(DateTimeFormatter.ofPattern("uuuu-MM-dd h.mma",Locale.US))+" "+COLORS[random.nextInt(COLORS.length)]+" "+ANIMALS[random.nextInt(ANIMALS.length)];
+        BufferedWriter writer;Path candidate=root.resolve(stem+".jsonl");int n=2;
+        while(true){
+            try{writer=Files.newBufferedWriter(candidate,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);break;}
+            catch(FileAlreadyExistsException ex){candidate=root.resolve(stem+" "+n++ +".jsonl");}
+        }
+        path=candidate;session=UUID.randomUUID().toString();credential=ModelSettings.credential();started=System.nanoTime();
+        BufferedWriter output=writer;
+        disk=new Thread(()->drain(output),"dumbmachine-telemetry-disk");disk.setDaemon(true);disk.start();
+        Runtime.getRuntime().addShutdownHook(new Thread(SessionTelemetry::stop,"dumbmachine-telemetry-close"));
+        var runtime=Runtime.getRuntime();
+        event("session.start",Map.of("schema",2,"label",path.getFileName().toString(),"java",System.getProperty("java.version",""),"javafx",System.getProperty("javafx.runtime.version",""),"os",System.getProperty("os.name",""),"arch",System.getProperty("os.arch",""),"processors",runtime.availableProcessors(),"maxHeapBytes",runtime.maxMemory(),"zone",ZoneId.systemDefault().getId()));
     }
-    public static synchronized Path folder(){return folder;}
-    public static synchronized String failure(){return failure;}
-    public static String redact(String text,String credential){
+    public static synchronized Path path(){return path;}
+    public static synchronized Path folder(){return path==null?null:path.getParent();}
+    public static String failure(){return failure;}
+    public static String redact(String text,String key){
         String s=Objects.toString(text,"");
-        if(credential!=null&&!credential.isBlank())s=s.replace(credential,"[redacted]");
+        if(key!=null&&!key.isBlank())s=s.replace(key,"[redacted]");
         return SECRET.matcher(s).replaceAll("[redacted]");
     }
-    public static String redact(String text){return redact(text,ModelSettings.credential());}
+    public static String redact(String text){return redact(text,credential);}
+    private static Object clean(Object v,String key,int depth){
+        if(depth>64)return "[depth limit]";
+        if(v instanceof Map<?,?> map){
+            var out=new LinkedHashMap<String,Object>();
+            for(var e:map.entrySet()){
+                String name=Objects.toString(e.getKey(),"");String normalized=name.toLowerCase(Locale.ROOT).replaceAll("[^a-z]","");
+                out.put(redact(name,key),SECRET_FIELDS.contains(normalized)||normalized.endsWith("apikey")||normalized.endsWith("password")?"[redacted]":clean(e.getValue(),key,depth+1));
+            }
+            return out;
+        }
+        if(v instanceof Iterable<?> list){var out=new ArrayList<Object>();for(var x:list)out.add(clean(x,key,depth+1));return out;}
+        if(v instanceof String s){
+            String trimmed=s.strip();
+            if(trimmed.startsWith("{")&&trimmed.endsWith("}"))try{return json(clean(Json.parse(trimmed),key,depth+1));}catch(RuntimeException ignored){}
+            return redact(s,key);
+        }
+        return v;
+    }
     public static String json(Object v){
         if(v==null)return "null";
         if(v instanceof Number n)return Double.isFinite(n.doubleValue())?n.toString():"null";
         if(v instanceof Boolean)return v.toString();
-        if(v instanceof Map<?,?> m){
-            var join=new StringJoiner(",","{","}");
-            m.forEach((k,x)->join.add(Json.quote(String.valueOf(k))+":"+json(x)));return join.toString();
-        }
-        if(v instanceof Iterable<?> values){var join=new StringJoiner(",","[","]");for(var x:values)join.add(json(x));return join.toString();}
+        if(v instanceof Map<?,?> m){var join=new StringJoiner(",","{","}");m.forEach((k,x)->join.add(Json.quote(String.valueOf(k))+":"+json(x)));return join.toString();}
+        if(v instanceof Iterable<?> list){var join=new StringJoiner(",","[","]");for(var x:list)join.add(json(x));return join.toString();}
         return Json.quote(v.toString());
     }
     public static synchronized void event(String name,Map<String,?> data){
-        if(events==null)return;
-        // Only explicit metadata supplied by call sites; no raw request/response bodies here.
-        append(events,name,data,false);
+        if(path==null||finishing||!failure.isEmpty())return;
+        append(name,clean(data,credential,0),false);
     }
-    public static synchronized void exchange(String actor,String phase,String ticket,String content,String credential){
-        if(exchanges==null)return;
-        String safe=redact(content,credential);
-        if(safe.length()>256_000)safe=safe.substring(0,256_000)+" [truncated]";
-        append(exchanges,"model.exchange",Map.of("actor",actor,"phase",phase,"ticket",ticket,"text",safe),true);
-    }
-    public static void error(String area,Throwable failure){
-        // Exception messages may contain private corpus text; retain type and source locations.
-        var chain=new ArrayList<Object>();var seen=Collections.newSetFromMap(new IdentityHashMap<Throwable,Boolean>());
-        for(Throwable t=failure;t!=null&&chain.size()<5&&seen.add(t);t=t.getCause()){
-            chain.add(Map.of("type",t.getClass().getName(),"stack",Arrays.stream(t.getStackTrace()).limit(30).map(StackTraceElement::toString).toList()));
+    public static synchronized void exchange(String actor,String phase,String ticket,String content,String key){
+        if(path==null||finishing||!failure.isEmpty())return;
+        String safe;
+        try{safe=json(clean(Json.parse(content),key,0));}catch(RuntimeException malformed){safe=redact(content,key);}
+        var chunks=new ArrayList<String>();
+        for(int start=0;start<safe.length();){
+            int end=Math.min(safe.length(),start+CHUNK);
+            if(end<safe.length()&&Character.isHighSurrogate(safe.charAt(end-1)))end--;
+            chunks.add(safe.substring(start,end));start=end;
         }
+        if(chunks.isEmpty())chunks.add("");
+        for(int i=0;i<chunks.size();i++)
+            append("model.exchange",Map.of("actor",actor,"phase",phase,"ticket",ticket,"part",i+1,"parts",chunks.size(),"characters",safe.length(),"text",chunks.get(i)),true);
+    }
+    public static void error(String area,Throwable error){
+        var chain=new ArrayList<Object>();var seen=Collections.newSetFromMap(new IdentityHashMap<Throwable,Boolean>());
+        for(Throwable t=error;t!=null&&chain.size()<5&&seen.add(t);t=t.getCause())
+            chain.add(Map.of("type",t.getClass().getName(),"message",redact(Objects.toString(t.getMessage(),"")),"stack",Arrays.stream(t.getStackTrace()).limit(40).map(StackTraceElement::toString).toList()));
         event("error",Map.of("area",area,"causes",chain));
     }
-    private static void append(Path file,String name,Map<String,?> data,boolean transcript){
-        try{
-            var row=new LinkedHashMap<String,Object>();
-            row.put("seq",++sequence);row.put("time",Instant.now().toString());row.put("elapsedMs",(System.nanoTime()-started)/1_000_000);row.put("event",name);row.put("thread",Thread.currentThread().getName());row.put("data",data);
-            byte[] bytes=(redact(json(row),"")+"\n").getBytes(StandardCharsets.UTF_8);
-            if((transcript?exchangeBytes:eventBytes)+bytes.length>(transcript?EXCHANGE_LIMIT:EVENT_LIMIT)){dropped++;return;}
-            Files.write(file,bytes,StandardOpenOption.APPEND);
-            if(transcript)exchangeBytes+=bytes.length;else eventBytes+=bytes.length;
-        }catch(IOException|RuntimeException ex){failure=ex.getClass().getSimpleName();}
+    private static String line(String name,Object data){
+        var row=new LinkedHashMap<String,Object>();
+        row.put("seq",++sequence);row.put("time",Instant.now().toString());row.put("elapsedMs",(System.nanoTime()-started)/1_000_000);row.put("session",session);row.put("event",name);row.put("thread",Thread.currentThread().getName());row.put("data",data);
+        return json(row)+"\n";
     }
-    public static synchronized void stop(){event("session.end",Map.of("dropped",dropped,"recordingError",failure));}
-    /** Capture both files consistently while dispatch threads append. */
-    static synchronized void copyJournal(BufferedWriter out,boolean detailed)throws IOException{
-        if(events==null)return;
-        for(Path p:detailed?List.of(events,exchanges):List.of(events)){
-            try(var reader=Files.newBufferedReader(p,StandardCharsets.UTF_8)){
-                String line;while((line=reader.readLine())!=null){
-                    out.write(line);out.newLine();
-                }
+    private static void append(String name,Object data,boolean transcript){
+        counts.merge(name,1L,Long::sum);
+        String value=line(name,data);long size=value.getBytes(StandardCharsets.UTF_8).length;
+        if((transcript?exchangeBytes:eventBytes)+size>(transcript?EXCHANGE_LIMIT:EVENT_LIMIT)||!queue.offer(value)){
+            if(transcript)transcriptDropped++;else dropped++;return;
+        }
+        if(transcript)exchangeBytes+=size;else eventBytes+=size;
+    }
+    private record Barrier(CompletableFuture<Long> length){}
+    private static void drain(BufferedWriter writer){
+        try(writer){
+            while(!finishing||!queue.isEmpty()){
+                Object item=queue.poll(200,TimeUnit.MILLISECONDS);
+                if(item instanceof String s){writer.write(s);writer.flush();}
+                else if(item instanceof Barrier b){writer.flush();b.length().complete(Files.size(path));}
+            }
+        }catch(IOException|InterruptedException ex){failure=ex.getClass().getSimpleName();System.err.println("Telemetry disk writer: "+failure);}
+        finally{for(Object x:queue)if(x instanceof Barrier b)b.length().completeExceptionally(new IOException("Telemetry writer stopped"));}
+    }
+    public static void sample(){
+        var r=Runtime.getRuntime();long count=0,millis=0;
+        for(var gc:java.lang.management.ManagementFactory.getGarbageCollectorMXBeans()){
+            if(gc.getCollectionCount()>=0)count+=gc.getCollectionCount();if(gc.getCollectionTime()>=0)millis+=gc.getCollectionTime();
+        }
+        event("runtime.sample",Map.of("heapUsedBytes",r.totalMemory()-r.freeMemory(),"heapCommittedBytes",r.totalMemory(),"heapMaxBytes",r.maxMemory(),"threads",java.lang.management.ManagementFactory.getThreadMXBean().getThreadCount(),"gcCount",count,"gcMillis",millis));
+    }
+    /** A consistent prefix of the current process journal, including queued records. */
+    public static void snapshot(Path target)throws Exception{
+        Path source;long length;CompletableFuture<Long> barrier=null;
+        synchronized(SessionTelemetry.class){
+            if(path==null)throw new IOException("No session journal");
+            source=path;
+            if(!finishing){
+                if(!failure.isEmpty())throw new IOException("Telemetry writer failed: "+failure);
+                barrier=new CompletableFuture<>();
+                if(!queue.offer(new Barrier(barrier),5,TimeUnit.SECONDS))throw new IOException("Telemetry queue busy");
             }
         }
-        TelemetryExport.entry(out,"journal-status",Map.of("dropped",dropped,"recordingError",failure));
+        if(barrier!=null)length=barrier.get(10,TimeUnit.SECONDS);
+        else{if(disk!=null)disk.join(5000);if(disk!=null&&disk.isAlive())throw new IOException("Telemetry still closing");length=Files.size(source);}
+        if(source.toAbsolutePath().normalize().equals(target.toAbsolutePath().normalize()))throw new IOException("Cannot overwrite the live journal");
+        try(var in=Files.newInputStream(source);var out=Files.newOutputStream(target,StandardOpenOption.CREATE_NEW)){
+            byte[] buf=new byte[8192];long remaining=length;
+            while(remaining>0){int n=in.read(buf,0,(int)Math.min(buf.length,remaining));if(n<0)throw new EOFException("Journal shortened");out.write(buf,0,n);remaining-=n;}
+        }
+    }
+    public static void stop(){
+        synchronized(SessionTelemetry.class){
+            if(path==null||finishing)return;
+            try{
+                String end=line("session.end",Map.of("eventCounts",counts,"droppedEvents",dropped,"droppedTranscriptParts",transcriptDropped,"transcriptBytes",exchangeBytes,"recordingError",failure));
+                if(!queue.offer(end,500,TimeUnit.MILLISECONDS))System.err.println("Telemetry summary queue full");
+            }catch(InterruptedException ex){Thread.currentThread().interrupt();}
+            finally{finishing=true;}
+        }
+        try{if(disk!=null)disk.join(2000);}catch(InterruptedException ex){Thread.currentThread().interrupt();}
     }
 }
