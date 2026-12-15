@@ -25,12 +25,17 @@ public final class Generator {
     private final Connection c;
     public Generator(Connection c){this.c=c;}
     public Result generate(Request r)throws Exception{
+        return generate(r,Set.of(),false);
+    }
+    /** Ablation excludes rules without changing the sealed source version. */
+    public Result generate(Request r,Set<Long> excludedRules,boolean composedOnly)throws Exception{
         if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",r.version())!=1)throw new IllegalArgumentException("Unknown grammar version");
         var rules=new ArrayList<CompositionRule>();
         var byId=new HashMap<Long,CompositionRule>();
         var names=new HashSet<String>();
         try(var p=Sql.prepare(c,"SELECT p.id,p.name,p.clips_text FROM productions p JOIN version_productions vp ON vp.production_id=p.id WHERE vp.version_id=? ORDER BY p.id",r.version());var rows=p.executeQuery()){
             while(rows.next()){
+                if(excludedRules.contains(rows.getLong(1)))continue;
                 var rule=CompositionRule.parse(rows.getLong(1),rows.getString(2),rows.getString(3));
                 if(!names.add(rule.name()))throw new IllegalArgumentException("Duplicate rule name "+rule.name());
                 rules.add(rule);byId.put(rule.id(),rule);
@@ -43,7 +48,7 @@ public final class Generator {
         try(var p=Sql.prepare(c,"SELECT m.fragment_id,m.color_id FROM version_memberships m JOIN fragments f ON f.id=m.fragment_id WHERE m.version_id=? AND m.state='VALID' AND f.token_count<=? AND f.depth<=? ORDER BY m.fragment_id,m.color_id LIMIT 10000",r.version(),r.maxTokens(),r.depth());var rows=p.executeQuery()){
             while(rows.next())membership.computeIfAbsent(rows.getLong(1),k->new LinkedHashSet<>()).add(rows.getLong(2));
         }
-        boolean truncated=membership.size()>r.pool();
+        boolean truncated=membership.size()>r.pool()||membership.values().stream().mapToInt(Set::size).sum()>=10000;
         var random=new Random(r.seed());
         var ids=new ArrayList<>(membership.keySet());
         Collections.shuffle(ids,random);
@@ -64,7 +69,7 @@ public final class Generator {
         long fired=0;
         int candidates=0;
         long deadline=System.nanoTime()+r.timeout().toNanos();
-        for(var n:nodes.values())collect(n,r,outputs,surfaces);
+        if(!composedOnly)for(var n:nodes.values())collect(n,r,outputs,surfaces);
         for(int round=0;round<r.depth()&&!nodes.isEmpty()&&!rules.isEmpty()&&fired<r.firingCap()&&outputs.size()<r.resultCap();round++){
             if(Thread.currentThread().isInterrupted())throw new InterruptedException();
             long remaining=deadline-System.nanoTime();
