@@ -71,7 +71,7 @@ public final class LearnView {
         var controller=new Controller();
         refresh.setOnAction(e->controller.reload());
         pause.setOnAction(e->{stop.set(true);status.setText("Pausing at next checkpoint; current requests may finish.");});
-        learn.setOnAction(e->{
+        learn.setOnAction(learnEvent->{
             if(controller.busy||controller.loading||controller.current==null)return;
             var s=ModelSettings.current();String key=ModelSettings.credential();
             if(key.isBlank()){navigate.accept("Settings");return;}
@@ -97,8 +97,8 @@ public final class LearnView {
                     return quick.read();
                 }
             }};
-            task.setOnSucceeded(e->{controller.busy=false;controller.display(task.getValue());});
-            task.setOnFailed(e->{controller.busy=false;controller.controls();String error=task.getException().getMessage();status.setText("Learning stopped: "+error);var alert=new Alert(Alert.AlertType.ERROR,java.util.Objects.toString(error,"Learning failed"));alert.setHeaderText("Learning stopped");alert.show();controller.reload();});
+            task.setOnSucceeded(successEvent->{controller.busy=false;controller.display(task.getValue());});
+            task.setOnFailed(failureEvent->{controller.busy=false;controller.controls();String error=task.getException().getMessage();status.setText("Learning stopped: "+error);var alert=new Alert(Alert.AlertType.ERROR,java.util.Objects.toString(error,"Learning failed"));alert.setHeaderText("Learning stopped");alert.show();controller.reload();});
             worker.execute(task);
         });
         // Cached view is reattached after navigation; refresh settings and counts when shown again.
