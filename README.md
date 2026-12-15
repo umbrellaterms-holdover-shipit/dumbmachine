@@ -29,3 +29,6 @@ After generating sentences, click Queue outputs for validation. Synthetic demo u
 
 ### Active acquisition
 Choose IMPACT (default for new experiments) to rescore the pending pool after each batch. Optional adjacent-token rearrangements supply counterexample probes and two simple competing hypotheses. The oracle, not the mutation procedure, supplies labels. RANDOM remains the baseline. The attempt ledger records why a query was selected. Statistical reach and uncertainty are bounded heuristics.
+
+## Import conversation archives
+Corpus → Import text / archive ZIPs. Select the raw ChatGPT conversation export ZIP, the indexed conversation archive ZIP, or both. Choose TRAIN for overlapping historical archives. The importer reads conversations.json / conversations-NNN.json arrays and nested canonical_corpus/messages.jsonl only; no manual conversion. Both visible user and assistant text are included; code fences and Markdown table lines are excluded heuristically. Message content and normalized sentences are deduplicated, with source/message IDs retained locally. Archive messages displays per-source role counts. DEV/TEST imports reject exact overlap with other splits and do not populate vocabulary. A failed ZIP rolls back that ZIP, not earlier successful files. No archive data is uploaded by import.

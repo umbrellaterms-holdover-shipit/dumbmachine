@@ -16,6 +16,10 @@ public final class CorpusImporter {
     private final Connection c;
     public CorpusImporter(Connection c){this.c=c;}
     public Result importFile(Path source,Split split)throws IOException,SQLException{
+        if(source.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".zip")){
+            var archive=new ArchiveImporter(c).importFile(source,split,p->{});
+            return new Result(archive.sourceId(),archive.progress().utterances(),archive.progress().newSentences(),archive.alreadyImported());
+        }
         // Snapshot while hashing: the file can change externally between reads.
         Path snapshot=Files.createTempFile("dumbmachine-corpus-", ".txt");
         try{

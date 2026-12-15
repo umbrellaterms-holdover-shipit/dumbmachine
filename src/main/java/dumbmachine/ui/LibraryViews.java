@@ -1,6 +1,7 @@
 package dumbmachine.ui;
 
 import dumbmachine.corpus.CorpusImporter;
+import dumbmachine.corpus.ArchiveImporter;
 import dumbmachine.persistence.Database;
 import dumbmachine.persistence.Sql;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -23,7 +24,7 @@ public final class LibraryViews {
     private static final int PAGE_SIZE=250;
     private record View(String sql,List<String> columns){}
     private static final Map<String,View> VIEWS=Map.of(
-        "Corpus",new View("SELECT id,name,split,(SELECT COUNT(*) FROM source_sentences WHERE source_id=cs.id) FROM corpus_sources cs ORDER BY id DESC",List.of("ID","Source","Split","Lines")),
+        "Corpus",new View("SELECT id,name,split,(SELECT COUNT(*) FROM source_sentences WHERE source_id=cs.id) FROM corpus_sources cs ORDER BY id DESC",List.of("ID","Source","Split","Utterances")),
         "Vocabulary / Colors",new View("SELECT t.id,t.surface,t.kind,COALESCE(f.id,0) FROM tokens t LEFT JOIN fragments f ON f.token_id=t.id ORDER BY t.id",List.of("ID","Token","Kind","Fragment ID")),
         "Fragments",new View("SELECT id,surface,token_count,depth,structural_key FROM fragments ORDER BY id",List.of("ID","Surface","Tokens","Depth","Structure")),
         "Productions / Versions",new View("SELECT g.id,g.label,g.sealed,(SELECT COUNT(*) FROM version_productions WHERE version_id=g.id),(SELECT COUNT(*) FROM version_memberships WHERE version_id=g.id) FROM grammar_versions g ORDER BY g.id DESC",List.of("ID","Version","Sealed","Rules","Memberships")),
@@ -32,6 +33,7 @@ public final class LibraryViews {
     );
     private static final View COLORS=new View("SELECT id,name,description FROM colors ORDER BY id",List.of("ID","Color","Description"));
     private static final View SENTENCES=new View("SELECT id,surface FROM sentences WHERE split='TRAIN' ORDER BY id",List.of("ID","Training sentence"));
+    private static final View ARCHIVES=new View("SELECT cs.id,cs.name,cs.split,am.role,COUNT(*),COUNT(DISTINCT am.id) FROM archive_message_occurrences a JOIN corpus_sources cs ON cs.id=a.source_id JOIN archive_messages am ON am.id=a.message_id GROUP BY cs.id,cs.name,cs.split,am.role ORDER BY cs.id DESC,am.role",List.of("Source ID","Source","Split","Role","Messages","Distinct messages"));
     private static final View RULES=new View("SELECT id,name,clips_text,provenance FROM productions ORDER BY id DESC",List.of("ID","Name","CLIPS","Provenance"));
 
     public LibraryViews(Executor executor,Window owner,Path db){this.executor=executor;this.owner=owner;this.db=db;}
@@ -101,30 +103,52 @@ public final class LibraryViews {
         if(name.equals("Corpus")){
             var split=new ComboBox<CorpusImporter.Split>(FXCollections.observableArrayList(CorpusImporter.Split.values()));
             split.setValue(CorpusImporter.Split.TRAIN);
-            var importButton=new Button("Import UTF-8 corpus");
-            var importStatus=new Label("One utterance per nonblank line. TEST and DEV do not populate vocabulary.");
+            var importButton=new Button("Import text / archive ZIPs");
+            var importStatus=new Label("Text: one utterance per line. ZIP: visible user/assistant messages, split into utterances. TEST and DEV do not populate vocabulary.");
             importStatus.setWrapText(true);
             var sources=new Button("Sources");sources.setOnAction(e->controller.switchView(initial));
             var sentences=new Button("Training sentences");sentences.setOnAction(e->controller.switchView(SENTENCES));
-            toolbar.getChildren().addAll(sources,sentences);
+            var archives=new Button("Archive messages");archives.setOnAction(e->controller.switchView(ARCHIVES));
+            toolbar.getChildren().addAll(sources,sentences,archives);
             importButton.setOnAction(e->{
-                var chooser=new FileChooser();chooser.setTitle("Import corpus");
-                var selected=chooser.showOpenDialog(owner);
-                if(selected==null||split.getValue()==null)return;
+                var chooser=new FileChooser();chooser.setTitle("Import corpus or conversation archives");
+                chooser.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Corpus files","*.txt","*.zip"),new FileChooser.ExtensionFilter("All files","*.*"));
+                var selected=chooser.showOpenMultipleDialog(owner);
+                if(selected==null||selected.isEmpty()||split.getValue()==null)return;
                 var partition=split.getValue();
                 importButton.setDisable(true);split.setDisable(true);
-                importStatus.setText("Importing "+selected.getName()+"…");
-                var task=new Task<CorpusImporter.Result>(){
-                    @Override protected CorpusImporter.Result call()throws Exception{
-                        try(Connection c=Database.open(db)){return new CorpusImporter(c).importFile(selected.toPath(),partition);}
+                var task=new Task<String>(){
+                    @Override protected String call()throws Exception{
+                        var summary=new ArrayList<String>();int index=0;
+                        try(Connection c=Database.open(db)){
+                            for(var file:selected){
+                                index++;
+                                String prefix="["+index+"/"+selected.size()+"] "+file.getName();
+                                updateMessage(prefix+" — reading…");
+                                try{
+                                    if(file.getName().toLowerCase(Locale.ROOT).endsWith(".zip")){
+                                        var result=new ArchiveImporter(c).importFile(file.toPath(),partition,p->updateMessage(prefix+" — "+p.messages()+" messages; "+p.duplicates()+" duplicate messages; "+p.newSentences()+" new utterances"));
+                                        var p=result.progress();
+                                        summary.add(file.getName()+": "+(result.alreadyImported()?"already imported":p.messages()+" messages, "+p.duplicates()+" duplicates, "+p.newSentences()+" new utterances"));
+                                    }else{
+                                        var result=new CorpusImporter(c).importFile(file.toPath(),partition);
+                                        summary.add(file.getName()+": "+(result.alreadyImported()?"already imported":result.lines()+" lines, "+result.newSentences()+" new utterances"));
+                                    }
+                                }catch(Exception failure){
+                                    summary.add(file.getName()+": failed — "+failure.getMessage());
+                                    if(Thread.currentThread().isInterrupted())break;
+                                }
+                            }
+                        }
+                        return String.join("\n",summary);
                     }
                 };
+                importStatus.textProperty().bind(task.messageProperty());
                 task.setOnSucceeded(done->{
-                    var result=task.getValue();
-                    importStatus.setText(result.alreadyImported()?"Source already imported":("Imported "+result.lines()+" lines; "+result.newSentences()+" new sentences."));
+                    importStatus.textProperty().unbind();importStatus.setText(task.getValue());
                     importButton.setDisable(false);split.setDisable(false);controller.load();
                 });
-                task.setOnFailed(failed->{importStatus.setText("Import failed: "+task.getException());importButton.setDisable(false);split.setDisable(false);});
+                task.setOnFailed(failed->{importStatus.textProperty().unbind();importStatus.setText("Import failed: "+task.getException());importButton.setDisable(false);split.setDisable(false);controller.load();});
                 executor.execute(task);
             });
             box.getChildren().add(0,new VBox(8,new HBox(8,new Label("Split"),split,importButton),importStatus));

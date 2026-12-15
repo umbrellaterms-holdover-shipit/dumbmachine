@@ -82,3 +82,6 @@ Offline JavaFX app launches; actual CLIPS executes rules; corpus and evidence pe
 - [ ] Wave 4: full executable grammar committee, endpoint adaptation, richer learning games and target verification.
 - [ ] Waves 5–8.
 Wave 0 replaces tracked Python files with Java source. See docs/STATUS.md for verification and blockers.
+
+### Corpus archive extension
+Directly ingest raw ChatGPT conversation export ZIPs and indexed canonical message ZIPs, with message-content and sentence dedup, provenance, heuristic sentence splitting, holdout isolation and UI progress. Implementation committed; target ingestion verification pending.
