@@ -24,12 +24,12 @@ public final class ImprovementView {
         var parent=new TextField("1");var limit=new TextField("3");var offset=new TextField("0");var seed=new TextField("42");
         var authorModel=new ModelPicker(ModelSettings.current().authorModel(),false);
         var oracleModel=new ModelPicker(ModelSettings.current().oracleModel(),false);
-        var authorTokens=new TextField("8192");var authorReserve=new TextField("10000");
+        var authorTokens=new TextField(Integer.toString(ModelSettings.current().authorTokens()));var authorReserve=new TextField("10000");
         var activeRequests=new TextField("20");var activeSpend=new TextField("10000");
         var sample=new TextField("20");var benchmarkSpend=new TextField("20000");
         var oracleReserve=new TextField("1000");var total=new TextField("100000");
         var keyStatus=new Label("Key source: "+ModelSettings.keySource());
-        var defaults=new Button("Use saved model defaults");defaults.setOnAction(e->{var s=ModelSettings.current();authorModel.select(s.authorModel());oracleModel.select(s.oracleModel());keyStatus.setText("Key source: "+ModelSettings.keySource());});
+        var defaults=new Button("Use saved model defaults");defaults.setOnAction(e->{var s=ModelSettings.current();authorModel.select(s.authorModel());oracleModel.select(s.oracleModel());authorTokens.setText(Integer.toString(s.authorTokens()));keyStatus.setText("Key source: "+ModelSettings.keySource());});
         var session=new TextField();session.setPromptText("Existing session ID");session.setPrefColumnCount(8);
         var recent=new ComboBox<String>();recent.setPromptText("Saved sessions");
         var create=new Button("Create session");var run=new Button("Run / resume");var pause=new Button("Pause");var refresh=new Button("Refresh");

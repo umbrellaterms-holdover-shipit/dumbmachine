@@ -47,7 +47,7 @@ public final class QuickLearning {
                 throw new IllegalStateException("Another improvement session is marked running");
             if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
             long id=loop.create(new Improvement.Config(version,models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
-                cycles,8192,10_000,10,10_000,20,20_000,1000,CYCLE_CAP*cycles,seed,offset));
+                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,CYCLE_CAP*cycles,seed,offset));
             Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
             return id;
         });

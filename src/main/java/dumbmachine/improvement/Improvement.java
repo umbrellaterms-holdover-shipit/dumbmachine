@@ -18,7 +18,7 @@ public final class Improvement {
                          long oracleReserve,long totalCap,long seed,int offset){
         public Config{
             if(version<1||authorModel.isBlank()||oracleVersion.isBlank()||cycles<1||cycles>100||
-                authorTokens<128||authorTokens>8192||authorReserve<0||activeRequests<1||activeRequests>500||
+                authorTokens<128||authorTokens>dumbmachine.settings.ModelSettings.MAX_TOKENS||authorReserve<0||activeRequests<1||activeRequests>500||
                 activeSpend<0||sampleCap<1||sampleCap>500||benchmarkSpend<0||oracleReserve<0||totalCap<0||
                 totalCap>1_000_000_000L||offset<0||authorReserve>totalCap||activeSpend>totalCap||benchmarkSpend>totalCap||
                 (!authorModel.equals("offline/scripted")&&authorReserve==0)||

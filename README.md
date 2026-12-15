@@ -53,3 +53,6 @@ Like AnaCat, Dumbmachine automatically writes one timestamp/color/animal JSONL p
 
 ### Model completion budgets
 Author and oracle request low reasoning effort. New learning sessions allow 8192 combined reasoning/answer tokens for author proposals; oracle calls allow 1024 combined tokens rather than 64. The author is encouraged to test one compact compositional hypothesis at a time. Provider reasoning-effort support varies; the total output cap still applies. Existing session budgets and records remain unchanged. A truncated response is never treated as a valid proposal or judgment.
+
+### Inference settings
+Settings exposes separate author/oracle max output tokens and reasoning effort. Defaults are 8192/1024 tokens and low effort; saved local settings apply to new learning sessions and requests. Author token limits and model identities are retained in existing sessions; reasoning effort and oracle token limits are snapshotted when each run/resume begins. Default effort omits the reasoning parameter; provider support varies. Existing settings files load the new defaults automatically. No database migration.

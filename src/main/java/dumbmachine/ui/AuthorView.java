@@ -21,7 +21,7 @@ public final class AuthorView {
         var offset=new TextField("0");offset.setPrefColumnCount(5);
         var model=new ModelPicker(ModelSettings.current().authorModel(),false);
         var keyStatus=new Label("Key source: "+ModelSettings.keySource());
-        var maxTokens=new TextField("8192");maxTokens.setPrefColumnCount(6);
+        var maxTokens=new TextField(Integer.toString(ModelSettings.current().authorTokens()));maxTokens.setPrefColumnCount(6);
         var runId=new TextField();runId.setPromptText("Saved author run ID");runId.setPrefColumnCount(7);
         var oracleModel=new ModelPicker(ModelSettings.current().oracleModel(),true);
         var requests=new TextField("30");requests.setPrefColumnCount(6);

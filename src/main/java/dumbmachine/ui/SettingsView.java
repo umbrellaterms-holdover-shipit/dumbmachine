@@ -12,6 +12,18 @@ public final class SettingsView {
         if(ModelSettings.keySource().startsWith("AnaCat"))key.setText(ModelSettings.credential());key.setPromptText("Local OpenRouter API key");
         var author=new ModelPicker(settings.authorModel(),false);
         var oracle=new ModelPicker(settings.oracleModel(),false);
+        var authorTokens=new TextField(Integer.toString(settings.authorTokens()));
+        var oracleTokens=new TextField(Integer.toString(settings.oracleTokens()));
+        var authorEffort=new ComboBox<String>();authorEffort.getItems().setAll(ModelSettings.EFFORTS);authorEffort.setValue(settings.authorEffort());
+        var oracleEffort=new ComboBox<String>();oracleEffort.getItems().setAll(ModelSettings.EFFORTS);oracleEffort.setValue(settings.oracleEffort());
+        var inference=new GridPane();inference.setHgap(10);inference.setVgap(8);
+        inference.addRow(0,new Label("Role"),new Label("Max output tokens"),new Label("Reasoning effort"));
+        inference.addRow(1,new Label("Author"),authorTokens,authorEffort);
+        inference.addRow(2,new Label("Oracle"),oracleTokens,oracleEffort);
+        var reset=new Button("Reset inference defaults");
+        reset.setOnAction(resetEvent->{authorTokens.setText(Integer.toString(ModelSettings.DEFAULT_AUTHOR_TOKENS));oracleTokens.setText(Integer.toString(ModelSettings.DEFAULT_ORACLE_TOKENS));authorEffort.setValue("low");oracleEffort.setValue("low");});
+        var inferenceNote=new Label("Token limits include reasoning and answer tokens. Default effort leaves the provider setting unchanged. Saved author token limits and models stay fixed in existing learning sessions; reasoning effort and oracle token limits are read at the start of each run/resume. Provider support varies. Larger limits can increase cost.");
+        inferenceNote.setWrapText(true);
         var status=new Label("Key source: "+ModelSettings.keySource());status.setWrapText(true);
         var note=new Label("Saved locally in Documents/Dumbmachine/Settings/model.properties. The key is not encrypted. Before the first save, AnaCat settings are a read-only fallback; an inherited key displayed here is copied locally only if you save. An environment key also works. Existing experiments and sessions keep their original models; new views use these defaults.");note.setWrapText(true);
         var save=new Button("Save OpenRouter settings");
@@ -19,9 +31,9 @@ public final class SettingsView {
         var clear=new Button("Clear saved key");
         save.setOnAction(e->{
             try{
-                new ModelSettings(key.getText(),author.value(),oracle.value()).write(ModelSettings.path());
+                new ModelSettings(key.getText(),author.value(),oracle.value(),Integer.parseInt(authorTokens.getText().strip()),Integer.parseInt(oracleTokens.getText().strip()),authorEffort.getValue(),oracleEffort.getValue()).write(ModelSettings.path());
                 status.setText("Settings saved. Key source: "+ModelSettings.keySource());
-            }catch(Exception ex){status.setText("Could not save model settings: "+ex.getClass().getSimpleName());}
+            }catch(Exception ex){status.setText("Could not save model settings: "+java.util.Objects.toString(ex.getMessage(),ex.getClass().getSimpleName()));}
         });
         inherit.setOnAction(e->{
             try{
@@ -36,6 +48,7 @@ public final class SettingsView {
             }catch(Exception ex){status.setText("Could not load AnaCat settings.");}
         });
         clear.setOnAction(e->{key.clear();status.setText("Key cleared from form. Save to remove the local key and disable AnaCat fallback; environment key still works.");});
-        return new VBox(10,new Label("OpenRouter settings"),new Label("API key"),key,new Label("Default theory author model"),author,new Label("Default validation / oracle model"),oracle,new HBox(8,save,inherit,clear),status,note);
+        var form=new VBox(10,new Label("OpenRouter settings"),new Label("API key"),key,new Label("Default theory author model"),author,new Label("Default validation / oracle model"),oracle,new Separator(),inference,inferenceNote,reset,new HBox(8,save,inherit,clear),status,note);
+        var scroll=new ScrollPane(form);scroll.setFitToWidth(true);var result=new VBox(scroll);VBox.setVgrow(scroll,Priority.ALWAYS);return result;
     }
 }

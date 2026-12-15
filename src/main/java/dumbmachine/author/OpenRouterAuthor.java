@@ -13,19 +13,21 @@ public final class OpenRouterAuthor {
     public record Reply(String content,Integer input,Integer output,Long cost,String requestId){}
     private final String model,key;
     private final int maxTokens;
-    public OpenRouterAuthor(String model,String key,int maxTokens){
-        if(!dumbmachine.settings.ModelSettings.compatibleModel(model==null?null:model.strip())||key==null||key.isBlank()||maxTokens<128||maxTokens>8192)
-            throw new IllegalArgumentException("Author model, credentials and 128–8192 output tokens required");
-        this.model=model.strip();this.key=key;this.maxTokens=maxTokens;
+    private final String effort;
+    public OpenRouterAuthor(String model,String key,int maxTokens){this(model,key,maxTokens,dumbmachine.settings.ModelSettings.current().authorEffort());}
+    public OpenRouterAuthor(String model,String key,int maxTokens,String effort){
+        if(!dumbmachine.settings.ModelSettings.compatibleModel(model==null?null:model.strip())||key==null||key.isBlank()||maxTokens<128||maxTokens>dumbmachine.settings.ModelSettings.MAX_TOKENS)
+            throw new IllegalArgumentException("Author model, credentials and 128–65536 output tokens required");
+        this.model=model.strip();this.key=key;this.maxTokens=maxTokens;dumbmachine.settings.ModelSettings.reasoningJson(effort);this.effort=effort;
     }
     public Reply propose(String context)throws Exception{
-        String body="{\"model\":"+Json.quote(model)+",\"messages\":[{\"role\":\"system\",\"content\":"+Json.quote(AuthorContext.SYSTEM)+"},{\"role\":\"user\",\"content\":"+Json.quote(context)+"}],\"max_tokens\":"+maxTokens+",\"temperature\":0.2,\"stream\":false,\"reasoning\":{\"effort\":\"low\"}}";
+        String body="{\"model\":"+Json.quote(model)+",\"messages\":[{\"role\":\"system\",\"content\":"+Json.quote(AuthorContext.SYSTEM)+"},{\"role\":\"user\",\"content\":"+Json.quote(context)+"}],\"max_tokens\":"+maxTokens+",\"temperature\":0.2,\"stream\":false"+dumbmachine.settings.ModelSettings.reasoningJson(effort)+"}";
         var client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
         var request=HttpRequest.newBuilder(URI.create("https://openrouter.ai/api/v1/chat/completions"))
             .timeout(Duration.ofSeconds(120)).header("Authorization","Bearer "+key).header("Content-Type","application/json")
             .POST(HttpRequest.BodyPublishers.ofString(body)).build();
         String ticket=UUID.randomUUID().toString();long start=System.nanoTime();
-        SessionTelemetry.event("provider.request",Map.of("actor","Author","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort","low","requestChars",body.length()));
+        SessionTelemetry.event("provider.request",Map.of("actor","Author","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort",effort,"requestChars",body.length()));
         SessionTelemetry.exchange("Author","request",ticket,body,key);
         try{
             var result=client.send(request,HttpResponse.BodyHandlers.ofString());

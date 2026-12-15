@@ -13,7 +13,7 @@ public final class QuickLearningTest {
         Path dir=Files.createTempDirectory("dm-quick-test-");
         try(var c=Database.memory()){
             var q=new QuickLearning(c);
-            var models=new ModelSettings("fixture-key","provider/author","provider/oracle");
+            var models=new ModelSettings("fixture-key","provider/author","provider/oracle",16384,256,"medium","none");
             check(q.read().state().equals("NEW")&&q.read().sentences()==0,"Empty initial state");
             try{q.startOrResume(models,1);throw new AssertionError("Empty corpus accepted");}catch(IllegalStateException expected){}
             Path train=dir.resolve("train.txt");Files.writeString(train,"red dogs run\nblue cats sleep\n");
@@ -21,7 +21,7 @@ public final class QuickLearningTest {
             long id=q.startOrResume(models,1);
             var loop=new Improvement(c);var session=loop.get(id);
             check(session.version()==1&&session.config().totalCap()==60_000,"Default profile");
-            check(session.config().authorModel().equals("provider/author"),"Model default");
+            check(session.config().authorModel().equals("provider/author")&&session.config().authorTokens()==16384,"Model and token default");
             check(q.startOrResume(new ModelSettings("","provider/new","provider/new"),3)==id,"Duplicate session");
             check(loop.get(id).config().cycles()==1,"Existing session reconfigured");
             Sql.update(c,"UPDATE improvement_sessions SET state='PAUSED' WHERE id=?",id);
