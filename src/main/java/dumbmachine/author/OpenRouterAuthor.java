@@ -19,13 +19,13 @@ public final class OpenRouterAuthor {
         this.model=model.strip();this.key=key;this.maxTokens=maxTokens;
     }
     public Reply propose(String context)throws Exception{
-        String body="{\"model\":"+Json.quote(model)+",\"messages\":[{\"role\":\"system\",\"content\":"+Json.quote(AuthorContext.SYSTEM)+"},{\"role\":\"user\",\"content\":"+Json.quote(context)+"}],\"max_tokens\":"+maxTokens+",\"temperature\":0.2,\"stream\":false}";
+        String body="{\"model\":"+Json.quote(model)+",\"messages\":[{\"role\":\"system\",\"content\":"+Json.quote(AuthorContext.SYSTEM)+"},{\"role\":\"user\",\"content\":"+Json.quote(context)+"}],\"max_tokens\":"+maxTokens+",\"temperature\":0.2,\"stream\":false,\"reasoning\":{\"effort\":\"low\"}}";
         var client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
         var request=HttpRequest.newBuilder(URI.create("https://openrouter.ai/api/v1/chat/completions"))
             .timeout(Duration.ofSeconds(120)).header("Authorization","Bearer "+key).header("Content-Type","application/json")
             .POST(HttpRequest.BodyPublishers.ofString(body)).build();
         String ticket=UUID.randomUUID().toString();long start=System.nanoTime();
-        SessionTelemetry.event("provider.request",Map.of("actor","Author","ticket",ticket,"model",model,"maxTokens",maxTokens,"requestChars",body.length()));
+        SessionTelemetry.event("provider.request",Map.of("actor","Author","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort","low","requestChars",body.length()));
         SessionTelemetry.exchange("Author","request",ticket,body,key);
         try{
             var result=client.send(request,HttpResponse.BodyHandlers.ofString());

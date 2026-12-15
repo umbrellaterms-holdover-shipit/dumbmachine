@@ -24,7 +24,7 @@ public final class ImprovementView {
         var parent=new TextField("1");var limit=new TextField("3");var offset=new TextField("0");var seed=new TextField("42");
         var authorModel=new ModelPicker(ModelSettings.current().authorModel(),false);
         var oracleModel=new ModelPicker(ModelSettings.current().oracleModel(),false);
-        var authorTokens=new TextField("4096");var authorReserve=new TextField("10000");
+        var authorTokens=new TextField("8192");var authorReserve=new TextField("10000");
         var activeRequests=new TextField("20");var activeSpend=new TextField("10000");
         var sample=new TextField("20");var benchmarkSpend=new TextField("20000");
         var oracleReserve=new TextField("1000");var total=new TextField("100000");
