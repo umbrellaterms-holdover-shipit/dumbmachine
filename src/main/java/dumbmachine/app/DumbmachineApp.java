@@ -13,6 +13,9 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.Node;
+import javafx.scene.layout.Priority;
+import dumbmachine.ui.LibraryViews;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.concurrent.ExecutorService;
@@ -36,24 +39,30 @@ public final class DumbmachineApp extends Application {
         nav.setPrefWidth(200);
         var title = new Label("Overview");
         title.getStyleClass().add("heading");
-        var subtitle = new Label("Wave 0 — native integration and local persistence");
+        var subtitle = new Label("Wave 1 — corpus and persistent grammar laboratory");
         var placeholder = new Label();
         placeholder.setWrapText(true);
         diagnostics.setEditable(false);
         diagnostics.setWrapText(true);
         diagnostics.setPrefRowCount(12);
         var overview = new VBox(12, subtitle, status, run, diagnostics);
-        var body = new VBox(16, title, overview, placeholder);
+        var content = new VBox();
+        VBox.setVgrow(content, Priority.ALWAYS);
+        var library = new LibraryViews(worker, stage, Path.of("data", "dumbmachine.db"));
+        var body = new VBox(16, title, content);
         body.setPadding(new Insets(24));
         nav.getSelectionModel().selectedItemProperty().addListener((obs, previous, selected) -> {
             if (selected == null) return;
             title.setText(selected);
-            boolean isOverview = selected.equals("Overview");
-            overview.setVisible(isOverview);
-            overview.setManaged(isOverview);
-            placeholder.setVisible(!isOverview);
-            placeholder.setManaged(!isOverview);
-            placeholder.setText(selected + " is planned in BUILD_PLAN.md; not implemented yet.");
+            Node view;
+            if (selected.equals("Overview")) view = overview;
+            else if (library.supports(selected)) view = library.open(selected);
+            else {
+                placeholder.setText(selected + " is planned in BUILD_PLAN.md; not implemented yet.");
+                view = placeholder;
+            }
+            content.getChildren().setAll(view);
+            VBox.setVgrow(view, Priority.ALWAYS);
         });
         nav.getSelectionModel().selectFirst();
         var root = new BorderPane(body, null, null, null, nav);

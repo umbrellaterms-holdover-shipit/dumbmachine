@@ -17,4 +17,5 @@
 - Versioned query identity, observed/uncertain/unknown distinction, cached labels, persistent hypotheses/candidates and deterministic random/impact selectors. No live oracle, reservation/dispatch or statistical model yet.
 - Persistence integration test added to local test script.
 - Target compilation and JDBC execution not yet verified. Exact normalized cross-split duplicate checking is not near-duplicate detection. Author-facing holdout access controls must still be enforced at the author boundary.
-Next: finish the Wave 1 laboratory views; Wave 2 native production protocol and bounded generation.
+- JavaFX corpus import and paged inspectors for training sentences, tokens/colors, fragments, versions/rules, experiments and evidence. No live editing beyond corpus import yet.
+Next: Wave 2 native production protocol and bounded generation. Windows build and runtime acceptance remain pending.

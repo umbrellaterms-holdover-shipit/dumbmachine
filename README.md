@@ -14,7 +14,7 @@ A clean JavaFX laboratory for active learning of compositional natural language 
    No script downloads anything. If your PowerShell execution policy blocks a local script, invoke it using powershell -ExecutionPolicy Bypass -File tools/run.ps1.
 4. Alternatively open this folder as an IntelliJ IDEA project, set the project SDK to your installed JDK 21, and select the shared Dumbmachine or Foundation Smoke configuration.
 
-The app currently offers real dependency checks and an isolated CLIPS smoke test. A SQLite database at data/dumbmachine.db stores the foundation schema marker. The Wave 1 persistence core supports UTF-8 line corpus imports, structural fragments, versioned grammar snapshots and experimental evidence via Java APIs. The laboratory views, author and generation are not implemented yet. The app works without credentials or network access.
+The app currently offers real dependency checks and an isolated CLIPS smoke test. A SQLite database at data/dumbmachine.db stores the foundation schema marker. The Wave 1 persistence core supports UTF-8 line corpus imports, structural fragments, versioned grammar snapshots and experimental evidence via Java APIs. JavaFX includes corpus import and bounded read-only laboratory inspectors. Author and generation are not implemented yet. The app works without credentials or network access.
 
 Build with tools/build.ps1. Test with tools/test.ps1. Package a runnable folder with tools/package.ps1; Java 21 must still be available on the target, and dependencies must be locally supplied before packaging.
 
