@@ -23,6 +23,13 @@ public final class AuthorStore {
     public void fail(long id,String error)throws SQLException{
         Sql.update(c,"UPDATE author_runs SET state='FAILED',error=? WHERE id=? AND state='IN_FLIGHT'",error,id);
     }
+    public void fail(long id,Exception failure)throws SQLException{
+        String reason=dumbmachine.oracle.ProviderDiagnostics.describe(failure);
+        if(failure instanceof dumbmachine.oracle.ProviderDiagnostics.Failure f){
+            var usage=f.usage();
+            Sql.update(c,"UPDATE author_runs SET state='FAILED',error=?,input_tokens=?,output_tokens=?,cost_micros=?,request_id=? WHERE id=? AND state='IN_FLIGHT'",reason,usage.input(),usage.output(),usage.cost(),usage.requestId(),id);
+        }else fail(id,reason);
+    }
     public void reject(long id)throws SQLException{
         if(Sql.update(c,"UPDATE author_runs SET state='REJECTED' WHERE id=? AND state IN ('READY','STAGED')",id)!=1)throw new SQLException("Run cannot be rejected");
     }

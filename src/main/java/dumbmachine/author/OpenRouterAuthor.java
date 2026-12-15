@@ -2,6 +2,8 @@ package dumbmachine.author;
 
 import dumbmachine.oracle.Json;
 import java.net.URI;
+import dumbmachine.telemetry.SessionTelemetry;
+import dumbmachine.oracle.ProviderDiagnostics;
 import java.net.http.*;
 import java.time.Duration;
 import java.math.RoundingMode;
@@ -22,9 +24,16 @@ public final class OpenRouterAuthor {
         var request=HttpRequest.newBuilder(URI.create("https://openrouter.ai/api/v1/chat/completions"))
             .timeout(Duration.ofSeconds(120)).header("Authorization","Bearer "+key).header("Content-Type","application/json")
             .POST(HttpRequest.BodyPublishers.ofString(body)).build();
-        var result=client.send(request,HttpResponse.BodyHandlers.ofString());
-        if(result.statusCode()!=200)throw new IllegalStateException("OpenRouter author HTTP "+result.statusCode());
-        return decode(result.body());
+        String ticket=UUID.randomUUID().toString();long start=System.nanoTime();
+        SessionTelemetry.event("provider.request",Map.of("actor","Author","ticket",ticket,"model",model,"maxTokens",maxTokens,"requestChars",body.length()));
+        SessionTelemetry.exchange("Author","request",ticket,body,key);
+        try{
+            var result=client.send(request,HttpResponse.BodyHandlers.ofString());
+            ProviderDiagnostics.response("Author",ticket,result.statusCode(),result.body(),(System.nanoTime()-start)/1_000_000);
+            SessionTelemetry.exchange("Author","response",ticket,result.body(),key);
+            if(result.statusCode()!=200)throw ProviderDiagnostics.http(result.statusCode(),result.body());
+            try{return decode(result.body());}catch(RuntimeException malformed){throw ProviderDiagnostics.invalid("Author",result.body());}
+        }catch(Exception failure){SessionTelemetry.event("provider.failure",Map.of("actor","Author","ticket",ticket,"reason",ProviderDiagnostics.describe(failure)));SessionTelemetry.error("author.provider",failure);throw failure;}
     }
     public static Reply decode(String body){
         var root=Json.object(Json.parse(body));
@@ -32,7 +41,10 @@ public final class OpenRouterAuthor {
         var choice=Json.object(choices.get(0));
         if(!"stop".equals(choice.get("finish_reason")))throw new IllegalArgumentException("Incomplete author reply");
         String content=Json.text(Json.object(choice.get("message")).get("content")).strip();
-        if(content.length()>64000)throw new IllegalArgumentException("Oversized author reply");
+        if(content.length()>64000||content.isBlank())throw new IllegalArgumentException("Oversized or empty author reply");
+        if(content.startsWith("```")&&content.endsWith("```")){
+            int line=content.indexOf('\n');if(line>=0)content=content.substring(line+1,content.length()-3).strip();
+        }
         var usage=Json.object(root.get("usage"));
         int in=Json.number(usage.get("prompt_tokens")).intValueExact(),out=Json.number(usage.get("completion_tokens")).intValueExact();
         Long cost=usage.get("cost")==null?null:Json.number(usage.get("cost")).movePointRight(6).setScale(0,RoundingMode.CEILING).longValueExact();

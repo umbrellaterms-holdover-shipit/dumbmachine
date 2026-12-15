@@ -102,7 +102,7 @@ public final class AuthorView {
                     var store=new AuthorStore(c);long id=store.begin(p,m,prompt);
                     try{
                         var reply=author.propose(prompt);store.complete(id,reply.content(),reply.input(),reply.output(),reply.cost(),reply.requestId());
-                    }catch(Exception failure){store.fail(id,failure.getClass().getSimpleName());}
+                    }catch(Exception failure){store.fail(id,failure);}
                     return store.get(id);
                 }
             },r->{controller.display(r);tabs.getSelectionModel().select(1);controller.recent();});

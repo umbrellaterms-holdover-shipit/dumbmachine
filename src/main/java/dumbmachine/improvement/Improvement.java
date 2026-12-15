@@ -1,6 +1,7 @@
 package dumbmachine.improvement;
 
 import dumbmachine.author.*;
+import dumbmachine.telemetry.SessionTelemetry;
 import dumbmachine.evaluation.Benchmark;
 import dumbmachine.oracle.*;
 import dumbmachine.persistence.Sql;
@@ -67,9 +68,10 @@ public final class Improvement {
     }
     private void state(long id,String value,String detail)throws SQLException{
         Sql.update(c,"UPDATE improvement_sessions SET state=?,detail=? WHERE id=?",value,detail,id);
+        SessionTelemetry.event("improvement.state",Map.of("session",id,"state",value));
     }
     private void say(long id,String detail,Consumer<Progress> update)throws SQLException{
-        state(id,"RUNNING",detail);update.accept(progress(id));
+        state(id,"RUNNING",detail);var p=progress(id);SessionTelemetry.event("improvement.progress",Map.of("session",id,"version",p.version(),"cycles",p.finished(),"accountedMicros",p.accounted(),"phase",detail.split(":",2)[0]));update.accept(p);
     }
     private Cycle current(long id)throws SQLException{
         var history=cycles(id);
@@ -142,8 +144,9 @@ public final class Improvement {
                     try{
                         var reply=author.propose(context);new AuthorStore(c).complete(aid,reply.content(),reply.input(),reply.output(),reply.cost(),reply.requestId());
                     }catch(Exception failure){
-                        new AuthorStore(c).fail(aid,failure.getClass().getSimpleName());
-                        state(id,"BLOCKED","Author request failed or ambiguous; no automatic replay");break;
+                        new AuthorStore(c).fail(aid,failure);
+                        SessionTelemetry.error("improvement.author",failure);
+                        state(id,"BLOCKED","Author run "+aid+": "+ProviderDiagnostics.describe(failure)+"; no automatic replay");break;
                     }
                     cycle=current(id);
                 }
@@ -201,6 +204,7 @@ public final class Improvement {
                 if(!enough(id,0)){state(id,"BLOCKED","Reported costs exceeded the estimated cap");break;}
             }
         }catch(Exception failure){
+            SessionTelemetry.error("improvement.run",failure);
             state(id,"BLOCKED","Execution interrupted or failed: "+failure.getClass().getSimpleName());throw failure;
         }finally{
             if(get(id).state().equals("RUNNING"))state(id,"PAUSED","Paused at checkpoint");

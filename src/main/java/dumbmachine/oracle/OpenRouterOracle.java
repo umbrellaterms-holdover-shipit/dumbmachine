@@ -2,6 +2,8 @@ package dumbmachine.oracle;
 
 import dumbmachine.learning.EvidenceStore;
 import java.net.URI;
+import dumbmachine.telemetry.SessionTelemetry;
+import dumbmachine.oracle.ProviderDiagnostics;
 import java.net.http.*;
 import java.time.Duration;
 import java.math.RoundingMode;
@@ -27,9 +29,16 @@ public final class OpenRouterOracle implements Oracle {
             .timeout(Duration.ofSeconds(60)).header("Authorization","Bearer "+key).header("Content-Type","application/json")
             .POST(HttpRequest.BodyPublishers.ofString(body)).build();
         long start=System.nanoTime();
-        var response=client.send(request,HttpResponse.BodyHandlers.ofString());
-        if(response.statusCode()!=200)throw new IllegalStateException("OpenRouter HTTP "+response.statusCode()+"; no judgment recorded");
-        return decode(response.body(),(System.nanoTime()-start)/1_000_000,version());
+        String ticket=UUID.randomUUID().toString();
+        SessionTelemetry.event("provider.request",Map.of("actor","Oracle","ticket",ticket,"model",model,"maxTokens",64,"requestChars",body.length()));
+        SessionTelemetry.exchange("Oracle","request",ticket,body,key);
+        try{
+            var response=client.send(request,HttpResponse.BodyHandlers.ofString());
+            ProviderDiagnostics.response("Oracle",ticket,response.statusCode(),response.body(),(System.nanoTime()-start)/1_000_000);
+            SessionTelemetry.exchange("Oracle","response",ticket,response.body(),key);
+            if(response.statusCode()!=200)throw ProviderDiagnostics.http(response.statusCode(),response.body());
+            try{return decode(response.body(),(System.nanoTime()-start)/1_000_000,version());}catch(RuntimeException malformed){throw ProviderDiagnostics.invalid("Oracle",response.body());}
+        }catch(Exception failure){SessionTelemetry.event("provider.failure",Map.of("actor","Oracle","ticket",ticket,"reason",ProviderDiagnostics.describe(failure)));SessionTelemetry.error("oracle.provider",failure);throw failure;}
     }
     public static EvidenceStore.Observation decode(String body,long elapsed,String version){
         var root=Json.object(Json.parse(body));

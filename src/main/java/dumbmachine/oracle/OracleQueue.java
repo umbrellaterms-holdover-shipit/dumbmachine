@@ -136,7 +136,7 @@ public final class OracleQueue {
                 var completion=new ExecutorCompletionService<Answer>(workers);
                 for(var job:jobs)completion.submit(()->{
                     try{return new Answer(job,Objects.requireNonNull(oracle.judge(job.question())),null);}
-                    catch(Exception failure){return new Answer(job,null,failure.getClass().getSimpleName());}
+                    catch(Exception failure){return new Answer(job,null,ProviderDiagnostics.describe(failure));}
                 });
                 for(int i=0;i<jobs.size();i++){
                     finish(completion.take().get());
