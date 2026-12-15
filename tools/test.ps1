@@ -15,4 +15,6 @@ try {
     Assert-Exit 'Foundation tests'
     & $java -classpath "$out;$cp" dumbmachine.PersistenceTest
     Assert-Exit 'Persistence tests'
+    & $java "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GenerationTest
+    Assert-Exit 'Generation tests'
 } finally { Pop-Location }

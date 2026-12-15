@@ -19,3 +19,11 @@
 - Target compilation and JDBC execution not yet verified. Exact normalized cross-split duplicate checking is not near-duplicate detection. Author-facing holdout access controls must still be enforced at the author boundary.
 - JavaFX corpus import and paged inspectors for training sentences, tokens/colors, fragments, versions/rules, experiments and evidence. No live editing beyond corpus import yet.
 Next: Wave 2 native production protocol and bounded generation. Windows build and runtime acceptance remain pending.
+
+## Wave 2 — initial generation vertical slice
+- Shared IDEA run configurations moved into .idea/runConfigurations.
+- Actual CLIPS worker runs a restricted binary defrule subset over numeric fragment/color handles. Host validates candidate lineage, composes fragments, persists derivations, and checks requested token multiplicity, positions, color and length. Round, input, result, depth and firing caps; worker wall timeout. No arbitrary authored rules accepted; native OS memory/privilege sandbox not yet implemented. JVM heap cap is not a CLIPS native memory cap.
+- Interactive generator with fixture installer, version and constraint settings, seed and output derivation viewer. Fixture is manually authored, not learned grammar. Output counts are bounded search results, not total language productivity or oracle-validated sentences.
+- Current limitations: binary composition only, bounded seeded heuristic search (not complete goal-directed search); recognition and general rule validation, cancellation UI, wider constraint support, and exhaustive counting remain outstanding. Timeout aborts generation; committed derivations may remain. Seed membership retrieval limited to first 10,000 rows. No runtime LLM.
+- Generation integration tests added; target JDK/JNI/JDBC execution not verified here.
+Next: extend production protocol and introduce persistent oracle/experiment dispatch (Wave 3).

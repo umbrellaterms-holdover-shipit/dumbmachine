@@ -74,5 +74,7 @@ Offline JavaFX app launches; actual CLIPS executes rules; corpus and evidence pe
 - [x] Wave 1: persistence core, corpus, fragments, snapshots, evidence and acquisition contracts.
 - [x] Wave 1: basic laboratory views.
 - [ ] Wave 1: target verification.
-- [ ] Waves 2–8.
+- [x] Wave 2: initial restricted CLIPS generation vertical slice, persistent derivations, generator UI.
+- [ ] Wave 2: full protocol, recognition, native resource controls and target verification.
+- [ ] Waves 3–8.
 Wave 0 replaces tracked Python files with Java source. See docs/STATUS.md for verification and blockers.

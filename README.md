@@ -20,3 +20,6 @@ Build with tools/build.ps1. Test with tools/test.ps1. Package a runnable folder 
 
 ## Conventions
 JavaFX only. No Python, Maven or Gradle. CLIPSJNI is the actual inference engine. No secret keys or runtime databases committed. The previous implementation is available only in Git history.
+
+## First generation experiment
+Open Generator, click Install demonstration grammar, then Generate locally. It should compose eight three-token sentences from two adjectives, two nouns and two verbs, using actual CLIPS rules. The fixture is hand-authored and is not evidence of learning. The initial production subset is restricted binary composition; arbitrary CLIPS and complete recognition are not enabled. Shared configurations are located in .idea/runConfigurations.
