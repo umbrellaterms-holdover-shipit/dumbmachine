@@ -39,3 +39,10 @@ Project SDK is 27, project/module language level and command-line release are 17
 
 ## CLIPSJNI worker teardown compatibility
 Target screenshot shows SQLite schema 2 passing and CLIPSJNI Environment.destroy() throwing IllegalArgumentException for a missing BaseRouter6. Both one-shot worker JVMs now rely on process teardown instead of explicit Environment.destroy(); no native environment is reused in a long-lived process. Actual smoke assertions and nonzero failure exits remain intact. Overview no longer appends PASS before a check has returned. Target re-test pending.
+
+## Wave 4 — first adaptive acquisition vertical slice
+- Weighted noisy hypothesis committee with explicit ALLOW/FORBID/UNKNOWN predictions, recomputed posterior from cached evidence; uncertain oracle answers do not count as binary labels. Persisted hypothesis priors and candidate predictions.
+- Sparse regularized logistic matrix factorization (word/whole-sentence slot contexts) trained from up to 5,000 same-oracle binary observations and 50,000 distinct cells. Contradictory cells excluded. Support shrinkage is a heuristic, not calibrated uncertainty or endpoint adaptation.
+- IMPACT selector refits before each paid batch, blends committee information with model uncertainty, exploration support and bounded pool-neighborhood reach; every fifth attempt uses seeded exploration. No claimed optimality or total generative reach. Attempt ledger records selection reason and score (schema v4).
+- Optional negative-space probe generation from adjacent swaps; neither mutations nor missing derivations are assumed invalid. Initial permissive versus order-sensitive mutation hypotheses are deliberately simple heuristics, not CLIPS grammar-version recognition. Author-generated committees and richer fragmentation/interaction games remain outstanding.
+- Synthetic benchmark and offline tests added; target JDBC/JavaFX and native runtime remain unverified. No live calls made.

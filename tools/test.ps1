@@ -19,4 +19,6 @@ try {
     Assert-Exit 'Generation tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.OracleTest
     Assert-Exit 'Oracle tests'
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveLearningTest
+    Assert-Exit 'Active learning tests'
 } finally { Pop-Location }

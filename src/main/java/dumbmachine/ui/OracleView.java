@@ -36,8 +36,8 @@ public final class OracleView {
                         }
                         if(!selected.isBlank()){
                             long experiment=Long.parseLong(selected);
-                            try(var p=Sql.prepare(c,"SELECT a.id,a.state,q.candidate,o.judgment,a.actual_micros,a.reserved_micros,a.error FROM oracle_attempts a JOIN queries q ON q.id=a.query_id LEFT JOIN observations o ON o.query_id=q.id WHERE a.experiment_id=? ORDER BY a.id DESC LIMIT 250",experiment);var r=p.executeQuery()){
-                                while(r.next())rows.add("#"+r.getLong(1)+" "+r.getString(2)+" | "+r.getString(3)+" | "+Objects.toString(r.getString(4),"no judgment")+" | actual µ$ "+Objects.toString(r.getObject(5),"unknown")+" / reserved "+r.getLong(6)+" "+Objects.toString(r.getString(7),""));
+                            try(var p=Sql.prepare(c,"SELECT a.id,a.state,q.candidate,o.judgment,a.actual_micros,a.reserved_micros,a.error,a.selection_reason FROM oracle_attempts a JOIN queries q ON q.id=a.query_id LEFT JOIN observations o ON o.query_id=q.id WHERE a.experiment_id=? ORDER BY a.id DESC LIMIT 250",experiment);var r=p.executeQuery()){
+                                while(r.next())rows.add("#"+r.getLong(1)+" "+r.getString(2)+" | "+r.getString(3)+" | "+Objects.toString(r.getString(4),"no judgment")+" | actual µ$ "+Objects.toString(r.getObject(5),"unknown")+" / reserved "+r.getLong(6)+" "+Objects.toString(r.getString(7),"")+" | "+Objects.toString(r.getString(8),""));
                             }
                             rows.add(0,format(new OracleQueue(c).progress(experiment,"Ledger")));
                         }

@@ -78,5 +78,7 @@ Offline JavaFX app launches; actual CLIPS executes rules; corpus and evidence pe
 - [ ] Wave 2: full protocol, recognition, native resource controls and target verification.
 - [x] Wave 3: initial oracle client, persistent attempts, cache, bounded parallel execution and UI.
 - [ ] Wave 3: explicit reconciliation/retry, full budget policy and target verification.
-- [ ] Waves 4–8.
+- [x] Wave 4: initial adaptive committee, sparse membership, mutation probes and batch selection.
+- [ ] Wave 4: full executable grammar committee, endpoint adaptation, richer learning games and target verification.
+- [ ] Waves 5–8.
 Wave 0 replaces tracked Python files with Java source. See docs/STATUS.md for verification and blockers.

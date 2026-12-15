@@ -26,3 +26,6 @@ Open Generator, click Install demonstration grammar, then Generate locally. It s
 
 ## Oracle experiments
 After generating sentences, click Queue outputs for validation. Synthetic demo uses a fixed synthetic label set, not an English-language authority. OpenRouter uses the configured exact model ID and a key entered in Experiments or OPENROUTER_API_KEY. No calls occur until Run / resume. Budget units are microdollars; reservations estimate cost and cannot guarantee a hard provider-side spending cap. Ambiguous calls are retained without automatic replay.
+
+### Active acquisition
+Choose IMPACT (default for new experiments) to rescore the pending pool after each batch. Optional adjacent-token rearrangements supply counterexample probes and two simple competing hypotheses. The oracle, not the mutation procedure, supplies labels. RANDOM remains the baseline. The attempt ledger records why a query was selected. Statistical reach and uncertainty are bounded heuristics.

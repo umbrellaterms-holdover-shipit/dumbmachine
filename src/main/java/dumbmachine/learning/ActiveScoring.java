@@ -12,7 +12,7 @@ public final class ActiveScoring {
     private final Connection c;
     public ActiveScoring(Connection c){this.c=c;}
     private static List<Slot> slots(String surface){
-        var words=Tokenizer.tokenize(surface).stream().map(Tokenizer.Token::surface).toList();
+        var words=Tokenizer.tokenize(surface).stream().limit(64).map(Tokenizer.Token::surface).toList();
         var out=new ArrayList<Slot>();
         for(int i=0;i<words.size();i++){
             var copy=new ArrayList<>(words);String word=copy.set(i,"<SLOT>");
@@ -25,8 +25,8 @@ public final class ActiveScoring {
         String version=Sql.string(c,"SELECT oracle_version FROM oracle_configs WHERE experiment_id=?",experiment);
         String criterion=version.startsWith("fake/")?"synthetic-demo-v1":"natural-english-v1";
         var cells=new ArrayList<SparseMembership.Cell>();
-        var contradictory=new HashSet<String>();
-        var unique=new LinkedHashMap<String,SparseMembership.Cell>();
+        var contradictory=new HashSet<Slot>();
+        var unique=new LinkedHashMap<Slot,SparseMembership.Cell>();
         // Same oracle/criterion; sentence judgments only. A slot cell is a full sentence
         // substitution in context, not a claim about a word's unconditional validity.
         try(var p=Sql.prepare(c,"SELECT q.candidate,o.judgment FROM queries q JOIN observations o ON o.query_id=q.id WHERE q.oracle_version=? AND q.criterion=? AND q.kind='composition' AND q.context='' AND o.judgment IN ('VALID','INVALID') ORDER BY o.id DESC LIMIT 5000",version,criterion);var r=p.executeQuery()){
@@ -34,7 +34,7 @@ public final class ActiveScoring {
                 boolean valid=r.getString(2).equals("VALID");
                 for(var slot:slots(r.getString(1))){
                     if(unique.size()>=50000)break;
-                    String key=slot.word()+"\u0000"+slot.context();
+                    Slot key=slot;
                     var value=new SparseMembership.Cell(slot.word(),slot.context(),valid);
                     var old=unique.putIfAbsent(key,value);
                     if(old!=null&&old.valid()!=valid)contradictory.add(key);

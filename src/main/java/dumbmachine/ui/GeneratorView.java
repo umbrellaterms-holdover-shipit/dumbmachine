@@ -69,13 +69,14 @@ public final class GeneratorView {
             var spend=new TextField("0");
             var reserve=new TextField("1000");
             var parallel=new TextField("4");
-            var selector=new ComboBox<String>();selector.getItems().addAll("RANDOM","IMPACT");selector.setValue("RANDOM");
+            var selector=new ComboBox<String>();selector.getItems().addAll("RANDOM","IMPACT");selector.setValue("IMPACT");
+            var explore=new CheckBox("Explore adjacent-token rearrangements");explore.setSelected(true);
             var fields=new GridPane();fields.setHgap(8);fields.setVgap(8);
             String[] names={"Oracle","Model","Request cap (0 unlimited)","Spend cap (µ$, -1 unlimited)","Reservation per call (µ$)","Parallelism","Selector"};
             javafx.scene.Node[] values={provider,model,requests,spend,reserve,parallel,selector};
             for(int i=0;i<names.length;i++){fields.add(new Label(names[i]),0,i);fields.add(values[i],1,i);}
             var note=new Label("1,000 µ$ = $0.001. Spend cap uses estimates; provider charges can exceed reservations. No calls until Run / resume in Experiments.");note.setWrapText(true);
-            dialog.getDialogPane().setContent(new VBox(10,fields,note));
+            dialog.getDialogPane().setContent(new VBox(10,fields,explore,note));
             dialog.setResultConverter(button->{
                 if(button!=ButtonType.OK)return null;
                 try{
@@ -85,11 +86,12 @@ public final class GeneratorView {
                 }catch(RuntimeException x){status.setText("Invalid experiment settings: "+x.getMessage());return null;}
             });
             var config=dialog.showAndWait();if(config.isEmpty())return;
+            boolean includeMutations=explore.isSelected();
             var candidates=list.getItems().stream().map(Generator.Output::surface).toList();
             long grammar=lastVersion[0];
             queue.setDisable(true);
             var task=new Task<Long>(){@Override protected Long call()throws Exception{
-                try(var c=Database.open(db)){return new OracleQueue(c).create(grammar,candidates,config.get(),42);}
+                try(var c=Database.open(db)){return new OracleQueue(c).create(grammar,candidates,config.get(),42,includeMutations);}
             }};
             task.setOnSucceeded(x->{status.setText("Experiment "+task.getValue()+" saved. Open Experiments to run it.");queue.setDisable(false);});
             task.setOnFailed(x->{status.setText("Queue failed: "+task.getException().getMessage());queue.setDisable(false);});

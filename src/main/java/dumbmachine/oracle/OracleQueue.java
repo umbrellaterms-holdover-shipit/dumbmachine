@@ -25,18 +25,32 @@ public final class OracleQueue {
     public OracleQueue(Connection c){this.c=c;}
 
     public long create(long version,Collection<String> sentences,Config config,long seed)throws SQLException{
+        return create(version,sentences,config,seed,false);
+    }
+    public long create(long version,Collection<String> sentences,Config config,long seed,boolean explore)throws SQLException{
         if(sentences.isEmpty()||sentences.size()>10000)throw new IllegalArgumentException("Provide 1–10000 candidates");
+        var generated=new LinkedHashSet<String>();
+        for(String sentence:sentences)generated.add(dumbmachine.corpus.Tokenizer.normalize(sentence));
+        var candidates=new LinkedHashSet<>(generated);
+        if(explore)candidates.addAll(Frontier.mutations(generated,Math.min(10000-generated.size(),generated.size()),seed));
         return Sql.transaction(c,()->{
             long experiment=Sql.insert(c,"INSERT INTO experiments(version_id,game,seed,budget) VALUES(?,'COMPOSITION',?,?) RETURNING id",version,seed,config.requests());
             Sql.update(c,"INSERT INTO oracle_configs VALUES(?,?,?,?,?,?)",experiment,config.oracleVersion(),config.spendLimit(),config.reserve(),config.selector(),config.parallelism());
-            for(String sentence:new LinkedHashSet<>(sentences)){
+            for(String sentence:candidates){
                 if(sentence.isBlank()||sentence.length()>4096)throw new SQLException("Empty or oversized candidate");
                 String criterion=config.oracleVersion().startsWith("fake/")?"synthetic-demo-v1":OpenRouterOracle.CRITERION;
                 // Prevent exact final holdout targets from entering the acquisition queue.
                 if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",sentence)!=0)continue;
                 Sql.update(c,"INSERT OR IGNORE INTO queries(kind,candidate,context,criterion,oracle_version) VALUES('composition',?,'',?,?)",sentence,criterion,config.oracleVersion());
                 long q=Sql.number(c,"SELECT id FROM queries WHERE kind='composition' AND candidate=? AND context='' AND criterion=? AND oracle_version=?",sentence,criterion,config.oracleVersion());
-                Sql.update(c,"INSERT OR IGNORE INTO experiment_candidates(experiment_id,query_id,information,reach,estimated_cost,reason) VALUES(?,?,0,1,1,'generated output')",experiment,q);
+                Sql.update(c,"INSERT OR IGNORE INTO experiment_candidates(experiment_id,query_id,information,reach,estimated_cost,reason) VALUES(?,?,0,1,1,?)",experiment,q,generated.contains(sentence)?"generated output":"mutation probe");
+            }
+            if(explore){
+                // Competing explicit heuristic theories; not proof of grammar recognition.
+                long permissive=Sql.insert(c,"INSERT INTO hypotheses(version_id,label,state,weight,description) VALUES(?,'Permissive mutation hypothesis','PROPOSED',1,'All sampled rearrangements are acceptable') RETURNING id",version);
+                long restrictive=Sql.insert(c,"INSERT INTO hypotheses(version_id,label,state,weight,description) VALUES(?,'Order-sensitive mutation hypothesis','PROPOSED',1,'Generated surfaces acceptable, sampled rearrangements unacceptable') RETURNING id",version);
+                Sql.update(c,"INSERT INTO candidate_predictions SELECT id,?,'ALLOW' FROM experiment_candidates WHERE experiment_id=?",permissive,experiment);
+                Sql.update(c,"INSERT INTO candidate_predictions SELECT id,?,CASE WHEN reason='mutation probe' THEN 'FORBID' ELSE 'ALLOW' END FROM experiment_candidates WHERE experiment_id=?",restrictive,experiment);
             }
             if(Sql.number(c,"SELECT COUNT(*) FROM experiment_candidates WHERE experiment_id=?",experiment)==0)throw new SQLException("No eligible candidates");
             return experiment;
@@ -73,15 +87,16 @@ public final class OracleQueue {
                 if(cfg.reserve()>0)allowance=Math.min(allowance,remaining/cfg.reserve());
             }
             if(allowance<=0)return List.of();
+            if(cfg.selector().equals("IMPACT"))new ActiveScoring(c).refresh(experiment);
             List<ExperimentStore.Candidate> pool=new ArrayList<>();
             try(var p=Sql.prepare(c,"SELECT ec.id,ec.query_id,ec.information,ec.reach,ec.estimated_cost,ec.reason FROM experiment_candidates ec WHERE experiment_id=? AND ec.state='PENDING' AND NOT EXISTS(SELECT 1 FROM observations o WHERE o.query_id=ec.query_id) AND NOT EXISTS(SELECT 1 FROM oracle_attempts a WHERE a.query_id=ec.query_id AND a.state IN ('IN_FLIGHT','AMBIGUOUS')) ORDER BY ec.id LIMIT 10000",experiment);var r=p.executeQuery()){
                 while(r.next())pool.add(new ExperimentStore.Candidate(r.getLong(1),r.getLong(2),r.getDouble(3),r.getDouble(4),r.getDouble(5),r.getString(6)));
             }
             long seed=Sql.number(c,"SELECT seed FROM experiments WHERE id=?",experiment)+progress.attempts();
-            var selector=cfg.selector().equals("RANDOM")?AcquisitionSelector.random():AcquisitionSelector.impact();
+            var selector=cfg.selector().equals("RANDOM")?AcquisitionSelector.random():AcquisitionSelector.diverseImpact(progress.attempts());
             List<Job> jobs=new ArrayList<>();
             for(var candidate:selector.select(pool,(int)allowance,seed)){
-                long id=Sql.insert(c,"INSERT INTO oracle_attempts(candidate_id,query_id,experiment_id,state,reserved_micros) VALUES(?,?,?,'IN_FLIGHT',?) RETURNING id",candidate.id(),candidate.query(),experiment,cfg.reserve());
+                long id=Sql.insert(c,"INSERT INTO oracle_attempts(candidate_id,query_id,experiment_id,state,reserved_micros,selection_reason,selection_score) VALUES(?,?,?,'IN_FLIGHT',?,?,?) RETURNING id",candidate.id(),candidate.query(),experiment,cfg.reserve(),cfg.selector()+" | "+candidate.reason(),candidate.information()*candidate.reach()/candidate.cost());
                 Sql.update(c,"UPDATE experiment_candidates SET state='RESERVED' WHERE id=?",candidate.id());
                 try(var p=Sql.prepare(c,"SELECT kind,candidate,context,criterion,oracle_version FROM queries WHERE id=?",candidate.query());var r=p.executeQuery()){
                     if(!r.next())throw new SQLException("Missing query");
