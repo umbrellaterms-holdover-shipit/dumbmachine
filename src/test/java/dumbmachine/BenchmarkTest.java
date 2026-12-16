@@ -44,6 +44,20 @@ public final class BenchmarkTest {
             check(Sql.string(c,"SELECT surface FROM benchmark_surfaces WHERE run_id=? AND sampled=1",one).equals(Sql.string(c,"SELECT surface FROM benchmark_surfaces WHERE run_id=? AND sampled=1",two)),"Frozen sample reproducibility");
             check(benchmark.interval(0,10)[0]<1e-9&&benchmark.interval(10,10)[1]>.999,"Interval bounds");
             check(benchmark.recent(10).size()==4,"History");
+            String identity=OpenRouterOracle.versionFor("provider/fixture");
+            var fragmentOracle=new Oracle(){
+                public String version(){return identity;}
+                public dumbmachine.learning.EvidenceStore.Observation judge(dumbmachine.learning.EvidenceStore.Query query){
+                    var j=query.candidate().equals("a interface")?dumbmachine.learning.EvidenceStore.Judgment.INVALID:dumbmachine.learning.EvidenceStore.Judgment.VALID;
+                    return new dumbmachine.learning.EvidenceStore.Observation(j,j.name(),identity,"fixture",0,0,0L,0);
+                }
+            };
+            var fragments=new Benchmark.Config(demo.version(),null,42,64,4,2,12,500,100,10,Duration.ofSeconds(30),new OracleQueue.Config(identity,0,1000,100,"RANDOM",1));
+            var beforeFragments=benchmark.read(benchmark.register(fragments,List.of("the wall","a interface"),2,2,10,false));
+            check(beforeFragments.eligible()==2&&beforeFragments.unknown()==2,"Two-token outputs discarded");
+            new OracleQueue(c).run(beforeFragments.experiment(),fragmentOracle,()->false,p->{});
+            var afterFragments=benchmark.read(beforeFragments.id());
+            check(afterFragments.valid()==1&&afterFragments.invalid()==1,"Fragment judgments missing");
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
         System.out.println("PASS: benchmark sampling, holdout isolation, novelty, cache, ablation and metrics");
     }

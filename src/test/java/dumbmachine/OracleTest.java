@@ -29,6 +29,14 @@ public final class OracleTest {
             check(queue.run(bad,failing,()->false,x->{}).unresolved()==1,"Failure not retained");
             check(queue.run(bad,failing,()->false,x->{}).attempts()==1,"Ambiguous replay");
             check(Sql.number(c,"SELECT COUNT(*) FROM observations")==3,"Failure became label");
+            // A fragment experiment must not consume judgments cached under the old criterion.
+            String oldIdentity="openrouter/provider/test/natural-v1",newIdentity=OpenRouterOracle.versionFor("provider/test");
+            long old=queue.create(1,List.of("the wall"),new OracleQueue.Config(oldIdentity,0,100,100,"RANDOM",1),42);
+            long fresh=queue.create(1,List.of("the wall"),new OracleQueue.Config(newIdentity,0,100,100,"RANDOM",1),42);
+            check(Sql.number(c,"SELECT COUNT(*) FROM queries WHERE candidate='the wall'")==2,"Oracle criteria conflated");
+            check(Sql.string(c,"SELECT q.criterion FROM experiment_candidates ec JOIN queries q ON q.id=ec.query_id WHERE ec.experiment_id=?",fresh).equals(OpenRouterOracle.CRITERION),"Fragment criterion");
+            check(OpenRouterOracle.minimumCompositionTokens(newIdentity)==2&&OpenRouterOracle.minimumCompositionTokens(oldIdentity)==3,"Versioned minimum");
+            check(OpenRouterOracle.forVersion(oldIdentity,"fixture",128,"default").version().equals(oldIdentity),"Legacy identity");
             var paid=new Oracle(){
                 public String version(){return "test/paid";}
                 public EvidenceStore.Observation judge(EvidenceStore.Query x){return new EvidenceStore.Observation(EvidenceStore.Judgment.VALID,"VALID",version(),"test-id",2,1,100L,1);}

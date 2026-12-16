@@ -30,8 +30,7 @@ public final class OpenRouterOracle implements Oracle {
     }
     public static String criterionFor(String identity){
         if(identity.startsWith("fake/"))return "synthetic-demo-v1";
-        if(!supports(identity))throw new IllegalArgumentException("Unsupported oracle identity");
-        return identity.endsWith(SUFFIX)?CRITERION:LEGACY_CRITERION;
+        return supports(identity)&&identity.endsWith(SUFFIX)?CRITERION:LEGACY_CRITERION;
     }
     public static OpenRouterOracle forVersion(String identity,String key){
         var s=dumbmachine.settings.ModelSettings.current();
