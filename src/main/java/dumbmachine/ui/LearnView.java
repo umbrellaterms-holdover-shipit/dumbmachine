@@ -21,7 +21,12 @@ public final class LearnView {
         var heading=new Label("Learn from your corpus");heading.getStyleClass().add("heading");
         var intro=new Label("Dumbmachine proposes a grammar, generates sentences locally, asks the oracle to judge them, and keeps improvements.");intro.setWrapText(true);
         var corpus=new Label("Checking corpus…");var models=new Label();models.setWrapText(true);
-        var count=new ComboBox<Integer>();count.getItems().addAll(1,3,10);count.setValue(1);
+        var count=new TextField("1");count.setPrefColumnCount(5);count.setPromptText("1–100");
+        count.setTextFormatter(new TextFormatter<String>(change->change.getControlNewText().matches("[0-9]{0,3}")?change:null));
+        java.util.function.IntSupplier cycleCount=()->{
+            try{int n=Integer.parseInt(count.getText());return n>=1&&n<=100?n:0;}
+            catch(NumberFormatException ex){return 0;}
+        };
         var learn=new Button("Start learning");learn.getStyleClass().add("primary-button");learn.setDisable(true);
         var pause=new Button("Pause");pause.setDisable(true);
         var refresh=new Button("Refresh");
@@ -34,8 +39,11 @@ public final class LearnView {
         var chart=new Button("Performance graphs");chart.setOnAction(e->navigate.accept("Performance"));
         var advanced=new Button("Review session");advanced.setOnAction(e->navigate.accept("Improvement"));
         var estimate=new Label();estimate.setWrapText(true);
-        Runnable budget=()->estimate.setText(String.format(Locale.ROOT,"Up to $%.2f estimated session budget for %d cycle(s). Provider costs may exceed reservations.",QuickLearning.CYCLE_CAP*count.getValue()/1e6,count.getValue()));
-        count.valueProperty().addListener((o,a,n)->budget.run());budget.run();
+        Runnable budget=()->{
+            int n=cycleCount.getAsInt();
+            estimate.setText(n==0?"Enter a cycle count from 1 to 100.":String.format(Locale.ROOT,"Up to $%.2f estimated session budget for %d cycle(s). Provider costs may exceed reservations.",QuickLearning.CYCLE_CAP*n/1e6,n));
+        };
+        budget.run();
         var box=new VBox(10,heading,intro,corpus,models,new HBox(8,importButton,settings),new HBox(8,learn,pause,new Label("Cycles"),count,refresh),estimate,status,progress,new Label("Generated examples and oracle judgments"),output,new HBox(8,chart,advanced,endBlocked));
         VBox.setVgrow(output,Priority.ALWAYS);
         var stop=new AtomicBoolean();
@@ -54,7 +62,7 @@ public final class LearnView {
             void controls(){
                 boolean review=current!=null&&(current.state().equals("BLOCKED")||current.state().equals("RUNNING"));
                 boolean resume=current!=null&&(current.state().equals("READY")||current.state().equals("PAUSED"));
-                learn.setDisable(busy||loading||current==null||current.sentences()==0||review||ModelSettings.credential().isBlank());
+                learn.setDisable(busy||loading||current==null||current.sentences()==0||review||(!resume&&cycleCount.getAsInt()==0)||ModelSettings.credential().isBlank());
                 endBlocked.setVisible(current!=null&&current.state().equals("BLOCKED"));endBlocked.setDisable(busy||loading);
                 count.setDisable(busy||resume);refresh.setDisable(busy||loading);pause.setDisable(!busy);
                 if(resume)estimate.setText("Resume uses the saved session's original models and budget; see session summary.");else budget.run();
@@ -71,6 +79,7 @@ public final class LearnView {
             }
         }
         var controller=new Controller();
+        count.textProperty().addListener((o,a,n)->controller.controls());
         refresh.setOnAction(e->controller.reload());
         pause.setOnAction(e->{stop.set(true);status.setText("Pausing at next checkpoint; current requests may finish.");});
         endBlocked.setOnAction(endEvent->{
@@ -90,8 +99,9 @@ public final class LearnView {
             if(controller.busy||controller.loading||controller.current==null)return;
             var s=ModelSettings.current();String key=ModelSettings.credential();
             if(key.isBlank()){navigate.accept("Settings");return;}
-            int cycles=count.getValue();
             boolean resume=controller.current.state().equals("READY")||controller.current.state().equals("PAUSED");
+            int cycles=resume?1:cycleCount.getAsInt();
+            if(cycles==0){controller.controls();return;}
             String message=resume?"Resume the existing session with its saved budget and models?":String.format(Locale.ROOT,"Run %d learning cycle(s) with an estimated $%.2f budget?",cycles,QuickLearning.CYCLE_CAP*cycles/1e6);
             var confirm=new Alert(Alert.AlertType.CONFIRMATION,message+"\nTraining excerpts and generated candidates will be sent to OpenRouter. Actual provider charges can exceed the estimate.",ButtonType.OK,ButtonType.CANCEL);
             if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;

@@ -21,7 +21,7 @@ public final class QuickLearning {
         }
     }
     public long startOrResume(ModelSettings models,int cycles)throws SQLException{
-        if(cycles!=1&&cycles!=3&&cycles!=10)throw new IllegalArgumentException("Choose 1, 3 or 10 cycles");
+        if(cycles<1||cycles>100)throw new IllegalArgumentException("Enter 1–100 cycles");
         return Sql.transaction(c,()->{
             // Serialize creation, including from two application windows.
             Sql.update(c,"INSERT OR IGNORE INTO settings(key,value) VALUES('quick-learning-lock','1')");
