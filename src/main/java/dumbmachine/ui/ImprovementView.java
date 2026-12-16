@@ -36,7 +36,7 @@ public final class ImprovementView {
         pause.setDisable(true);
         var status=new Label("Create a session locally, then explicitly start it. No network calls during creation.");status.setWrapText(true);
         var log=new TextArea();log.setEditable(false);log.setWrapText(true);
-        var note=new Label("Budgets in microdollars: 100,000 = $0.10. Author reserve and oracle reserves are estimates, not provider hard limits. Each cycle has one author request, an active experiment, and two fixed random benchmark samples. Inconclusive trials are not promoted.");note.setWrapText(true);
+        var note=new Label("Budgets in microdollars: 100,000 = $0.10. Cycle cap 0 = unlimited cycles; session cap -1 = unlimited spend. Author reserve and oracle reserves are estimates, not provider hard limits. Each cycle has one author request, an active experiment, and two fixed random benchmark samples. Inconclusive trials are not promoted.");note.setWrapText(true);
         var grid=new GridPane();grid.setHgap(8);grid.setVgap(6);
         String[] names={"Parent version","Cycle cap","Corpus offset","Seed","Author tokens","Author reserve µ$","Active requests","Active cap µ$","Sample / version","Benchmark cap µ$","Oracle reserve µ$","Session cap µ$"};
         TextField[] controls={parent,limit,offset,seed,authorTokens,authorReserve,activeRequests,activeSpend,sample,benchmarkSpend,oracleReserve,total};

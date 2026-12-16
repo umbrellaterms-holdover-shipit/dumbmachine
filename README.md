@@ -64,3 +64,5 @@ Packing telemetry seals the current JSONL part, creates and extracts a 7z to ver
 
 ### Fragment experiments
 New learning sessions use a two-token minimum for composed outputs and a separately versioned fragment-naturalness oracle (`fragment-v2`). Natural phrases and clauses are valid targets; incomplete sentences are not automatically invalid. Legacy sessions retain their original `natural-v1` criterion and three-token minimum. Historical judgments are not silently reused under the new criterion. Benchmark labels are read from the actual experiment candidates. No database migration; fragment validity is not equivalent to full-sentence validity.
+
+Learn accepts a numeric cycle count (1–100, or 0 for unlimited). Unlimited quick-learning sessions have no total spend cap, retain the per-stage reservation/budget controls, and can be paused at a checkpoint. Ambiguous failures and inconclusive trials still stop the session. Schema v9 preserves existing sessions and cycle history while allowing a zero cycle limit.

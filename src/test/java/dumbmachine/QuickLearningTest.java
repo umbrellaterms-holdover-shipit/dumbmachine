@@ -33,6 +33,12 @@ public final class QuickLearningTest {
             check(next!=id&&q.session()==next&&loop.get(next).config().totalCap()==180_000,"Next session");
             check(q.read().summary().contains("provider/author"),"Session summary missing model");
             check(q.read().sentences()==2,"Corpus count");
+            Sql.update(c,"UPDATE improvement_sessions SET state='COMPLETE' WHERE id=?",next);
+            long unlimited=q.startOrResume(models,0);
+            check(loop.get(unlimited).config().cycles()==0&&loop.get(unlimited).config().totalCap()==-1,"Unlimited session persisted");
+            check(q.read().summary().contains("unlimited")&&q.read().summary().contains("no session spend cap"),"Unlimited session display");
+            Sql.update(c,"UPDATE improvement_sessions SET state='PAUSED' WHERE id=?",unlimited);
+            check(q.startOrResume(models,17)==unlimited&&loop.get(unlimited).config().cycles()==0,"Unlimited resume changed bounds");
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
         System.out.println("PASS: quick learning defaults, saved session reuse and blocked-session protection");
     }

@@ -17,15 +17,15 @@ public final class Improvement {
                          long authorReserve,int activeRequests,long activeSpend,int sampleCap,long benchmarkSpend,
                          long oracleReserve,long totalCap,long seed,int offset){
         public Config{
-            if(version<1||authorModel.isBlank()||oracleVersion.isBlank()||cycles<1||cycles>100||
+            if(version<1||authorModel.isBlank()||oracleVersion.isBlank()||cycles<0||cycles>100||
                 authorTokens<128||authorTokens>dumbmachine.settings.ModelSettings.MAX_TOKENS||authorReserve<0||activeRequests<1||activeRequests>500||
-                activeSpend<0||sampleCap<1||sampleCap>500||benchmarkSpend<0||oracleReserve<0||totalCap<0||
-                totalCap>1_000_000_000L||offset<0||authorReserve>totalCap||activeSpend>totalCap||benchmarkSpend>totalCap||
+                activeSpend<0||sampleCap<1||sampleCap>500||benchmarkSpend<0||oracleReserve<0||totalCap< -1||
+                totalCap>1_000_000_000L||offset<0||(totalCap>=0&&(authorReserve>totalCap||activeSpend>totalCap||benchmarkSpend>totalCap))||
                 (!authorModel.equals("offline/scripted")&&authorReserve==0)||
                 (!oracleVersion.startsWith("fake/")&&oracleReserve==0)||
                 (oracleVersion.startsWith("fake/")&&!authorModel.equals("offline/scripted")))
                 throw new IllegalArgumentException("Invalid session bounds");
-            if(authorReserve+activeSpend+2*benchmarkSpend>totalCap)throw new IllegalArgumentException("Total cap must cover one cycle's reservations");
+            if(totalCap>=0&&authorReserve+activeSpend+2*benchmarkSpend>totalCap)throw new IllegalArgumentException("Total cap must cover one cycle's reservations");
         }
     }
     public record Session(long id,long version,Config config,String state,String detail){}
@@ -92,7 +92,8 @@ public final class Improvement {
         return new Benchmark.Config(version,null,seed,64,4,OpenRouterOracle.minimumCompositionTokens(x.oracleVersion()),24,1000,200,x.sampleCap(),Duration.ofSeconds(45),acquisition(x,true));
     }
     private boolean enough(long session,long allowance)throws SQLException{
-        return progress(session).accounted()<=get(session).config().totalCap()-allowance;
+        long cap=get(session).config().totalCap();
+        return cap<0||progress(session).accounted()<=cap-allowance;
     }
     private boolean validate(long session,Long experiment,Oracle oracle,BooleanSupplier pause,Consumer<Progress> update)throws Exception{
         if(experiment==null)return true;
@@ -123,7 +124,7 @@ public final class Improvement {
                 var cycle=current(id);
                 if(cycle==null||cycle.outcome()!=null){
                     int ordinal=cycle==null?1:cycle.ordinal()+1;
-                    if(ordinal>x.cycles()){state(id,"COMPLETE","Cycle limit reached");break;}
+                    if(x.cycles()>0&&ordinal>x.cycles()){state(id,"COMPLETE","Cycle limit reached");break;}
                     if(!enough(id,x.authorReserve()+x.activeSpend()+2*x.benchmarkSpend())){state(id,"COMPLETE","Remaining cap cannot cover a new cycle");break;}
                     Sql.update(c,"INSERT INTO improvement_cycles(session_id,ordinal,parent_version) VALUES(?,?,?)",id,ordinal,get(id).version());
                     cycle=current(id);
