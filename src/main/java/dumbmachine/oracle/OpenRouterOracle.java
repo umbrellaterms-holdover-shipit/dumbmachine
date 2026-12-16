@@ -14,7 +14,7 @@ public final class OpenRouterOracle implements Oracle {
     public static final String LEGACY_SUFFIX="/natural-v1", SUFFIX="/fragment-v2";
     private final String model,key,effort,identity;
     private final int maxTokens,timeoutSeconds;
-    private final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
+    private final HttpClient client;
     public OpenRouterOracle(String model,String key){this(model,key,dumbmachine.settings.ModelSettings.current());}
     private OpenRouterOracle(String model,String key,dumbmachine.settings.ModelSettings settings){this(model,key,settings.oracleTokens(),settings.oracleEffort(),settings.oracleTimeoutSeconds(),versionFor(model));}
     public OpenRouterOracle(String model,String key,int maxTokens,String effort){this(model,key,maxTokens,effort,dumbmachine.settings.ModelSettings.current().oracleTimeoutSeconds(),versionFor(model));}
@@ -23,6 +23,7 @@ public final class OpenRouterOracle implements Oracle {
         this.model=model.strip();this.key=key;this.identity=identity;
         if(maxTokens<16||maxTokens>dumbmachine.settings.ModelSettings.MAX_TOKENS)throw new IllegalArgumentException("Oracle token limit must be 16–65536");
         dumbmachine.settings.ModelSettings.reasoningJson(effort);this.maxTokens=maxTokens;this.effort=effort;dumbmachine.settings.ModelSettings.validateTimeout(timeoutSeconds);this.timeoutSeconds=timeoutSeconds;
+        this.client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(timeoutSeconds)).build();
     }
     public static String versionFor(String model){return "openrouter/"+model.strip()+SUFFIX;}
     public static boolean supports(String identity){
@@ -55,10 +56,20 @@ public final class OpenRouterOracle implements Oracle {
             .POST(HttpRequest.BodyPublishers.ofString(body)).build();
         long start=System.nanoTime();
         String ticket=UUID.randomUUID().toString();
-        SessionTelemetry.event("provider.request",Map.of("actor","Oracle","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort",effort,"timeoutSeconds",timeoutSeconds,"requestChars",body.length()));
-        SessionTelemetry.exchange("Oracle","request",ticket,body,key);
         try{
-            var response=client.send(request,HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response=null;
+            for(int retry=0;retry<=2;retry++){
+                ticket=UUID.randomUUID().toString();start=System.nanoTime();
+                SessionTelemetry.event("provider.request",Map.of("actor","Oracle","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort",effort,"timeoutSeconds",timeoutSeconds,"requestChars",body.length(),"connectionRetry",retry));
+                SessionTelemetry.exchange("Oracle","request",ticket,body,key);
+                try{response=client.send(request,HttpResponse.BodyHandlers.ofString());break;}
+                catch(HttpConnectTimeoutException connectFailure){
+                    if(retry==2)throw connectFailure;
+                    SessionTelemetry.event("provider.connectRetry",Map.of("actor","Oracle","ticket",ticket,"retry",retry+1,"reason","Connection timed out before request delivery"));
+                    try{Thread.sleep(500L<<retry);}catch(InterruptedException interrupted){Thread.currentThread().interrupt();throw interrupted;}
+                }
+            }
+            if(response==null)throw new java.io.IOException("OpenRouter connection retries exhausted");
             ProviderDiagnostics.response("Oracle",ticket,response.statusCode(),response.body(),(System.nanoTime()-start)/1_000_000);
             SessionTelemetry.exchange("Oracle","response",ticket,response.body(),key);
             if(response.statusCode()!=200)throw ProviderDiagnostics.http(response.statusCode(),response.body());

@@ -38,6 +38,11 @@ public final class AuthorTest {
             String retractOnly="""
                 {"explanation":"Correct a mistaken association","colors":[],"spans":[],"memberships":[],"rules":[],"remove":[],"retract":[{"fragment":%d,"color":%d}]}
                 """.formatted(fragment,color);
+            String numericReferences="""
+                {"explanation":"Replay the captured numeric ID format","colors":[],"spans":[],"memberships":[{"fragment":"new_span","color":8}],"rules":[],"remove":[],"retract":[{"fragment":1209,"color":8}]}
+                """;
+            var numeric=Proposal.parse(numericReferences);
+            check(numeric.memberships().get(0).color().equals("8")&&numeric.retract().equals(List.of(new Proposal.Retraction(1209,8))),"Numeric membership IDs from model response were rejected");
             long correction=s.begin(trial,"offline",AuthorContext.build(c,trial,0));s.complete(correction,retractOnly,0,0,0L,null);
             long corrected=s.stage(correction);
             check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?",trial,fragment,color)==1,"Retraction mutated parent");

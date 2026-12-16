@@ -38,15 +38,16 @@ public final class OracleTest {
                     return new EvidenceStore.Observation(EvidenceStore.Judgment.VALID,"VALID",version(),"fixture",2,1,20L,1);
                 }
             };
-            long recovery=queue.create(1,List.of("retry this","retain this"),new OracleQueue.Config(failOnce.version(),2,1000,100,"RANDOM",2),42);
+            long recovery=queue.create(1,List.of("retry this","retain this","leave pending"),new OracleQueue.Config(failOnce.version(),2,1000,100,"RANDOM",2),42);
             var blocked=queue.run(recovery,failOnce,()->false,x->{});
             check(blocked.attempts()==2&&blocked.completed()==1&&blocked.unresolved()==1&&blocked.accountedMicros()==120,"Partial oracle experiment");
             check(queue.run(recovery,failOnce,()->false,x->{}).attempts()==2,"Unauthorized replay");
             check(queue.authorizeRetries(recovery)==1,"Failed attempt not released");
             var authorized=queue.progress(recovery,"");
-            check(authorized.completed()==1&&authorized.pending()==1&&authorized.unresolved()==0&&authorized.accountedMicros()==120,"Recovery lost evidence or reservation");
+            check(authorized.completed()==1&&authorized.pending()==2&&authorized.unresolved()==0&&authorized.accountedMicros()==120,"Recovery lost evidence or reservation");
             var recovered=queue.run(recovery,failOnce,()->false,x->{});
             check(recovered.attempts()==3&&recovered.completed()==2&&recovered.unresolved()==0&&recovered.accountedMicros()==140,"Recovery did not preserve prior charges and judgments");
+            check(Sql.string(c,"SELECT q.candidate FROM oracle_attempts a JOIN queries q ON q.id=a.query_id WHERE a.experiment_id=? ORDER BY a.id DESC LIMIT 1",recovery).equals("retry this"),"Authorized recovery did not retry the failed query first");
             check(Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=? AND retry_authorized_at IS NOT NULL",recovery)==1,"Retry audit history");
             try{queue.authorizeRetries(recovery);throw new AssertionError("Repeated authorization accepted");}catch(IllegalStateException expected){}
             // A fragment experiment must not consume judgments cached under the old criterion.
@@ -72,6 +73,12 @@ public final class OracleTest {
             {"id":"x","model":"test","choices":[{"finish_reason":"stop","message":{"content":"UNCERTAIN"}}],"usage":{"prompt_tokens":20,"completion_tokens":2,"cost":0.0000012}}
             """,5,"test");
         check(parsed.judgment()==EvidenceStore.Judgment.UNCERTAIN&&parsed.costMicros()==2,"Usage and label parsing");
+        var oracle=OpenRouterOracle.forVersion(OpenRouterOracle.versionFor("provider/test"),"fixture-key",128,"none",600);
+        var oracleClient=OpenRouterOracle.class.getDeclaredField("client");oracleClient.setAccessible(true);
+        check(((java.net.http.HttpClient)oracleClient.get(oracle)).connectTimeout().orElseThrow().toSeconds()==600,"Oracle connection timeout ignored configured timeout");
+        var author=new dumbmachine.author.OpenRouterAuthor("provider/test","fixture-key",128,"none",1200);
+        var authorClient=dumbmachine.author.OpenRouterAuthor.class.getDeclaredField("client");authorClient.setAccessible(true);
+        check(((java.net.http.HttpClient)authorClient.get(author)).connectTimeout().orElseThrow().toSeconds()==1200,"Author connection timeout ignored configured timeout");
         System.out.println("PASS: oracle queue budget, caching, failure isolation, pause/resume and response decoding");
     }
 }

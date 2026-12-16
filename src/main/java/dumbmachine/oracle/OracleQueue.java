@@ -120,7 +120,17 @@ public final class OracleQueue {
             long seed=Sql.number(c,"SELECT seed FROM experiments WHERE id=?",experiment)+progress.attempts();
             var selector=cfg.selector().equals("RANDOM")?AcquisitionSelector.random():AcquisitionSelector.diverseImpact(progress.attempts());
             List<Job> jobs=new ArrayList<>();
-            for(var candidate:selector.select(pool,(int)allowance,seed)){
+            var selected=new ArrayList<ExperimentStore.Candidate>();
+            var retryIds=new HashSet<Long>();
+            try(var p=Sql.prepare(c,"SELECT DISTINCT ec.id,ec.query_id,ec.information,ec.reach,ec.estimated_cost,ec.reason FROM oracle_attempts a JOIN experiment_candidates ec ON ec.id=a.candidate_id WHERE a.experiment_id=? AND a.retry_authorized_at IS NOT NULL AND ec.state='PENDING' AND NOT EXISTS(SELECT 1 FROM observations o WHERE o.query_id=ec.query_id) ORDER BY a.id",experiment);var r=p.executeQuery()){
+                while(r.next()&&selected.size()<allowance){
+                    var candidate=new ExperimentStore.Candidate(r.getLong(1),r.getLong(2),r.getDouble(3),r.getDouble(4),r.getDouble(5),"authorized retry | "+r.getString(6));
+                    selected.add(candidate);retryIds.add(candidate.id());
+                }
+            }
+            var fresh=pool.stream().filter(candidate->!retryIds.contains(candidate.id())).toList();
+            selected.addAll(selector.select(fresh,(int)(allowance-selected.size()),seed));
+            for(var candidate:selected){
                 long id=Sql.insert(c,"INSERT INTO oracle_attempts(candidate_id,query_id,experiment_id,state,reserved_micros,selection_reason,selection_score) VALUES(?,?,?,'IN_FLIGHT',?,?,?) RETURNING id",candidate.id(),candidate.query(),experiment,cfg.reserve(),cfg.selector()+" | "+candidate.reason(),candidate.information()*candidate.reach()/candidate.cost());
                 Sql.update(c,"UPDATE experiment_candidates SET state='RESERVED' WHERE id=?",candidate.id());
                 dumbmachine.telemetry.SessionTelemetry.event("oracle.reservation",Map.of("experiment",experiment,"attempt",id,"candidate",candidate.id(),"query",candidate.query(),"information",candidate.information(),"reach",candidate.reach(),"estimatedCost",candidate.cost(),"reason",candidate.reason(),"reservedMicros",cfg.reserve()));

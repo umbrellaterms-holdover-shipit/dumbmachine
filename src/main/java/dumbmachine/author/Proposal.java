@@ -64,7 +64,13 @@ public record Proposal(String explanation,List<Color> colors,List<Span> spans,Li
     }
     private static String alias(Map<?,?> m,String name){String s=string(m,name,48);if(!ALIAS.matcher(s).matches())throw new IllegalArgumentException("Invalid alias "+s);return s;}
     private static String reference(Map<?,?> m,String name){
-        String s=string(m,name,64);if(!s.matches("[1-9][0-9]*")&&!ALIAS.matcher(s).matches())throw new IllegalArgumentException("Invalid reference");return s;
+        Object value=m.get(name);
+        if(value instanceof java.math.BigDecimal number){
+            try{long id=number.longValueExact();if(id>0)return Long.toString(id);}
+            catch(ArithmeticException ignored){}
+            throw new IllegalArgumentException("Invalid numeric reference");
+        }
+        String s=Json.text(value).strip();if(s.isEmpty()||s.length()>64||!s.matches("[1-9][0-9]*")&&!ALIAS.matcher(s).matches())throw new IllegalArgumentException("Invalid reference");return s;
     }
     private static long positive(Object v){long n=Json.number(v).longValueExact();if(n<=0)throw new IllegalArgumentException("Positive ID required");return n;}
 }

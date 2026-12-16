@@ -62,6 +62,7 @@ public final class ProviderDiagnostics {
     }
     public static String describe(Exception e){
         if(e instanceof Failure)return e.getMessage();
+        if(e instanceof java.net.http.HttpConnectTimeoutException)return "OpenRouter connection timed out before request delivery";
         if(e instanceof java.net.http.HttpTimeoutException)return "OpenRouter request timed out; delivery or charge may be unknown";
         if(e instanceof java.net.ConnectException)return "Could not connect to OpenRouter";
         if(e instanceof InterruptedException)return "Request interrupted; delivery or charge may be unknown";
