@@ -111,10 +111,10 @@ public final class ImprovementView {
                 try(var c=Database.open(db)){
                     var loop=new Improvement(c);var config=loop.get(id).config();
                     String ov=config.oracleVersion();
-                    if(!ov.startsWith("openrouter/")||!ov.endsWith("/natural-v1")||config.authorModel().equals("offline/scripted"))throw new IllegalArgumentException("Not a live OpenRouter session");
-                    String model=ov.substring("openrouter/".length(),ov.length()-"/natural-v1".length());
+                    if(!OpenRouterOracle.supports(ov)||config.authorModel().equals("offline/scripted"))throw new IllegalArgumentException("Not a live OpenRouter session");
+                    
                     var author=new OpenRouterAuthor(config.authorModel(),credential,config.authorTokens());
-                    var oracle=new OpenRouterOracle(model,credential);
+                    var oracle=OpenRouterOracle.forVersion(ov,credential);
                     loop.run(id,author::propose,oracle,stop::get,p->Platform.runLater(()->status.setText(format(p))));
                 }
                 return controller.snapshot(id);

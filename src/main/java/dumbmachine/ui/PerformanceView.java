@@ -24,7 +24,7 @@ public final class PerformanceView {
         var version=new TextField("1");version.setPrefColumnCount(5);
         var seed=new TextField("42");seed.setPrefColumnCount(5);
         var excluded=new TextField();excluded.setPromptText("Optional rule ID");excluded.setPrefColumnCount(8);
-        var pool=new TextField("64");var depth=new TextField("4");var min=new TextField("3");var max=new TextField("24");
+        var pool=new TextField("64");var depth=new TextField("4");var min=new TextField("2");var max=new TextField("24");
         var firings=new TextField("1000");var outputs=new TextField("200");var sample=new TextField("30");var timeout=new TextField("45");
         var model=new ModelPicker(ModelSettings.current().oracleModel(),true);
         var spend=new TextField("30000");var reserve=new TextField("1000");

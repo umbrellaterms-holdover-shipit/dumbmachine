@@ -64,7 +64,7 @@ public final class OracleView {
                         var queue=new OracleQueue(c);String version=queue.config(experiment).oracleVersion();
                         Oracle oracle;
                         if(version.equals(new FakeOracle().version()))oracle=new FakeOracle();
-                        else if(version.startsWith("openrouter/")&&version.endsWith("/natural-v1"))oracle=new OpenRouterOracle(version.substring(11,version.length()-11),credential);
+                        else if(OpenRouterOracle.supports(version))oracle=OpenRouterOracle.forVersion(version,credential);
                         else throw new IllegalArgumentException("Unsupported oracle identity");
                         return queue.run(experiment,oracle,pauseRequested::get,p->Platform.runLater(()->status.setText(format(p))));
                     }
