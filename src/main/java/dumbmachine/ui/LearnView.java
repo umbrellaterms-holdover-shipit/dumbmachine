@@ -113,8 +113,8 @@ public final class LearnView {
                     var loop=new Improvement(c);var cfg=loop.get(id).config();
                     String ov=cfg.oracleVersion();
                     if(!OpenRouterOracle.supports(ov))throw new IllegalStateException("Not a live session");
-                    var author=new OpenRouterAuthor(cfg.authorModel(),key,cfg.authorTokens(),s.authorEffort());
-                    var oracle=OpenRouterOracle.forVersion(ov,key,s.oracleTokens(),s.oracleEffort());
+                    var author=new OpenRouterAuthor(cfg.authorModel(),key,cfg.authorTokens(),s.authorEffort(),s.authorTimeoutSeconds());
+                    var oracle=OpenRouterOracle.forVersion(ov,key,s.oracleTokens(),s.oracleEffort(),s.oracleTimeoutSeconds());
                     loop.run(id,author::propose,oracle,stop::get,p->{
                         Platform.runLater(()->status.setText("Cycle "+(p.finished()+1)+" · "+p.detail()));
                         try{var snapshot=quick.read();Platform.runLater(()->{progress.setText(snapshot.summary());output.setText(snapshot.examples());});}

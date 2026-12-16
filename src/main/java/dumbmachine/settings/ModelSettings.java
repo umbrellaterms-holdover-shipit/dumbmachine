@@ -7,7 +7,9 @@ import java.nio.file.attribute.PosixFilePermissions;
 import java.util.Properties;
 
 /** Application-wide local settings, modeled on AnaCat. No credential goes in SQLite or telemetry. */
-public record ModelSettings(String key,String authorModel,String oracleModel,int authorTokens,int oracleTokens,String authorEffort,String oracleEffort){
+public record ModelSettings(String key,String authorModel,String oracleModel,int authorTokens,int oracleTokens,String authorEffort,String oracleEffort,int authorTimeoutSeconds,int oracleTimeoutSeconds){
+    public static final int DEFAULT_AUTHOR_TIMEOUT=600, DEFAULT_ORACLE_TIMEOUT=600;
+    public ModelSettings(String key,String authorModel,String oracleModel,int authorTokens,int oracleTokens,String authorEffort,String oracleEffort){this(key,authorModel,oracleModel,authorTokens,oracleTokens,authorEffort,oracleEffort,DEFAULT_AUTHOR_TIMEOUT,DEFAULT_ORACLE_TIMEOUT);}
     public static final int DEFAULT_AUTHOR_TOKENS=8192, DEFAULT_ORACLE_TOKENS=1024, MAX_TOKENS=65536;
     public static final java.util.List<String> EFFORTS=java.util.List.of("default","none","minimal","low","medium","high","xhigh");
     public ModelSettings(String key,String authorModel,String oracleModel){
@@ -26,7 +28,9 @@ public record ModelSettings(String key,String authorModel,String oracleModel,int
         if(!compatibleModel(authorModel)||!compatibleModel(oracleModel))throw new IllegalArgumentException("Choose valid OpenRouter model routes");
         if(authorTokens<128||authorTokens>MAX_TOKENS||oracleTokens<16||oracleTokens>MAX_TOKENS)throw new IllegalArgumentException("Author tokens: 128–65536; oracle tokens: 16–65536");
         if(!EFFORTS.contains(authorEffort)||!EFFORTS.contains(oracleEffort))throw new IllegalArgumentException("Invalid reasoning effort");
+        validateTimeout(authorTimeoutSeconds);validateTimeout(oracleTimeoutSeconds);
     }
+    public static void validateTimeout(int seconds){if(seconds<10||seconds>3600)throw new IllegalArgumentException("Request timeout must be 10–3600 seconds");}
     public static boolean compatibleModel(String model){
         return model!=null&&model.matches("~?[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?::[A-Za-z0-9._-]+)?");
     }
@@ -40,7 +44,7 @@ public record ModelSettings(String key,String authorModel,String oracleModel,int
     }
     public static ModelSettings read(Path file,Path anaCat)throws IOException{
         if(Files.exists(file,LinkOption.NOFOLLOW_LINKS)){
-            var p=properties(file);return new ModelSettings(p.getProperty("key",""),p.getProperty("authorModel",DEFAULT_MODEL),p.getProperty("oracleModel",DEFAULT_MODEL),Integer.parseInt(p.getProperty("authorTokens",Integer.toString(DEFAULT_AUTHOR_TOKENS))),Integer.parseInt(p.getProperty("oracleTokens",Integer.toString(DEFAULT_ORACLE_TOKENS))),p.getProperty("authorEffort","low"),p.getProperty("oracleEffort","low"));
+            var p=properties(file);return new ModelSettings(p.getProperty("key",""),p.getProperty("authorModel",DEFAULT_MODEL),p.getProperty("oracleModel",DEFAULT_MODEL),Integer.parseInt(p.getProperty("authorTokens",Integer.toString(DEFAULT_AUTHOR_TOKENS))),Integer.parseInt(p.getProperty("oracleTokens",Integer.toString(DEFAULT_ORACLE_TOKENS))),p.getProperty("authorEffort","low"),p.getProperty("oracleEffort","low"),Integer.parseInt(p.getProperty("authorTimeoutSeconds",Integer.toString(DEFAULT_AUTHOR_TIMEOUT))),Integer.parseInt(p.getProperty("oracleTimeoutSeconds",Integer.toString(DEFAULT_ORACLE_TIMEOUT))));
         }
         if(Files.isRegularFile(anaCat,LinkOption.NOFOLLOW_LINKS)){
             var p=properties(anaCat);String model=p.getProperty("model",DEFAULT_MODEL);
@@ -80,7 +84,7 @@ public record ModelSettings(String key,String authorModel,String oracleModel,int
             ?Files.createTempFile(dir,"model-",".tmp",PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")))
             :Files.createTempFile(dir,"model-",".tmp");
         try{
-            var p=new Properties();p.setProperty("key",key);p.setProperty("authorModel",authorModel);p.setProperty("oracleModel",oracleModel);p.setProperty("authorTokens",Integer.toString(authorTokens));p.setProperty("oracleTokens",Integer.toString(oracleTokens));p.setProperty("authorEffort",authorEffort);p.setProperty("oracleEffort",oracleEffort);
+            var p=new Properties();p.setProperty("key",key);p.setProperty("authorModel",authorModel);p.setProperty("oracleModel",oracleModel);p.setProperty("authorTokens",Integer.toString(authorTokens));p.setProperty("oracleTokens",Integer.toString(oracleTokens));p.setProperty("authorEffort",authorEffort);p.setProperty("oracleEffort",oracleEffort);p.setProperty("authorTimeoutSeconds",Integer.toString(authorTimeoutSeconds));p.setProperty("oracleTimeoutSeconds",Integer.toString(oracleTimeoutSeconds));
             try(var writer=Files.newBufferedWriter(temp,StandardCharsets.UTF_8)){p.store(writer,"Dumbmachine local model settings");}
             try{Files.move(temp,file,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}
             catch(AtomicMoveNotSupportedException ex){Files.move(temp,file,StandardCopyOption.REPLACE_EXISTING);}

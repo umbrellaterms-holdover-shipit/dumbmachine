@@ -13,16 +13,16 @@ public final class OpenRouterOracle implements Oracle {
     public static final String LEGACY_CRITERION="natural-english-v1", CRITERION="natural-fragment-v2";
     public static final String LEGACY_SUFFIX="/natural-v1", SUFFIX="/fragment-v2";
     private final String model,key,effort,identity;
-    private final int maxTokens;
+    private final int maxTokens,timeoutSeconds;
     private final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
     public OpenRouterOracle(String model,String key){this(model,key,dumbmachine.settings.ModelSettings.current());}
-    private OpenRouterOracle(String model,String key,dumbmachine.settings.ModelSettings settings){this(model,key,settings.oracleTokens(),settings.oracleEffort());}
-    public OpenRouterOracle(String model,String key,int maxTokens,String effort){this(model,key,maxTokens,effort,versionFor(model));}
-    private OpenRouterOracle(String model,String key,int maxTokens,String effort,String identity){
+    private OpenRouterOracle(String model,String key,dumbmachine.settings.ModelSettings settings){this(model,key,settings.oracleTokens(),settings.oracleEffort(),settings.oracleTimeoutSeconds(),versionFor(model));}
+    public OpenRouterOracle(String model,String key,int maxTokens,String effort){this(model,key,maxTokens,effort,dumbmachine.settings.ModelSettings.current().oracleTimeoutSeconds(),versionFor(model));}
+    private OpenRouterOracle(String model,String key,int maxTokens,String effort,int timeoutSeconds,String identity){
         if(!dumbmachine.settings.ModelSettings.compatibleModel(model==null?null:model.strip())||key==null||key.isBlank())throw new IllegalArgumentException("Model and OPENROUTER_API_KEY required");
         this.model=model.strip();this.key=key;this.identity=identity;
         if(maxTokens<16||maxTokens>dumbmachine.settings.ModelSettings.MAX_TOKENS)throw new IllegalArgumentException("Oracle token limit must be 16–65536");
-        dumbmachine.settings.ModelSettings.reasoningJson(effort);this.maxTokens=maxTokens;this.effort=effort;
+        dumbmachine.settings.ModelSettings.reasoningJson(effort);this.maxTokens=maxTokens;this.effort=effort;dumbmachine.settings.ModelSettings.validateTimeout(timeoutSeconds);this.timeoutSeconds=timeoutSeconds;
     }
     public static String versionFor(String model){return "openrouter/"+model.strip()+SUFFIX;}
     public static boolean supports(String identity){
@@ -34,12 +34,13 @@ public final class OpenRouterOracle implements Oracle {
     }
     public static OpenRouterOracle forVersion(String identity,String key){
         var s=dumbmachine.settings.ModelSettings.current();
-        return forVersion(identity,key,s.oracleTokens(),s.oracleEffort());
+        return forVersion(identity,key,s.oracleTokens(),s.oracleEffort(),s.oracleTimeoutSeconds());
     }
-    public static OpenRouterOracle forVersion(String identity,String key,int maxTokens,String effort){
+    public static OpenRouterOracle forVersion(String identity,String key,int maxTokens,String effort){return forVersion(identity,key,maxTokens,effort,dumbmachine.settings.ModelSettings.current().oracleTimeoutSeconds());}
+    public static OpenRouterOracle forVersion(String identity,String key,int maxTokens,String effort,int timeoutSeconds){
         if(!supports(identity))throw new IllegalArgumentException("Unsupported oracle identity");
         String suffix=identity.endsWith(SUFFIX)?SUFFIX:LEGACY_SUFFIX;
-        return new OpenRouterOracle(identity.substring("openrouter/".length(),identity.length()-suffix.length()),key,maxTokens,effort,identity);
+        return new OpenRouterOracle(identity.substring("openrouter/".length(),identity.length()-suffix.length()),key,maxTokens,effort,timeoutSeconds,identity);
     }
     public static int minimumCompositionTokens(String identity){return identity.endsWith(LEGACY_SUFFIX)?3:2;}
     public String version(){return identity;}
@@ -50,11 +51,11 @@ public final class OpenRouterOracle implements Oracle {
         String user="Utterance: "+Json.quote(q.candidate())+"\nContext: "+Json.quote(q.context());
         String body="{\"model\":"+Json.quote(model)+",\"messages\":[{\"role\":\"system\",\"content\":"+Json.quote(system)+"},{\"role\":\"user\",\"content\":"+Json.quote(user)+"}],\"max_tokens\":"+maxTokens+",\"temperature\":0,\"stream\":false"+dumbmachine.settings.ModelSettings.reasoningJson(effort)+"}";
         var request=HttpRequest.newBuilder(URI.create("https://openrouter.ai/api/v1/chat/completions"))
-            .timeout(Duration.ofSeconds(60)).header("Authorization","Bearer "+key).header("Content-Type","application/json")
+            .timeout(Duration.ofSeconds(timeoutSeconds)).header("Authorization","Bearer "+key).header("Content-Type","application/json")
             .POST(HttpRequest.BodyPublishers.ofString(body)).build();
         long start=System.nanoTime();
         String ticket=UUID.randomUUID().toString();
-        SessionTelemetry.event("provider.request",Map.of("actor","Oracle","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort",effort,"requestChars",body.length()));
+        SessionTelemetry.event("provider.request",Map.of("actor","Oracle","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort",effort,"timeoutSeconds",timeoutSeconds,"requestChars",body.length()));
         SessionTelemetry.exchange("Oracle","request",ticket,body,key);
         try{
             var response=client.send(request,HttpResponse.BodyHandlers.ofString());

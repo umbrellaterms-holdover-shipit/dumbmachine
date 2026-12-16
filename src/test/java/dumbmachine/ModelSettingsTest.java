@@ -16,7 +16,7 @@ public final class ModelSettingsTest {
             check(inherited.authorModel().equals("provider/example")&&inherited.oracleModel().equals("provider/example"),"AnaCat model fallback");
             check(ModelSettings.credential(local,ana,"").equals("fixture-ana-key"),"AnaCat credential fallback");
             check(ModelSettings.credential(local,ana,"fixture-env-key").equals("fixture-env-key"),"Environment fallback priority");
-            var saved=new ModelSettings("fixture-local-key","~deepseek/deepseek-v4-flash-latest","openrouter/free",16384,256,"medium","none");
+            var saved=new ModelSettings("fixture-local-key","~deepseek/deepseek-v4-flash-latest","openrouter/free",16384,256,"medium","none",900,1200);
             saved.write(local);
             check(ModelSettings.read(local,ana).equals(saved),"Settings round trip");
             check(ModelSettings.reasoningJson("default").isEmpty()&&ModelSettings.reasoningJson("none").contains("\"none\""),"Reasoning serialization");
