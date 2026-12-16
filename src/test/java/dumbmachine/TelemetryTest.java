@@ -32,6 +32,7 @@ public final class TelemetryTest {
                 check(bytes.length>6&&bytes[0]==0x37&&bytes[1]==0x7a&&bytes[2]==(byte)0xbc,"7z signature");
                 check(!Files.exists(original),"Packed source not deleted");
                 check(!SessionTelemetry.path().equals(original),"Writer did not rotate");
+                check(SessionTelemetry.path().getFileName().toString().equals(original.getFileName().toString().replace(".jsonl"," part 2.jsonl")),"Rotated part must retain original session name");
                 SessionTelemetry.event("after.pack",Map.of("count",2));
                 Path nextSnapshot=dir.resolve("next.jsonl");SessionTelemetry.snapshot(nextSnapshot);
                 check(Files.readString(nextSnapshot).contains("after.pack"),"Recording stopped after packing");

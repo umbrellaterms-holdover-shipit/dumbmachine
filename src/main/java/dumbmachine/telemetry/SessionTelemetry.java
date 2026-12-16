@@ -41,7 +41,7 @@ public final class SessionTelemetry {
             try{writer=Files.newBufferedWriter(candidate,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);break;}
             catch(FileAlreadyExistsException ex){candidate=root.resolve(stem+" "+n++ +".jsonl");}
         }
-        path=candidate;stem=candidate.getFileName().toString().replaceFirst("\\.jsonl$","");session=UUID.randomUUID().toString();credential=ModelSettings.credential();started=System.nanoTime();
+        path=candidate;SessionTelemetry.stem=candidate.getFileName().toString().replaceFirst("\\.jsonl$","");session=UUID.randomUUID().toString();credential=ModelSettings.credential();started=System.nanoTime();
         BufferedWriter output=writer;
         disk=new Thread(()->drain(output),"dumbmachine-telemetry-disk");disk.setDaemon(true);disk.start();
         Runtime.getRuntime().addShutdownHook(new Thread(SessionTelemetry::stop,"dumbmachine-telemetry-close"));
