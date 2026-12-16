@@ -42,7 +42,7 @@ public final class OracleQueue {
             Sql.update(c,"INSERT INTO oracle_configs VALUES(?,?,?,?,?,?)",experiment,config.oracleVersion(),config.spendLimit(),config.reserve(),config.selector(),config.parallelism());
             for(String sentence:candidates){
                 if(sentence.isBlank()||sentence.length()>4096)throw new SQLException("Empty or oversized candidate");
-                String criterion=config.oracleVersion().startsWith("fake/")?"synthetic-demo-v1":OpenRouterOracle.CRITERION;
+                String criterion=OpenRouterOracle.criterionFor(config.oracleVersion());
                 // Prevent exact final holdout targets from entering the acquisition queue.
                 if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",sentence)!=0)continue;
                 Sql.update(c,"INSERT OR IGNORE INTO queries(kind,candidate,context,criterion,oracle_version) VALUES('composition',?,'',?,?)",sentence,criterion,config.oracleVersion());

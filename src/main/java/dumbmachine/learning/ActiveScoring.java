@@ -23,7 +23,7 @@ public final class ActiveScoring {
     public void refresh(long experiment)throws SQLException{
         var committee=new CommitteeStore(c).load(experiment);
         String version=Sql.string(c,"SELECT oracle_version FROM oracle_configs WHERE experiment_id=?",experiment);
-        String criterion=version.startsWith("fake/")?"synthetic-demo-v1":"natural-english-v1";
+        String criterion=dumbmachine.oracle.OpenRouterOracle.criterionFor(version);
         var cells=new ArrayList<SparseMembership.Cell>();
         var contradictory=new HashSet<Slot>();
         var unique=new LinkedHashMap<Slot,SparseMembership.Cell>();

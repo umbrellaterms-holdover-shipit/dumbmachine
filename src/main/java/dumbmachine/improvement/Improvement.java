@@ -89,7 +89,7 @@ public final class Improvement {
         return new OracleQueue.Config(x.oracleVersion(),benchmark?0:x.activeRequests(),benchmark?x.benchmarkSpend():x.activeSpend(),x.oracleReserve(),benchmark?"RANDOM":"IMPACT",4);
     }
     private Benchmark.Config benchmark(Config x,long version,long seed){
-        return new Benchmark.Config(version,null,seed,64,4,3,24,1000,200,x.sampleCap(),Duration.ofSeconds(45),acquisition(x,true));
+        return new Benchmark.Config(version,null,seed,64,4,OpenRouterOracle.minimumCompositionTokens(x.oracleVersion()),24,1000,200,x.sampleCap(),Duration.ofSeconds(45),acquisition(x,true));
     }
     private boolean enough(long session,long allowance)throws SQLException{
         return progress(session).accounted()<=get(session).config().totalCap()-allowance;

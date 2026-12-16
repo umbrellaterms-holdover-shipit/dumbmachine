@@ -98,7 +98,7 @@ public final class Benchmark {
             Long experiment=r.getObject("experiment_id")==null?null:r.getLong("experiment_id");
             String profile="seed="+r.getLong("seed")+", pool="+r.getInt("pool")+", depth="+r.getInt("depth")+", tokens="+r.getInt("min_tokens")+"–"+r.getInt("max_tokens")+", firings="+r.getInt("firing_cap")+", outputs="+r.getInt("result_cap")+", sample="+r.getInt("sample_cap")+", timeout ms="+r.getLong("timeout_ms");
             long unique=0,eligible=0,novel=0,sampled=0,valid=0,invalid=0,uncertain=0,unknown=0,sampleValidNovel=0,sampleNovel=0;
-            try(var q=Sql.prepare(c,"SELECT s.novel,s.heldout,s.sampled,COALESCE(o.judgment,'UNKNOWN') FROM benchmark_surfaces s LEFT JOIN queries q ON q.kind='composition' AND q.candidate=s.surface AND q.context='' AND q.oracle_version=? AND q.criterion=? LEFT JOIN observations o ON o.query_id=q.id WHERE s.run_id=?",r.getString("oracle_version"),r.getString("oracle_version").startsWith("fake/")?"synthetic-demo-v1":OpenRouterOracle.CRITERION,id);var rows=q.executeQuery()){
+            try(var q=Sql.prepare(c,"SELECT s.novel,s.heldout,s.sampled,COALESCE(o.judgment,'UNKNOWN') FROM benchmark_surfaces s LEFT JOIN (experiment_candidates ec JOIN queries q ON q.id=ec.query_id LEFT JOIN observations o ON o.query_id=q.id) ON ec.experiment_id=? AND q.candidate=s.surface WHERE s.run_id=?",experiment,id);var rows=q.executeQuery()){
                 while(rows.next()){
                     unique++;if(rows.getInt(2)!=0)continue;
                     eligible++;boolean isNovel=rows.getInt(1)!=0;if(isNovel)novel++;

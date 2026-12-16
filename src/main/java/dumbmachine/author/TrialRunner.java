@@ -18,13 +18,13 @@ public final class TrialRunner {
         var run=new AuthorStore(c).get(authorRun);
         if(!run.state().equals("STAGED")||run.trial()==null)throw new IllegalArgumentException("Stage a proposal first");
         var generator=new Generator(c);
-        var a=generator.generate(request(run.parent(),seed));
-        var b=generator.generate(request(run.trial(),seed));
+        var a=generator.generate(request(run.parent(),seed,config.oracleVersion()),Set.of(),true);
+        var b=generator.generate(request(run.trial(),seed,config.oracleVersion()),Set.of(),true);
         var parent=eligible(a);var child=eligible(b);
         return register(authorRun,config,seed,parent,child,a.truncated(),b.truncated());
     }
-    private static Generator.Request request(long version,long seed){
-        return new Generator.Request(version,seed,64,4,3,24,1000,200,0,List.of(),Map.of(),Duration.ofSeconds(45));
+    private static Generator.Request request(long version,long seed,String oracleVersion){
+        return new Generator.Request(version,seed,64,4,dumbmachine.oracle.OpenRouterOracle.minimumCompositionTokens(oracleVersion),24,1000,200,0,List.of(),Map.of(),Duration.ofSeconds(45));
     }
     private Set<String> eligible(Generator.Result result)throws SQLException{
         var set=new LinkedHashSet<String>();

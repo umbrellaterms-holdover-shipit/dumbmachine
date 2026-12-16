@@ -93,8 +93,9 @@ public final class QuickLearning {
             if(cycle.trial()==null)continue;
             var m=new Benchmark(c).read(cycle.trial());
             examples.append("Latest trial version ").append(m.version()).append(m.version()==version?" (current grammar)":" (not current grammar)").append('\n');
+            examples.append("Criterion: ").append(OpenRouterOracle.criterionFor(m.oracleVersion())).append("\n");
             examples.append(m.eligible()).append(" observed composed outputs; ").append(m.valid()).append(" valid, ").append(m.invalid()).append(" invalid, ").append(m.uncertain()).append(" uncertain, ").append(m.unknown()).append(" unjudged in sample.\n\n");
-            try(var p=Sql.prepare(c,"SELECT s.surface,COALESCE(o.judgment,'UNJUDGED'),s.novel FROM benchmark_surfaces s LEFT JOIN queries q ON q.kind='composition' AND q.candidate=s.surface AND q.context='' AND q.criterion='natural-english-v1' AND q.oracle_version=? LEFT JOIN observations o ON o.query_id=q.id WHERE s.run_id=? AND s.heldout=0 ORDER BY CASE o.judgment WHEN 'VALID' THEN 0 WHEN 'INVALID' THEN 1 ELSE 2 END,s.novel DESC,s.surface LIMIT 30",m.oracleVersion(),m.id());var r=p.executeQuery()){
+            try(var p=Sql.prepare(c,"SELECT s.surface,COALESCE(o.judgment,'UNJUDGED'),s.novel FROM benchmark_surfaces s LEFT JOIN queries q ON q.kind='composition' AND q.candidate=s.surface AND q.context='' AND q.criterion=? AND q.oracle_version=? LEFT JOIN observations o ON o.query_id=q.id WHERE s.run_id=? AND s.heldout=0 ORDER BY CASE o.judgment WHEN 'VALID' THEN 0 WHEN 'INVALID' THEN 1 ELSE 2 END,s.novel DESC,s.surface LIMIT 30",OpenRouterOracle.criterionFor(m.oracleVersion()),m.oracleVersion(),m.id());var r=p.executeQuery()){
                 while(r.next())examples.append('[').append(r.getString(2)).append(r.getInt(3)==1?", novel":"").append("] ").append(r.getString(1)).append('\n');
             }
             break;
