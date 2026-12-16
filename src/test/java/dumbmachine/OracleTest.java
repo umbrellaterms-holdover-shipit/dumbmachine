@@ -29,6 +29,26 @@ public final class OracleTest {
             check(queue.run(bad,failing,()->false,x->{}).unresolved()==1,"Failure not retained");
             check(queue.run(bad,failing,()->false,x->{}).attempts()==1,"Ambiguous replay");
             check(Sql.number(c,"SELECT COUNT(*) FROM observations")==3,"Failure became label");
+            // Explicit recovery retains successful observations and the failed attempt's charge.
+            var failOnce=new Oracle(){
+                private final java.util.concurrent.atomic.AtomicBoolean failed=new java.util.concurrent.atomic.AtomicBoolean();
+                public String version(){return "test/recovery";}
+                public EvidenceStore.Observation judge(EvidenceStore.Query x)throws Exception{
+                    if(x.candidate().equals("retry this")&&failed.compareAndSet(false,true))throw new java.net.http.HttpTimeoutException("fixture timeout");
+                    return new EvidenceStore.Observation(EvidenceStore.Judgment.VALID,"VALID",version(),"fixture",2,1,20L,1);
+                }
+            };
+            long recovery=queue.create(1,List.of("retry this","retain this"),new OracleQueue.Config(failOnce.version(),2,1000,100,"RANDOM",2),42);
+            var blocked=queue.run(recovery,failOnce,()->false,x->{});
+            check(blocked.attempts()==2&&blocked.completed()==1&&blocked.unresolved()==1&&blocked.accountedMicros()==120,"Partial oracle experiment");
+            check(queue.run(recovery,failOnce,()->false,x->{}).attempts()==2,"Unauthorized replay");
+            check(queue.authorizeRetries(recovery)==1,"Failed attempt not released");
+            var authorized=queue.progress(recovery,"");
+            check(authorized.completed()==1&&authorized.pending()==1&&authorized.unresolved()==0&&authorized.accountedMicros()==120,"Recovery lost evidence or reservation");
+            var recovered=queue.run(recovery,failOnce,()->false,x->{});
+            check(recovered.attempts()==3&&recovered.completed()==2&&recovered.unresolved()==0&&recovered.accountedMicros()==140,"Recovery did not preserve prior charges and judgments");
+            check(Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=? AND retry_authorized_at IS NOT NULL",recovery)==1,"Retry audit history");
+            try{queue.authorizeRetries(recovery);throw new AssertionError("Repeated authorization accepted");}catch(IllegalStateException expected){}
             // A fragment experiment must not consume judgments cached under the old criterion.
             String oldIdentity="openrouter/provider/test/natural-v1",newIdentity=OpenRouterOracle.versionFor("provider/test");
             long old=queue.create(1,List.of("the wall"),new OracleQueue.Config(oldIdentity,0,100,100,"RANDOM",1),42);
