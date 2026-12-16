@@ -33,6 +33,17 @@ public final class AuthorTest {
             check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=1")==0,"Parent mutated");
             check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=? AND basis='INFERRED'",trial)==2,"Conjectures not recorded");
             check(Sql.number(c,"SELECT COUNT(*) FROM fragments WHERE surface='red dogs'")==1,"Span not extracted");
+            long fragment=Sql.number(c,"SELECT id FROM fragments WHERE surface='red dogs'");
+            long color=Sql.number(c,"SELECT id FROM colors WHERE name='fixture phrase'");
+            String retractOnly="""
+                {"explanation":"Correct a mistaken association","colors":[],"spans":[],"memberships":[],"rules":[],"remove":[],"retract":[{"fragment":%d,"color":%d}]}
+                """.formatted(fragment,color);
+            long correction=s.begin(trial,"offline",AuthorContext.build(c,trial,0));s.complete(correction,retractOnly,0,0,0L,null);
+            long corrected=s.stage(correction);
+            check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?",trial,fragment,color)==1,"Retraction mutated parent");
+            check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?",corrected,fragment,color)==0,"Retraction did not remove association");
+            check(Sql.number(c,"SELECT COUNT(*) FROM version_productions WHERE version_id=?",corrected)==1,"Retraction lost inherited rule");
+            check(Sql.number(c,"SELECT COUNT(*) FROM fragments WHERE id=?",fragment)==1,"Retraction deleted fragment");
             String trialContext=AuthorContext.build(c,trial,0);
             check(trialContext.contains("fixture sentence")&&!trialContext.contains("unrelated-demo-color"),"Rule output colors retained; unrelated colors excluded");
             var runner=new TrialRunner(c);var fake=new FakeOracle();

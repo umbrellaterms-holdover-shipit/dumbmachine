@@ -10,6 +10,7 @@ public final class GrammarStore {
     public enum Basis { OBSERVED, INFERRED }
     public record Membership(long fragment,long color,State state,Basis basis,double confidence,String evidence){}
     public record Rule(String name,String clips,String provenance){}
+    public record MembershipKey(long fragment,long color){}
     private final Connection c;
     public GrammarStore(Connection c){this.c=c;}
     public long root()throws SQLException{return Sql.number(c,"SELECT MIN(id) FROM grammar_versions");}
@@ -30,6 +31,9 @@ public final class GrammarStore {
         return Sql.transaction(c,()->forkInTransaction(parent,label,additions,removals,changes));
     }
     public long forkInTransaction(long parent,String label,List<Rule> additions,List<Long> removals,List<Membership> changes)throws SQLException{
+        return forkInTransaction(parent,label,additions,removals,changes,List.of());
+    }
+    public long forkInTransaction(long parent,String label,List<Rule> additions,List<Long> removals,List<Membership> changes,List<MembershipKey> retractions)throws SQLException{
         if(c.getAutoCommit())throw new SQLException("Transaction required");
         {
             if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",parent)!=1)throw new SQLException("Parent not sealed");
@@ -44,7 +48,12 @@ public final class GrammarStore {
                 long rid=Sql.number(c,"SELECT id FROM productions WHERE name=? AND clips_text=? AND provenance=?",rule.name(),rule.clips(),rule.provenance());
                 Sql.update(c,"INSERT OR IGNORE INTO version_productions VALUES(?,?)",id,rid);
             }
+            for(var key:retractions){
+                if(Sql.update(c,"DELETE FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?",id,key.fragment(),key.color())!=1)
+                    throw new IllegalArgumentException("Membership to retract is not present in parent: "+key);
+            }
             for(var m:changes){
+                if(retractions.contains(new MembershipKey(m.fragment(),m.color())))throw new IllegalArgumentException("Cannot add and retract the same membership in one patch");
                 if(!Double.isFinite(m.confidence())||m.confidence()<0||m.confidence()>1)throw new SQLException("Invalid membership confidence");
                 Sql.update(c,"INSERT INTO version_memberships VALUES(?,?,?,?,?,?,?) ON CONFLICT(version_id,fragment_id,color_id) DO UPDATE SET state=excluded.state,basis=excluded.basis,confidence=excluded.confidence,evidence=excluded.evidence",id,m.fragment(),m.color(),m.state().name(),m.basis().name(),m.confidence(),m.evidence());
             }

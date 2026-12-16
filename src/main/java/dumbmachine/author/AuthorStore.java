@@ -63,6 +63,12 @@ public final class AuthorStore {
                 requireColor(color);
                 changes.add(new GrammarStore.Membership(fragment,color,GrammarStore.State.VALID,GrammarStore.Basis.INFERRED,.5,"author run "+id+" (untested conjecture)"));
             }
+            var retractions=new ArrayList<GrammarStore.MembershipKey>();
+            for(var pair:p.retract()){
+                if(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?",run.parent(),pair.fragment(),pair.color())!=1)
+                    throw new IllegalArgumentException("Cannot retract a membership outside the parent: "+pair);
+                retractions.add(new GrammarStore.MembershipKey(pair.fragment(),pair.color()));
+            }
             var rules=new ArrayList<GrammarStore.Rule>();var names=new HashSet<String>();var removed=new HashSet<>(p.remove());
             try(var q=Sql.prepare(c,"SELECT p.id,p.name,p.clips_text FROM productions p JOIN version_productions v ON v.production_id=p.id WHERE v.version_id=?",run.parent());var r=q.executeQuery()){
                 while(r.next()){
@@ -81,9 +87,9 @@ public final class AuthorStore {
                 rules.add(new GrammarStore.Rule(rule.name(),parsed.clips(),"author run "+id));
             }
             if(names.size()>128)throw new IllegalArgumentException("Trial exceeds rule limit");
-            long trial=grammar.forkInTransaction(run.parent(),"Author trial "+id,rules,p.remove(),changes);
+            long trial=grammar.forkInTransaction(run.parent(),"Author trial "+id,rules,p.remove(),changes,retractions);
             Sql.update(c,"UPDATE author_runs SET state='STAGED',trial_version=? WHERE id=?",trial,id);
-            dumbmachine.telemetry.SessionTelemetry.event("author.staged",Map.of("run",id,"parent",run.parent(),"trial",trial,"colors",p.colors().size(),"spans",p.spans().size(),"memberships",changes.size(),"newRules",rules.size(),"removedRules",p.remove()));
+            dumbmachine.telemetry.SessionTelemetry.event("author.staged",Map.of("run",id,"parent",run.parent(),"trial",trial,"colors",p.colors().size(),"spans",p.spans().size(),"memberships",changes.size(),"newRules",rules.size(),"removedRules",p.remove(),"retractedMemberships",p.retract().size()));
             return trial;
         });
     }

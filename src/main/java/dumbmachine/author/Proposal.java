@@ -5,16 +5,18 @@ import java.util.*;
 import java.util.regex.Pattern;
 
 /** Strict, bounded author response. Actual CLIPS syntax is validated after resolving aliases. */
-public record Proposal(String explanation,List<Color> colors,List<Span> spans,List<Membership> memberships,List<Rule> rules,List<Long> remove) {
+public record Proposal(String explanation,List<Color> colors,List<Span> spans,List<Membership> memberships,List<Rule> rules,List<Long> remove,List<Retraction> retract) {
     public record Color(String alias,String name,String description){}
     public record Span(String alias,long sentence,int start,int length){}
     public record Membership(String fragment,String color){}
     public record Rule(String name,String clips){}
+    public record Retraction(long fragment,long color){}
     static final Pattern ALIAS=Pattern.compile("[A-Za-z][A-Za-z0-9_-]{0,47}");
     public static Proposal parse(String raw){
         if(raw==null||raw.length()>64000)throw new IllegalArgumentException("Proposal too large");
         var root=Json.object(Json.parse(raw));
-        keys(root,"explanation","colors","spans","memberships","rules","remove");
+        if(root.containsKey("retract"))keys(root,"explanation","colors","spans","memberships","rules","remove","retract");
+        else keys(root,"explanation","colors","spans","memberships","rules","remove"); // historical proposals
         var colors=new ArrayList<Color>();var spans=new ArrayList<Span>();var memberships=new ArrayList<Membership>();var rules=new ArrayList<Rule>();var remove=new ArrayList<Long>();
         var colorNames=new HashSet<String>();var fragmentNames=new HashSet<String>();var ruleNames=new HashSet<String>();
         for(var x:array(root,"colors",24)){
@@ -39,8 +41,16 @@ public record Proposal(String explanation,List<Color> colors,List<Span> spans,Li
             rules.add(new Rule(name,string(m,"clips",2048)));
         }
         for(var x:array(root,"remove",32))remove.add(positive(x));
-        if(rules.isEmpty()&&memberships.isEmpty()&&remove.isEmpty())throw new IllegalArgumentException("No grammatical change proposed");
-        return new Proposal(string(root,"explanation",4000),List.copyOf(colors),List.copyOf(spans),List.copyOf(memberships),List.copyOf(rules),List.copyOf(remove));
+        var retract=new ArrayList<Retraction>();
+        var seenRetractions=new HashSet<Retraction>();
+        if(root.containsKey("retract"))for(var x:array(root,"retract",256)){
+            var m=Json.object(x);keys(m,"fragment","color");
+            var pair=new Retraction(positive(m.get("fragment")),positive(m.get("color")));
+            if(!seenRetractions.add(pair))throw new IllegalArgumentException("Duplicate membership retraction");
+            retract.add(pair);
+        }
+        if(rules.isEmpty()&&memberships.isEmpty()&&remove.isEmpty()&&retract.isEmpty())throw new IllegalArgumentException("No grammatical change proposed");
+        return new Proposal(string(root,"explanation",4000),List.copyOf(colors),List.copyOf(spans),List.copyOf(memberships),List.copyOf(rules),List.copyOf(remove),List.copyOf(retract));
     }
     private static void keys(Map<?,?> m,String... expected){
         if(!m.keySet().equals(Set.of(expected)))throw new IllegalArgumentException("Expected fields "+String.join(", ",expected));
