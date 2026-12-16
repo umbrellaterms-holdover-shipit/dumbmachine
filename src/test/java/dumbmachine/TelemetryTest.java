@@ -25,10 +25,16 @@ public final class TelemetryTest {
             check(!content.contains("fixture-key")&&!content.contains("sk-or-v1-fixturesecret12345")&&!content.contains("other-secret"),"Credential redaction");
             try(var lines=Files.lines(snapshot)){lines.forEach(Json::parse);}
             check(SessionTelemetry.path().getParent().equals(dir.resolve("journals")),"Session file location");
+            Path original=SessionTelemetry.path();
             Path packed=TelemetryExport.exportCurrent();
             if(TelemetryExport.sevenZip().isPresent()||TelemetryExport.windowsTar().isPresent()){
                 byte[] bytes=Files.readAllBytes(packed);
                 check(bytes.length>6&&bytes[0]==0x37&&bytes[1]==0x7a&&bytes[2]==(byte)0xbc,"7z signature");
+                check(!Files.exists(original),"Packed source not deleted");
+                check(!SessionTelemetry.path().equals(original),"Writer did not rotate");
+                SessionTelemetry.event("after.pack",Map.of("count",2));
+                Path nextSnapshot=dir.resolve("next.jsonl");SessionTelemetry.snapshot(nextSnapshot);
+                check(Files.readString(nextSnapshot).contains("after.pack"),"Recording stopped after packing");
             }else check(packed.equals(SessionTelemetry.path()),"JSONL fallback");
             SessionTelemetry.stop();
             check(Files.readString(SessionTelemetry.path()).contains("session.end"),"Closing summary");

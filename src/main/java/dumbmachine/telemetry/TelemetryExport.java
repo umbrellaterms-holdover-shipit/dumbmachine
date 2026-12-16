@@ -8,17 +8,54 @@ import java.util.concurrent.TimeUnit;
 /** Compress just the current process journal, never historical database contents. */
 public final class TelemetryExport {
     private TelemetryExport(){}
-    public static Path exportCurrent()throws Exception{
-        Path source=SessionTelemetry.path();if(source==null)throw new IOException("No session journal");
-        if(sevenZip().isEmpty()&&windowsTar().isEmpty())return source;
+    private static Path pending,lastPacked;
+    public static synchronized Path exportCurrent()throws Exception{
+        Path current=SessionTelemetry.path();if(current==null)throw new IOException("No session journal");
+        if(sevenZip().isEmpty()&&windowsTar().isEmpty())return current;
+        // Retry an earlier unsuccessful pack before sealing another part.
+        if(pending==null)pending=SessionTelemetry.sealForPacking();
+        if(pending==null){
+            if(lastPacked!=null&&Files.isRegularFile(lastPacked))return lastPacked;
+            throw new IOException("No new telemetry to pack");
+        }
+        Path source=pending;
         Path dir=source.getParent(),work=Files.createTempDirectory(dir,".pack-");
-        Path input=work.resolve(source.getFileName()),packed=work.resolve("session.7z");
-        Path target=dir.resolve(source.getFileName().toString().replaceFirst("\\.jsonl$",".7z"));
+        Path packed=work.resolve("session.7z"),target=dir.resolve(source.getFileName().toString().replaceFirst("\\.jsonl$",".7z"));
         try{
-            SessionTelemetry.snapshot(input);compress(input,packed);
+            compress(source,packed);
+            // Confirm the packed member can be read and matches the exact source bytes.
+            verify(source,packed,work);
             Files.move(packed,target,StandardCopyOption.REPLACE_EXISTING);
+            Files.delete(source);
+            pending=null;lastPacked=target;
             return target;
-        }finally{Files.deleteIfExists(input);Files.deleteIfExists(packed);Files.deleteIfExists(work);}
+        }finally{
+            try(var paths=Files.walk(work)){
+                for(Path file:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(file);
+            }
+        }
+    }
+    private static void verify(Path source,Path archive,Path work)throws Exception{
+        Path check=work.resolve("verify");Files.createDirectory(check);
+        var standalone=sevenZip();var nativeTar=windowsTar();
+        IOException first=null;
+        if(standalone.isPresent()){
+            try{verifyWith(source,check,List.of(standalone.get(),"x","-y","-o"+check.toAbsolutePath(),archive.toAbsolutePath().toString()));return;}
+            catch(IOException ex){first=ex;Files.deleteIfExists(check.resolve(source.getFileName()));}
+        }
+        if(nativeTar.isPresent()){
+            try{verifyWith(source,check,List.of(nativeTar.get(),"-x","-f",archive.toAbsolutePath().toString(),"-C",check.toAbsolutePath().toString()));return;}
+            catch(IOException ex){if(first!=null)ex.addSuppressed(first);throw ex;}
+        }
+        throw first!=null?first:new IOException("No archive verifier available");
+    }
+    private static void verifyWith(Path source,Path check,List<String> command)throws Exception{
+        var process=new ProcessBuilder(command).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
+        try{
+            if(!process.waitFor(120,TimeUnit.SECONDS)||process.exitValue()!=0)throw new IOException("Archive extraction verification failed");
+            Path restored=check.resolve(source.getFileName());
+            if(!Files.isRegularFile(restored)||Files.mismatch(source,restored)!=-1)throw new IOException("Archived telemetry does not match source");
+        }finally{if(process.isAlive())process.destroyForcibly();}
     }
     public static Optional<String> sevenZip(){
         var candidates=new ArrayList<String>();

@@ -22,7 +22,9 @@ public final class SessionTelemetry {
     private static final String[] ANIMALS={"Unicorn","Otter","Fox","Moth","Raven","Axolotl","Owl","Lynx","Heron","Panda","Gecko","Badger"};
     private static final ArrayBlockingQueue<Object> queue=new ArrayBlockingQueue<>(512);
     private static final Map<String,Long> counts=new TreeMap<>();
-    private static Path path;
+    private static volatile Path path;
+    private static String stem;
+    private static int segment=1;
     private static Thread disk;
     private static String session,credential="";
     private static long sequence,started,eventBytes,exchangeBytes,dropped,transcriptDropped;
@@ -39,7 +41,7 @@ public final class SessionTelemetry {
             try{writer=Files.newBufferedWriter(candidate,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);break;}
             catch(FileAlreadyExistsException ex){candidate=root.resolve(stem+" "+n++ +".jsonl");}
         }
-        path=candidate;session=UUID.randomUUID().toString();credential=ModelSettings.credential();started=System.nanoTime();
+        path=candidate;stem=candidate.getFileName().toString().replaceFirst("\\.jsonl$","");session=UUID.randomUUID().toString();credential=ModelSettings.credential();started=System.nanoTime();
         BufferedWriter output=writer;
         disk=new Thread(()->drain(output),"dumbmachine-telemetry-disk");disk.setDaemon(true);disk.start();
         Runtime.getRuntime().addShutdownHook(new Thread(SessionTelemetry::stop,"dumbmachine-telemetry-close"));
@@ -119,15 +121,57 @@ public final class SessionTelemetry {
         if(transcript)exchangeBytes+=size;else eventBytes+=size;
     }
     private record Barrier(CompletableFuture<Long> length){}
+    private record Seal(CompletableFuture<Path> sealed){}
     private static void drain(BufferedWriter writer){
-        try(writer){
+        Object item=null;
+        try{
             while(!finishing||!queue.isEmpty()){
-                Object item=queue.poll(200,TimeUnit.MILLISECONDS);
-                if(item instanceof String s){writer.write(s);writer.flush();}
-                else if(item instanceof Barrier b){writer.flush();b.length().complete(Files.size(path));}
+                item=queue.poll(200,TimeUnit.MILLISECONDS);
+                if(item instanceof String s){
+                    if(writer==null)writer=Files.newBufferedWriter(path,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+                    writer.write(s);writer.flush();
+                }else if(item instanceof Barrier b){
+                    if(writer!=null)writer.flush();
+                    b.length().complete(Files.exists(path)?Files.size(path):0L);
+                }else if(item instanceof Seal seal){
+                    Path old=path;
+                    if(writer!=null){writer.close();writer=null;}
+                    if(Files.exists(old)){
+                        Path next;
+                        do{next=old.getParent().resolve(stem+" part "+(++segment)+".jsonl");}
+                        while(Files.exists(next)||Files.exists(next.resolveSibling(next.getFileName().toString().replaceFirst("\\.jsonl$",".7z"))));
+                        path=next;
+                        seal.sealed().complete(old);
+                    }else seal.sealed().complete(null);
+                }
+                item=null;
             }
-        }catch(IOException|InterruptedException ex){failure=ex.getClass().getSimpleName();System.err.println("Telemetry disk writer: "+failure);}
-        finally{for(Object x:queue)if(x instanceof Barrier b)b.length().completeExceptionally(new IOException("Telemetry writer stopped"));}
+        }catch(IOException|InterruptedException ex){
+            failure=ex.getClass().getSimpleName();System.err.println("Telemetry disk writer: "+failure);
+        }finally{
+            if(writer!=null)try{writer.close();}catch(IOException ignored){}
+            var error=new IOException("Telemetry writer stopped");
+            if(item instanceof Seal seal)seal.sealed().completeExceptionally(error);
+            if(item instanceof Barrier barrier)barrier.length().completeExceptionally(error);
+            for(Object x:queue){
+                if(x instanceof Barrier barrier)barrier.length().completeExceptionally(error);
+                if(x instanceof Seal seal)seal.sealed().completeExceptionally(error);
+            }
+        }
+    }
+    /** Close the current part before compression; queued and subsequent events are not lost.
+     * The next part is only created when there is something new to record. */
+    public static synchronized Path sealForPacking()throws Exception{
+        if(path==null)throw new IOException("No session journal");
+        if(!failure.isEmpty())throw new IOException("Telemetry writer failed: "+failure);
+        if(finishing){
+            if(disk!=null)disk.join(5000);
+            if(disk!=null&&disk.isAlive())throw new IOException("Telemetry still closing");
+            return Files.exists(path)?path:null;
+        }
+        var sealed=new CompletableFuture<Path>();
+        if(!queue.offer(new Seal(sealed),5,TimeUnit.SECONDS))throw new IOException("Telemetry queue busy");
+        return sealed.get(10,TimeUnit.SECONDS);
     }
     public static void sample(){
         var r=Runtime.getRuntime();long count=0,millis=0;
@@ -151,6 +195,7 @@ public final class SessionTelemetry {
         if(barrier!=null)length=barrier.get(10,TimeUnit.SECONDS);
         else{if(disk!=null)disk.join(5000);if(disk!=null&&disk.isAlive())throw new IOException("Telemetry still closing");length=Files.size(source);}
         if(source.toAbsolutePath().normalize().equals(target.toAbsolutePath().normalize()))throw new IOException("Cannot overwrite the live journal");
+        if(length==0){Files.createFile(target);return;}
         try(var in=Files.newInputStream(source);var out=Files.newOutputStream(target,StandardOpenOption.CREATE_NEW)){
             byte[] buf=new byte[8192];long remaining=length;
             while(remaining>0){int n=in.read(buf,0,(int)Math.min(buf.length,remaining));if(n<0)throw new EOFException("Journal shortened");out.write(buf,0,n);remaining-=n;}
