@@ -135,8 +135,7 @@ public final class Improvement {
                     long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
                     if(count==0){state(id,"BLOCKED","Import a training corpus first");break;}
                     int offset=(int)Math.min(Integer.MAX_VALUE,((long)x.offset()+32L*(cycle.ordinal()-1))%count);
-                    String prior=cycles(id).stream().filter(z->z.outcome()!=null).reduce((a,b)->b).map(z->"\nPrevious development decision: "+z.outcome()+" | "+z.detail()).orElse("");
-                    String context=AuthorContext.build(c,cycle.parent(),offset)+prior;
+                    String context=AuthorContext.build(c,cycle.parent(),offset);
                     final long cid=cycle.id(),parent=cycle.parent();
                     long aid=Sql.transaction(c,()->{
                         long a=new AuthorStore(c).begin(parent,x.authorModel(),context);

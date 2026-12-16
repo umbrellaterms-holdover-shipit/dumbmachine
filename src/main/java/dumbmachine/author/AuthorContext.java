@@ -111,14 +111,18 @@ public final class AuthorContext {
                 String response=r.getString(4);
                 if(response!=null){
                     try{var proposal=Proposal.parse(response);out.append("Prior hypothesis: ").append(Json.quote(bounded(proposal.explanation(),1500))).append('\n');}
-                    catch(IllegalArgumentException ignored){out.append("Prior proposal could not be parsed.\n");}
+                    catch(RuntimeException ignored){out.append("Prior proposal could not be parsed.\n");}
                 }
                 out.append("Development metrics (side, version, eligible outputs, sampled, valid, invalid, uncertain):\n");
                 append(c,out,"SELECT CASE WHEN b.id=cy.parent_benchmark THEN 'parent' ELSE 'trial' END,b.version_id,COUNT(s.surface),COALESCE(SUM(s.sampled),0),SUM(CASE WHEN s.sampled=1 AND o.judgment='VALID' THEN 1 ELSE 0 END),SUM(CASE WHEN s.sampled=1 AND o.judgment='INVALID' THEN 1 ELSE 0 END),SUM(CASE WHEN s.sampled=1 AND o.judgment='UNCERTAIN' THEN 1 ELSE 0 END) FROM improvement_cycles cy JOIN benchmark_runs b ON b.id IN(cy.parent_benchmark,cy.trial_benchmark) LEFT JOIN benchmark_surfaces s ON s.run_id=b.id AND s.heldout=0 LEFT JOIN (experiment_candidates ec JOIN queries q ON q.id=ec.query_id LEFT JOIN observations o ON o.query_id=ec.query_id) ON ec.experiment_id=b.experiment_id AND q.candidate=s.surface WHERE cy.id=? GROUP BY b.id ORDER BY b.id",cycle);
             }
         }
         out.append("Relevant real oracle evidence (candidate, judgment, oracle, evaluated version; invalid judgments are informative):\n");
-        append(c,out,"SELECT q.candidate,o.judgment,q.oracle_version,e.version_id FROM observations o JOIN queries q ON q.id=o.query_id JOIN experiment_candidates ec ON ec.query_id=q.id JOIN experiments e ON e.id=ec.experiment_id WHERE q.oracle_version LIKE 'openrouter/%' AND q.kind='composition' AND NOT EXISTS(SELECT 1 FROM sentences s WHERE s.surface=q.candidate AND s.split='TEST') AND (e.version_id=? OR EXISTS(SELECT 1 FROM author_trials a WHERE a.parent_version=? AND a.experiment_id=e.id) OR EXISTS(SELECT 1 FROM improvement_cycles cy JOIN benchmark_runs b ON b.id IN(cy.parent_benchmark,cy.trial_benchmark) WHERE cy.parent_version=? AND b.experiment_id=e.id)) GROUP BY o.id,e.version_id ORDER BY o.id DESC LIMIT 48",parent,parent,parent);
+        String evidenceSql="SELECT q.candidate,o.judgment,q.oracle_version,e.version_id FROM observations o JOIN queries q ON q.id=o.query_id JOIN experiment_candidates ec ON ec.query_id=q.id JOIN experiments e ON e.id=ec.experiment_id WHERE q.oracle_version LIKE 'openrouter/%' AND q.kind='composition' AND o.judgment=? AND NOT EXISTS(SELECT 1 FROM sentences s WHERE s.surface=q.candidate AND s.split='TEST') AND (e.version_id=? OR EXISTS(SELECT 1 FROM author_trials a WHERE a.parent_version=? AND a.experiment_id=e.id) OR EXISTS(SELECT 1 FROM improvement_cycles cy JOIN benchmark_runs b ON b.id IN(cy.parent_benchmark,cy.trial_benchmark) WHERE cy.parent_version=? AND b.experiment_id=e.id)) GROUP BY o.id,e.version_id ORDER BY o.id DESC LIMIT ?";
+        // Reserve room for counterexamples; recent successes must not crowd out failures.
+        append(c,out,evidenceSql,"INVALID",parent,parent,parent,20);
+        append(c,out,evidenceSql,"VALID",parent,parent,parent,20);
+        append(c,out,evidenceSql,"UNCERTAIN",parent,parent,parent,8);
         if(out.length()>64000)throw new IllegalArgumentException("Context exceeds 64k characters; choose another sample or smaller parent grammar");
         return out.toString();
     }

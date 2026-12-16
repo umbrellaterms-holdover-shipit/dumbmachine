@@ -15,8 +15,10 @@ public final class AuthorTest {
             Path text=dir.resolve("train.txt"),held=dir.resolve("hold.txt");
             Files.writeString(text,"red dogs run\nblue cats sleep\n");Files.writeString(held,"Secret holdout.\n");
             var importer=new CorpusImporter(c);importer.importFile(text,CorpusImporter.Split.TRAIN);importer.importFile(held,CorpusImporter.Split.TEST);
+            new dumbmachine.production.GrammarStore(c).color("unrelated-demo-color","Not part of the parent grammar");
             String context=AuthorContext.build(c,1,0);
-            check(context.contains("red")&&!context.contains("Secret"),"Context isolation");
+            check(context.contains("red")&&!context.contains("Secret")&&!context.contains("unrelated-demo-color"),"Context isolation");
+            check(context.contains("1=\"red\"")&&AuthorContext.SYSTEM.contains("STOPPING CONDITION"),"Token coordinates and experimental termination");
             long sentence=Sql.number(c,"SELECT id FROM sentences WHERE surface='red dogs run'");
             String raw="""
                 {"explanation":"Test reusable spans","colors":[{"alias":"phrase","name":"fixture phrase","description":"adjective plus noun"},{"alias":"verb","name":"fixture verb","description":"predicate"},{"alias":"sentence","name":"fixture sentence","description":"complete utterance"}],
@@ -31,11 +33,18 @@ public final class AuthorTest {
             check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=1")==0,"Parent mutated");
             check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=? AND basis='INFERRED'",trial)==2,"Conjectures not recorded");
             check(Sql.number(c,"SELECT COUNT(*) FROM fragments WHERE surface='red dogs'")==1,"Span not extracted");
+            String trialContext=AuthorContext.build(c,trial,0);
+            check(trialContext.contains("fixture sentence")&&!trialContext.contains("unrelated-demo-color"),"Rule output colors retained; unrelated colors excluded");
             var runner=new TrialRunner(c);var fake=new FakeOracle();
             var comparison=runner.register(run,new OracleQueue.Config(fake.version(),0,0,0,"RANDOM",1),42,Set.of("red dogs run"),Set.of("red dogs run","blue cats sleep"),false,false);
             check(comparison.shared()==1&&comparison.newOutputs()==1,"Comparison incorrect");
             new OracleQueue(c).run(comparison.experiment(),fake,()->false,p->{});
             check(runner.report(run).contains("Trial only: VALID 1"),"Evidence not linked");
+            long session=new dumbmachine.improvement.Improvement(c).create(new dumbmachine.improvement.Improvement.Config(1,"offline/scripted",fake.version(),1,4096,0,10,0,20,0,0,0,42,0));
+            Sql.update(c,"INSERT INTO improvement_cycles(session_id,ordinal,parent_version,author_run,active_experiment,outcome,detail) VALUES(?,1,1,?,?,'RETAINED','fixture empirical rejection')",session,run,comparison.experiment());
+            String feedback=AuthorContext.build(c,1,0);
+            check(feedback.contains("fixture empirical rejection")&&feedback.contains("Test reusable spans"),"Failed theory not carried forward");
+            check(!feedback.contains("unrelated-demo-color")&&!feedback.contains("Secret holdout"),"Feedback context isolation");
             String unsafe=raw.replace("(assert (candidate (left ?a) (right ?b) (color @sentence) (production join)))","(system \"dir\")");
             long bad=s.begin(1,"offline",context);s.complete(bad,unsafe,0,0,0L,null);
             long before=Sql.number(c,"SELECT COUNT(*) FROM grammar_versions");
