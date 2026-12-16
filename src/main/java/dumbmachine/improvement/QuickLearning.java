@@ -52,6 +52,30 @@ public final class QuickLearning {
             return id;
         });
     }
+    /** Authorize only completed failed oracle calls in this blocked cycle. Preserve its benchmarks and parent. */
+    public int retryBlockedOracle(long id)throws SQLException{
+        return Sql.transaction(c,()->{
+            Long active=session();
+            if(active==null||active!=id)throw new IllegalStateException("Session selection changed");
+            var loop=new Improvement(c);var current=loop.get(id);
+            if(!current.state().equals("BLOCKED")||!current.detail().startsWith("Unresolved oracle attempts in experiment "))
+                throw new IllegalStateException("This session is not blocked on an oracle request");
+            var cycles=loop.cycles(id);
+            if(cycles.isEmpty())throw new IllegalStateException("No active cycle");
+            var cycle=cycles.get(cycles.size()-1);
+            if(cycle.outcome()!=null)throw new IllegalStateException("Cycle already finished");
+            long experiment=Long.parseLong(current.detail().substring("Unresolved oracle attempts in experiment ".length()).strip());
+            var benchmark=new Benchmark(c);
+            boolean belongs=Objects.equals(cycle.active(),experiment)
+                ||cycle.base()!=null&&Objects.equals(benchmark.read(cycle.base()).experiment(),experiment)
+                ||cycle.trial()!=null&&Objects.equals(benchmark.read(cycle.trial()).experiment(),experiment);
+            if(!belongs)throw new IllegalStateException("Experiment is not part of the current cycle");
+            int count=new dumbmachine.oracle.OracleQueue(c).authorizeRetriesInTransaction(experiment);
+            if(Sql.update(c,"UPDATE improvement_sessions SET state='PAUSED',detail=? WHERE id=? AND state='BLOCKED'","Oracle retries authorized ("+count+"); resume to continue same experiment",id)!=1)
+                throw new IllegalStateException("Session state changed");
+            return count;
+        });
+    }
     /** Explicitly end a blocked session; preserve all attempts and accounted charges. */
     public void endBlocked(long id)throws SQLException{
         Sql.transaction(c,()->{

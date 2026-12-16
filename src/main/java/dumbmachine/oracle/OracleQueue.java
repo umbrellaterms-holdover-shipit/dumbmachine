@@ -20,7 +20,7 @@ public final class OracleQueue {
     }
     public record Progress(long experiment,long attempts,long completed,long unresolved,long accountedMicros,long knownCostMicros,long pending,String status){}
     private record Job(long id,long candidate,long query,EvidenceStore.Query question){}
-    private record Answer(Job job,EvidenceStore.Observation observation,String error){}
+    private record Answer(Job job,EvidenceStore.Observation observation,String error,Long actualMicros){}
     private final Connection c;
     public OracleQueue(Connection c){this.c=c;}
 
@@ -70,11 +70,31 @@ public final class OracleQueue {
     public Progress progress(long experiment,String status)throws SQLException{
         long attempts=Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=?",experiment);
         long completed=Sql.number(c,"SELECT COUNT(*) FROM experiment_candidates ec JOIN observations o ON o.query_id=ec.query_id WHERE ec.experiment_id=?",experiment);
-        long unresolved=Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=? AND state!='COMPLETE'",experiment);
+        long unresolved=Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=? AND state!='COMPLETE' AND retry_authorized_at IS NULL",experiment);
         long accounted=Sql.number(c,"SELECT COALESCE(SUM(COALESCE(actual_micros,reserved_micros)),0) FROM oracle_attempts WHERE experiment_id=?",experiment);
         long known=Sql.number(c,"SELECT COALESCE(SUM(actual_micros),0) FROM oracle_attempts WHERE experiment_id=?",experiment);
         long pending=Sql.number(c,"SELECT COUNT(*) FROM experiment_candidates ec WHERE experiment_id=? AND state='PENDING' AND NOT EXISTS(SELECT 1 FROM observations o WHERE o.query_id=ec.query_id)",experiment);
         return new Progress(experiment,attempts,completed,unresolved,accounted,known,pending,status);
+    }
+    /**
+     * Explicitly release a finished ambiguous attempt for another request.
+     * Keep its charge/reservation and original error in the ledger. Never release a live call.
+     * The new attempt consumes the remaining monetary budget, not another candidate slot.
+     */
+    public int authorizeRetries(long experiment)throws SQLException{
+        return Sql.transaction(c,()->authorizeRetriesInTransaction(experiment));
+    }
+    public int authorizeRetriesInTransaction(long experiment)throws SQLException{
+        if(c.getAutoCommit())throw new SQLException("Transaction required");
+        Sql.update(c,"UPDATE experiments SET state=state WHERE id=?",experiment);
+        if(Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=? AND state='IN_FLIGHT'",experiment)>0)
+            throw new IllegalStateException("An oracle request is still in flight");
+        int count=Sql.update(c,"UPDATE oracle_attempts SET retry_authorized_at=CURRENT_TIMESTAMP WHERE experiment_id=? AND state='AMBIGUOUS' AND retry_authorized_at IS NULL",experiment);
+        if(count==0)throw new IllegalStateException("No finished failed requests to retry");
+        Sql.update(c,"UPDATE experiment_candidates SET state=CASE WHEN EXISTS(SELECT 1 FROM observations o WHERE o.query_id=experiment_candidates.query_id) THEN 'COMPLETE' ELSE 'PENDING' END WHERE experiment_id=? AND state='FAILED' AND EXISTS(SELECT 1 FROM oracle_attempts a WHERE a.candidate_id=experiment_candidates.id AND a.retry_authorized_at IS NOT NULL)",experiment);
+        Sql.update(c,"UPDATE experiments SET state='PAUSED' WHERE id=? AND state IN ('OPEN','PAUSED')",experiment);
+        dumbmachine.telemetry.SessionTelemetry.event("oracle.retryAuthorized",Map.of("experiment",experiment,"attempts",count));
+        return count;
     }
     private List<Job> reserve(long experiment,Config cfg)throws SQLException{
         return Sql.transaction(c,()->{
@@ -85,7 +105,7 @@ public final class OracleQueue {
             var progress=progress(experiment,"");
             // A prior crashed coordinator's uncertain requests must be reviewed, not replayed.
             if(progress.unresolved()>0)return List.of();
-            long allowance=cfg.requests()==0?cfg.parallelism():Math.min(cfg.parallelism(),cfg.requests()-progress.attempts());
+            long allowance=cfg.requests()==0?cfg.parallelism():Math.min(cfg.parallelism(),cfg.requests()-progress.attempts()+Sql.number(c,"SELECT COUNT(*) FROM oracle_attempts WHERE experiment_id=? AND retry_authorized_at IS NOT NULL",experiment));
             if(cfg.spendLimit()>=0){
                 long remaining=cfg.spendLimit()-progress.accountedMicros();
                 if(remaining<0)return List.of();
@@ -94,7 +114,7 @@ public final class OracleQueue {
             if(allowance<=0)return List.of();
             if(cfg.selector().equals("IMPACT"))new ActiveScoring(c).refresh(experiment);
             List<ExperimentStore.Candidate> pool=new ArrayList<>();
-            try(var p=Sql.prepare(c,"SELECT ec.id,ec.query_id,ec.information,ec.reach,ec.estimated_cost,ec.reason FROM experiment_candidates ec WHERE experiment_id=? AND ec.state='PENDING' AND NOT EXISTS(SELECT 1 FROM observations o WHERE o.query_id=ec.query_id) AND NOT EXISTS(SELECT 1 FROM oracle_attempts a WHERE a.query_id=ec.query_id AND a.state IN ('IN_FLIGHT','AMBIGUOUS')) ORDER BY ec.id LIMIT 10000",experiment);var r=p.executeQuery()){
+            try(var p=Sql.prepare(c,"SELECT ec.id,ec.query_id,ec.information,ec.reach,ec.estimated_cost,ec.reason FROM experiment_candidates ec WHERE experiment_id=? AND ec.state='PENDING' AND NOT EXISTS(SELECT 1 FROM observations o WHERE o.query_id=ec.query_id) AND NOT EXISTS(SELECT 1 FROM oracle_attempts a WHERE a.query_id=ec.query_id AND a.state IN ('IN_FLIGHT','AMBIGUOUS') AND a.retry_authorized_at IS NULL) ORDER BY ec.id LIMIT 10000",experiment);var r=p.executeQuery()){
                 while(r.next())pool.add(new ExperimentStore.Candidate(r.getLong(1),r.getLong(2),r.getDouble(3),r.getDouble(4),r.getDouble(5),r.getString(6)));
             }
             long seed=Sql.number(c,"SELECT seed FROM experiments WHERE id=?",experiment)+progress.attempts();
@@ -118,7 +138,7 @@ public final class OracleQueue {
             var telemetry=new LinkedHashMap<String,Object>();telemetry.put("attempt",j.id());telemetry.put("query",j.query());telemetry.put("candidate",j.question().candidate());telemetry.put("judgment",o==null?"AMBIGUOUS":o.judgment().name());telemetry.put("error",a.error());if(o!=null){telemetry.put("costMicros",o.costMicros());telemetry.put("inputTokens",o.inputTokens());telemetry.put("outputTokens",o.outputTokens());telemetry.put("requestId",o.requestId());}
             dumbmachine.telemetry.SessionTelemetry.event("oracle.outcome",telemetry);
             if(o==null){
-                Sql.update(c,"UPDATE oracle_attempts SET state='AMBIGUOUS',error=?,finished_at=CURRENT_TIMESTAMP WHERE id=? AND state='IN_FLIGHT'",a.error(),j.id());
+                Sql.update(c,"UPDATE oracle_attempts SET state='AMBIGUOUS',error=?,actual_micros=?,finished_at=CURRENT_TIMESTAMP WHERE id=? AND state='IN_FLIGHT'",a.error(),a.actualMicros(),j.id());
                 Sql.update(c,"UPDATE experiment_candidates SET state='FAILED' WHERE id=?",j.candidate());
             }else{
                 Sql.update(c,"INSERT INTO observations(query_id,judgment,raw_answer,provenance,request_id,input_tokens,output_tokens,cost_micros,elapsed_ms) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(query_id) DO NOTHING",j.query(),o.judgment().name(),o.raw(),o.provenance(),o.requestId(),o.inputTokens(),o.outputTokens(),o.costMicros(),o.elapsedMs());
@@ -139,8 +159,8 @@ public final class OracleQueue {
                 if(jobs.isEmpty())break;
                 var completion=new ExecutorCompletionService<Answer>(workers);
                 for(var job:jobs)completion.submit(()->{
-                    try{return new Answer(job,Objects.requireNonNull(oracle.judge(job.question())),null);}
-                    catch(Exception failure){return new Answer(job,null,ProviderDiagnostics.describe(failure));}
+                    try{return new Answer(job,Objects.requireNonNull(oracle.judge(job.question())),null,null);}
+                    catch(Exception failure){return new Answer(job,null,ProviderDiagnostics.describe(failure),failure instanceof ProviderDiagnostics.Failure f?f.usage().cost():null);}
                 });
                 for(int i=0;i<jobs.size();i++){
                     finish(completion.take().get());

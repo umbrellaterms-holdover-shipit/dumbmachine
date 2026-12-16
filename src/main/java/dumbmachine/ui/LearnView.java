@@ -32,6 +32,7 @@ public final class LearnView {
         var pause=new Button("Pause");pause.setDisable(true);
         var refresh=new Button("Refresh");
         var endBlocked=new Button("End blocked session");endBlocked.setVisible(false);endBlocked.managedProperty().bind(endBlocked.visibleProperty());
+        var retryOracle=new Button("Retry failed oracle requests");retryOracle.setVisible(false);retryOracle.managedProperty().bind(retryOracle.visibleProperty());
         var importButton=new Button("Import corpus");importButton.setOnAction(e->navigate.accept("Corpus"));
         var settings=new Button("Model settings");settings.setOnAction(e->navigate.accept("Settings"));
         var status=new Label("Loading…");status.setWrapText(true);
@@ -45,7 +46,7 @@ public final class LearnView {
             estimate.setText(n<0?"Enter 0–100 cycles (0 = unlimited).":n==0?"Unlimited cycles. No total session spend cap; per-stage budgets still apply. Pause to stop at a checkpoint.":String.format(Locale.ROOT,"Up to $%.2f estimated session budget for %d cycle(s). Provider costs may exceed reservations.",QuickLearning.CYCLE_CAP*n/1e6,n));
         };
         budget.run();
-        var box=new VBox(10,heading,intro,corpus,models,new HBox(8,importButton,settings),new HBox(8,learn,pause,new Label("Cycles"),count,refresh),estimate,status,progress,new Label("Generated examples and oracle judgments"),output,new HBox(8,chart,advanced,endBlocked));
+        var box=new VBox(10,heading,intro,corpus,models,new HBox(8,importButton,settings),new HBox(8,learn,pause,new Label("Cycles"),count,refresh),estimate,status,progress,new Label("Generated examples and oracle judgments"),output,new HBox(8,chart,advanced,retryOracle,endBlocked));
         VBox.setVgrow(output,Priority.ALWAYS);
         var stop=new AtomicBoolean();
         class Controller{
@@ -65,6 +66,7 @@ public final class LearnView {
                 boolean resume=current!=null&&(current.state().equals("READY")||current.state().equals("PAUSED"));
                 learn.setDisable(busy||loading||current==null||current.sentences()==0||review||(!resume&&cycleCount.getAsInt()<0)||ModelSettings.credential().isBlank());
                 endBlocked.setVisible(current!=null&&current.state().equals("BLOCKED"));endBlocked.setDisable(busy||loading);
+                retryOracle.setVisible(current!=null&&current.state().equals("BLOCKED")&&current.summary().contains("Unresolved oracle attempts in experiment "));retryOracle.setDisable(busy||loading);
                 count.setDisable(busy||resume);refresh.setDisable(busy||loading);pause.setDisable(!busy);
                 if(resume)estimate.setText("Resume uses the saved session's original models and budget; see session summary.");else budget.run();
             }
@@ -94,6 +96,19 @@ public final class LearnView {
             }};
             task.setOnSucceeded(done->{controller.busy=false;controller.display(task.getValue());});
             task.setOnFailed(failed->{controller.busy=false;controller.controls();status.setText("Could not end session: "+task.getException().getMessage());});
+            worker.execute(task);
+        });
+        retryOracle.setOnAction(retryEvent->{
+            var snapshot=controller.current;
+            if(controller.busy||controller.loading||snapshot==null||snapshot.session()==null)return;
+            var confirm=new Alert(Alert.AlertType.CONFIRMATION,"Authorize retry of the failed oracle requests? Existing judgments and experiments are retained. The prior attempts may still be charged; retries use the remaining experiment and session budget. No requests are sent until you resume.",ButtonType.OK,ButtonType.CANCEL);
+            if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;
+            controller.busy=true;controller.controls();pause.setDisable(true);
+            var task=new Task<QuickLearning.Snapshot>(){@Override protected QuickLearning.Snapshot call()throws Exception{
+                try(var c=Database.open(db)){var quick=new QuickLearning(c);quick.retryBlockedOracle(snapshot.session());return quick.read();}
+            }};
+            task.setOnSucceeded(done->{controller.busy=false;controller.display(task.getValue());});
+            task.setOnFailed(failed->{controller.busy=false;controller.controls();status.setText("Retry unavailable: "+task.getException().getMessage());});
             worker.execute(task);
         });
         learn.setOnAction(learnEvent->{
