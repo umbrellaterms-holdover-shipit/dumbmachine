@@ -16,22 +16,31 @@ public final class Database {
         return connect("jdbc:sqlite:" + absolute, true);
     }
 
+    /** Lightweight connection for worker threads: no WAL pragma, no migration, larger busy timeout.
+     *  The schema must already exist (the coordinator verifies it once before learner threads open). */
+    public static Connection client(Path path) throws SQLException {
+        return connect("jdbc:sqlite:" + path.toAbsolutePath().normalize(), false, 15000, false);
+    }
+
     public static Connection memory() throws SQLException {
-        return connect("jdbc:sqlite::memory:", false);
+        return connect("jdbc:sqlite::memory:", false, 5000, true);
     }
 
     private static Connection connect(String url, boolean disk) throws SQLException {
+        return connect(url, disk, 5000, true);
+    }
+    private static Connection connect(String url, boolean disk, int busyTimeout, boolean migrate) throws SQLException {
         Connection c = DriverManager.getConnection(url);
         try {
             try (Statement s = c.createStatement()) {
                 s.execute("PRAGMA foreign_keys=ON");
-                s.execute("PRAGMA busy_timeout=5000");
+                s.execute("PRAGMA busy_timeout=" + busyTimeout);
                 if (disk) {
                     s.execute("PRAGMA journal_mode=WAL");
                     s.execute("PRAGMA synchronous=NORMAL");
                 }
             }
-            migrate(c);
+            if (migrate) migrate(c);
             return c;
         } catch (SQLException | RuntimeException e) {
             try { c.close(); } catch (SQLException close) { e.addSuppressed(close); }

@@ -42,8 +42,11 @@ public final class Fragments {
                 if(count>4096 || depth>64) throw new SQLException("Fragment storage bound exceeded");
                 appendTokens(child,tokens);
             }
-            long id=Sql.insert(c,"INSERT INTO fragments(structural_key,surface,token_count,depth) VALUES(?,?,?,?) RETURNING id",key,Tokenizer.render(tokens),count,depth);
-            for(int i=0;i<children.size();i++) Sql.update(c,"INSERT INTO fragment_children VALUES(?,?,?)",id,i,children.get(i));
+            // Concurrent learners may compose identical spans: writers serialize on the
+            // unique key, so ignore the race and re-read the committed row.
+            Sql.update(c,"INSERT OR IGNORE INTO fragments(structural_key,surface,token_count,depth) VALUES(?,?,?,?)",key,Tokenizer.render(tokens),count,depth);
+            long id=Sql.number(c,"SELECT id FROM fragments WHERE structural_key=?",key);
+            for(int i=0;i<children.size();i++) Sql.update(c,"INSERT OR IGNORE INTO fragment_children VALUES(?,?,?)",id,i,children.get(i));
             return id;
         }
     }

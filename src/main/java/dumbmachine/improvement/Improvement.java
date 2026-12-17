@@ -32,6 +32,12 @@ public final class Improvement {
     public record Cycle(long id,int ordinal,long parent,Long author,Long active,Long base,Long trial,String outcome,String detail){}
     public record Progress(long session,long version,int finished,long accounted,String state,String detail){}
     @FunctionalInterface public interface Author {OpenRouterAuthor.Reply propose(String prompt)throws Exception;}
+    /** Bound concurrent native generation; the identity gate preserves legacy behavior. */
+    @FunctionalInterface public interface GenerationGate {<T> T call(java.util.concurrent.Callable<T> work)throws Exception;
+        static GenerationGate identity(){
+            return new GenerationGate(){public <T> T call(java.util.concurrent.Callable<T> work)throws Exception{return work.call();}};
+        }
+    }
     private final Connection c;
     public Improvement(Connection c){this.c=c;}
     public long create(Config x)throws SQLException{
@@ -89,7 +95,12 @@ public final class Improvement {
         SessionTelemetry.event("improvement.decision",Map.of("session",session,"cycle",cycle.ordinal(),"parent",cycle.parent(),"outcome",decision.outcome(),"reason",decision.reason(),"promoted",promoted==null?0:promoted));
         Sql.transaction(c,()->{
             if(Sql.update(c,"UPDATE improvement_cycles SET outcome=?,detail=? WHERE id=? AND outcome IS NULL",decision.outcome(),decision.reason(),cycle.id())!=1)throw new SQLException("Cycle already finished");
-            if(promoted!=null)Sql.update(c,"UPDATE improvement_sessions SET current_version=? WHERE id=?",promoted,session);
+            if(promoted!=null){
+                Sql.update(c,"UPDATE improvement_sessions SET current_version=? WHERE id=?",promoted,session);
+                // Promotion updates only the owning learner's head, atomically with the cycle outcome.
+                var owner=Sql.number(c,"SELECT COALESCE(learner_id,0) FROM improvement_sessions WHERE id=?",session);
+                if(owner!=0)new dumbmachine.population.PopulationStore(c).setHeadInTransaction(owner,promoted);
+            }
             return null;
         });
     }
@@ -123,10 +134,17 @@ public final class Improvement {
         return !pause.getAsBoolean();
     }
     public Progress run(long id,Author author,Oracle oracle,BooleanSupplier pause,Consumer<Progress> update)throws Exception{
+        return run(id,author,oracle,pause,update,0,GenerationGate.identity());
+    }
+    /** @param recoverAuthorAttempts >0 allows up to that many fresh author proposals per cycle after a recorded failure.
+     *        Zero preserves the legacy behavior of blocking the session on the first author failure. */
+    public Progress run(long id,Author author,Oracle oracle,BooleanSupplier pause,Consumer<Progress> update,int recoverAuthorAttempts,GenerationGate gate)throws Exception{
         var s=get(id);var x=s.config();
         if(!oracle.version().equals(x.oracleVersion()))throw new IllegalArgumentException("Oracle identity mismatch");
         if(Sql.update(c,"UPDATE improvement_sessions SET state='RUNNING',detail='Starting' WHERE id=? AND state IN ('READY','PAUSED')",id)!=1)
             throw new IllegalStateException("Session is not ready or paused");
+        int authorFailures=0;
+        long failedOrdinal=-1;
         try{
             while(!pause.getAsBoolean()&&!Thread.currentThread().isInterrupted()){
                 var cycle=current(id);
@@ -136,7 +154,9 @@ public final class Improvement {
                     if(!enough(id,x.authorReserve()+x.activeSpend()+2*x.benchmarkSpend())){state(id,"COMPLETE","Remaining cap cannot cover a new cycle");break;}
                     Sql.update(c,"INSERT INTO improvement_cycles(session_id,ordinal,parent_version) VALUES(?,?,?)",id,ordinal,get(id).version());
                     cycle=current(id);
+                    authorFailures=0;failedOrdinal=-1;
                 }
+                if(cycle.ordinal()!=failedOrdinal){failedOrdinal=cycle.ordinal();authorFailures=0;}
                 long seed=x.seed()+cycle.ordinal()-1;
                 if(cycle.author()==null){
                     if(!enough(id,x.authorReserve())){state(id,"BLOCKED","Author reservation exceeds remaining cap");break;}
@@ -155,12 +175,27 @@ public final class Improvement {
                     }catch(Exception failure){
                         new AuthorStore(c).fail(aid,failure);
                         SessionTelemetry.error("improvement.author",failure);
+                        authorFailures++;
+                        if(authorFailures<=recoverAuthorAttempts){
+                            boolean released=Sql.transaction(c,()->Sql.update(c,"UPDATE improvement_cycles SET author_run=NULL WHERE id=? AND author_run=?",cid,aid)==1);
+                            if(released){
+                                say(id,"Author attempt "+authorFailures+" failed ("+ProviderDiagnostics.describe(failure)+"); a fresh proposal is prepared within budget",update);
+                                continue;
+                            }
+                        }
                         state(id,"BLOCKED","Author run "+aid+": "+ProviderDiagnostics.describe(failure)+"; no automatic replay");break;
                     }
                     cycle=current(id);
                 }
                 var store=new AuthorStore(c);var proposal=store.get(cycle.author());
-                if(proposal.state().equals("IN_FLIGHT")||proposal.state().equals("FAILED")){state(id,"BLOCKED","Author attempt requires review: "+proposal.id());break;}
+                if(proposal.state().equals("IN_FLIGHT")){state(id,"BLOCKED","Author attempt requires review: "+proposal.id());break;}
+                if(proposal.state().equals("FAILED")){
+                    // A failed author run from an earlier process: bounded recovery only when configured.
+                    if(recoverAuthorAttempts>0&&authorFailures<recoverAuthorAttempts&&Sql.update(c,"UPDATE improvement_cycles SET author_run=NULL WHERE id=? AND author_run=?",cycle.id(),proposal.id())==1){
+                        authorFailures++;continue;
+                    }
+                    state(id,"BLOCKED","Author attempt requires review: "+proposal.id());break;
+                }
                 if(pause.getAsBoolean())break;
                 if(proposal.state().equals("READY")){
                     say(id,"Staging author proposal "+proposal.id(),update);
@@ -178,7 +213,8 @@ public final class Improvement {
                 if(cycle.active()==null){
                     say(id,"Preparing active comparison",update);
                     try{
-                        var trial=new TrialRunner(c).prepare(proposal.id(),acquisition(x,false),seed);
+                        final long authorRun=proposal.id();
+                        var trial=gate.call(()->new TrialRunner(c).prepare(authorRun,acquisition(x,false),seed));
                         Sql.update(c,"UPDATE improvement_cycles SET active_experiment=? WHERE id=?",trial.experiment(),cycle.id());
                     }catch(SQLException noCandidates){
                         if(!"Neither version produced eligible composed surfaces".equals(noCandidates.getMessage()))throw noCandidates;
@@ -192,13 +228,15 @@ public final class Improvement {
                 // Benchmark generation uses identical settings regardless of the active labels.
                 if(cycle.base()==null){
                     say(id,"Preparing parent benchmark",update);
-                    long run=new Benchmark(c).prepare(benchmark(x,cycle.parent(),seed));
+                    final long parent=cycle.parent();
+                    long run=gate.call(()->new Benchmark(c).prepare(benchmark(x,parent,seed)));
                     Sql.update(c,"UPDATE improvement_cycles SET parent_benchmark=? WHERE id=?",run,cycle.id());cycle=current(id);
                 }
                 if(pause.getAsBoolean())break;
                 if(cycle.trial()==null){
                     say(id,"Preparing trial benchmark",update);
-                    long run=new Benchmark(c).prepare(benchmark(x,proposal.trial(),seed));
+                    final long trialVersion=proposal.trial();
+                    long run=gate.call(()->new Benchmark(c).prepare(benchmark(x,trialVersion,seed)));
                     Sql.update(c,"UPDATE improvement_cycles SET trial_benchmark=? WHERE id=?",run,cycle.id());cycle=current(id);
                 }
                 if(pause.getAsBoolean())break;

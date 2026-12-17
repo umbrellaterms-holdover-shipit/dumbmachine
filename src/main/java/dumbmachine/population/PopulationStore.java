@@ -108,6 +108,10 @@ public final class PopulationStore {
     }
     /** Promotion updates only this learner's head, atomically with the cycle outcome (see Improvement.finishFor). */
     public void setHead(long learner,long version)throws SQLException{
+        Sql.transaction(c,()->{setHeadInTransaction(learner,version);return null;});
+    }
+    public void setHeadInTransaction(long learner,long version)throws SQLException{
+        if(c.getAutoCommit())throw new SQLException("Transaction required");
         if(Sql.update(c,"UPDATE learners SET current_version=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",version,learner)!=1)
             throw new SQLException("Unknown learner");
     }
