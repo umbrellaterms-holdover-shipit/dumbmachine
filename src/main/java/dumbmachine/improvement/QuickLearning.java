@@ -23,6 +23,8 @@ public final class QuickLearning {
     }
     public long startOrResume(ModelSettings models,int cycles)throws SQLException{
         if(cycles<0||cycles>100)throw new IllegalArgumentException("Enter 0–100 cycles (0 = unlimited)");
+        Long selected=session();
+        if(selected!=null)new Improvement(c).recoverExhaustedAuthor(selected);
         return Sql.transaction(c,()->{
             // Serialize creation, including from two application windows.
             Sql.update(c,"INSERT OR IGNORE INTO settings(key,value) VALUES('quick-learning-lock','1')");
@@ -54,6 +56,7 @@ public final class QuickLearning {
             if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
             long id=loop.create(new Improvement.Config(version,models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
                 cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:CYCLE_CAP*cycles,seed,offset),learner.id());
+            if(previous!=null)Sql.update(c,"UPDATE improvement_sessions SET previous_session_id=? WHERE id=?",previous,id);
             Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
             return id;
         });
@@ -133,6 +136,7 @@ public final class QuickLearning {
             int cycles=learner.cycleLimit();
             long id=loop.create(new Improvement.Config(learner.currentVersion(),models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
                 cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:-1,seed,offset),learner.id());
+            if(sid!=null)Sql.update(c,"UPDATE improvement_sessions SET previous_session_id=? WHERE id=?",sid,id);
             if(learner.id()==1)Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
             return id;
         });
@@ -143,10 +147,11 @@ public final class QuickLearning {
         long version=Sql.number(c,"SELECT MIN(id) FROM grammar_versions");
         Long id=session();
         if(id==null)return new Snapshot(count,words,version,null,"NEW","Ready for the first learning cycle.","No learned examples yet.");
-        var loop=new Improvement(c);var s=loop.get(id);var progress=loop.progress(id);
+        var loop=new Improvement(c);loop.recoverExhaustedAuthor(id);var s=loop.get(id);var progress=loop.progress(id);
         version=s.version();
         StringBuilder details=new StringBuilder("Session "+id+" · "+s.state()+" · "+progress.finished()+"/"+(s.config().cycles()==0?"unlimited":s.config().cycles())+" cycles\n");
         details.append(s.config().totalCap()<0?String.format(Locale.ROOT,"Accounted $%.4f / no session spend cap\n",progress.accounted()/1e6):String.format(Locale.ROOT,"Accounted $%.4f / $%.2f estimated cap\n",progress.accounted()/1e6,s.config().totalCap()/1e6));
+        details.append("Research score: ").append(AuthorGame.total(c,id)).append(" points\n");
         details.append("Saved author: ").append(s.config().authorModel()).append("\nSaved oracle: ").append(s.config().oracleVersion()).append('\n');
         details.append(s.detail()).append('\n');
         var history=loop.cycles(id);

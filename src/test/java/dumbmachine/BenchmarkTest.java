@@ -58,6 +58,17 @@ public final class BenchmarkTest {
             new OracleQueue(c).run(beforeFragments.experiment(),fragmentOracle,()->false,p->{});
             var afterFragments=benchmark.read(beforeFragments.id());
             check(afterFragments.valid()==1&&afterFragments.invalid()==1,"Fragment judgments missing");
+            // Points come from actual measured comparison and fresh observations, not cache hits.
+            var rootCfg=new Benchmark.Config(1L,null,42,64,4,3,12,500,100,10,Duration.ofSeconds(30),oracle);
+            long base=benchmark.register(rootCfg,List.of(),0,0,0,false);
+            long trial=benchmark.register(cfg,List.of("blue dogs run","red cats run"),4,2,10,false);
+            var m=benchmark.read(trial);
+            new OracleQueue(c).run(m.experiment(),fake,()->false,p->{});
+            m=benchmark.read(trial);
+            var decision=dumbmachine.improvement.Promotion.decide(benchmark.read(base),m);
+            check(decision.outcome().equals("PROMOTED")&&m.attempts()==1,"Scoring fixture expected a promoted trial with one cache hit");
+            var cycle=new dumbmachine.improvement.Improvement.Cycle(1,1,1,null,null,base,trial,null,null);
+            check(dumbmachine.improvement.AuthorGame.points(c,cycle,decision)==106,"Scoring cache hit or missing baseline bonus");
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
         System.out.println("PASS: benchmark sampling, holdout isolation, novelty, cache, ablation and metrics");
     }
