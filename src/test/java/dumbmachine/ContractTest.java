@@ -91,9 +91,33 @@ public final class ContractTest {
                 check(result.workMetrics().get("firings") instanceof Number,"Work metrics recorded");
                 var artifact=result.outputs().get(0).artifactRef();
                 check(service.findArtifact(artifact.id())!=null,"Artifact content durably stored");
-                // ---- inspect is paged ----
+                // ---- inspection is paged ----
                 check(service.systems(null,10).size()>=6,"Systems paged");
                 check(service.artifacts(null,10).size()>=1,"Artifacts paged");
+                // ---- contract replay: the same op id + same request returns the ORIGINAL stored result ----
+                long derivationsBefore=Sql.number(c,"SELECT COUNT(*) FROM derivations");
+                long artifactsBefore=Sql.number(c,"SELECT COUNT(*) FROM artifacts");
+                var replay=service.execute(request);
+                check(replay.status().equals(result.status())&&replay.outputs().size()==result.outputs().size(),"Replay returns the stored execution result");
+                check(replay.outputs().get(0).artifactRef().equals(result.outputs().get(0).artifactRef()),"Replay returns the original artifact refs");
+                check(Sql.number(c,"SELECT COUNT(*) FROM derivations")==derivationsBefore&&Sql.number(c,"SELECT COUNT(*) FROM artifacts")==artifactsBefore,"Replay re-dispatched no work");
+                // ---- exact immutable reference validation ----
+                var tampered=new Ref(demoRef.namespace(),demoRef.id(),demoRef.version(),"0000000000000000000000000000000000000000000000000000000000000000");
+                try{service.execute(new ContractService.GenerationRequest("op-badhash","production/1.0",tampered,List.of(),
+                    List.of(Map.of("port","output","schemaRef","dumbmachine/token-surface")),Map.of("required",List.of("red")),List.of(),42L,30000,1000,100,4,64,Map.of()));throw new AssertionError("Tampered system hash admitted");}
+                catch(IllegalArgumentException expected){}
+                try{service.findArtifact(new Ref(artifact.namespace(),artifact.id(),artifact.version(),"00".repeat(32)));throw new AssertionError("Tampered artifact hash admitted");}
+                catch(IllegalArgumentException expected){}
+                // ---- journal-backed mutations are idempotent and replay-safe ----
+                long forks=Sql.number(c,"SELECT COUNT(*) FROM grammar_versions");
+                var forkA=service.fork("op-fork-replay",demoRef,"Replay fork");
+                var forkB=service.fork("op-fork-replay",demoRef,"Replay fork");
+                check(forkA.grammarVersionId()==forkB.grammarVersionId(),"Mutation replay returns the original trial, no duplicate");
+                check(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions")==forks+1,"Mutation replay created no duplicate version");
+                String promoteA=service.selectPromote("op-promote-replay",ref("l1"),service.systemRef(1),service.systemRef(demo),"policy/1",Map.of("decision","PROMOTED"),"");
+                String promoteB=service.selectPromote("op-promote-replay",ref("l1"),service.systemRef(1),service.systemRef(demo),"policy/1",Map.of("decision","PROMOTED"),"");
+                check(promoteA.equals(promoteB),"Promotion replay returns the original conclusion");
+                check(Sql.number(c,"SELECT COUNT(*) FROM evidence_conclusions WHERE conclusion_ref=?",promoteA)==1,"Promotion conclusion stored exactly once");
                 // ---- expected-head CAS promote with a policy conclusion; stale conflict refused ----
                 long learner=1;
                 var learnerHead=new PopulationStore(c).getLearner(learner).currentVersion();

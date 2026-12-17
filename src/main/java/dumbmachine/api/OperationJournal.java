@@ -55,6 +55,18 @@ public final class OperationJournal {
             return get(operationId);
         });
     }
+    /** Replay a stored terminal result as a parsed map, or null when none is durable. */
+    public Map<String,Object> storedResult(String operationId)throws SQLException{
+        var current=get(operationId);
+        if(current.terminal()&&current.resultJson()!=null)
+            return (Map<String,Object>)dumbmachine.oracle.Json.parse(current.resultJson());
+        return null;
+    }
+    /** Atomic claim: transitions QUEUED -> RUNNING only for the caller that recorded the operation.
+     *  False means another party already claimed it or it is terminal (replay/admission decisions by caller). */
+    public boolean claim(String operationId)throws SQLException{
+        return Sql.transaction(c,()->Sql.update(c,"UPDATE contract_operations SET state='RUNNING',updated_at=CURRENT_TIMESTAMP WHERE operation_id=? AND state='QUEUED'",operationId)==1);
+    }
     public Status started(String operationId)throws SQLException{
         return transition(operationId,Contract.States.RUNNING,null,null,Set.of(Contract.States.QUEUED,Contract.States.PAUSED,Contract.States.RUNNING));
     }

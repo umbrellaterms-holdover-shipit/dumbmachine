@@ -26,7 +26,7 @@ public final class TypedEngineTest {
                 long sentence=Sql.number(c,"SELECT id FROM sentences WHERE surface='red dogs run'");
                 String proposal=typedProposal(sentence);
                 // Stage a TYPED rule through the ordinary external-proposal path.
-                var trial=service.modify(serviceRef(1),proposal,"offline/scripted",null);
+                var trial=service.modify(service.systemRef(1),proposal,"offline/scripted",null);
                 long trialVersion=trial.grammarVersionId();
                 check(Sql.number(c,"SELECT COUNT(*) FROM productions WHERE clips_text LIKE '%item claim%'")==1,"Typed rule staged and stored");
                 // Production engine over real CLIPS: two typed claim inputs compose into scenes with links.
@@ -65,7 +65,7 @@ public final class TypedEngineTest {
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
         System.out.println("PASS: typed rules, typed CLIPS engine, links, derivations, evaluators and typed execute");
     }
-    private static Ref serviceRef(long version){return new Ref("dumbmachine.system","g"+version,"v1","hash");}
+    private static Ref serviceRef(long version,ContractService service)throws java.sql.SQLException{return service.systemRef(version);}
     private static String typedProposal(long sentence){
         return """
             {"explanation":"Typed claim/scene hypothesis","colors":[

@@ -31,12 +31,12 @@ public final class DomainProductionTest {
                 // Fiction system: claim+claim -> scene (typed rule staged through the standard proposal path).
                 String[] fictionRule=typedRule("combine-scene","claim","claim","scene","scene-link");
                 String fictionProposal=proposal(fictionRule[0],fictionRule[1],"fiction","fiction-claim","fiction-scene",sent);
-                var fiction=service.modify(serviceRef(1),fictionProposal,"offline/scripted",null);
+                var fiction=service.modify(service.systemRef(1),fictionProposal,"offline/scripted",null);
                 long fictionVersion=fiction.grammarVersionId();
                 // Software system: source+source -> manifest.
                 String[] softwareRule=typedRule("combine-src","source","source","manifest","unit-link");
                 String softwareProposal=proposal(softwareRule[0],softwareRule[1],"soft","software-source","software-manifest",sent);
-                var software=service.modify(serviceRef(1),softwareProposal,"offline/scripted",null);
+                var software=service.modify(service.systemRef(1),softwareProposal,"offline/scripted",null);
                 long softwareVersion=software.grammarVersionId();
                 long fictionColor=Sql.number(c,"SELECT id FROM colors WHERE name='fiction-claim'");
                 long sourceColor=Sql.number(c,"SELECT id FROM colors WHERE name='software-source'");

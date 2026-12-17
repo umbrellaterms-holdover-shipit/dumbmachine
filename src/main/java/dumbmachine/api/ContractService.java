@@ -53,6 +53,26 @@ public final class ContractService {
             m.put("diagnostics",diagnostics);
             return m;
         }
+        @SuppressWarnings("unchecked")
+        public static GenerationResult fromMap(Map<?,?> raw){
+            var outputs=new ArrayList<OutputRef>();
+            if(raw.get("outputs") instanceof List<?> list)for(Object x:list)if(x instanceof Map<?,?> m)
+                outputs.add(new OutputRef(dumbmachine.oracle.Json.text(m.get("port")),Ref.parse((Map<?,?>)m.get("artifactRef")),
+                    m.get("derivationRef")==null?null:Long.valueOf(m.get("derivationRef").toString())));
+            var intermediates=new ArrayList<Ref>();
+            if(raw.get("intermediateRefs") instanceof List<?> list)for(Object x:list)if(x instanceof Map<?,?> m)intermediates.add(Ref.parse(m));
+            var limits=new LinkedHashMap<String,Object>();
+            if(raw.get("effectiveLimits") instanceof Map<?,?> m)for(var e:m.entrySet())limits.put(String.valueOf(e.getKey()),e.getValue());
+            var metrics=new LinkedHashMap<String,Object>();
+            if(raw.get("workMetrics") instanceof Map<?,?> m)for(var e:m.entrySet())metrics.put(String.valueOf(e.getKey()),e.getValue());
+            var constraints=new ArrayList<Map<String,Object>>();
+            if(raw.get("constraintResults") instanceof List<?> list)for(Object x:list)if(x instanceof Map<?,?> m){
+                var row=new LinkedHashMap<String,Object>();for(var e:m.entrySet())row.put(String.valueOf(e.getKey()),e.getValue());constraints.add(row);
+            }
+            return new GenerationResult(dumbmachine.oracle.Json.text(raw.get("status")),List.copyOf(outputs),List.copyOf(intermediates),
+                dumbmachine.oracle.Json.text(raw.get("executionRef")),limits,metrics,constraints,
+                dumbmachine.oracle.Json.text(raw.get("diagnostics")));
+        }
     }
 
     public Map<String,Object> capabilities()throws SQLException{
@@ -74,12 +94,54 @@ public final class ContractService {
     }
 
     // ---- systems ----
+    @FunctionalInterface private interface SystemWork { ProductionSystem run()throws Exception; }
+    @FunctionalInterface private interface ConclusionWork { String run()throws Exception; }
+    private static String opId(String provided,String prefix){
+        return provided==null||provided.isBlank()?Contract.randomId(prefix):provided;
+    }
+    private ProductionSystem mutateSystem(String opIdArgument,String prefix,Object request,SystemWork work)throws Exception{
+        String opId=opId(opIdArgument,prefix);
+        var journal=new OperationJournal(c);
+        journal.record(opId,Contract.VERSION,request);
+        Map<String,Object> stored=journal.storedResult(opId);
+        if(stored!=null)return ProductionSystem.fromMap(stored);
+        if(journal.get(opId).terminal())throw new IllegalStateException("Operation terminal without a stored result: "+opId);
+        if(!journal.claim(opId))throw new IllegalStateException("Operation already claimed or in progress: "+opId);
+        try{
+            var system=work.run();
+            journal.completed(opId,system.toMap());
+            return system;
+        }catch(Exception failure){
+            journal.rejected(opId,failure.getClass().getSimpleName()+": "+failure.getMessage());
+            throw failure;
+        }
+    }
+    private String mutateConclusion(String opIdArgument,Object request,ConclusionWork work)throws Exception{
+        String opId=opId(opIdArgument,"promote");
+        var journal=new OperationJournal(c);
+        journal.record(opId,Contract.VERSION,request);
+        Map<String,Object> stored=journal.storedResult(opId);
+        if(stored!=null)return dumbmachine.oracle.Json.text(stored.get("conclusionRef"));
+        if(journal.get(opId).terminal())throw new IllegalStateException("Operation terminal without a stored result: "+opId);
+        if(!journal.claim(opId))throw new IllegalStateException("Operation already claimed or in progress: "+opId);
+        try{
+            String conclusion=work.run();
+            journal.completed(opId,Map.of("conclusionRef",conclusion));
+            return conclusion;
+        }catch(Exception failure){
+            journal.rejected(opId,failure.getClass().getSimpleName()+": "+failure.getMessage());
+            throw failure;
+        }
+    }
     public long grammarVersionId(Ref ref)throws SQLException{
         String id=ref.id();
         if(!id.startsWith("g"))throw new IllegalArgumentException("Not a system ref: "+ref);
         long version;
         try{version=Long.parseLong(id.substring(1));}catch(NumberFormatException e){throw new IllegalArgumentException("Not a system ref: "+ref);}
         if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",version)!=1)throw new IllegalArgumentException("Unknown sealed version "+version);
+        if(!ref.version().equals("v1"))throw new IllegalArgumentException("Unknown system ref version for exact admission: "+ref.version());
+        if(!ref.contentHash().isBlank()&&!ref.contentHash().equals(systemHash(version)))
+            throw new IllegalArgumentException("System ref content hash mismatch: "+ref);
         return version;
     }
     public String systemRefId(long version){return "g"+version;}
@@ -106,32 +168,57 @@ public final class ContractService {
             return Contract.hash(Canonical.write(content));
         }
     }
-    public ProductionSystem createSystem(Ref parent,long learnerId,String label)throws SQLException{
-        long parentVersion=parent==null?new GrammarStore(c).root():grammarVersionId(parent);
-        long version=Sql.transaction(c,()->new GrammarStore(c).forkInTransaction(parentVersion,label,List.of(),List.of(),List.of()));
-        if(learnerId>0){
-            try{new PopulationStore(c).setHeadInTransaction(learnerId,version);}
-            catch(SQLException ignored){/* learner reparenting is optional for a raw create */}
-        }
-        return system(version);
+    public ProductionSystem createSystem(Ref parent,long learnerId,String label)throws Exception{
+        return createSystem(null,parent,learnerId,label);
     }
-    public ProductionSystem fork(Ref parent,String label)throws SQLException{
-        long version=Sql.transaction(c,()->new GrammarStore(c).forkInTransaction(grammarVersionId(parent),label,List.of(),List.of(),List.of()));
-        return system(version);
+    public ProductionSystem createSystem(String opIdArgument,Ref parent,long learnerId,String label)throws Exception{
+        long parentVersion=parent==null?new GrammarStore(c).root():grammarVersionId(parent);
+        var request=new LinkedHashMap<String,Object>();
+        request.put("operation","create");
+        request.put("parent",parent==null?null:parent.toMap());
+        request.put("learner",learnerId);
+        request.put("label",label==null?"":label);
+        return mutateSystem(opIdArgument,"create",request,()->{
+            long version=Sql.transaction(c,()->new GrammarStore(c).forkInTransaction(parentVersion,label,List.of(),List.of(),List.of()));
+            if(learnerId>0){
+                try{new PopulationStore(c).setHeadInTransaction(learnerId,version);}
+                catch(SQLException ignored){/* learner reparenting is optional for a raw create */}
+            }
+            return system(version);
+        });
+    }
+    public ProductionSystem fork(Ref parent,String label)throws Exception{
+        return fork(null,parent,label);
+    }
+    public ProductionSystem fork(String opIdArgument,Ref parent,String label)throws Exception{
+        Map<String,Object> request=Map.of("operation","fork","parent",parent.toMap(),"label",label==null?"":label);
+        return mutateSystem(opIdArgument,"fork",request,()->
+            system(Sql.transaction(c,()->new GrammarStore(c).forkInTransaction(grammarVersionId(parent),label,List.of(),List.of(),List.of()))));
     }
     /** External proposal patch; provenance links the producing author-run attempt. */
-    public ProductionSystem modify(Ref parent,String proposalJson,String model,Long attemptRefHint)throws SQLException{
+    public ProductionSystem modify(Ref parent,String proposalJson,String model,Long attemptRefHint)throws Exception{
+        return modify(null,parent,proposalJson,model,attemptRefHint);
+    }
+    public ProductionSystem modify(String opIdArgument,Ref parent,String proposalJson,String model,Long attemptRefHint)throws Exception{
         long parentVersion=grammarVersionId(parent);
-        var store=new AuthorStore(c);
-        long run=store.begin(parentVersion,model==null||model.isBlank()?"external/proposal":model,proposalJson);
-        store.complete(run,proposalJson,0,0,0L,null);
-        long trial=store.stage(run); // staging is its own atomic transaction; never mutates the parent
-        return system(trial);
+        Map<String,Object> request=Map.of("operation","modify","parent",parent.toMap(),"model",model==null?"":model);
+        return mutateSystem(opIdArgument,"modify",request,()->{
+            var store=new AuthorStore(c);
+            long run=store.begin(parentVersion,model==null||model.isBlank()?"external/proposal":model,proposalJson);
+            store.complete(run,proposalJson,0,0,0L,null);
+            long trial=store.stage(run); // staging is its own atomic transaction; never mutates the parent
+            return system(trial);
+        });
     }
     public ProductionSystem recombine(Ref recipient,Ref donor,Set<GrammarStore.MembershipKey> memberships,
-                                      Set<Long> ruleIds,String label)throws SQLException{
-        long trial=new GrammarStore(c).recombine(grammarVersionId(recipient),grammarVersionId(donor),memberships,ruleIds,label).trial();
-        return system(trial);
+                                      Set<Long> ruleIds,String label)throws Exception{
+        return recombine(null,recipient,donor,memberships,ruleIds,label);
+    }
+    public ProductionSystem recombine(String opIdArgument,Ref recipient,Ref donor,Set<GrammarStore.MembershipKey> memberships,
+                                      Set<Long> ruleIds,String label)throws Exception{
+        Map<String,Object> request=Map.of("operation","recombine","recipient",recipient.toMap(),"donor",donor.toMap(),"label",label==null?"":label);
+        return mutateSystem(opIdArgument,"recombine",request,()->
+            system(new GrammarStore(c).recombine(grammarVersionId(recipient),grammarVersionId(donor),memberships,ruleIds,label).trial()));
     }
     private ProductionSystem system(long version)throws SQLException{
         var parents=new ArrayList<Ref>();
@@ -152,7 +239,13 @@ public final class ContractService {
     public GenerationResult execute(GenerationRequest request)throws Exception{
         var journal=new OperationJournal(c);
         journal.record(request.operationId(),request.contractVersion(),request.toMap());
-        journal.started(request.operationId());
+        // Contract replay: a completed operation returns its stored result without re-dispatching work.
+        Map<String,Object> stored=journal.storedResult(request.operationId());
+        if(stored!=null)return GenerationResult.fromMap(stored);
+        if(journal.get(request.operationId()).terminal())
+            throw new IllegalStateException("Operation is terminal without a stored result; inspect and reconcile: "+request.operationId());
+        if(!journal.claim(request.operationId()))
+            throw new IllegalStateException("Operation is already claimed or in progress; inspect status: "+request.operationId());
         try{
             boolean typed=!request.inputs().isEmpty()||request.requestedOutputs().stream().anyMatch(o->!String.valueOf(o.get("schemaRef")).equals(Contract.SCHEMA_TOKEN_SURFACE));
             GenerationResult generationResult=typed?executeTyped(request):executeLegacy(request);
@@ -175,7 +268,7 @@ public final class ContractService {
         long inputColor=hoistLong(options,"inputColor",1);
         var fragments=new dumbmachine.fragments.Fragments(c);
         for(var inputRef:request.inputs()){
-            String content=findArtifact(inputRef.id());
+            String content=findArtifact(inputRef); // exact ref + hash validated
             if(content==null)throw new IllegalArgumentException("Unknown input artifact "+inputRef);
             long leaf=fragments.typedLeaf(inputKind,content);
             inputs.add(new dumbmachine.generation.ProductionEngine.Item(leaf,inputKind,inputColor));
@@ -286,24 +379,31 @@ public final class ContractService {
             "experimentParent",Objects.toString(new Benchmark(c).read(base).experiment(),""),
             "experimentTrial",Objects.toString(new Benchmark(c).read(comp).experiment(),""));
     }
-    /** Expected-head CAS promotion with a policy-versioned scientific conclusion. */
+    /** Expected-head CAS promotion with a policy-versioned scientific conclusion. Journal-backed and replay-safe. */
     public String selectPromote(Ref learner,Ref expectedHead,Ref newHead,String policyRef,Object conclusionResult,
-                                String limitations)throws SQLException{
+                                String limitations)throws Exception{
+        return selectPromote(null,learner,expectedHead,newHead,policyRef,conclusionResult,limitations);
+    }
+    public String selectPromote(String opIdArgument,Ref learner,Ref expectedHead,Ref newHead,String policyRef,
+                                Object conclusionResult,String limitations)throws Exception{
         long learnerId;
         try{learnerId=Long.parseLong(learner.id().startsWith("l")?learner.id().substring(1):learner.id());}catch(NumberFormatException e){throw new IllegalArgumentException("Invalid learner ref");}
         long expected=grammarVersionId(expectedHead);
         long trial=grammarVersionId(newHead);
-        var store=new PopulationStore(c);
-        long result=Sql.transaction(c,()->{
-            if(Sql.update(c,"UPDATE learners SET current_version=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND current_version=?",trial,learnerId,expected)!=1)
-                throw new IllegalStateException("Stale head CAS conflict for learner "+learnerId);
-            return 1L;
+        Map<String,Object> request=Map.of("operation","promote","learner",learner.toMap(),"expectedHead",expectedHead.toMap(),
+            "newHead",newHead.toMap(),"policy",policyRef,"result",conclusionResult,"limitations",limitations==null?"":limitations);
+        return mutateConclusion(opIdArgument,request,()->{
+            var store=new PopulationStore(c);
+            Sql.transaction(c,()->{
+                if(Sql.update(c,"UPDATE learners SET current_version=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND current_version=?",trial,learnerId,expected)!=1)
+                    throw new IllegalStateException("Stale head CAS conflict for learner "+learnerId);
+                return null;
+            });
+            String conclusionRef=Contract.randomId("cn");
+            new EvidenceService(c).addConclusion(new EvidenceService.Conclusion(conclusionRef,List.of(newHead),policyRef,
+                List.of(),List.of(),java.time.Instant.now().toString(),conclusionResult,limitations==null?"":limitations));
+            return conclusionRef;
         });
-        if(result!=1)throw new IllegalStateException("Head CAS failed");
-        String conclusionRef=Contract.randomId("cn");
-        new EvidenceService(c).addConclusion(new EvidenceService.Conclusion(conclusionRef,List.of(newHead),policyRef,
-            List.of(),List.of(),java.time.Instant.now().toString(),conclusionResult,limitations==null?"":limitations));
-        return conclusionRef;
     }
     /** Production systems as versioned evaluators: a sealed grammar version runs the typed/token engine
      *  against a goal and returns a recognition verdict, recorded as a judgment under a derivability criterion. */
@@ -350,5 +450,19 @@ public final class ContractService {
         try(var p=Sql.prepare(c,"SELECT content FROM artifacts WHERE ref_id=? ORDER BY id DESC LIMIT 1",refId);var r=p.executeQuery()){
             return r.next()?r.getString(1):null;
         }
+    }
+    /** Exact artifact access: validates the immutable ref (version + content hash) before returning content. */
+    public String findArtifact(Ref ref)throws SQLException{
+        if(!ref.namespace().equals(Contract.NAMESPACE_ARTIFACTS))throw new IllegalArgumentException("Not an artifact ref: "+ref);
+        if(!ref.version().equals("v1"))throw new IllegalArgumentException("Unknown artifact version: "+ref);
+        String content;
+        try(var p=Sql.prepare(c,"SELECT content FROM artifacts WHERE ref_namespace=? AND ref_id=? AND version=? ORDER BY id DESC LIMIT 1",
+            ref.namespace(),ref.id(),ref.version());var r=p.executeQuery()){
+            content=r.next()?r.getString(1):null;
+        }
+        if(content==null)throw new IllegalArgumentException("Unknown artifact: "+ref);
+        if(!Contract.hash(content).equals(ref.contentHash()))
+            throw new IllegalArgumentException("Artifact content hash mismatch: "+ref);
+        return content;
     }
 }
