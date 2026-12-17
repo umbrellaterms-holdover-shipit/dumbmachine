@@ -1,0 +1,12 @@
+{
+  "eventRef": {"sourceNamespace": "anaCat.reader", "eventId": "ev-0001"},
+  "subjectRefs": [
+    {"namespace":"dumbmachine.artifact","id":"a-fixture-1","version":"v1","contentHash":"hash-of-surface"}
+  ],
+  "eventKind": "reader.feedback",
+  "payloadSchemaRef": "anaCat/reader-sentiment/1",
+  "payload": {"vote": "positive", "reason": "fluent and evocative"},
+  "observedAt": "2026-12-17T00:00:00Z",
+  "provenanceRefs": [{"namespace":"anaCat","eventId":"publication-claims-0001"}],
+  "contextRef": "publication/pub-0001"
+}

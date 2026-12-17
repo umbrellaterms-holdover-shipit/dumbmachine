@@ -1,0 +1,13 @@
+{
+  "operationId": "op-contract-fixture-0001",
+  "status": "COMPLETE",
+  "outputs": [
+    {"port":"output","artifactRef":{"namespace":"dumbmachine.artifact","id":"a-fixture-1","version":"v1","contentHash":"hash-of-surface"},"derivationRef": 7}
+  ],
+  "intermediateRefs": [],
+  "executionRef": "op-contract-fixture-0001",
+  "effectiveLimits": {"wallMillis":30000,"maxFirings":1000,"maxResults":100,"maxDepth":4,"poolApplied":64,"firingCapApplied":12},
+  "workMetrics": {"firings":12,"derivations":8,"distinctSurfaces":8,"elapsedMs":120,"truncated":false},
+  "constraintResults": [{"descriptor":"required red","status":"SATISFIED"}],
+  "diagnostics": "Generated locally; validity not yet judged"
+}

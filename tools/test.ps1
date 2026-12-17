@@ -5,6 +5,7 @@ $java = Get-JavaTool 'java'
 $javac = Get-JavaTool 'javac'
 $out = Join-Path $Root 'out\test'
 New-Item -ItemType Directory -Path $out -Force | Out-Null
+Copy-Item -Path "$Root\src\test\resources\*" -Destination $out -Recurse -Force
 $cp = "$Root\out\classes;$($d.Classpath)"
 $sources = @(Get-ChildItem -LiteralPath "$Root\src\test\java" -Recurse -Filter '*.java' -File | ForEach-Object FullName)
 & $javac --release 17 -encoding UTF-8 -classpath $cp -d $out @sources
@@ -17,6 +18,8 @@ try {
     Assert-Exit 'Persistence tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GenerationTest
     Assert-Exit 'Generation tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ContractTest
+    Assert-Exit 'Contract tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.OracleTest
     Assert-Exit 'Oracle tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveLearningTest
