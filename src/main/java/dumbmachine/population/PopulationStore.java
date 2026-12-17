@@ -1,0 +1,123 @@
+package dumbmachine.population;
+
+import dumbmachine.persistence.Sql;
+import dumbmachine.telemetry.SessionTelemetry;
+import java.sql.*;
+import java.util.*;
+
+/** Durable learner population: shared budget/cap, per-learner head, seeds and offsets.
+ *  The existing quick-learning lineage is adopted into learner 1 without changing session IDs or charges. */
+public final class PopulationStore {
+    public static final String QUICK_SESSION_KEY="quick-learning-session";
+    private static final String ADOPTED_KEY="population.adopted";
+    private static final String LEARNER_COUNT_KEY="population.learnerCount";
+    public static final int DEFAULT_LEARNER_COUNT=4;
+    public record Population(long id,String name,String state,long totalCapMicros,long seed){}
+    public record Learner(long id,long population,String name,long currentVersion,long seed,int offset,
+                           int cycleLimit,boolean enabled,String state,String detail){}
+    private final Connection c;
+    public PopulationStore(Connection c){this.c=c;}
+
+    public Population defaultPopulation()throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT id,name,state,total_cap_micros,seed FROM populations ORDER BY id LIMIT 1");var r=p.executeQuery()){
+            if(!r.next())throw new SQLException("No population configured; run migrations");
+            return new Population(r.getLong(1),r.getString(2),r.getString(3),r.getLong(4),r.getLong(5));
+        }
+    }
+    public Learner getLearner(long id)throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT id,population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail FROM learners WHERE id=?",id);var r=p.executeQuery()){
+            if(!r.next())throw new SQLException("Unknown learner "+id);
+            return learner(r);
+        }
+    }
+    public List<Learner> learners(long population)throws SQLException{
+        var out=new ArrayList<Learner>();
+        try(var p=Sql.prepare(c,"SELECT id,population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail FROM learners WHERE population_id=? ORDER BY id",population);var r=p.executeQuery()){
+            while(r.next())out.add(learner(r));
+        }
+        return List.copyOf(out);
+    }
+    public Learner defaultLearner()throws SQLException{
+        var learners=learners(defaultPopulation().id());
+        if(learners.isEmpty())throw new SQLException("Default population has no learners");
+        return learners.get(0);
+    }
+    private static Learner learner(ResultSet r)throws SQLException{
+        return new Learner(r.getLong(1),r.getLong(2),r.getString(3),r.getLong(4),r.getLong(5),r.getInt(6),
+            r.getInt(7),r.getInt(8)!=0,r.getString(9),r.getString(10));
+    }
+    private static Long quickLearningSession(Connection c)throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT value FROM settings WHERE key=?",QUICK_SESSION_KEY);var r=p.executeQuery()){
+            return r.next()?Long.valueOf(r.getString(1)):null;
+        }
+    }
+    /** Move the legacy single-lineage head into learner 1 exactly once.
+     *  Historical session rows keep their IDs and learner_id stays null (ownership cannot be inferred safely). */
+    public void adoptLegacy()throws SQLException{
+        Sql.transaction(c,()->{adoptLegacyInTransaction();return null;});
+    }
+    public void adoptLegacyInTransaction()throws SQLException{
+        if(c.getAutoCommit())throw new SQLException("Transaction required");
+        if(Sql.number(c,"SELECT COUNT(*) FROM settings WHERE key=?",ADOPTED_KEY)!=0)return;
+        Long session=quickLearningSession(c);
+        if(session!=null){
+            try(var p=Sql.prepare(c,"SELECT current_version,seed,corpus_offset FROM improvement_sessions WHERE id=?",session);var r=p.executeQuery()){
+                if(r.next()){
+                    Sql.update(c,"UPDATE learners SET current_version=?,seed=?,corpus_offset=?,updated_at=CURRENT_TIMESTAMP WHERE id=?"
+                        ,r.getLong(1),r.getLong(2),r.getInt(3),defaultLearner().id());
+                    SessionTelemetry.event("population.adopted",Map.of("session",session,"head",r.getLong(1)));
+                }
+            }
+        }
+        Sql.update(c,"INSERT OR IGNORE INTO settings(key,value) VALUES(?,?)",ADOPTED_KEY,"1");
+    }
+    /** Configured population size: default four, persisted when the operator changes it. Zero leaves a trailing zero. */
+    public int configuredLearnerCount()throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT value FROM settings WHERE key=?",LEARNER_COUNT_KEY);var r=p.executeQuery()){
+            return r.next()?Math.max(0,Integer.parseInt(r.getString(1))):DEFAULT_LEARNER_COUNT;
+        }
+    }
+    public void setLearnerCount(int count)throws SQLException{
+        if(count<0||count>64)throw new IllegalArgumentException("Learner count must be 0–64");
+        Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",LEARNER_COUNT_KEY,Integer.toString(count));
+    }
+    /** Add learners up to the configured count, forking the current population head with distinct seeds. */
+    public List<Learner> ensureLearnerCount()throws SQLException{
+        return Sql.transaction(c,()->{
+            var population=defaultPopulation();var existing=learners(population.id());
+            if(existing.isEmpty())throw new SQLException("Default population has no learners");
+            int target=configuredLearnerCount();
+            for(int i=existing.size();target>existing.size()&&i<target;i++){
+                long head=existing.get(0).currentVersion();
+                long seed=population.seed()+i;
+                Sql.insert(c,"INSERT INTO learners(population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail) VALUES(?,?,?,?,?,0,1,'READY','Forked from the population head') RETURNING id",population.id(),"Learner "+(i+1),head,seed,0);
+            }
+            return learners(population.id());
+        });
+    }
+    public long addLearner(String name,long version,long seed,int cycleLimit)throws SQLException{
+        return addLearner(defaultPopulation().id(),name,version,seed,cycleLimit);
+    }
+    public long addLearner(long population,String name,long version,long seed,int cycleLimit)throws SQLException{
+        return Sql.transaction(c,()->{
+            if(name==null||name.isBlank()||seed<0||cycleLimit<0||cycleLimit>100)
+                throw new IllegalArgumentException("Invalid learner configuration");
+            if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",version)!=1)throw new SQLException("Unknown head version");
+            return Sql.insert(c,"INSERT INTO learners(population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail) VALUES(?,?,?,?,?,?,1,'READY','') RETURNING id",population,name,version,seed,0,cycleLimit);
+        });
+    }
+    /** Promotion updates only this learner's head, atomically with the cycle outcome (see Improvement.finishFor). */
+    public void setHead(long learner,long version)throws SQLException{
+        if(Sql.update(c,"UPDATE learners SET current_version=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",version,learner)!=1)
+            throw new SQLException("Unknown learner");
+    }
+    public void state(long learner,String value,String detail)throws SQLException{
+        if(Sql.update(c,"UPDATE learners SET state=?,detail=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",value,detail==null?"":detail,learner)!=1)
+            throw new SQLException("Unknown learner");
+        SessionTelemetry.event("learner.state",Map.of("learner",learner,"state",value,"detail",detail));
+    }
+    /** Population-scoped RUNNING guard: legacy unowned sessions still count, but sessions of other populations do not. */
+    public long runningSessions(long population)throws SQLException{
+        return Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE state='RUNNING' AND (learner_id IS NULL OR learner_id IN (SELECT id FROM learners WHERE population_id=?))",population);
+    }
+}

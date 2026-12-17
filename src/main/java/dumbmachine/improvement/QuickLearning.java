@@ -26,6 +26,9 @@ public final class QuickLearning {
             // Serialize creation, including from two application windows.
             Sql.update(c,"INSERT OR IGNORE INTO settings(key,value) VALUES('quick-learning-lock','1')");
             if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'")==0)throw new IllegalStateException("Import a training corpus first");
+            var population=new dumbmachine.population.PopulationStore(c);
+            population.adoptLegacyInTransaction();
+            var learner=population.defaultLearner();
             var loop=new Improvement(c);
             Long previous=session();
             long version=Sql.number(c,"SELECT MIN(id) FROM grammar_versions"),seed=42;
@@ -33,7 +36,7 @@ public final class QuickLearning {
             if(previous!=null){
                 var last=loop.get(previous);
                 if(Set.of("READY","PAUSED").contains(last.state())){
-                    if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE state='RUNNING' AND id!=?",previous)!=0)throw new IllegalStateException("Another improvement session is marked running");
+                    if(population.runningSessions(learner.population())!=0)throw new IllegalStateException("Another session in this population is marked running");
                     return previous;
                 }
                 if(!last.state().equals("COMPLETE"))throw new IllegalStateException("Previous learning session requires review: "+last.state());
@@ -42,12 +45,14 @@ public final class QuickLearning {
                 long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
                 offset=(int)Math.min(Integer.MAX_VALUE,((long)last.config().offset()+32*Math.max(1,completed))%count);
                 seed=last.config().seed()+Math.max(1,completed);
+            }else{
+                version=learner.currentVersion();seed=learner.seed();offset=learner.offset();
             }
-            if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE state='RUNNING'")!=0)
-                throw new IllegalStateException("Another improvement session is marked running");
+            if(population.runningSessions(learner.population())!=0)
+                throw new IllegalStateException("Another session in this population is marked running");
             if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
             long id=loop.create(new Improvement.Config(version,models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
-                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:CYCLE_CAP*cycles,seed,offset));
+                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:CYCLE_CAP*cycles,seed,offset),learner.id());
             Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
             return id;
         });

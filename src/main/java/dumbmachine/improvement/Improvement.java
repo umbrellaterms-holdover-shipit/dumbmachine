@@ -28,21 +28,29 @@ public final class Improvement {
             if(totalCap>=0&&authorReserve+activeSpend+2*benchmarkSpend>totalCap)throw new IllegalArgumentException("Total cap must cover one cycle's reservations");
         }
     }
-    public record Session(long id,long version,Config config,String state,String detail){}
+    public record Session(long id,long version,Config config,String state,String detail,Long learner){}
     public record Cycle(long id,int ordinal,long parent,Long author,Long active,Long base,Long trial,String outcome,String detail){}
     public record Progress(long session,long version,int finished,long accounted,String state,String detail){}
     @FunctionalInterface public interface Author {OpenRouterAuthor.Reply propose(String prompt)throws Exception;}
     private final Connection c;
     public Improvement(Connection c){this.c=c;}
     public long create(Config x)throws SQLException{
+        return create(x,null);
+    }
+    public long create(Config x,Long learner)throws SQLException{
+        if(learner!=null){
+            if(Sql.number(c,"SELECT COUNT(*) FROM learners WHERE id=?",learner)!=1)throw new SQLException("Unknown learner owner");
+            if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE learner_id=? AND state IN ('READY','RUNNING','PAUSED','BLOCKED')",learner)!=0)
+                throw new SQLException("Learner already owns an active session");
+        }
         if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",x.version())!=1)throw new SQLException("Unknown parent version");
-        return Sql.insert(c,"INSERT INTO improvement_sessions(current_version,author_model,oracle_version,cycle_limit,author_tokens,author_reserve,active_requests,active_spend,sample_cap,benchmark_spend,oracle_reserve,total_cap,seed,corpus_offset,state) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,'READY') RETURNING id",x.version(),x.authorModel(),x.oracleVersion(),x.cycles(),x.authorTokens(),x.authorReserve(),x.activeRequests(),x.activeSpend(),x.sampleCap(),x.benchmarkSpend(),x.oracleReserve(),x.totalCap(),x.seed(),x.offset());
+        return Sql.insert(c,"INSERT INTO improvement_sessions(current_version,author_model,oracle_version,cycle_limit,author_tokens,author_reserve,active_requests,active_spend,sample_cap,benchmark_spend,oracle_reserve,total_cap,seed,corpus_offset,state,learner_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,'READY',?) RETURNING id",x.version(),x.authorModel(),x.oracleVersion(),x.cycles(),x.authorTokens(),x.authorReserve(),x.activeRequests(),x.activeSpend(),x.sampleCap(),x.benchmarkSpend(),x.oracleReserve(),x.totalCap(),x.seed(),x.offset(),learner);
     }
     public Session get(long id)throws SQLException{
         try(var p=Sql.prepare(c,"SELECT * FROM improvement_sessions WHERE id=?",id);var r=p.executeQuery()){
             if(!r.next())throw new SQLException("Unknown improvement session");
             long version=r.getLong("current_version");
-            return new Session(id,version,new Config(version,r.getString("author_model"),r.getString("oracle_version"),r.getInt("cycle_limit"),r.getInt("author_tokens"),r.getLong("author_reserve"),r.getInt("active_requests"),r.getLong("active_spend"),r.getInt("sample_cap"),r.getLong("benchmark_spend"),r.getLong("oracle_reserve"),r.getLong("total_cap"),r.getLong("seed"),r.getInt("corpus_offset")),r.getString("state"),r.getString("detail"));
+            return new Session(id,version,new Config(version,r.getString("author_model"),r.getString("oracle_version"),r.getInt("cycle_limit"),r.getInt("author_tokens"),r.getLong("author_reserve"),r.getInt("active_requests"),r.getLong("active_spend"),r.getInt("sample_cap"),r.getLong("benchmark_spend"),r.getLong("oracle_reserve"),r.getLong("total_cap"),r.getLong("seed"),r.getInt("corpus_offset")),r.getString("state"),r.getString("detail"),r.getObject("learner_id")==null?null:r.getLong("learner_id"));
         }
     }
     private static Long nullable(ResultSet r,String column)throws SQLException{return r.getObject(column)==null?null:r.getLong(column);}
