@@ -46,13 +46,19 @@ public final class TypedEngineTest {
                 // Production systems as evaluators: recognition verdict recorded as a judgment.
                 String judge=service.evaluateRecognition(trial.ref(),List.of("scene"),10);
                 check(!judge.isBlank(),"Recognition judgment recorded");
-                // Typed execution through the public contract surface.
-                var request=new ContractService.GenerationRequest("op-typed-1","production/1.0",trial.ref(),List.of(),
-                    List.of(Map.of("port","output","schemaRef","dumbmachine/scene-claims","kind","scene")),
+                // Typed execution through the public contract surface with real claim input bindings.
+                var claimInA=service.ingestArtifact("dumbmachine/scene-claims","text/plain","Alice walks the garden");
+                var claimInB=service.ingestArtifact("dumbmachine/scene-claims","text/plain","Bob watches from the gate");
+                var request=new ContractService.GenerationRequest("op-typed-1","production/1.0",trial.ref(),List.of(claimInA,claimInB),
+                    List.of(Map.of("port","scene-out","schemaRef","dumbmachine/scene-claims","kind","scene")),
                     Map.of(),List.of(),42L,30000,200,20,2,8,Map.of("inputKind","claim","inputColor",claim));
                 var exec=service.execute(request);
                 check(exec.status().equals("COMPLETE")||exec.status().equals("PARTIAL_BOUNDED"),"Typed execute completed: "+exec.status());
                 check(!exec.outputs().isEmpty(),"Typed execute returned scene artifacts");
+                String prose=service.findArtifact(exec.outputs().get(0).artifactRef());
+                check(prose.contains("Alice walks the garden")&&prose.contains("Bob watches from the gate"),"Scene artifact renders usable prose: "+prose);
+                var inspected=service.inspectExecution("op-typed-1");
+                check(((List<?>)inspected.get("inputs")).size()==2&&((List<?>)inspected.get("ports")).size()==1,"Input bindings and output ports persisted");
                 // Legacy token execute on the demo grammar still works in the same surface.
                 var demo=dumbmachine.generation.DemoGrammar.install(c);
                 var legacy=new ContractService.GenerationRequest("op-token-1","production/1.0",

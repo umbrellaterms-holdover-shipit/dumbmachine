@@ -257,29 +257,35 @@ public final class ContractService {
         }
     }
     /** Typed execution over the typed engine: multiple typed inputs, typed intermediate structures, links,
-     *  outputs requested by port/schema/kind, and the contract status vocabulary. */
+     *  outputs requested by port/schema/kind, rendered usable artifact content, and the contract status
+     *  vocabulary. Input bindings, requested ports and outputs are persisted per execution. */
     private GenerationResult executeTyped(GenerationRequest request)throws Exception{
         long version=grammarVersionId(request.systemRef());
         var engine=new dumbmachine.generation.ProductionEngine(c);
         var rules=engine.typedRules(version);
         var inputs=new ArrayList<dumbmachine.generation.ProductionEngine.Item>();
+        var inputBindings=new ArrayList<Map<String,Object>>();
         Map<String,Object> options=request.domainOptions()==null?Map.of():request.domainOptions();
         String inputKind=String.valueOf(options.getOrDefault("inputKind","claim"));
         long inputColor=hoistLong(options,"inputColor",1);
         var fragments=new dumbmachine.fragments.Fragments(c);
-        for(var inputRef:request.inputs()){
+        for(int i=0;i<request.inputs().size();i++){
+            var inputRef=request.inputs().get(i);
             String content=findArtifact(inputRef); // exact ref + hash validated
             if(content==null)throw new IllegalArgumentException("Unknown input artifact "+inputRef);
             long leaf=fragments.typedLeaf(inputKind,content);
             inputs.add(new dumbmachine.generation.ProductionEngine.Item(leaf,inputKind,inputColor));
+            inputBindings.add(Map.of("port","input-"+(i+1),"artifactRef",inputRef.toMap(),"fragmentId",leaf,"kind",inputKind));
         }
         if(inputs.isEmpty()&&rules.isEmpty())throw new IllegalArgumentException("Typed execution requires typed inputs or typed rules");
         var wanted=new HashSet<String>();
         var schemas=new LinkedHashMap<String,String>();
+        var outputPorts=new ArrayList<Map<String,Object>>();
         for(var out:request.requestedOutputs()){
             String kind=String.valueOf(out.getOrDefault("kind",kindFor(String.valueOf(out.get("schemaRef")))));
             wanted.add(kind);
             schemas.put(kind,String.valueOf(out.get("schemaRef")));
+            outputPorts.add(Map.of("port",String.valueOf(out.get("port")),"schemaRef",String.valueOf(out.get("schemaRef")),"kind",kind));
         }
         if(wanted.isEmpty())wanted.add("scene");
         long seed=request.seed()==null?42:request.seed();
@@ -287,15 +293,79 @@ public final class ContractService {
             wanted,request.pool()>0?request.pool():64,request.maxDepth()>0?request.maxDepth():4,
             request.maxFirings(),request.maxResults(),java.time.Duration.ofMillis(Math.max(1,request.wallMillis())));
         var outputs=new ArrayList<OutputRef>();
+        var outputRows=new ArrayList<Map<String,Object>>();
+        var portByKind=new LinkedHashMap<String,String>();
+        for(var port:outputPorts)portByKind.put(String.valueOf(port.get("kind")),String.valueOf(port.get("port")));
         for(var out:result.outputs()){
-            String content=Sql.string(c,"SELECT surface FROM fragments WHERE id=?",out.fragment());
-            Ref artifact=storeArtifact(request.systemRef(),schemas.getOrDefault(out.kind(),Contract.SCHEMA_SCENE_CLAIMS),"application/json",content,out.derivation());
-            outputs.add(new OutputRef("output",artifact,out.derivation()));
+            long fragment=out.fragment();
+            String rendered=renderArtifact(out.kind(),fragment);
+            Ref artifact=storeArtifact(request.systemRef(),schemas.getOrDefault(out.kind(),Contract.SCHEMA_SCENE_CLAIMS),"application/json",rendered,out.derivation());
+            String port=portByKind.getOrDefault(out.kind(),"output");
+            outputs.add(new OutputRef(port,artifact,out.derivation()));
+            outputRows.add(Map.of("port",port,"artifactRef",artifact.toMap(),"schemaRef",schemas.getOrDefault(out.kind(),Contract.SCHEMA_SCENE_CLAIMS),"kind",out.kind(),"derivationId",out.derivation()==null?0:out.derivation()));
         }
         String status=outputs.isEmpty()?"NO_DERIVATION_WITHIN_BOUNDS":result.truncated()?"PARTIAL_BOUNDED":"COMPLETE";
         var limits=Map.<String,Object>of("wallMillis",request.wallMillis(),"maxFirings",request.maxFirings(),"maxResults",request.maxResults(),"maxDepth",request.maxDepth());
         var metrics=Map.<String,Object>of("firings",result.firings(),"derivations",result.derivations(),"links",result.links().size(),"typed",true);
+        persistExecution(request.operationId(),request.systemRef(),seed,limits,status,inputBindings,outputPorts,outputRows);
         return new GenerationResult(status,List.copyOf(outputs),List.of(),request.operationId(),limits,metrics,List.of(Map.of("descriptor","(typed constraints)","status","UNKNOWN")),result.status());
+    }
+    private String renderArtifact(String kind,long fragment)throws SQLException{
+        if("scene".equals(kind))return dumbmachine.generation.Renderers.renderScene(c,fragment);
+        if("manifest".equals(kind))return dumbmachine.generation.Renderers.renderManifest(c,fragment);
+        return Sql.string(c,"SELECT surface FROM fragments WHERE id=?",fragment);
+    }
+    private void persistExecution(String operationId,Ref systemRef,long seed,Map<String,Object> limits,String status,
+                                  List<Map<String,Object>> inputs,List<Map<String,Object>> ports,List<Map<String,Object>> outputs)throws SQLException{
+        String refId=operationId;
+        String limitsJson=Canonical.write(limits);
+        Sql.transaction(c,()->{
+            long run=Sql.insert(c,"INSERT INTO execution_runs(ref_namespace,ref_id,version,operation_id,system_ref,seed,limits,status) VALUES(?,?,?,?,?,?,?,?) RETURNING id",
+                "dumbmachine.execution",refId,"v1",operationId,Canonical.write(systemRef.toMap()),seed,limitsJson,status);
+            for(var input:inputs)
+                Sql.update(c,"INSERT INTO execution_inputs(run_id,port,artifact_ref,fragment_id,kind) VALUES(?,?,?,?,?)",run,
+                    String.valueOf(input.get("port")),Canonical.write(input.get("artifactRef")),((Number)input.get("fragmentId")).longValue(),String.valueOf(input.get("kind")));
+            for(var port:ports)
+                Sql.update(c,"INSERT INTO execution_ports(run_id,port,schema_ref) VALUES(?,?,?)",run,String.valueOf(port.get("port")),String.valueOf(port.get("schemaRef")));
+            for(var out:outputs)
+                Sql.update(c,"INSERT INTO execution_outputs(run_id,port,artifact_ref,schema_ref,kind,derivation_id) VALUES(?,?,?,?,?,?)",run,
+                    String.valueOf(out.get("port")),Canonical.write(out.get("artifactRef")),String.valueOf(out.get("schemaRef")),String.valueOf(out.get("kind")),((Number)out.get("derivationId")).longValue());
+            return null;
+        });
+    }
+    /** Inspect a persisted execution: bindings, requested ports and produced outputs. */
+    public Map<String,Object> inspectExecution(String executionRef)throws SQLException{
+        String refId=executionRef;
+        var out=new LinkedHashMap<String,Object>();
+        try(var p=Sql.prepare(c,"SELECT id,system_ref,seed,status,limits FROM execution_runs WHERE ref_id=? ORDER BY id DESC LIMIT 1",refId);var r=p.executeQuery()){
+            if(!r.next())throw new IllegalArgumentException("Unknown execution: "+executionRef);
+            long run=r.getLong(1);
+            out.put("executionRef",executionRef);
+            out.put("systemRef",dumbmachine.oracle.Json.parse(r.getString(2)));
+            out.put("seed",r.getLong(3));
+            out.put("status",r.getString(4));
+            out.put("limits",dumbmachine.oracle.Json.parse(r.getString(5)));
+            var inputs=new ArrayList<Map<String,Object>>();
+            try(var q=Sql.prepare(c,"SELECT port,artifact_ref,fragment_id,kind FROM execution_inputs WHERE run_id=? ORDER BY port",run);var rows=q.executeQuery()){
+                while(rows.next())inputs.add(Map.of("port",rows.getString(1),"artifactRef",dumbmachine.oracle.Json.parse(rows.getString(2)),"fragmentId",rows.getLong(3),"kind",rows.getString(4)));
+            }
+            out.put("inputs",inputs);
+            var ports=new ArrayList<Map<String,Object>>();
+            try(var q=Sql.prepare(c,"SELECT port,schema_ref FROM execution_ports WHERE run_id=? ORDER BY port",run);var rows=q.executeQuery()){
+                while(rows.next())ports.add(Map.of("port",rows.getString(1),"schemaRef",rows.getString(2)));
+            }
+            out.put("ports",ports);
+            var outs=new ArrayList<Map<String,Object>>();
+            try(var q=Sql.prepare(c,"SELECT port,artifact_ref,schema_ref,kind,derivation_id FROM execution_outputs WHERE run_id=? ORDER BY port,artifact_ref",run);var rows=q.executeQuery()){
+                while(rows.next())outs.add(Map.of("port",rows.getString(1),"artifactRef",dumbmachine.oracle.Json.parse(rows.getString(2)),"schemaRef",rows.getString(3),"kind",rows.getString(4),"derivationId",rows.getLong(5)));
+            }
+            out.put("outputs",outs);
+        }
+        return out;
+    }
+    /** Durable artifact intake for typed inputs and publication (exact content-hash ref returned). */
+    public Ref ingestArtifact(String schemaRef,String mediaType,String content)throws SQLException{
+        return storeArtifact(Ref.of("dumbmachine.input","batch","v1",""),schemaRef,mediaType,content,null);
     }
     private GenerationResult executeLegacy(GenerationRequest request)throws Exception{
             long version=grammarVersionId(request.systemRef());

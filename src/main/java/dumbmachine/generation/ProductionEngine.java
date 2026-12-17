@@ -72,6 +72,7 @@ public final class ProductionEngine {
                 long leftHandle=candidate.left(),rightHandle=candidate.right();
                 var a=nodes.get(leftHandle);var b=nodes.get(rightHandle);
                 if(a==null||b==null||rule==null)continue;
+                if(leftHandle==rightHandle||a.fragment()==b.fragment())continue; // no self-composition
                 if(!a.kind().equals(rule.leftKind())||!b.kind().equals(rule.rightKind())||candidate.color()!=rule.outColor())
                     throw new IllegalStateException("Invalid typed worker candidate");
                 int depth=Math.max(a.depth(),b.depth())+1;

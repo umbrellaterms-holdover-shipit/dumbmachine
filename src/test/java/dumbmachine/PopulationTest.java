@@ -20,7 +20,7 @@ public final class PopulationTest {
             var models=new ModelSettings("fixture-key","provider/author","provider/oracle",16384,256,"medium","none");
             try(var c=Database.memory()){
                 var population=new PopulationStore(c);
-                check(Database.SCHEMA_VERSION==18,"Schema version");
+                check(Database.SCHEMA_VERSION==19,"Schema version");
                 var pop=population.defaultPopulation();
                 check(pop.name().equals("Default")&&pop.state().equals("READY")&&pop.totalCapMicros()==-1,"Default population bootstrap");
                 var learner=population.defaultLearner();
