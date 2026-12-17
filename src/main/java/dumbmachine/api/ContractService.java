@@ -498,7 +498,97 @@ public final class ContractService {
         return "tokens";
     }
 
-    // ---- inspect (paged reads) ----
+    // ---- typed criteria-parameterized matched evaluation (scientific subroutine) ----
+    /** Matched evaluation of a trial against its parent for a typed kind: identical settings run the
+     *  typed engine on both versions, observations and criterion judgments are recorded, and a
+     *  policy-versioned conclusion is produced; externally supplied evidence joins the same conclusion
+     *  without being treated as structural truth. Journal-backed and replay-safe. */
+    public Map<String,Object> evaluateTyped(String opIdArgument,Ref parent,Ref trial,String kind,String criterionRef,
+                                            String evaluatorRef,long seed,int pool,List<EvidenceService.Flink> externalRefs)throws Exception{
+        String opId=opId(opIdArgument,"eval-typed");
+        Map<String,Object> request=Map.of("operation","evaluate-typed","parent",parent.toMap(),"trial",trial.toMap(),
+            "kind",kind,"criterion",criterionRef,"evaluator",evaluatorRef,"seed",seed,"pool",pool);
+        var journal=new OperationJournal(c);
+        journal.record(opId,Contract.VERSION,request);
+        Map<String,Object> stored=journal.storedResult(opId);
+        if(stored!=null)return stored;
+        if(journal.get(opId).terminal())throw new IllegalStateException("Operation terminal without a stored result: "+opId);
+        if(!journal.claim(opId))throw new IllegalStateException("Operation already claimed or in progress: "+opId);
+        try{
+            long parentVersion=grammarVersionId(parent),trialVersion=grammarVersionId(trial);
+            var engine=new dumbmachine.generation.ProductionEngine(c);
+            var parentMetrics=runTypedForMetrics(engine,parentVersion,kind,seed,pool);
+            var trialMetrics=runTypedForMetrics(engine,trialVersion,kind,seed,pool);
+            recordEvaluationObservation(parentVersion,kind,seed,parentMetrics);
+            recordEvaluationObservation(trialVersion,kind,seed,trialMetrics);
+            double p=((Number)parentMetrics.get("outputs")).doubleValue(),t=((Number)trialMetrics.get("outputs")).doubleValue();
+            String comparison=t>p&&t>0?"trial-outperforms":p>t?"parent-outperforms":"inconclusive";
+            String conclusionRef=recordConclusion(parent,trial,kind,seed,criterionRef,parentMetrics,trialMetrics,externalRefs);
+            var result=new LinkedHashMap<String,Object>();
+            result.put("operation","evaluate-typed");
+            result.put("opId",opId);
+            result.put("parent",parent.toMap());
+            result.put("trial",trial.toMap());
+            result.put("kind",kind);
+            result.put("criterion",criterionRef);
+            result.put("evaluator",evaluatorRef);
+            result.put("parentMetrics",parentMetrics);
+            result.put("trialMetrics",trialMetrics);
+            result.put("comparison",comparison);
+            result.put("conclusionRef",conclusionRef);
+            journal.completed(opId,result);
+            return result;
+        }catch(Exception failure){
+            journal.rejected(opId,failure.getClass().getSimpleName()+": "+failure.getMessage());
+            throw failure;
+        }
+    }
+    private Map<String,Object> runTypedForMetrics(dumbmachine.generation.ProductionEngine engine,long version,String kind,long seed,int pool)throws Exception{
+        var rules=engine.typedRules(version);
+        var inputs=new ArrayList<dumbmachine.generation.ProductionEngine.Item>();
+        if(!rules.isEmpty()){
+            var rule=rules.get(0);
+            long color=rule.leftColor();
+            var fragments=new dumbmachine.fragments.Fragments(c);
+            long a=fragments.typedLeaf(rule.leftKind(),"seed-"+version+"-"+kind+"-1-"+seed);
+            long b=fragments.typedLeaf(rule.leftKind(),"seed-"+version+"-"+kind+"-2-"+seed);
+            inputs.add(new dumbmachine.generation.ProductionEngine.Item(a,rule.leftKind(),color));
+            inputs.add(new dumbmachine.generation.ProductionEngine.Item(b,rule.leftKind(),color));
+        }
+        var result=engine.generate(version,rules,inputs,Set.of(kind),Math.max(2,pool),2,200,20,java.time.Duration.ofSeconds(30));
+        return Map.of("version",version,"kind",kind,"derivable",!result.outputs().isEmpty(),
+            "outputs",result.outputs().size(),"derivations",result.derivations(),"links",result.links().size(),
+            "firings",result.firings(),"bounded",result.truncated());
+    }
+    private void recordEvaluationObservation(long version,String kind,long seed,Map<String,Object> metrics)throws SQLException{
+        String eventId="ev-"+version+"-"+kind+"-"+seed;
+        new EvidenceService(c).recordEvent(new EvidenceService.Event(
+            new EvidenceService.Flink("dumbmachine.evaluation",eventId),
+            List.of(systemRef(version)),"matched.evaluation","dumbmachine/matched-evaluation/1",metrics,
+            java.time.Instant.now().toString(),null,List.of()));
+    }
+    private String recordConclusion(Ref parent,Ref trial,String kind,long seed,String criterionRef,Map<String,Object> parentMetrics,
+                                    Map<String,Object> trialMetrics,List<EvidenceService.Flink> externalRefs)throws SQLException{
+        var evidence=new EvidenceService(c);
+        long parentVersion=grammarVersionId(parent),trialVersion=grammarVersionId(trial);
+        double p=(Number)parentMetrics.get("outputs")==null?0:((Number)parentMetrics.get("outputs")).doubleValue();
+        double t=(Number)trialMetrics.get("outputs")==null?0:((Number)trialMetrics.get("outputs")).doubleValue();
+        String comparison=t>p&&t>0?"trial-outperforms":p>t?"parent-outperforms":"inconclusive";
+        var refs=new ArrayList<EvidenceService.Flink>();
+        refs.add(new EvidenceService.Flink("dumbmachine.evaluation","ev-"+parentVersion+"-"+kind+"-"+seed));
+        refs.add(new EvidenceService.Flink("dumbmachine.evaluation","ev-"+trialVersion+"-"+kind+"-"+seed));
+        if(externalRefs!=null)refs.addAll(externalRefs);
+        evidence.addJudgment(new EvidenceService.Judgment("jg-"+parentVersion+"-"+kind+"-"+seed,List.of(parent),criterionRef,"dumbmachine/production-engine/1",
+            List.of(new EvidenceService.Flink("dumbmachine.evaluation","ev-"+parentVersion+"-"+kind+"-"+seed)),parentMetrics,"REPORTED",null,java.time.Instant.now().toString(),null));
+        evidence.addJudgment(new EvidenceService.Judgment("jg-"+trialVersion+"-"+kind+"-"+seed,List.of(trial),criterionRef,"dumbmachine/production-engine/1",
+            List.of(new EvidenceService.Flink("dumbmachine.evaluation","ev-"+trialVersion+"-"+kind+"-"+seed)),trialMetrics,"REPORTED",null,java.time.Instant.now().toString(),null));
+        String conclusionRef=Contract.randomId("cn");
+        evidence.addConclusion(new EvidenceService.Conclusion(conclusionRef,List.of(trial),"dumbmachine/typed-comparison/1",List.of(),
+            refs,java.time.Instant.now().toString(),
+            Map.of("comparison",comparison,"parentOutputs",p,"trialOutputs",t,"externalEvidence",externalRefs==null?0:externalRefs.size()),
+            "bounded typed pools; absence within bounds is not invalidity; external evidence joins but never overrides structural observations"));
+        return conclusionRef;
+    }
     public List<Map<String,Object>> systems(Ref after,int limit)throws SQLException{
         var out=new ArrayList<Map<String,Object>>();
         long cursor=after==null?0:grammarVersionId(after);
