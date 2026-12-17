@@ -1,5 +1,7 @@
 # Dumbmachine V3 — implementation roadmap
 
+> **Active architecture correction (2026-12-17):** [Standalone production architecture — corrective implementation mandate](docs/STANDALONE_PRODUCTION_CORRECTION.md) is the controlling implementation specification. Standalone DumbMachine must be independently tested and approved before AnaCat integration resumes. Conflicting prior architecture and integration directions below are historical, not active instructions.
+
 Status: Wave 0 source implemented; target build/native verification pending. See docs/STATUS.md.
 
 ## Objective
