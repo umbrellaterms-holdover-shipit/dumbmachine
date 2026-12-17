@@ -20,6 +20,8 @@ try {
     Assert-Exit 'Generation tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ContractTest
     Assert-Exit 'Contract tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.TypedEngineTest
+    Assert-Exit 'Typed engine tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.OracleTest
     Assert-Exit 'Oracle tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveLearningTest

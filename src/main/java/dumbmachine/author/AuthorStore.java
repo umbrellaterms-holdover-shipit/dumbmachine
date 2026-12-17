@@ -79,7 +79,7 @@ public final class AuthorStore {
                 while(r.next()){
                     long rid=r.getLong(1);
                     if(removed.remove(rid))continue;
-                    CompositionRule.parse(rid,r.getString(2),r.getString(3));
+                    validateRule(false,rid,r.getString(2),r.getString(3));
                     if(!names.add(r.getString(2)))throw new IllegalArgumentException("Duplicate parent rule");
                 }
             }
@@ -87,9 +87,7 @@ public final class AuthorStore {
             for(var rule:p.rules()){
                 if(!names.add(rule.name()))throw new IllegalArgumentException("Rule name already present: "+rule.name());
                 String clips=resolveAliases(rule.clips(),colors);
-                var parsed=CompositionRule.parse(1,rule.name(),clips);
-                requireColor(parsed.left());requireColor(parsed.right());requireColor(parsed.output());
-                rules.add(new GrammarStore.Rule(rule.name(),parsed.clips(),"author run "+id));
+                rules.add(new GrammarStore.Rule(rule.name(),validateRule(true,1,rule.name(),clips),"author run "+id));
             }
             if(names.size()>128)throw new IllegalArgumentException("Trial exceeds rule limit");
             long trial=grammar.forkInTransaction(run.parent(),"Author trial "+id,rules,p.remove(),changes,retractions);
@@ -97,6 +95,24 @@ public final class AuthorStore {
             dumbmachine.telemetry.SessionTelemetry.event("author.staged",Map.of("run",id,"parent",run.parent(),"trial",trial,"colors",p.colors().size(),"spans",p.spans().size(),"memberships",changes.size(),"newRules",rules.size(),"removedRules",p.remove(),"retractedMemberships",p.retract().size()));
             return trial;
         });
+    }
+    /** A rule is either the restricted binary token form (CompositionRule) or the restricted typed form
+     *  (ProductionRule); both are host-validated. Returns canonical CLIPS text; checks colors when new. */
+    private String validateRule(boolean checkColors,long id,String name,String clips)throws SQLException{
+        try{
+            var parsed=dumbmachine.clips.CompositionRule.parse(id,name,clips);
+            if(checkColors){requireColor(parsed.left());requireColor(parsed.right());requireColor(parsed.output());}
+            return parsed.clips();
+        }catch(IllegalArgumentException token){
+            try{
+                var typed=dumbmachine.clips.ProductionRule.parse(id,name,clips);
+                if(checkColors){requireColor(typed.leftColor());requireColor(typed.rightColor());requireColor(typed.outColor());}
+                return typed.clips();
+            }catch(IllegalArgumentException typedFailure){
+                typedFailure.addSuppressed(token);
+                throw new IllegalArgumentException("Unsupported production rule: "+name,typedFailure);
+            }
+        }
     }
     private void requireColor(long id)throws SQLException{
         if(Sql.number(c,"SELECT COUNT(*) FROM colors WHERE id=?",id)!=1)throw new IllegalArgumentException("Unknown color "+id);

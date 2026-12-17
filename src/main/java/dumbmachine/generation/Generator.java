@@ -39,7 +39,11 @@ public final class Generator {
         try(var p=Sql.prepare(c,"SELECT p.id,p.name,p.clips_text FROM productions p JOIN version_productions vp ON vp.production_id=p.id WHERE vp.version_id=? ORDER BY p.id",r.version());var rows=p.executeQuery()){
             while(rows.next()){
                 if(excludedRules.contains(rows.getLong(1)))continue;
-                var rule=CompositionRule.parse(rows.getLong(1),rows.getString(2),rows.getString(3));
+                CompositionRule rule;
+                try{rule=CompositionRule.parse(rows.getLong(1),rows.getString(2),rows.getString(3));}
+                catch(IllegalArgumentException typedRule){
+                    continue; // typed productions belong to the typed engine (ProductionEngine), not the token surface
+                }
                 if(!names.add(rule.name()))throw new IllegalArgumentException("Duplicate rule name "+rule.name());
                 rules.add(rule);byId.put(rule.id(),rule);
             }

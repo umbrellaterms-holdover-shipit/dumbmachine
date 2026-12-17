@@ -154,6 +154,57 @@ public final class ContractService {
         journal.record(request.operationId(),request.contractVersion(),request.toMap());
         journal.started(request.operationId());
         try{
+            boolean typed=!request.inputs().isEmpty()||request.requestedOutputs().stream().anyMatch(o->!String.valueOf(o.get("schemaRef")).equals(Contract.SCHEMA_TOKEN_SURFACE));
+            GenerationResult generationResult=typed?executeTyped(request):executeLegacy(request);
+            journal.completed(request.operationId(),generationResult.toMap());
+            return generationResult;
+        }catch(Exception failure){
+            journal.rejected(request.operationId(),failure.getClass().getSimpleName()+": "+failure.getMessage());
+            throw failure;
+        }
+    }
+    /** Typed execution over the typed engine: multiple typed inputs, typed intermediate structures, links,
+     *  outputs requested by port/schema/kind, and the contract status vocabulary. */
+    private GenerationResult executeTyped(GenerationRequest request)throws Exception{
+        long version=grammarVersionId(request.systemRef());
+        var engine=new dumbmachine.generation.ProductionEngine(c);
+        var rules=engine.typedRules(version);
+        var inputs=new ArrayList<dumbmachine.generation.ProductionEngine.Item>();
+        Map<String,Object> options=request.domainOptions()==null?Map.of():request.domainOptions();
+        String inputKind=String.valueOf(options.getOrDefault("inputKind","claim"));
+        long inputColor=hoistLong(options,"inputColor",1);
+        var fragments=new dumbmachine.fragments.Fragments(c);
+        for(var inputRef:request.inputs()){
+            String content=findArtifact(inputRef.id());
+            if(content==null)throw new IllegalArgumentException("Unknown input artifact "+inputRef);
+            long leaf=fragments.typedLeaf(inputKind,content);
+            inputs.add(new dumbmachine.generation.ProductionEngine.Item(leaf,inputKind,inputColor));
+        }
+        if(inputs.isEmpty()&&rules.isEmpty())throw new IllegalArgumentException("Typed execution requires typed inputs or typed rules");
+        var wanted=new HashSet<String>();
+        var schemas=new LinkedHashMap<String,String>();
+        for(var out:request.requestedOutputs()){
+            String kind=String.valueOf(out.getOrDefault("kind",kindFor(String.valueOf(out.get("schemaRef")))));
+            wanted.add(kind);
+            schemas.put(kind,String.valueOf(out.get("schemaRef")));
+        }
+        if(wanted.isEmpty())wanted.add("scene");
+        long seed=request.seed()==null?42:request.seed();
+        var result=engine.generate(version,rules,null==inputs||inputs.isEmpty()?List.of(new dumbmachine.generation.ProductionEngine.Item(fragments.typedLeaf(inputKind,"seed-"+seed),inputKind,inputColor)):inputs,
+            wanted,request.pool()>0?request.pool():64,request.maxDepth()>0?request.maxDepth():4,
+            request.maxFirings(),request.maxResults(),java.time.Duration.ofMillis(Math.max(1,request.wallMillis())));
+        var outputs=new ArrayList<OutputRef>();
+        for(var out:result.outputs()){
+            String content=Sql.string(c,"SELECT surface FROM fragments WHERE id=?",out.fragment());
+            Ref artifact=storeArtifact(request.systemRef(),schemas.getOrDefault(out.kind(),Contract.SCHEMA_SCENE_CLAIMS),"application/json",content,out.derivation());
+            outputs.add(new OutputRef("output",artifact,out.derivation()));
+        }
+        String status=outputs.isEmpty()?"NO_DERIVATION_WITHIN_BOUNDS":result.truncated()?"PARTIAL_BOUNDED":"COMPLETE";
+        var limits=Map.<String,Object>of("wallMillis",request.wallMillis(),"maxFirings",request.maxFirings(),"maxResults",request.maxResults(),"maxDepth",request.maxDepth());
+        var metrics=Map.<String,Object>of("firings",result.firings(),"derivations",result.derivations(),"links",result.links().size(),"typed",true);
+        return new GenerationResult(status,List.copyOf(outputs),List.of(),request.operationId(),limits,metrics,List.of(Map.of("descriptor","(typed constraints)","status","UNKNOWN")),result.status());
+    }
+    private GenerationResult executeLegacy(GenerationRequest request)throws Exception{
             long version=grammarVersionId(request.systemRef());
             var outputs=new ArrayList<OutputRef>();
             var constraints=new ArrayList<Map<String,Object>>();
@@ -203,13 +254,7 @@ public final class ContractService {
                 "elapsedMs",elapsedMs,
                 "truncated",result.truncated());
             if(constraints.isEmpty())constraints.add(Map.of("descriptor","(none)","status","UNKNOWN"));
-            var generationResult=new GenerationResult(status,List.copyOf(outputs),List.of(),request.operationId(),limits,metrics,constraints,result.status());
-            journal.completed(request.operationId(),generationResult.toMap());
-            return generationResult;
-        }catch(Exception failure){
-            journal.rejected(request.operationId(),failure.getClass().getSimpleName()+": "+failure.getMessage());
-            throw failure;
-        }
+            return new GenerationResult(status,List.copyOf(outputs),List.of(),request.operationId(),limits,metrics,constraints,result.status());
     }
     private static int hoistInt(Map<?,?> map,String key,int fallback){
         if(map.get(key)==null)return fallback;
@@ -259,6 +304,28 @@ public final class ContractService {
         new EvidenceService(c).addConclusion(new EvidenceService.Conclusion(conclusionRef,List.of(newHead),policyRef,
             List.of(),List.of(),java.time.Instant.now().toString(),conclusionResult,limitations==null?"":limitations));
         return conclusionRef;
+    }
+    /** Production systems as versioned evaluators: a sealed grammar version runs the typed/token engine
+     *  against a goal and returns a recognition verdict, recorded as a judgment under a derivability criterion. */
+    public String evaluateRecognition(Ref systemRef,List<String> goalKinds,int limit)throws Exception{
+        long version=grammarVersionId(systemRef);
+        var engine=new dumbmachine.generation.ProductionEngine(c);
+        var fragments=new dumbmachine.fragments.Fragments(c);
+        var seedItem=new dumbmachine.generation.ProductionEngine.Item(fragments.typedLeaf("claim","seed-"+System.nanoTime()),"claim",1);
+        var result=engine.generate(version,engine.typedRules(version),List.of(seedItem),new HashSet<>(goalKinds),
+            16,2,200,limit,java.time.Duration.ofSeconds(30));
+        String verdict=result.outputs().isEmpty()?(result.truncated()?"TIMEOUT_UNKNOWN":"NO_DERIVATION_WITHIN_BOUNDS"):"DERIVABLE";
+        String judgmentRef=Contract.randomId("jg");
+        var evidence=new EvidenceService(c);
+        evidence.addCriterion(new EvidenceService.Criterion("dumbmachine/derivability/1",1,"Typed derivability","BINARY","can the system derive outputs of the requested kinds within bounds"));
+        evidence.addJudgment(new EvidenceService.Judgment(judgmentRef,List.of(systemRef),"dumbmachine/derivability/1",systemRef.id(),
+            List.of(),Map.of("verdict",verdict,"kinds",goalKinds),"REPORTED",null,java.time.Instant.now().toString(),null));
+        return judgmentRef;
+    }
+    private static String kindFor(String schemaRef){
+        if(Contract.SCHEMA_SCENE_CLAIMS.equals(schemaRef))return "scene";
+        if(Contract.SCHEMA_SOFTWARE_SOURCE.equals(schemaRef))return "source";
+        return "tokens";
     }
 
     // ---- inspect (paged reads) ----
