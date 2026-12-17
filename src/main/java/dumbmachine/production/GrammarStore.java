@@ -2,7 +2,7 @@ package dumbmachine.production;
 
 import dumbmachine.persistence.Sql;
 import java.sql.*;
-import java.util.List;
+import java.util.*;
 
 /** Create sealed snapshots atomically. Editing is always a new version. */
 public final class GrammarStore {
@@ -64,6 +64,85 @@ public final class GrammarStore {
     public String membership(long version,long fragment,long color)throws SQLException{
         try(var p=Sql.prepare(c,"SELECT state FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?",version,fragment,color);var r=p.executeQuery()){
             return r.next()?r.getString(1):"UNKNOWN";
+        }
+    }
+    public record Recombination(long trial,List<String> resolutions){}
+    /** Explicit cross-lineage fork: recipient is the baseline, selected donor productions and memberships are
+     *  carried with their IDs, both parents recorded, conflicts resolved explicitly (never a silent union). */
+    public Recombination recombine(long recipient,long donor,Set<MembershipKey> selectedMemberships,Set<Long> selectedRules,String label)throws SQLException{
+        return Sql.transaction(c,()->{
+            if(recipient==donor)throw new IllegalArgumentException("Recipient and donor must differ");
+            if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",recipient)!=1)throw new SQLException("Recipient must be sealed");
+            if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",donor)!=1)throw new SQLException("Donor must be sealed");
+            var resolutions=new ArrayList<String>();
+            var recipientNames=new HashMap<String,Long>();
+            try(var p=Sql.prepare(c,"SELECT p.id,p.name FROM productions p JOIN version_productions v ON v.production_id=p.id WHERE v.version_id=?",recipient);var r=p.executeQuery()){
+                while(r.next())recipientNames.put(r.getString(2),r.getLong(1));
+            }
+            var carriedRules=new ArrayList<Long>();
+            var requiredColors=new TreeSet<Long>();
+            for(Long rid:selectedRules){
+                if(Sql.number(c,"SELECT COUNT(*) FROM version_productions WHERE version_id=? AND production_id=?",donor,rid)!=1)
+                    throw new SQLException("Selected rule does not belong to the donor");
+                String name,clips;
+                try(var p=Sql.prepare(c,"SELECT name,clips_text FROM productions WHERE id=?",rid);var r=p.executeQuery()){
+                    if(!r.next())throw new SQLException("Unknown production");
+                    name=r.getString(1);clips=r.getString(2);
+                }
+                var rule=dumbmachine.clips.CompositionRule.parse(rid,name,clips); // restricted CLIPS validation
+                Long existing=recipientNames.get(name);
+                if(existing!=null&&existing!=rid){
+                    resolutions.add("rule '"+name+"' conflicts with recipient rule "+existing+"; skipped");
+                    continue;
+                }
+                carriedRules.add(rid);
+                requiredColors.add(rule.left());requiredColors.add(rule.right());requiredColors.add(rule.output());
+            }
+            var carried=new ArrayList<Membership>();
+            var seen=new HashSet<MembershipKey>();
+            for(long color:requiredColors)copyDonor(c,donor,recipient,color,carried,resolutions,seen);
+            for(var key:selectedMemberships)copyDonor(c,donor,recipient,key,carried,resolutions,seen);
+            long trial=forkInTransaction(recipient,label,List.of(),List.of(),carried);
+            for(long rid:carriedRules)Sql.update(c,"INSERT OR IGNORE INTO version_productions VALUES(?,?)",trial,rid);
+            Sql.update(c,"INSERT INTO version_parents VALUES(?,?)",trial,donor);
+            if(Sql.number(c,"SELECT COUNT(*) FROM version_productions WHERE version_id=?",trial)>128)throw new SQLException("Recombined trial exceeds the rule limit");
+            String detail=resolutions.isEmpty()?"":String.join("; ",resolutions);
+            long id=Sql.insert(c,"INSERT INTO recombinations(recipient_version,donor_version,trial_version,outcome,detail) VALUES(?,?,?,'PROPOSED',?) RETURNING id",recipient,donor,trial,detail);
+            dumbmachine.telemetry.SessionTelemetry.event("recombination.proposed",Map.of("recombination",id,"recipient",recipient,"donor",donor,"trial",trial,"rules",carriedRules.size(),"memberships",carried.size(),"conflicts",resolutions.size()));
+            return new Recombination(trial,List.copyOf(resolutions));
+        });
+    }
+    public void decideRecombination(long id,String outcome,String detail)throws SQLException{
+        if(!Set.of("ACCEPTED","REJECTED").contains(outcome))throw new IllegalArgumentException("Decide to ACCEPT or REJECT");
+        Sql.transaction(c,()->{
+            if(Sql.update(c,"UPDATE recombinations SET outcome=?,detail=COALESCE(?,detail) WHERE id=? AND outcome='PROPOSED'",outcome,detail,id)!=1)
+                throw new SQLException("Recombination is not open for decision or was already decided");
+            dumbmachine.telemetry.SessionTelemetry.event("recombination.decided",Map.of("recombination",id,"outcome",outcome));
+            return null;
+        });
+    }
+    /** Copy donor memberships (selected pair or whole color) into the carried patch, skipping incompatible assertions. */
+    private static void copyDonor(Connection c,long donor,long recipient,Object selector,List<Membership> out,List<String> resolutions,Set<MembershipKey> seen)throws SQLException{
+        String sql=selector instanceof MembershipKey k
+            ? "SELECT fragment_id,color_id,state,basis,confidence,evidence FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?"
+            : "SELECT fragment_id,color_id,state,basis,confidence,evidence FROM version_memberships WHERE version_id=? AND color_id=?";
+        try(var p=Sql.prepare(c,sql,selector instanceof MembershipKey k?new Object[]{donor,k.fragment(),k.color()}:new Object[]{donor,selector});var r=p.executeQuery()){
+            while(r.next()){
+                long frag=r.getLong(1),col2=r.getLong(2);
+                var key=new MembershipKey(frag,col2);
+                if(!seen.add(key))continue;
+                String donorState=r.getString(3);
+                boolean conflicting=false;
+                try(var q=Sql.prepare(c,"SELECT state,basis FROM version_memberships WHERE version_id=? AND fragment_id=? AND color_id=?",recipient,frag,col2);var rows=q.executeQuery()){
+                    if(rows.next()&&(!rows.getString(1).equals(donorState)||!rows.getString(2).equals(r.getString(4))))conflicting=true;
+                }
+                if(conflicting){
+                    resolutions.add("membership ("+frag+","+col2+") conflicts with the recipient; skipped");
+                    continue;
+                }
+                String evidence=r.getString(6)+" | recombined from donor "+donor;
+                out.add(new Membership(frag,col2,State.valueOf(donorState),Basis.valueOf(r.getString(4)),r.getDouble(5),evidence));
+            }
         }
     }
 }
