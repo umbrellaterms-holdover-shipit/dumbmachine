@@ -17,6 +17,7 @@ public final class Benchmark {
             new Generator.Request(version,seed,pool,depth,minTokens,maxTokens,firingCap,resultCap,0,List.of(),Map.of(),timeout);
         }
         Generator.Request request(){return new Generator.Request(version,seed,pool,depth,minTokens,maxTokens,firingCap,resultCap,0,List.of(),Map.of(),timeout);}
+        public Config withVersion(long v){return new Config(v,excludedRule,seed,pool,depth,minTokens,maxTokens,firingCap,resultCap,sampleCap,timeout,oracle);}
     }
     public record Measurement(long id,long version,Long excludedRule,Long experiment,String oracleVersion,String profile,
                               long unique,long eligible,long novel,long sampled,long valid,long invalid,long uncertain,long unknown,

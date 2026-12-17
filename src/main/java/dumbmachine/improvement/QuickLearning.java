@@ -3,6 +3,7 @@ package dumbmachine.improvement;
 import dumbmachine.settings.ModelSettings;
 import dumbmachine.oracle.OpenRouterOracle;
 import dumbmachine.persistence.Sql;
+import dumbmachine.population.PopulationStore;
 import dumbmachine.evaluation.Benchmark;
 import java.sql.*;
 import java.util.*;
@@ -59,9 +60,16 @@ public final class QuickLearning {
     }
     /** Authorize only completed failed oracle calls in this blocked cycle. Preserve its benchmarks and parent. */
     public int retryBlockedOracle(long id)throws SQLException{
-        return Sql.transaction(c,()->{
+        Sql.transaction(c,()->{
             Long active=session();
             if(active==null||active!=id)throw new IllegalStateException("Session selection changed");
+            return Boolean.TRUE;
+        });
+        return retryBlockedOracleFor(id);
+    }
+    /** Per-learner variant without the singleton settings-key guard. */
+    public int retryBlockedOracleFor(long id)throws SQLException{
+        return Sql.transaction(c,()->{
             var loop=new Improvement(c);var current=loop.get(id);
             if(!current.state().equals("BLOCKED")||!current.detail().startsWith("Unresolved oracle attempts in experiment "))
                 throw new IllegalStateException("This session is not blocked on an oracle request");
@@ -86,12 +94,48 @@ public final class QuickLearning {
         Sql.transaction(c,()->{
             Long active=session();
             if(active==null||active!=id)throw new IllegalStateException("Session selection changed");
+            endBlockedFor(id);
+            return null;
+        });
+        dumbmachine.telemetry.SessionTelemetry.event("improvement.endBlocked",Map.of("session",id));
+    }
+    /** Per-learner variant without the singleton settings-key guard. */
+    public void endBlockedFor(long id)throws SQLException{
+        Sql.transaction(c,()->{
             if(Sql.update(c,"UPDATE improvement_sessions SET state='COMPLETE',detail='Ended by operator after a block; unresolved charges retained, no replay' WHERE id=? AND state='BLOCKED'",id)!=1)
                 throw new IllegalStateException("Only a blocked session may be ended here");
             Sql.update(c,"UPDATE improvement_cycles SET outcome='INCONCLUSIVE',detail='Operator ended blocked session; no replay or promotion' WHERE session_id=? AND outcome IS NULL",id);
             return null;
         });
         dumbmachine.telemetry.SessionTelemetry.event("improvement.endBlocked",Map.of("session",id));
+    }
+    /** Session for a specific learner: resume its current session or create the next one from the learner head.
+     *  The population-level ledger and caps govern spending; session caps are unlimited in population mode. */
+    public long startPopulationSession(PopulationStore.Learner learner,ModelSettings models)throws SQLException{
+        return Sql.transaction(c,()->{
+            new PopulationStore(c).adoptLegacyInTransaction();
+            if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'")==0)throw new IllegalStateException("Import a training corpus first");
+            if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
+            var loop=new Improvement(c);
+            Long sid=null;
+            try(var p=Sql.prepare(c,"SELECT id FROM improvement_sessions WHERE learner_id=? ORDER BY id DESC LIMIT 1",learner.id());var r=p.executeQuery()){
+                if(r.next())sid=r.getLong(1);
+            }
+            if(sid!=null){
+                var s=loop.get(sid);
+                if(Set.of("READY","PAUSED").contains(s.state()))return sid;
+                if(!s.state().equals("COMPLETE"))throw new IllegalStateException("Learner session requires review: "+s.state());
+            }
+            long finished=Sql.number(c,"SELECT COUNT(*) FROM improvement_cycles cy JOIN improvement_sessions s ON s.id=cy.session_id WHERE s.learner_id=? AND cy.outcome IS NOT NULL",learner.id());
+            long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
+            long seed=learner.seed()+Math.max(1,finished);
+            int offset=(int)Math.min(Integer.MAX_VALUE,((long)learner.offset()+32L*Math.max(1,finished))%count);
+            int cycles=learner.cycleLimit();
+            long id=loop.create(new Improvement.Config(learner.currentVersion(),models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
+                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:-1,seed,offset),learner.id());
+            if(learner.id()==1)Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
+            return id;
+        });
     }
     public Snapshot read()throws SQLException{
         long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");

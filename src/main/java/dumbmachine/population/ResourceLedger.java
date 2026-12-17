@@ -1,7 +1,9 @@
 package dumbmachine.population;
 
 import dumbmachine.persistence.Sql;
+import dumbmachine.telemetry.SessionTelemetry;
 import java.sql.*;
+import java.util.Map;
 
 /** Population-wide durable reservation ledger. Every physical paid attempt (author run or oracle attempt) is
  *  reserved once under the SQLite writer lock, checked against global and per-stage caps in the same
@@ -34,20 +36,24 @@ public final class ResourceLedger {
             if(stage+amount>stageCap)
                 throw new SQLException("Population "+kind+" spend cap would be exceeded (accounted $"+String.format(java.util.Locale.ROOT,"%.4f",stage/1e6)+", reservation $"+String.format(java.util.Locale.ROOT,"%.4f",amount/1e6)+", cap $"+String.format(java.util.Locale.ROOT,"%.4f",stageCap/1e6)+")");
         }
-        return Sql.insert(c,"INSERT INTO reservation_ledger(population_id,kind,ref_kind,ref_id,amount_micros,state) VALUES(?,?,?,?,?,'RESERVED') RETURNING id",
+        long reserved=Sql.insert(c,"INSERT INTO reservation_ledger(population_id,kind,ref_kind,ref_id,amount_micros,state) VALUES(?,?,?,?,?,'RESERVED') RETURNING id",
             population,kind,refKind,refId,amount);
+        SessionTelemetry.event("ledger.reserve",Map.of("population",population,"kind",kind,"ref",refKind+":"+refId,"amountMicros",amount));
+        return reserved;
     }
     /** Settle a completed attempt with its reported cost; unknown cost keeps the reservation. */
     public void settleInTransaction(String refKind,long refId,Long actualMicros)throws SQLException{
         if(c.getAutoCommit())throw new SQLException("Transaction required");
         if(actualMicros==null)return;
         if(actualMicros<0)throw new IllegalArgumentException("Negative actual cost");
-        Sql.update(c,"UPDATE reservation_ledger SET state='ACTUAL',actual_micros=?,settled_at=CURRENT_TIMESTAMP WHERE ref_kind=? AND ref_id=? AND state='RESERVED'",actualMicros,refKind,refId);
+        if(Sql.update(c,"UPDATE reservation_ledger SET state='ACTUAL',actual_micros=?,settled_at=CURRENT_TIMESTAMP WHERE ref_kind=? AND ref_id=? AND state='RESERVED'",actualMicros,refKind,refId)!=0)
+            SessionTelemetry.event("ledger.settle",Map.of("kind",refKind,"ref",refId,"actualMicros",actualMicros));
     }
     /** Return an unused reservation (a definitely pre-delivery failure that cannot have been charged). */
     public void releaseInTransaction(String refKind,long refId)throws SQLException{
         if(c.getAutoCommit())throw new SQLException("Transaction required");
-        Sql.update(c,"UPDATE reservation_ledger SET state='RELEASED',settled_at=CURRENT_TIMESTAMP WHERE ref_kind=? AND ref_id=? AND state IN ('RESERVED','ACTUAL')",refKind,refId);
+        if(Sql.update(c,"UPDATE reservation_ledger SET state='RELEASED',settled_at=CURRENT_TIMESTAMP WHERE ref_kind=? AND ref_id=? AND state IN ('RESERVED','ACTUAL')",refKind,refId)!=0)
+            SessionTelemetry.event("ledger.release",Map.of("kind",refKind,"ref",refId));
     }
     /** Population owning the session, 0 when the session is unowned (legacy/manual accounting is unchanged). */
     public static long populationOf(Connection c,long sessionId)throws SQLException{

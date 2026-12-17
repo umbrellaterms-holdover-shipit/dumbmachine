@@ -82,7 +82,7 @@ public final class Improvement {
     }
     private void state(long id,String value,String detail)throws SQLException{
         Sql.update(c,"UPDATE improvement_sessions SET state=?,detail=? WHERE id=?",value,detail,id);
-        SessionTelemetry.event("improvement.state",Map.of("session",id,"state",value,"detail",detail));
+        SessionTelemetry.event("improvement.state",Map.of("session",id,"learner",Sql.number(c,"SELECT COALESCE(learner_id,0) FROM improvement_sessions WHERE id=?",id),"state",value,"detail",detail));
     }
     private void say(long id,String detail,Consumer<Progress> update)throws SQLException{
         state(id,"RUNNING",detail);var p=progress(id);SessionTelemetry.event("improvement.progress",Map.of("session",id,"version",p.version(),"cycles",p.finished(),"accountedMicros",p.accounted(),"phase",detail.split(":",2)[0]));update.accept(p);

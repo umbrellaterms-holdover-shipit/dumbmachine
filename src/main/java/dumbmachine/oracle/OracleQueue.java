@@ -2,6 +2,7 @@ package dumbmachine.oracle;
 
 import dumbmachine.learning.*;
 import dumbmachine.persistence.Sql;
+import dumbmachine.telemetry.SessionTelemetry;
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -180,6 +181,7 @@ public final class OracleQueue {
         Config cfg=config(experiment);
         if(!cfg.oracleVersion().equals(oracle.version()))throw new IllegalArgumentException("Oracle identity differs from experiment");
         ExecutorService workers=Executors.newFixedThreadPool(cfg.parallelism(),r->{Thread t=new Thread(r,"oracle-http");t.setDaemon(true);return t;});
+        int sharedWaitEmitted=0;
         try{
             while(!pause.getAsBoolean()&&!Thread.currentThread().isInterrupted()){
                 var jobs=reserve(experiment,cfg,population);
@@ -198,6 +200,7 @@ public final class OracleQueue {
                 }
                 // No jobs: a pending owner elsewhere may resolve; wait and recheck the observation cache.
                 if(waitingOnShared(experiment)){
+                    if(sharedWaitEmitted==0){sharedWaitEmitted=1;SessionTelemetry.event("oracle.sharedWait",Map.of("experiment",experiment,"ownerClaimed",true));}
                     long waitUntil=System.nanoTime()+sharedWait.toNanos();
                     while(waitingOnShared(experiment)&&!pause.getAsBoolean()&&!Thread.currentThread().isInterrupted()&&System.nanoTime()<waitUntil){
                         try{Thread.sleep(250);}catch(InterruptedException e){Thread.currentThread().interrupt();break;}
