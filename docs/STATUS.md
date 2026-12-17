@@ -1,5 +1,12 @@
 # Implementation status
 
+## Active owner-directed architecture correction (2026-12-17)
+
+- Controlling implementation specification: [STANDALONE_PRODUCTION_CORRECTION.md](STANDALONE_PRODUCTION_CORRECTION.md). The owner rejected the parallel typed production architecture and requires one corpus-backed fragment/color/fixed-material-and-slot production machine with recognition and completion.
+- Required standalone UI additions: source corpus ingestion, code generation/export through existing views, and Chat using the same completion operation and telemetry. Existing learned English data must remain usable.
+- AnaCat integration is frozen until the owner independently tests and explicitly approves the standalone application. The shared integration contract is unchanged, historical and suspended for the corrective work.
+- This entry and specification are **instructions, not implementation**. All prior status entries and test results below describe historical revisions and do not verify the corrected architecture. Implement and report the gates individually; no paid inference authorized for verification.
+
 ## Wave 0 — foundation implemented; target verification pending
 - Clean Java source layout replaces tracked Python code and tests. Git history retained.
 - Offline PowerShell dependency check, compile, launch, test and package scripts.
