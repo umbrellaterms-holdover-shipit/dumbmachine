@@ -39,6 +39,33 @@ public final class QuickLearningTest {
             check(q.read().summary().contains("unlimited")&&q.read().summary().contains("no session spend cap"),"Unlimited session display");
             Sql.update(c,"UPDATE improvement_sessions SET state='PAUSED' WHERE id=?",unlimited);
             check(q.startOrResume(models,17)==unlimited&&loop.get(unlimited).config().cycles()==0,"Unlimited resume changed bounds");
+            // Simulate a blocked database from the previous build, with a terminal provider reply.
+            var authors=new dumbmachine.author.AuthorStore(c);
+            long run=authors.begin(1,models.authorModel(),"fixture");
+            var exhausted=dumbmachine.oracle.ProviderDiagnostics.invalid("Author",
+                "{\"id\":\"length-fixture\",\"choices\":[{\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":50,\"completion_tokens\":16384,\"cost\":0.003}}");
+            authors.fail(run,exhausted);
+            Sql.update(c,"INSERT INTO improvement_cycles(session_id,ordinal,parent_version,author_run) VALUES(?,1,1,?)",unlimited,run);
+            Sql.update(c,"UPDATE improvement_sessions SET state='BLOCKED' WHERE id=?",unlimited);
+            check(q.read().state().equals("PAUSED"),"Terminal token exhaustion remains blocked");
+            check(loop.progress(unlimited).finished()==1&&loop.progress(unlimited).accounted()==3000,"Recovery lost the failed round or cost");
+            check(AuthorGame.total(c,unlimited)==-25&&!loop.recoverExhaustedAuthor(unlimited),"Penalty applied more than once");
+            check(q.startOrResume(models,17)==unlimited,"Recovered session did not resume");
+            Sql.update(c,"UPDATE improvement_sessions SET state='COMPLETE' WHERE id=?",unlimited);
+            long successor=q.startOrResume(models,2);
+            check(AuthorGame.total(c,successor)==-25&&AuthorGame.feedback(c,successor,16384,0).contains("PENALTY:"),"Score and penalty lost at session boundary");
+
+            // Exercise the actual coordinator with no provider or native generator calls.
+            var fake=new dumbmachine.oracle.FakeOracle();
+            long scripted=loop.create(new Improvement.Config(1,"offline/scripted",fake.version(),2,512,0,10,0,20,0,0,10_000,42,0));
+            var calls=new java.util.concurrent.atomic.AtomicInteger();
+            var result=loop.run(scripted,prompt->{
+                if(calls.incrementAndGet()==1)throw exhausted;
+                check(prompt.contains("PENALTY:")&&prompt.contains("-25 points")&&prompt.contains("170 tokens"),"Next author did not receive score and target");
+                return new dumbmachine.author.OpenRouterAuthor.Reply("{}",0,0,0L,null);
+            },fake,()->false,p->{});
+            check(result.state().equals("COMPLETE")&&result.finished()==2&&calls.get()==2,"Token exhaustion stopped the learner or replayed the attempt");
+            check(result.version()==1&&result.accounted()==3000&&AuthorGame.total(c,scripted)==-25,"Failed proposal changed grammar, score, or accounting");
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
         System.out.println("PASS: quick learning defaults, saved session reuse and blocked-session protection");
     }

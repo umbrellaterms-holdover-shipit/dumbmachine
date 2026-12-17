@@ -78,11 +78,31 @@ public final class Improvement {
         return history.isEmpty()?null:history.get(history.size()-1);
     }
     private void finish(long session,Cycle cycle,Long promoted,Promotion.Decision decision)throws SQLException{
-        SessionTelemetry.event("improvement.decision",Map.of("session",session,"cycle",cycle.ordinal(),"parent",cycle.parent(),"outcome",decision.outcome(),"reason",decision.reason(),"promoted",promoted==null?0:promoted));
-        Sql.transaction(c,()->{
-            if(Sql.update(c,"UPDATE improvement_cycles SET outcome=?,detail=? WHERE id=? AND outcome IS NULL",decision.outcome(),decision.reason(),cycle.id())!=1)throw new SQLException("Cycle already finished");
-            if(promoted!=null)Sql.update(c,"UPDATE improvement_sessions SET current_version=? WHERE id=?",promoted,session);
-            return null;
+        int points=Sql.transaction(c,()->finishInTransaction(session,cycle,promoted,decision));
+        SessionTelemetry.event("improvement.decision",Map.of("session",session,"cycle",cycle.ordinal(),"parent",cycle.parent(),"outcome",decision.outcome(),"reason",decision.reason(),"promoted",promoted==null?0:promoted,"gamePoints",points));
+    }
+    private int finishInTransaction(long session,Cycle cycle,Long promoted,Promotion.Decision decision)throws SQLException{
+        int points=AuthorGame.points(c,cycle,decision);
+        if(Sql.update(c,"UPDATE improvement_cycles SET outcome=?,detail=?,game_points=? WHERE id=? AND outcome IS NULL",decision.outcome(),decision.reason(),points,cycle.id())!=1)throw new SQLException("Cycle already finished");
+        if(promoted!=null)Sql.update(c,"UPDATE improvement_sessions SET current_version=? WHERE id=?",promoted,session);
+        return points;
+    }
+    private static final Promotion.Decision EXHAUSTED=new Promotion.Decision("RETAINED","Author output token budget exhausted; incomplete proposal discarded, "+AuthorGame.EXHAUSTION_PENALTY+" game points");
+    /** Recover the exact terminal-response block created by older builds. No request is dispatched. */
+    public boolean recoverExhaustedAuthor(long id)throws SQLException{
+        if(!get(id).state().equals("BLOCKED"))return false;
+        return Sql.transaction(c,()->{
+            if(Sql.update(c,"UPDATE improvement_sessions SET state=state WHERE id=? AND state='BLOCKED'",id)!=1)return false;
+            var cycle=current(id);
+            if(cycle==null||cycle.outcome()!=null||cycle.author()==null||cycle.active()!=null||cycle.base()!=null||cycle.trial()!=null)return false;
+            var author=new AuthorStore(c).get(cycle.author());
+            if(!author.state().equals("FAILED")||author.trial()!=null||!AuthorGame.exhausted(author.error()))return false;
+            int points=finishInTransaction(id,cycle,null,EXHAUSTED);
+            var cfg=get(id).config();
+            boolean complete=cfg.cycles()>0&&cycle.ordinal()>=cfg.cycles()||!enough(id,cfg.authorReserve()+cfg.activeSpend()+2*cfg.benchmarkSpend());
+            state(id,complete?"COMPLETE":"PAUSED",EXHAUSTED.reason());
+            SessionTelemetry.event("improvement.authorExhaustionRecovered",Map.of("session",id,"cycle",cycle.ordinal(),"author",author.id(),"gamePoints",points));
+            return true;
         });
     }
     private OracleQueue.Config acquisition(Config x,boolean benchmark){
@@ -117,6 +137,7 @@ public final class Improvement {
     public Progress run(long id,Author author,Oracle oracle,BooleanSupplier pause,Consumer<Progress> update)throws Exception{
         var s=get(id);var x=s.config();
         if(!oracle.version().equals(x.oracleVersion()))throw new IllegalArgumentException("Oracle identity mismatch");
+        if(recoverExhaustedAuthor(id)&&get(id).state().equals("COMPLETE"))return progress(id);
         if(Sql.update(c,"UPDATE improvement_sessions SET state='RUNNING',detail='Starting' WHERE id=? AND state IN ('READY','PAUSED')",id)!=1)
             throw new IllegalStateException("Session is not ready or paused");
         try{
@@ -136,7 +157,12 @@ public final class Improvement {
                     long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
                     if(count==0){state(id,"BLOCKED","Import a training corpus first");break;}
                     int offset=(int)Math.min(Integer.MAX_VALUE,((long)x.offset()+32L*(cycle.ordinal()-1))%count);
-                    String context=AuthorContext.build(c,cycle.parent(),offset);
+                    String feedback=AuthorGame.feedback(c,id,x.authorTokens(),progress(id).accounted());
+                    String data=AuthorContext.build(c,cycle.parent(),offset);
+                    // Leave room for the game feedback within the existing prompt character cap.
+                    int remaining=64000-feedback.length();
+                    if(data.length()>remaining)data=data.substring(0,data.lastIndexOf('\n',remaining)+1);
+                    final String context=feedback+data;
                     final long cid=cycle.id(),parent=cycle.parent();
                     long aid=Sql.transaction(c,()->{
                         long a=new AuthorStore(c).begin(parent,x.authorModel(),context);
@@ -147,11 +173,20 @@ public final class Improvement {
                     }catch(Exception failure){
                         new AuthorStore(c).fail(aid,failure);
                         SessionTelemetry.error("improvement.author",failure);
-                        state(id,"BLOCKED","Author run "+aid+": "+ProviderDiagnostics.describe(failure)+"; no automatic replay");break;
+                        if(!AuthorGame.exhausted(ProviderDiagnostics.describe(failure))){
+                            state(id,"BLOCKED","Author run "+aid+": "+ProviderDiagnostics.describe(failure)+"; no automatic replay");break;
+                        }
                     }
                     cycle=current(id);
                 }
                 var store=new AuthorStore(c);var proposal=store.get(cycle.author());
+                if(proposal.state().equals("FAILED")&&AuthorGame.exhausted(proposal.error())){
+                    // A terminal length response has a settled attempt, so complete this failed
+                    // round and proceed to a new hypothesis under the ordinary budget checks.
+                    finish(id,cycle,null,EXHAUSTED);
+                    say(id,EXHAUSTED.reason(),update);
+                    continue;
+                }
                 if(proposal.state().equals("IN_FLIGHT")||proposal.state().equals("FAILED")){state(id,"BLOCKED","Author attempt requires review: "+proposal.id());break;}
                 if(pause.getAsBoolean())break;
                 if(proposal.state().equals("READY")){
