@@ -1,5 +1,7 @@
 # Dumbmachine V3
 
+> **Active architecture correction (2026-12-17):** [Standalone production architecture — corrective implementation mandate](docs/STANDALONE_PRODUCTION_CORRECTION.md) is the controlling implementation specification. Standalone DumbMachine must be independently tested and approved before AnaCat integration resumes. Conflicting prior architecture and integration directions below are historical, not active instructions.
+
 A clean JavaFX laboratory for active learning of compositional natural language production rules executed by CLIPS. This replaces the old Python project; see BUILD_PLAN.md for the roadmap and docs/STATUS.md for implemented scope.
 
 ## Run locally (Windows x64)
