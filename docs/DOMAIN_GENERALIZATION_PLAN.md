@@ -1,5 +1,7 @@
 # DumbMachine domain generalization — architecture plan
 
+> **SUPERSEDED (2026-12-17):** The owner rejected the typed/domain-specific production direction. Read [STANDALONE_PRODUCTION_CORRECTION.md](STANDALONE_PRODUCTION_CORRECTION.md) for the active implementation mandate. This file is retained for historical context only; its conflicting production and integration instructions are suspended.
+
 Status: **Plan** (no implementation). Companion to `docs/CRIMSON_PANDA_REPAIR_PLAN.md` (repair) and
 `docs/MULTI_LEARNER_SPEC.md` (population learning). Replaces no existing machinery; every generalization
 step must keep the English grammar domain and its accumulated state working.
