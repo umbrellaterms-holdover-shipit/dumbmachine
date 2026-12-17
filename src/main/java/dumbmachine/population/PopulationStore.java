@@ -13,6 +13,7 @@ public final class PopulationStore {
     private static final String LEARNER_COUNT_KEY="population.learnerCount";
     public static final int DEFAULT_LEARNER_COUNT=4;
     public record Population(long id,String name,String state,long totalCapMicros,long seed){}
+    public record Budget(long totalCapMicros,long authorCapMicros,long oracleCapMicros){}
     public record Learner(long id,long population,String name,long currentVersion,long seed,int offset,
                            int cycleLimit,boolean enabled,String state,String detail){}
     private final Connection c;
@@ -23,6 +24,18 @@ public final class PopulationStore {
             if(!r.next())throw new SQLException("No population configured; run migrations");
             return new Population(r.getLong(1),r.getString(2),r.getString(3),r.getLong(4),r.getLong(5));
         }
+    }
+    public Budget budget(long population)throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT total_cap_micros,author_cap_micros,oracle_cap_micros FROM populations WHERE id=?",population);var r=p.executeQuery()){
+            if(!r.next())throw new SQLException("Unknown population "+population);
+            return new Budget(r.getLong(1),r.getLong(2),r.getLong(3));
+        }
+    }
+    public void setBudget(long population,long totalCap,long authorCap,long oracleCap)throws SQLException{
+        if(totalCap< -1||authorCap< -1||oracleCap< -1)throw new IllegalArgumentException("Caps must be -1 (unlimited) or non-negative");
+        if(totalCap>=0&&authorCap>=0&&authorCap>totalCap)throw new IllegalArgumentException("Author cap cannot exceed the total cap");
+        if(totalCap>=0&&oracleCap>=0&&oracleCap>totalCap)throw new IllegalArgumentException("Oracle cap cannot exceed the total cap");
+        Sql.update(c,"UPDATE populations SET total_cap_micros=?,author_cap_micros=?,oracle_cap_micros=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",totalCap,authorCap,oracleCap,population);
     }
     public Learner getLearner(long id)throws SQLException{
         try(var p=Sql.prepare(c,"SELECT id,population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail FROM learners WHERE id=?",id);var r=p.executeQuery()){

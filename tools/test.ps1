@@ -37,6 +37,8 @@ try {
     Assert-Exit 'Quick learning tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.PopulationTest
     Assert-Exit 'Population tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.PopulationLedgerTest
+    Assert-Exit 'Population ledger tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.TelemetryTest
     Assert-Exit 'Telemetry tests'
 } finally { Pop-Location }

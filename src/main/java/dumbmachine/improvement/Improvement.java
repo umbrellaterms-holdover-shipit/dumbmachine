@@ -114,7 +114,7 @@ public final class Improvement {
         long cap=get(session).config().totalCap();
         return cap<0||progress(session).accounted()<=cap-allowance;
     }
-    private boolean validate(long session,Long experiment,Oracle oracle,BooleanSupplier pause,Consumer<Progress> update)throws Exception{
+    private boolean validate(long session,long population,Long experiment,Oracle oracle,BooleanSupplier pause,Consumer<Progress> update)throws Exception{
         if(experiment==null)return true;
         var q=new OracleQueue(c);
         var before=q.progress(experiment,"");
@@ -128,7 +128,7 @@ public final class Improvement {
                 try{say(session,"Experiment "+experiment+": "+p.completed()+" judged, "+p.pending()+" pending",update);}
                 catch(SQLException failure){throw new IllegalStateException("Could not report experiment progress",failure);}
             }
-        });
+        },population,java.time.Duration.ofSeconds(90));
         if(result.unresolved()>0){state(session,"BLOCKED","Unresolved oracle attempts in experiment "+experiment);return false;}
         update.accept(progress(session));
         return !pause.getAsBoolean();
@@ -141,6 +141,7 @@ public final class Improvement {
     public Progress run(long id,Author author,Oracle oracle,BooleanSupplier pause,Consumer<Progress> update,int recoverAuthorAttempts,GenerationGate gate)throws Exception{
         var s=get(id);var x=s.config();
         if(!oracle.version().equals(x.oracleVersion()))throw new IllegalArgumentException("Oracle identity mismatch");
+        long population=dumbmachine.population.ResourceLedger.populationOf(c,id);
         if(Sql.update(c,"UPDATE improvement_sessions SET state='RUNNING',detail='Starting' WHERE id=? AND state IN ('READY','PAUSED')",id)!=1)
             throw new IllegalStateException("Session is not ready or paused");
         int authorFailures=0;
@@ -168,12 +169,20 @@ public final class Improvement {
                     final long cid=cycle.id(),parent=cycle.parent();
                     long aid=Sql.transaction(c,()->{
                         long a=new AuthorStore(c).begin(parent,x.authorModel(),context);
+                        // Reserve before dispatch under the writer lock; check global and stage caps here.
+                        if(population!=0&&x.authorReserve()>0)
+                            new dumbmachine.population.ResourceLedger(c).reserveInTransaction(population,dumbmachine.population.ResourceLedger.AUTHOR,dumbmachine.population.ResourceLedger.AUTHOR_RUN,a,x.authorReserve());
                         Sql.update(c,"UPDATE improvement_cycles SET author_run=? WHERE id=?",a,cid);return a;
                     });
                     try{
                         var reply=author.propose(context);new AuthorStore(c).complete(aid,reply.content(),reply.input(),reply.output(),reply.cost(),reply.requestId());
+                        if(population!=0)
+                            Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).settleInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,aid,reply.cost());return null;});
                     }catch(Exception failure){
                         new AuthorStore(c).fail(aid,failure);
+                        // Definitely pre-delivery connection failures release their unused reservation.
+                        if(population!=0&&(failure instanceof java.net.http.HttpConnectTimeoutException||failure instanceof java.net.ConnectException))
+                            Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).releaseInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,aid);return null;});
                         SessionTelemetry.error("improvement.author",failure);
                         authorFailures++;
                         if(authorFailures<=recoverAuthorAttempts){
@@ -224,7 +233,7 @@ public final class Improvement {
                 }
                 if(pause.getAsBoolean())break;
                 say(id,"Acquiring active evidence",update);
-                if(!validate(id,cycle.active(),oracle,pause,update))break;
+                if(!validate(id,population,cycle.active(),oracle,pause,update))break;
                 // Benchmark generation uses identical settings regardless of the active labels.
                 if(cycle.base()==null){
                     say(id,"Preparing parent benchmark",update);
@@ -242,8 +251,8 @@ public final class Improvement {
                 if(pause.getAsBoolean())break;
                 var bench=new Benchmark(c);
                 say(id,"Validating fixed benchmark samples",update);
-                if(!validate(id,bench.read(cycle.base()).experiment(),oracle,pause,update))break;
-                if(!validate(id,bench.read(cycle.trial()).experiment(),oracle,pause,update))break;
+                if(!validate(id,population,bench.read(cycle.base()).experiment(),oracle,pause,update))break;
+                if(!validate(id,population,bench.read(cycle.trial()).experiment(),oracle,pause,update))break;
                 if(!enough(id,0)){state(id,"BLOCKED","Reported costs exceeded the estimated cap; no promotion");break;}
                 var decision=Promotion.decide(bench.read(cycle.base()),bench.read(cycle.trial()));
                 finish(id,cycle,decision.outcome().equals("PROMOTED")?proposal.trial():null,decision);

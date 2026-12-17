@@ -88,109 +88,141 @@ public final class PopulationRunner implements AutoCloseable {
 
     private void learnerMain(PopulationStore.Learner learner,AuthorFactory authors,Oracle oracle,SessionSource sessions,
                              int recoverAuthorAttempts,Consumer<Improvement.Progress> updates){
-        try(var c=Database.client(db)){
-            var ps=new PopulationStore(c);var loop=new Improvement(c);
-            states.put(learner.id(),"READY");
-            ps.state(learner.id(),"RUNNING","learner task started");
-            Improvement.Author gatedAuthor=prompt->{
-                authorPermits.acquire();
-                try{return authors.author(c,learner).propose(prompt);}finally{authorPermits.release();}
-            };
-            var gatedOracle=new Oracle(){
-                @Override public String version(){return oracle.version();}
-                @Override public dumbmachine.learning.EvidenceStore.Observation judge(dumbmachine.learning.EvidenceStore.Query q)throws Exception{
-                    oraclePermits.acquire();
-                    try{return oracle.judge(q);}finally{oraclePermits.release();}
-                }
-            };
-            Improvement.GenerationGate gate=new Improvement.GenerationGate(){
-                public <T> T call(java.util.concurrent.Callable<T> work)throws Exception{
-                    generationPermits.acquire();
-                    try{return work.call();}finally{generationPermits.release();}
-                }
-            };            while(!stopped.get()){
+        Connection c=null;
+        int lockBudget=0;
+        try{
+            while(!stopped.get()){
                 if(pauseAll.get()||pauseRequested(learner.id())){
-                    ps.state(learner.id(),"PAUSED",pauseRequested(learner.id())?"Paused by operator":"Paused by population");
                     states.put(learner.id(),"PAUSED");
+                    if(c!=null){try{c.close();}catch(SQLException ignored){}}
                     waitWhilePaused(learner.id());
                     if(stopped.get())return;
+                    c=null;continue;
+                }
+                if(c==null||!safe(c))c=Database.client(db);
+                final Connection fc=c;
+                var ps=new PopulationStore(fc);var loop=new Improvement(fc);
+                states.put(learner.id(),"READY");
+                Improvement.Author gatedAuthor=prompt->{
+                    authorPermits.acquire();
+                    try{return authors.author(fc,learner).propose(prompt);}finally{authorPermits.release();}
+                };
+                var gatedOracle=new Oracle(){
+                    @Override public String version(){return oracle.version();}
+                    @Override public dumbmachine.learning.EvidenceStore.Observation judge(dumbmachine.learning.EvidenceStore.Query q)throws Exception{
+                        oraclePermits.acquire();
+                        try{return oracle.judge(q);}finally{oraclePermits.release();}
+                    }
+                };
+                Improvement.GenerationGate gate=new Improvement.GenerationGate(){
+                    public <T> T call(java.util.concurrent.Callable<T> work)throws Exception{
+                        generationPermits.acquire();
+                        try{return work.call();}finally{generationPermits.release();}
+                    }
+                };
+                String done=runLearnerUntilTerminal(fc,learner,ps,loop,gatedAuthor,gatedOracle,gate,sessions,recoverAuthorAttempts,updates,lockBudget);
+                if("LOCK".equals(done)){
+                    lockBudget++;
+                    if(lockBudget>=8)return;
+                    if(c!=null){try{c.close();}catch(SQLException ignored){}}c=null;
                     continue;
                 }
-                Long sid=activeSession(c,learner);
-                if(sid==null){
-                    if(cycleLimitReached(c,learner)){
-                        ps.state(learner.id(),"COMPLETE","Learner cycle limit reached");
-                        states.put(learner.id(),"COMPLETE");return;
-                    }
-                    sid=sessions.create(c,learner);
-                    if(sid==null){
-                        ps.state(learner.id(),"BLOCKED","No learning session could be created; import a training corpus first");
-                        states.put(learner.id(),"BLOCKED");return;
-                    }
-                }
-                var session=loop.get(sid);
-                switch(session.state()){
-                    case "RUNNING" -> {
-                        ps.state(learner.id(),"BLOCKED","Stale running session "+sid+" requires review; resume it explicitly");
-                        states.put(learner.id(),"BLOCKED");return;
-                    }
-                    case "BLOCKED" -> {
-                        ps.state(learner.id(),"BLOCKED",session.detail());
-                        states.put(learner.id(),"BLOCKED");return;
-                    }
-                    case "READY","PAUSED" -> {
-                        states.put(learner.id(),"RUNNING");
-                        runSession(c,learner,sid,loop,gatedAuthor,gatedOracle,gate,recoverAuthorAttempts,updates);
-                        var after=loop.get(sid);
-                        switch(after.state()){
-                            case "COMPLETE" -> {
-                                if(cycleLimitReached(c,learner)){
-                                    ps.state(learner.id(),"COMPLETE",after.detail());
-                                    states.put(learner.id(),"COMPLETE");return;
-                                }
-                                // keep looping: the next iteration creates the follow-up session
-                            }
-                            case "PAUSED" -> {
-                                ps.state(learner.id(),"PAUSED",after.detail());
-                                states.put(learner.id(),"PAUSED");
-                                waitWhilePaused(learner.id());
-                            }
-                            case "BLOCKED" -> {
-                                ps.state(learner.id(),"BLOCKED",after.detail());
-                                states.put(learner.id(),"BLOCKED");return;
-                            }
-                            default -> {
-                                ps.state(learner.id(),after.state(),after.detail());
-                                states.put(learner.id(),after.state());return;
-                            }
-                        }
-                    }
-                    default -> {
-                        ps.state(learner.id(),"BLOCKED","Session "+sid+" is not resumable: "+session.state());
-                        states.put(learner.id(),"BLOCKED");return;
-                    }
-                }
+                if(done!=null){states.put(learner.id(),done);return;}
+                // Session ended parked without a pause flag (defensive): back off and re-check.
+                states.put(learner.id(),"PAUSED");
+                Thread.sleep(200);
             }
-            ps.state(learner.id(),"PAUSED","Stopped at checkpoint");
-            states.put(learner.id(),"PAUSED");
         }catch(InterruptedException e){
             Thread.currentThread().interrupt();
-            try(var c=Database.client(db)){
-                new PopulationStore(c).state(learner.id(),"BLOCKED","Learner task interrupted");
-            }catch(Exception ignored){}
             states.put(learner.id(),"BLOCKED");
         }catch(Throwable failure){
             SessionTelemetry.error("learner.run",failure);
             String reason="Learner task failed: "+failure.getClass().getSimpleName();
             if(failure.getMessage()!=null&&!failure.getMessage().isBlank())reason+=": "+failure.getMessage();
-            try(var c=Database.client(db)){
-                new PopulationStore(c).state(learner.id(),"BLOCKED",reason);
+            try(var c2=Database.client(db)){
+                new PopulationStore(c2).state(learner.id(),"BLOCKED",reason);
             }catch(Exception ignored){}
             states.put(learner.id(),"BLOCKED");
         }finally{
+            if(c!=null)try{c.close();}catch(SQLException ignored){}
             threads.remove(Thread.currentThread());
             synchronized(wakeup){wakeup.notifyAll();}
         }
+    }
+    private static boolean safe(Connection c){
+        try{return c!=null&&!c.isClosed();}catch(SQLException e){return false;}
+    }
+    /** One pass over the learner's current work. Returns a terminal state, "LOCK" for a healed contention retry,
+     *  or null when the learner parked on pause (outer loop re-checks the pause flag). */
+    private String runLearnerUntilTerminal(Connection c,PopulationStore.Learner learner,PopulationStore ps,Improvement loop,
+                             Improvement.Author gatedAuthor,Oracle gatedOracle,Improvement.GenerationGate gate,SessionSource sessions,
+                             int recoverAuthorAttempts,Consumer<Improvement.Progress> updates,int lockBudget)throws Exception{
+        while(!stopped.get()){
+            Long sid=activeSession(c,learner);
+            if(sid==null){
+                if(cycleLimitReached(c,learner)){
+                    ps.state(learner.id(),"COMPLETE","Learner cycle limit reached");
+                    return "COMPLETE";
+                }
+                sid=sessions.create(c,learner);
+                if(sid==null){
+                    ps.state(learner.id(),"BLOCKED","No learning session could be created; import a training corpus first");
+                    return "BLOCKED";
+                }
+            }
+            var session=loop.get(sid);
+            switch(session.state()){
+                case "RUNNING" -> {
+                    ps.state(learner.id(),"BLOCKED","Stale running session "+sid+" requires review; resume it explicitly");
+                    return "BLOCKED";
+                }
+                case "BLOCKED" -> {
+                    ps.state(learner.id(),"BLOCKED",session.detail());
+                    return "BLOCKED";
+                }
+                case "READY","PAUSED" -> {
+                    states.put(learner.id(),"RUNNING");
+                    try{
+                        runSession(c,learner,sid,loop,gatedAuthor,gatedOracle,gate,recoverAuthorAttempts,updates);
+                    }catch(org.sqlite.SQLiteException busy){
+                        if(!isLockContention(busy))throw busy;
+                        if(lockBudget>=6)throw busy;
+                        // Heal: keep the session resumable, drop the contended connection and park briefly.
+                        Sql.update(c,"UPDATE improvement_sessions SET state='PAUSED',detail='Recovering from local SQLite lock contention' WHERE id=? AND state='BLOCKED'",sid);
+                        SessionTelemetry.event("learner.lockWait",Map.of("learner",learner.id(),"session",sid,"wait",lockBudget));
+                        Thread.sleep(200L*(lockBudget+1));
+                        return "LOCK";
+                    }
+                    var after=loop.get(sid);
+                    switch(after.state()){
+                        case "COMPLETE" -> {
+                            if(cycleLimitReached(c,learner)){
+                                ps.state(learner.id(),"COMPLETE",after.detail());
+                                return "COMPLETE";
+                            }
+                        }
+                        case "PAUSED" -> {
+                            ps.state(learner.id(),"PAUSED",after.detail());
+                            states.put(learner.id(),"PAUSED");
+                            return null;
+                        }
+                        case "BLOCKED" -> {
+                            ps.state(learner.id(),"BLOCKED",after.detail());
+                            return "BLOCKED";
+                        }
+                        default -> {
+                            ps.state(learner.id(),after.state(),after.detail());
+                            return after.state();
+                        }
+                    }
+                }
+                default -> {
+                    ps.state(learner.id(),"BLOCKED","Session "+sid+" is not resumable: "+session.state());
+                    return "BLOCKED";
+                }
+            }
+        }
+        return "PAUSED";
     }
     /** SQLite writes serialize in WAL; local lock contention is safe to retry with bounded backoff. */
     static boolean isLockContention(Throwable failure){
@@ -223,11 +255,12 @@ public final class PopulationRunner implements AutoCloseable {
                 },recoverAuthorAttempts,gate);
                 return;
             }catch(Exception failure){
-                if(retries>=3||!isLockContention(failure))throw failure;
+                if(retries>=4||!isLockContention(failure))throw failure;
                 retries++;
                 SessionTelemetry.event("learner.contention",Map.of("learner",learner.id(),"session",sid,"attempt",retries));
+                // Leave the session resumable so the retry can re-enter at the same checkpoint.
                 Sql.update(c,"UPDATE improvement_sessions SET state='PAUSED',detail='Recovering from local SQLite lock contention' WHERE id=? AND state='BLOCKED'",sid);
-                Thread.sleep(250L*retries);
+                try{Thread.sleep(100L*(1L<<retries));}catch(InterruptedException e){Thread.currentThread().interrupt();throw e;}
             }
         }
     }

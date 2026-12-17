@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.sql.*;
 
 public final class Database {
-    public static final int SCHEMA_VERSION = 11;
+    public static final int SCHEMA_VERSION = 12;
     private Database() {}
 
     public static Connection open(Path path) throws SQLException, IOException {
@@ -19,7 +19,7 @@ public final class Database {
     /** Lightweight connection for worker threads: no WAL pragma, no migration, larger busy timeout.
      *  The schema must already exist (the coordinator verifies it once before learner threads open). */
     public static Connection client(Path path) throws SQLException {
-        return connect("jdbc:sqlite:" + path.toAbsolutePath().normalize(), false, 15000, false);
+        return connect("jdbc:sqlite:" + path.toAbsolutePath().normalize(), false, 30000, false);
     }
 
     public static Connection memory() throws SQLException {
