@@ -12,9 +12,4 @@
 .env
 .env.*
 *.class
-/lib/**/*.jar
-/lib/**/*.dll
-/lib/**/*.so
-/lib/**/*.dylib
-/lib/**/*.zip
 hs_err_pid*
