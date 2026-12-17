@@ -7,6 +7,12 @@
 - AnaCat integration is frozen until the owner independently tests and explicitly approves the standalone application. The shared integration contract is unchanged, historical and suspended for the corrective work.
 - This entry and specification are **instructions, not implementation**. All prior status entries and test results below describe historical revisions and do not verify the corrected architecture. Implement and report the gates individually; no paid inference authorized for verification.
 
+## Gate A — salvage and unify (in progress)
+
+- **Audit delivered:** [AUDIT_REMOVAL_PLAN.md](AUDIT_REMOVAL_PLAN.md) inventories every file against retain/adapt/delete, records the actual call paths into both the legacy `Generator` and the rejected `ProductionEngine`, and specifies how persisted typed-era data (typed `productions`, `k:`-keyed fragments, `typed_links`, `execution_*`, scene/manifest artifacts) stays readable with explicit non-executable status and an explicit conversion rule. The audit changed no code.
+- **Removal targets (Gate A):** delete `ProductionEngine`, `ProductionRule`, `TypedRunner`, `TypedWorker`, `Renderers`; remove `executeTyped`/`evaluateTyped`/`improveTyped`/`evaluateRecognition` and the renderer/fitness decision logic from `ContractService`; restrict authoring to the validated composition form; keep historical typed records readable; replace the three typed-engine tests with unified invariant tests on the one engine.
+- Verification will be reported here per commit with the exact commands actually run.
+
 ## Wave 0 — foundation implemented; target verification pending
 - Clean Java source layout replaces tracked Python code and tests. Git history retained.
 - Offline PowerShell dependency check, compile, launch, test and package scripts.
