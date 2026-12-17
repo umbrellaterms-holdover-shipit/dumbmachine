@@ -22,6 +22,8 @@ try {
     Assert-Exit 'Contract tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.TypedEngineTest
     Assert-Exit 'Typed engine tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.DomainProductionTest
+    Assert-Exit 'Domain production tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.OracleTest
     Assert-Exit 'Oracle tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveLearningTest
@@ -51,3 +53,4 @@ try {
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.TelemetryTest
     Assert-Exit 'Telemetry tests'
 } finally { Pop-Location }
+& "$PSScriptRoot\verify-headless.ps1"
