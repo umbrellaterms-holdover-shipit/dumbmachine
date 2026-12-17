@@ -41,7 +41,7 @@ public final class LearnView {
         count.setTextFormatter(new TextFormatter<String>(change->change.getControlNewText().matches("[0-9]{0,2}")?change:null));
         var cycles=new TextField("1");cycles.setPrefColumnCount(4);cycles.setTooltip(new Tooltip("1–100 cycles per learner, or 0 for unlimited cycles. The shared budget still bounds spending."));
         cycles.setTextFormatter(new TextFormatter<String>(change->change.getControlNewText().matches("[0-9]{0,3}")?change:null));
-        var budget=new TextField("0.24");budget.setPrefColumnCount(5);budget.setTooltip(new Tooltip("Shared population spend cap in dollars across all learners (0 = unlimited). Reservations are estimates; provider charges can exceed them."));
+        var budget=new TextField("0.24");budget.setPrefColumnCount(8);budget.setTooltip(new Tooltip("Shared population spend cap in dollars across all learners (0 = unlimited). Reservations are estimates; provider charges can exceed them."));
         var authorLimit=new TextField("4");var oracleLimit=new TextField("8");var genLimit=new TextField("2");
         for(var f:new TextField[]{authorLimit,oracleLimit,genLimit}){f.setPrefColumnCount(3);f.setTextFormatter(new TextFormatter<String>(change->change.getControlNewText().matches("[0-9]{0,2}")?change:null));}
         var start=new Button("Start learning");start.getStyleClass().add("primary-button");start.setDisable(true);
@@ -69,14 +69,14 @@ public final class LearnView {
         var comparison=new TextArea();comparison.setEditable(false);comparison.setWrapText(true);comparison.setPrefRowCount(4);
         comparison.setPromptText("Prepare and refresh head comparisons to see matched per-learner measurements here.");
         var box=new VBox(10,heading,intro,corpus,models,new HBox(8,importButton,settings),
-            new HBox(8,new Label("Learners"),count,new Label("Cycles/learner"),cycles,new Label("Budget $"),budget),
+            new HBox(8,new Label("Learners"),count,new Label("Cycles/learner"),cycles,new Label("Shared budget ($)"),budget),
             new HBox(8,new Label("Author"),authorLimit,new Label("Oracle"),oracleLimit,new Label("Gen"),genLimit),
             new HBox(8,start,pauseAll,compare,refresh),
             estimate,status,ledger,queue,new Label("Learners"),table,new Label("Head comparisons (matched settings only)"),comparison);
         VBox.setVgrow(table,Priority.ALWAYS);
         class Controller{
             volatile PopulationRunner runner;
-            boolean busy,loading;
+            boolean busy,loading,allPaused;
             long lastUpdate;
             Row current;
             void columns(){
@@ -120,6 +120,12 @@ public final class LearnView {
                 table.refresh();
             }
             void resumeLearner(Row row){
+                var active=runner;
+                if(active!=null){
+                    active.resume(row.learner());
+                    status.setText("Resuming learner "+row.learner()+".");
+                    return;
+                }
                 if(busy||loading)return;
                 busy=true;controls();
                 var task=new Task<Boolean>(){@Override protected Boolean call()throws Exception{
@@ -162,9 +168,10 @@ public final class LearnView {
             void controls(){
                 boolean runningNow=runner!=null;
                 start.setDisable(busy||loading||runningNow);
-                pauseAll.setDisable(busy||loading||!runningNow);
+                pauseAll.setDisable(!runningNow);
+                pauseAll.setText(allPaused?"Resume all":"Pause all");
                 compare.setDisable(busy||loading||runningNow);
-                refresh.setDisable(busy||loading||runningNow);
+                refresh.setDisable(loading||(busy&&!runningNow));
                 count.setDisable(busy||loading||runningNow);
                 cycles.setDisable(busy||loading||runningNow);
                 budget.setDisable(busy||loading||runningNow);
@@ -207,7 +214,7 @@ public final class LearnView {
                     String statusText;
                     if(sentences==0)statusText="Import a training corpus to begin.";
                     else if(ModelSettings.credential().isBlank())statusText="Configure OpenRouter in Settings.";
-                    else if(runner!=null)statusText="Population running. Pause settles in-flight requests at checkpoints.";
+                    else if(runner!=null)statusText="Population active. Pause settles in-flight requests at checkpoints.";
                     else if(blocked)statusText="One or more learners are blocked and need review; other learners are unaffected.";
                     else statusText="Ready. Start runs every enabled learner; heads are compared only on matched settings.";
                     var comparisonLines=comparisonLines(c);
@@ -218,12 +225,16 @@ public final class LearnView {
                 }
             }
             void reload(){
-                if(busy||loading)return;
+                if(loading||(busy&&runner==null))return;
                 loading=true;controls();
+                var active=runner;
                 var task=new Task<Snapshot>(){@Override protected Snapshot call()throws Exception{return load();}};
-                task.setOnSucceeded(e->{loading=false;display(task.getValue());});
-                task.setOnFailed(e->{loading=false;controls();status.setText("Could not read learning state: "+task.getException().getMessage());});
-                worker.execute(task);
+                task.setOnSucceeded(e->{loading=false;if(active==runner)display(task.getValue());else controls();});
+                task.setOnFailed(e->{loading=false;controls();if(active==runner)status.setText("Could not read learning state: "+task.getException().getMessage());});
+                // A run may occupy the application executor while awaiting learners.
+                // Read progress separately so refreshes cannot queue behind the whole run.
+                if(active!=null){var reader=new Thread(task,"learn-snapshot");reader.setDaemon(true);reader.start();}
+                else worker.execute(task);
             }
             void display(Snapshot s){
                 corpus.setText(s.corpus());models.setText(s.models());status.setText(s.status());
@@ -232,6 +243,7 @@ public final class LearnView {
                 queue.setText("Evidence: "+s.attempts()+" attempts · "+s.completed()+" judgments used · "+s.pending()+" pending · ~"+s.cacheHits()+" shared cache hits.");
                 table.setItems(FXCollections.observableArrayList(s.rows()));
                 comparison.setText(String.join("\n",s.comparison()));
+                controls();
             }
             void compareHeads(){
                 if(busy||loading)return;
@@ -272,7 +284,7 @@ public final class LearnView {
                     +(budgetMicros<0?"\n\nUnlimited shared spend requires this explicit confirmation.":"");
                 var confirm=new Alert(Alert.AlertType.CONFIRMATION,message,ButtonType.OK,ButtonType.CANCEL);
                 if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;
-                busy=true;controls();status.setText("Starting population…");
+                busy=true;allPaused=false;controls();status.setText("Starting population…");
                 final PopulationRunner.Limits limits=new PopulationRunner.Limits((int)authorL,(int)oracleL,(int)genL);
                 var task=new Task<Snapshot>(){@Override protected Snapshot call()throws Exception{
                     var models=ModelSettings.current();
@@ -298,6 +310,7 @@ public final class LearnView {
                         runner.start(population,limits,(c,l)->author::propose,oracle,
                             (c,l)->new QuickLearning(c).startPopulationSession(l,models),2,
                             p->{long now=System.currentTimeMillis();if(now-lastUpdate>750){lastUpdate=now;Platform.runLater(Controller.this::reload);}});
+                        Platform.runLater(Controller.this::controls);
                         runner.await();
                     }finally{Controller.this.runner=null;}
                     return load();
@@ -315,7 +328,13 @@ public final class LearnView {
         oracleLimit.textProperty().addListener((o,a,n)->estimateText.run());
         genLimit.textProperty().addListener((o,a,n)->estimateText.run());
         refresh.setOnAction(e->controller.reload());
-        pauseAll.setOnAction(e->{var r=controller.runner;if(r!=null){r.pauseAll();status.setText("Paused all learners; in-flight requests may finish.");}});
+        pauseAll.setOnAction(e->{
+            var r=controller.runner;
+            if(r==null)return;
+            if(controller.allPaused){r.resumeAll();controller.allPaused=false;status.setText("Resuming all learners.");}
+            else{r.pauseAll();controller.allPaused=true;status.setText("Pausing all learners; in-flight requests may finish.");}
+            controller.controls();
+        });
         start.setOnAction(e->controller.startPopulation());
         compare.setOnAction(e->controller.compareHeads());
         controller.columns();
