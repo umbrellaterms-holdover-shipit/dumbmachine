@@ -71,7 +71,17 @@ public final class PopulationStore {
     }
     public void adoptLegacyInTransaction()throws SQLException{
         if(c.getAutoCommit())throw new SQLException("Transaction required");
-        if(Sql.number(c,"SELECT COUNT(*) FROM settings WHERE key=?",ADOPTED_KEY)!=0)return;
+        if(Sql.number(c,"SELECT COUNT(*) FROM settings WHERE key=?",ADOPTED_KEY)!=0){
+            // Report an unexpected stale head rather than silently falling back to the root.
+            Long session=quickLearningSession(c);
+            if(session!=null){
+                long sessionHead=Sql.number(c,"SELECT COALESCE((SELECT current_version FROM improvement_sessions WHERE id=?),0)",session);
+                long learnerHead=Sql.number(c,"SELECT COALESCE((SELECT MIN(current_version) FROM learners),0)");
+                if(sessionHead!=0&&sessionHead!=learnerHead)
+                    SessionTelemetry.event("population.staleAdoption",Map.of("session",session,"sessionHead",sessionHead,"learnerHead",learnerHead));
+            }
+            return;
+        }
         Long session=quickLearningSession(c);
         if(session!=null){
             try(var p=Sql.prepare(c,"SELECT current_version,seed,corpus_offset FROM improvement_sessions WHERE id=?",session);var r=p.executeQuery()){
@@ -94,18 +104,39 @@ public final class PopulationStore {
         if(count<0||count>64)throw new IllegalArgumentException("Learner count must be 0–64");
         Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",LEARNER_COUNT_KEY,Integer.toString(count));
     }
-    /** Add learners up to the configured count, forking the current population head with distinct seeds. */
+    /** Add learners up to the configured count, forking the adopted population head with distinct seeds. */
     public List<Learner> ensureLearnerCount()throws SQLException{
         return Sql.transaction(c,()->{
+            // Legacy adoption must complete before additional learners fork, so their parent is the adopted head.
+            adoptLegacyInTransaction();
             var population=defaultPopulation();var existing=learners(population.id());
             if(existing.isEmpty())throw new SQLException("Default population has no learners");
             int target=configuredLearnerCount();
+            long forkParent=existing.get(0).currentVersion();
             for(int i=existing.size();target>existing.size()&&i<target;i++){
-                long head=existing.get(0).currentVersion();
                 long seed=population.seed()+i;
-                Sql.insert(c,"INSERT INTO learners(population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail) VALUES(?,?,?,?,?,0,1,'READY','Forked from the population head') RETURNING id",population.id(),"Learner "+(i+1),head,seed,0);
+                long id=Sql.insert(c,"INSERT INTO learners(population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail) VALUES(?,?,?,?,?,0,1,'READY','Forked from the population head') RETURNING id",population.id(),"Learner "+(i+1),forkParent,seed,0);
+                SessionTelemetry.event("learner.forked",Map.of("learner",id,"parent",forkParent,"origin",isAdopted()?"adopted-legacy-head":"root"));
             }
             return learners(population.id());
+        });
+    }
+    private boolean isAdopted()throws SQLException{
+        return Sql.number(c,"SELECT COUNT(*) FROM settings WHERE key=?",ADOPTED_KEY)!=0;
+    }
+    /** Explicit non-destructive recovery: reparent an idle learner to a chosen sealed version.
+     *  Refused while the learner still has an active (READY/RUNNING/PAUSED/BLOCKED) session. */
+    public void forkLearnerFromVersion(long learnerId,long version)throws SQLException{
+        Sql.transaction(c,()->{
+            if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",version)!=1)
+                throw new IllegalArgumentException("Choose an existing sealed grammar version");
+            if(Sql.number(c,"SELECT COUNT(*) FROM learners WHERE id=?",learnerId)!=1)
+                throw new SQLException("Unknown learner");
+            if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE learner_id=? AND state IN ('READY','RUNNING','PAUSED','BLOCKED')",learnerId)!=0)
+                throw new IllegalStateException("Learner has an active session; end or finish it before reparenting");
+            Sql.update(c,"UPDATE learners SET current_version=?,seed=(SELECT seed FROM learners WHERE id=?),updated_at=CURRENT_TIMESTAMP WHERE id=?",version,learnerId,learnerId);
+            SessionTelemetry.event("learner.recovered",Map.of("learner",learnerId,"version",version,"origin","explicit-recovery"));
+            return null;
         });
     }
     public long addLearner(String name,long version,long seed,int cycleLimit)throws SQLException{

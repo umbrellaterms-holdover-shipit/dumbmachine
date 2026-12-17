@@ -16,6 +16,11 @@ public final class AuthorStore {
         if(model.isBlank()||prompt.length()>64000||Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",parent)!=1)throw new IllegalArgumentException("Invalid author request");
         return Sql.insert(c,"INSERT INTO author_runs(parent_version,model,state,prompt) VALUES(?,?,'IN_FLIGHT',?) RETURNING id",parent,model,prompt);
     }
+    /** Persist the prompt after the durable attempt identity was allocated (namespace exp-r<id>- is unique). */
+    public void setPrompt(long id,String prompt)throws SQLException{
+        if(prompt==null||prompt.length()>64000)throw new IllegalArgumentException("Oversized prompt");
+        if(Sql.update(c,"UPDATE author_runs SET prompt=? WHERE id=? AND state='IN_FLIGHT'",prompt,id)!=1)throw new SQLException("Run is not in flight");
+    }
     public void complete(long id,String response,Integer input,Integer output,Long cost,String request)throws SQLException{
         if(response==null||response.length()>64000)throw new IllegalArgumentException("Oversized or missing response");
         if(Sql.update(c,"UPDATE author_runs SET state='READY',response=?,input_tokens=?,output_tokens=?,cost_micros=?,request_id=? WHERE id=? AND state='IN_FLIGHT'",response,input,output,cost,request,id)!=1)throw new SQLException("Run is not in flight");

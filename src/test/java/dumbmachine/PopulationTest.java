@@ -78,7 +78,55 @@ public final class PopulationTest {
                 // Single-learner mode remains usable on a fresh database.
                 check(new PopulationStore(c).defaultLearner().id()==1,"Learner 1 bootstraps on fresh databases");
             }
+            adoptionOrderingRecoveryAndSampling(dir);
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
-        System.out.println("PASS: population schema, learner ownership, legacy adoption and scaling");
+        System.out.println("PASS: population schema, learner ownership, legacy adoption, ordered forks, recovery and sampling");
+    }
+
+    /** P0 regression: legacy adoption completes before additional learners fork, stale snapshots are re-read,
+     *  recovery is explicit and non-destructive, and a fresh database still starts at the legitimate root. */
+    private static void adoptionOrderingRecoveryAndSampling(Path dir)throws Exception{
+        Path train=dir.resolve("train.txt");Files.writeString(train,"red dogs run\nblue cats sleep\n");
+        var models=new dumbmachine.settings.ModelSettings("fixture-key","provider/author","provider/oracle",16384,256,"medium","none");
+        Path db=dir.resolve("adopt-order.db");
+        long legacyHead;
+        try(var c=Database.open(db)){
+            new dumbmachine.corpus.CorpusImporter(c).importFile(train,dumbmachine.corpus.CorpusImporter.Split.TRAIN);
+            var grammar=new dumbmachine.production.GrammarStore(c);
+            legacyHead=grammar.fork(1,"Legacy progressed head",List.of(),List.of(),List.of());
+            long session=new Improvement(c).create(new Improvement.Config(legacyHead,"offline/scripted","fake/demo-v1",1,512,0,10,0,20,0,0,0,7,3));
+            Sql.update(c,"UPDATE improvement_sessions SET state='COMPLETE' WHERE id=?",session);
+            Sql.update(c,"INSERT INTO settings(key,value) VALUES('quick-learning-session',?)",Long.toString(session));
+            var ps=new PopulationStore(c);
+            // ensureLearnerCount must complete adoption FIRST so every fork uses the legacy head, not root.
+            ps.setLearnerCount(4);
+            var grown=ps.ensureLearnerCount();
+            check(grown.size()==4,"Four learners materialized");
+            for(var l:grown)check(l.currentVersion()==legacyHead,"Additional learners fork the ADOPTED head, not root: "+l.name()+" head="+l.currentVersion());
+        }
+        // Restart: adoption stays idempotent, and a stale learner snapshot is re-read authoritatively.
+        try(var c=Database.open(db)){
+            var ps=new PopulationStore(c);
+            ps.adoptLegacy();
+            check(ps.defaultLearner().currentVersion()==legacyHead,"Adoption idempotent across restart");
+            var stale=new PopulationStore.Learner(1,1,"Learner 1",1,42,0,1,true,"READY","stale root snapshot");
+            Sql.update(c,"UPDATE learners SET cycle_limit=1 WHERE id=1");
+            long sid=new QuickLearning(c).startPopulationSession(stale,models);
+            check(new Improvement(c).get(sid).version()==legacyHead,"Session parent reads the authoritative head, not the stale snapshot");
+            long l3=ps.learners(1).get(2).id();
+            ps.forkLearnerFromVersion(l3,legacyHead);
+            check(ps.getLearner(l3).currentVersion()==legacyHead,"Explicit recovery reparents an idle learner");
+            try{ps.forkLearnerFromVersion(1,1);throw new AssertionError("Reparent of an active learner accepted");}
+            catch(IllegalStateException expected){}
+            try{ps.forkLearnerFromVersion(l3,999_999);throw new AssertionError("Reparent to an unknown version accepted");}
+            catch(IllegalArgumentException expected){}
+        }
+        // A genuinely fresh database starts at root, with no legacy contamination.
+        try(var c=Database.memory()){
+            var ps=new PopulationStore(c);
+            ps.setLearnerCount(3);ps.ensureLearnerCount();
+            check(ps.defaultLearner().currentVersion()==1,"Fresh database starts at the legitimate root");
+            for(var l:ps.learners(1))check(l.currentVersion()==1,"Fresh forks share the root");
+        }
     }
 }

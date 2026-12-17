@@ -4,6 +4,7 @@ import dumbmachine.clips.CompositionRule;
 import dumbmachine.corpus.Tokenizer;
 import dumbmachine.oracle.Json;
 import dumbmachine.persistence.Sql;
+import dumbmachine.telemetry.SessionTelemetry;
 import java.sql.*;
 import java.util.*;
 
@@ -27,23 +28,34 @@ public final class AuthorContext {
         """;
 
     private record Example(long id,int score){}
-    /** Four bounded local neighborhoods, spread through TRAIN. Preserve actual token positions. */
-    static List<Long> sample(Connection c,int offset)throws SQLException{
+    /** Provisional namespace only for manual previews that have no durable attempt identity yet. */
+    private static long provisionalNamespace(){
+        return java.util.concurrent.ThreadLocalRandom.current().nextLong(1,Long.MAX_VALUE);
+    }
+    /** Manual-authoring entry point (no durable run id yet). */
+    public static String build(Connection c,long parent,int offset)throws SQLException{
+        return build(c,provisionalNamespace(),parent,offset,42);
+    }
+    /** Four bounded local neighborhoods, spread through TRAIN under a per-learner deterministic permutation.
+     *  Same (offset, seed) always reproduces the exact selection; different seeds diverge on realistic corpora. */
+    public static List<Long> sample(Connection c,int offset,long seed)throws SQLException{
         long total=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
         if(total==0)return List.of();
-        int groups=(int)Math.min(4,Math.max(1,(total+31)/32));
+        int n=(int)Math.min(1_000_000L,total);
+        int groups=(int)Math.min(4,Math.max(1,(n+31)/32));
         int quota=(32+groups-1)/groups;
+        var random=new Random(seed ^ 0x9E3779B97F4A7C15L);
+        var positions=new ArrayList<Integer>();
+        for(int i=0;i<n;i++)positions.add(i);
+        Collections.shuffle(positions,random);
         var result=new LinkedHashSet<Long>();
         var leftovers=new ArrayList<Example>();
-        for(int i=0;i<groups;i++){
-            long start=Math.floorMod((long)offset+(total*i)/groups,total);
-            var neighborhood=new ArrayList<Example>();
-            int limit=(int)Math.min(32,total);
-            collect(c,neighborhood,start,limit);
-            if(neighborhood.size()<limit)collect(c,neighborhood,0,limit-neighborhood.size());
-            neighborhood.sort(Comparator.comparingInt(Example::score).reversed().thenComparingLong(Example::id));
+        for(int g=0;g<groups;g++){
             int selected=0;
-            for(var e:neighborhood){
+            int start=Math.floorMod((long)offset+(long)g*quota,n);
+            for(int k=0;k<quota;k++){
+                var e=at(c,positions.get(Math.floorMod((long)start+k,n)));
+                if(e==null)continue;
                 if(e.score()>=0&&selected<quota&&result.add(e.id()))selected++;
                 else leftovers.add(e);
             }
@@ -55,9 +67,9 @@ public final class AuthorContext {
         }
         return List.copyOf(result);
     }
-    private static void collect(Connection c,List<Example> examples,long offset,int limit)throws SQLException{
-        try(var p=Sql.prepare(c,"SELECT id,surface FROM sentences WHERE split='TRAIN' ORDER BY id LIMIT ? OFFSET ?",limit,offset);var r=p.executeQuery()){
-            while(r.next())examples.add(new Example(r.getLong(1),quality(r.getString(2))));
+    private static Example at(Connection c,int position)throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT id,surface FROM sentences WHERE split='TRAIN' ORDER BY id LIMIT 1 OFFSET ?",position);var r=p.executeQuery()){
+            return r.next()?new Example(r.getLong(1),quality(r.getString(2))):null;
         }
     }
     static int quality(String text){
@@ -72,8 +84,15 @@ public final class AuthorContext {
         if(text.matches("^(?:[-*#]|\\d+[.)])\\s+.*"))score-=12;
         return score;
     }
-    public static String build(Connection c,long parent,int offset)throws SQLException{
+    private static long fingerprint(Connection c)throws SQLException{
+        try(var p=Sql.prepare(c,"SELECT COUNT(*),COALESCE(SUM(length(surface)),0) FROM sentences WHERE split='TRAIN'");var r=p.executeQuery()){
+            r.next();return r.getLong(1)*(1L<<32)^r.getLong(2);
+        }
+    }
+    public static String build(Connection c,long runId,long parent,int offset,long seed)throws SQLException{
         if(offset<0||Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",parent)!=1)throw new IllegalArgumentException("Invalid parent or offset");
+        var selected=sample(c,offset,seed);
+        SessionTelemetry.event("context.sample",Map.of("run",runId,"parent",parent,"offset",offset,"seed",seed,"corpus",fingerprint(c),"algorithm",1,"selected",selected));
         var out=new StringBuilder("Parent version "+parent+"\n");
         var activeColors=new TreeSet<Long>();
         try(var p=Sql.prepare(c,"SELECT DISTINCT color_id FROM version_memberships WHERE version_id=?",parent);var r=p.executeQuery()){
@@ -87,11 +106,10 @@ public final class AuthorContext {
                 rules.append(rule.id()).append(' ').append(Json.quote(rule.name())).append(' ').append(Json.quote(rule.clips())).append('\n');
             }
         }
-        long nextRun=Sql.number(c,"SELECT COALESCE(MAX(id),0)+1 FROM author_runs");
-        out.append("New color namespace: exp-r").append(nextRun).append("- (prefix new names; existing color definitions are immutable).\n");
+        out.append("New color namespace: exp-r").append(runId).append("- (prefix new names with this durable proposal identity; existing color definitions are immutable).\n");
         out.append("Parent status: ").append(activeColors.isEmpty()&&rules.isEmpty()?"empty grammar; establish a baseline hypothesis":"existing grammar; propose a measured revision").append('\n');
-        out.append("TRAIN sample, numbered tokens (curated from several corpus neighborhoods; not a validation set):\n");
-        for(long id:sample(c,offset)){
+        out.append("TRAIN sample, numbered tokens (deterministic per-learner sample, seed ").append(seed).append(" offset ").append(offset).append("; curated from several corpus neighborhoods; not a validation set):\n");
+        for(long id:selected){
             out.append("sentence ").append(id).append(": ");
             try(var t=Sql.prepare(c,"SELECT st.position,t.surface FROM sentence_tokens st JOIN tokens t ON t.id=st.token_id WHERE st.sentence_id=? ORDER BY st.position LIMIT 64",id);var rows=t.executeQuery()){
                 while(rows.next())out.append(rows.getInt(1)+1).append('=').append(Json.quote(rows.getString(2))).append(' ');
@@ -104,11 +122,11 @@ public final class AuthorContext {
         out.append("Existing parent memberships (fragment ID, surface, color ID, state):\n");
         append(c,out,"SELECT f.id,f.surface,m.color_id,m.state FROM version_memberships m JOIN fragments f ON f.id=m.fragment_id WHERE m.version_id=? ORDER BY f.id,m.color_id LIMIT 200",parent);
         out.append("Existing parent rules (ID, name, CLIPS):\n").append(rules);
-        out.append("Recent completed development trials related to this parent, including failed hypotheses (not final holdout):\n");
-        try(var p=Sql.prepare(c,"SELECT cy.id,cy.outcome,cy.detail,a.response FROM improvement_cycles cy LEFT JOIN author_runs a ON a.id=cy.author_run WHERE cy.outcome IS NOT NULL AND (cy.parent_version=? OR a.trial_version=?) ORDER BY cy.id DESC LIMIT 3",parent,parent);var r=p.executeQuery()){
+        out.append("Recent completed development trials related to this parent (learner-local and cross-lineage, labeled); failed hypotheses are evidence, not final holdout:\n");
+        try(var p=Sql.prepare(c,"SELECT cy.id,cy.outcome,cy.detail,a.response,s.id,COALESCE(l.name,'unowned') FROM improvement_cycles cy JOIN improvement_sessions s ON s.id=cy.session_id LEFT JOIN learners l ON l.id=s.learner_id LEFT JOIN author_runs a ON a.id=cy.author_run WHERE cy.outcome IS NOT NULL AND (cy.parent_version=? OR a.trial_version=?) ORDER BY cy.id DESC LIMIT 3",parent,parent);var r=p.executeQuery()){
             while(r.next()){
                 long cycle=r.getLong(1);
-                out.append("Cycle ").append(cycle).append(" outcome ").append(Json.quote(r.getString(2))).append(" decision ").append(Json.quote(bounded(r.getString(3),1000))).append('\n');
+                out.append("Cycle ").append(cycle).append(" (session ").append(r.getLong(5)).append(", learner ").append(bounded(r.getString(6),40)).append(") outcome ").append(Json.quote(r.getString(2))).append(" decision ").append(Json.quote(bounded(r.getString(3),1000))).append('\n');
                 String response=r.getString(4);
                 if(response!=null){
                     try{var proposal=Proposal.parse(response);out.append("Prior hypothesis: ").append(Json.quote(bounded(proposal.explanation(),1500))).append('\n');}

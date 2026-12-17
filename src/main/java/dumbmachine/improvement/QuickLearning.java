@@ -5,6 +5,7 @@ import dumbmachine.oracle.OpenRouterOracle;
 import dumbmachine.persistence.Sql;
 import dumbmachine.population.PopulationStore;
 import dumbmachine.evaluation.Benchmark;
+import dumbmachine.telemetry.SessionTelemetry;
 import java.sql.*;
 import java.util.*;
 
@@ -113,10 +114,14 @@ public final class QuickLearning {
         dumbmachine.telemetry.SessionTelemetry.event("improvement.endBlocked",Map.of("session",id));
     }
     /** Session for a specific learner: resume its current session or create the next one from the learner head.
-     *  The population-level ledger and caps govern spending; session caps are unlimited in population mode. */
-    public long startPopulationSession(PopulationStore.Learner learner,ModelSettings models)throws SQLException{
+     *  The population-level ledger and caps govern spending; session caps are unlimited in population mode.
+     *  A stale learner snapshot is re-read inside this transaction after adoption, so the session parent is authoritative. */
+    public long startPopulationSession(PopulationStore.Learner supplied,ModelSettings models)throws SQLException{
         return Sql.transaction(c,()->{
-            new PopulationStore(c).adoptLegacyInTransaction();
+            var store=new PopulationStore(c);
+            store.adoptLegacyInTransaction();
+            // Read the authoritative learner state now; never trust a stale UI snapshot for the parent/seed/offset.
+            var learner=store.getLearner(supplied.id());
             if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'")==0)throw new IllegalStateException("Import a training corpus first");
             if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
             var loop=new Improvement(c);
@@ -138,6 +143,7 @@ public final class QuickLearning {
                 cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:-1,seed,offset),learner.id());
             if(sid!=null)Sql.update(c,"UPDATE improvement_sessions SET previous_session_id=? WHERE id=?",sid,id);
             if(learner.id()==1)Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
+            SessionTelemetry.event("learner.sessionStart",Map.of("learner",learner.id(),"session",id,"parent",learner.currentVersion(),"seed",seed,"offset",offset));
             return id;
         });
     }

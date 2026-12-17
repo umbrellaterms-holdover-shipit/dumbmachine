@@ -57,8 +57,63 @@ public final class MultiLearnerTest {
             fourLearners(dir);
             latchesAndLimits(dir);
             pauseOneWhileOthersProgress(dir);
+            concurrentNamespaces(dir);
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
-        System.out.println("PASS: population coordinator isolation, overlap, limits and per-learner pause");
+        System.out.println("PASS: population coordinator isolation, overlap, limits, pause and per-attempt proposal namespaces");
+    }
+
+    /** P0 regression: concurrent author contexts must never share a proposal namespace (exp-r<runId>-),
+     *  so identical local aliases with different definitions stage independently under real SQLite + native CLIPS. */
+    private static void concurrentNamespaces(Path dir)throws Exception{
+        Path db=dir.resolve("ns.db");
+        long[] ids;
+        try(var c=Database.open(db)){
+            corpus(dir,c);ids=ids(c);
+            var ps=new PopulationStore(c);
+            ps.setLearnerCount(2);ps.ensureLearnerCount();
+            setLearnerCycles(c,1);
+            for(var l:ps.learners(1))ps.state(l.id(),"READY","");
+        }
+        var namespaces=new ConcurrentHashMap<Long,String>();
+        var promptsSeen=new AtomicInteger();
+        try(var runner=new PopulationRunner(db)){
+            runner.start(1,PopulationRunner.Limits.defaults(),(c2,l)->prompt->{
+                promptsSeen.incrementAndGet();
+                String ns=namespaceOf(prompt);
+                namespaces.put(l.id(),ns);
+                return new dumbmachine.author.OpenRouterAuthor.Reply(namespaceProposal(ns,"learner "+l.id()+" definition",ids[0],ids[1]),0,0,0L,null);
+            },FAKE,(c2,l)->new Improvement(c2).create(config(l),l.id()),1,p->{});
+            runner.await();
+        }
+        check(namespaces.size()==2,"Both learners received a proposal namespace");
+        check(!namespaces.get(1L).equals(namespaces.get(2L)),"Namespaces must be unique per attempt: "+namespaces);
+        try(var c=Database.open(db)){
+            var ps=new PopulationStore(c);
+            var heads=new HashSet<Long>();
+            for(var l:ps.learners(1)){
+                check(l.state().equals("COMPLETE"),"Learner completed with an independent proposal: "+l.name()+"="+l.state());
+                check(l.currentVersion()>1&&heads.add(l.currentVersion()),"Independent heads advanced");
+            }
+            check(Sql.number(c,"SELECT COUNT(*) FROM improvement_cycles cy JOIN improvement_sessions s ON s.id=cy.session_id WHERE s.learner_id IN (1,2) AND cy.detail LIKE '%Color name already has another definition%'")==0,
+                "Staging collision must not block hypotheses");
+            check(promptsSeen.get()==2,"Exactly one attempt per learner");
+        }
+    }
+    private static String namespaceOf(String prompt){
+        var m=java.util.regex.Pattern.compile("exp-r([0-9]+)-").matcher(prompt);
+        return m.find()?"exp-r"+m.group(1)+"-":"EXP-NONE";
+    }
+    private static String namespaceProposal(String ns,String description,long a,long b){
+        String rule="combine-"+ns.replace("-","_");
+        return """
+            {"explanation":"Independent namespace test","colors":[
+                {"alias":"subject","name":"%ssubject","description":"%s"},
+                {"alias":"verb","name":"%sverb","description":"%s"},
+                {"alias":"sentence","name":"%ssentence","description":"%s"}],
+            "spans":[{"alias":"s1","sentence":%d,"start":1,"length":2},{"alias":"s2","sentence":%d,"start":1,"length":2},{"alias":"v1","sentence":%d,"start":3,"length":1},{"alias":"v2","sentence":%d,"start":3,"length":1}],
+            "memberships":[{"fragment":"s1","color":"subject"},{"fragment":"s2","color":"subject"},{"fragment":"v1","color":"verb"},{"fragment":"v2","color":"verb"}],
+            "rules":[{"name":"%s","clips":"(defrule %s (has-color ?a @subject) (has-color ?b @verb) => (assert (candidate (left ?a) (right ?b) (color @sentence) (production %s))))"}],"remove":[]}
+            """.formatted(ns,description,ns,description,ns,description,a,b,a,b,rule,rule,rule);
     }
 
     private static void fourLearners(Path dir)throws Exception{

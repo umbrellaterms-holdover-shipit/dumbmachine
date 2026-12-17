@@ -5,6 +5,7 @@ import dumbmachine.corpus.*;
 import dumbmachine.oracle.*;
 import dumbmachine.persistence.*;
 import java.nio.file.*;
+import java.sql.Connection;
 import java.util.*;
 
 public final class AuthorTest {
@@ -67,7 +68,36 @@ public final class AuthorTest {
             try{s.stage(bad);throw new AssertionError("Unsafe rule accepted");}catch(IllegalArgumentException expected){}
             check(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions")==before,"Invalid proposal not rolled back");
             s.reject(bad);check(s.get(bad).state().equals("REJECTED"),"Reject");
+            independentSampling(dir,c);
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
-        System.out.println("PASS: author context, offline proposal, fragment extraction, staged rules, evidence comparison and rejection");
+        System.out.println("PASS: author context, offline proposal, fragment extraction, staged rules, evidence comparison, rejection and seed-aware sampling");
+    }
+    /** P1: seed-aware independent TRAIN sampling — deterministic, divisible, progressing, isolated from TEST. */
+    private static void independentSampling(Path dir,Connection c)throws Exception{
+        Path big=dir.resolve("big.txt");
+        var lines=new StringBuilder();
+        for(int i=0;i<250;i++)lines.append("The quick brown fox sample number ").append(i).append(" jumps over the lazy dog.\n");
+        Files.writeString(big,lines.toString());
+        new CorpusImporter(c).importFile(big,CorpusImporter.Split.TRAIN);
+        Path held=dir.resolve("big-hold.txt");Files.writeString(held,"Secret holdout phrase.\n");
+        new CorpusImporter(c).importFile(held,CorpusImporter.Split.TEST);
+        var sA=AuthorContext.sample(c,0,42);
+        var sAagain=AuthorContext.sample(c,0,42);
+        var sB=AuthorContext.sample(c,0,43);
+        check(sA.size()==32&&sA.equals(sAagain),"Same seed/offset reproduces the exact selection");
+        int overlap=new HashSet<>(sA).stream().mapToInt(id->sB.contains(id)?1:0).sum();
+        check(overlap<sA.size()/2,"Distinct seeds select materially different TRAIN sets (shared "+overlap+"/"+sA.size()+")");
+        var sLater=AuthorContext.sample(c,32,42);
+        check(!new HashSet<>(sA).containsAll(sLater)||!new HashSet<>(sLater).containsAll(sA),"Later cycles advance to new data");
+        String context=AuthorContext.build(c,1,0);
+        check(!context.contains("Secret holdout"),"No non-TRAIN sample enters author context");
+        // Tiny and empty corpora stay defined: a one-sentence TRAIN corpus yields a bounded non-empty sample.
+        try(var tc=Database.memory()){
+            Path tinyFile=dir.resolve("tiny.txt");Files.writeString(tinyFile,"red dogs run\n");
+            new CorpusImporter(tc).importFile(tinyFile,CorpusImporter.Split.TRAIN);
+            var tinySample=AuthorContext.sample(tc,0,7);
+            check(tinySample.size()==1&&tinySample.get(0)>0,"Tiny corpus returns the single sentence");
+            check(AuthorContext.sample(tc,0,7).equals(tinySample),"Tiny corpus sample is reproducible");
+        }
     }
 }

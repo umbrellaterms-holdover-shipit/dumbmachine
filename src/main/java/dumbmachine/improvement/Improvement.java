@@ -40,6 +40,18 @@ public final class Improvement {
     }
     private final Connection c;
     public Improvement(Connection c){this.c=c;}
+    /** SQLite writes serialize in WAL; local lock contention is safe to retry with bounded backoff. */
+    private static boolean busy(SQLException failure){
+        for(Throwable t=failure;t!=null;t=t.getCause()){
+            if(t instanceof org.sqlite.SQLiteException sq){
+                String m=Objects.toString(sq.getMessage(),"");
+                return m.contains("locked")||m.contains("busy");
+            }
+            String m=Objects.toString(t.getMessage(),"");
+            if(m.contains("locked")||m.contains("busy")||t instanceof SQLException e&&(e.getErrorCode()==5||e.getErrorCode()==6))return true;
+        }
+        return false;
+    }
     public long create(Config x)throws SQLException{
         return create(x,null);
     }
@@ -186,41 +198,54 @@ public final class Improvement {
                     long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
                     if(count==0){state(id,"BLOCKED","Import a training corpus first");break;}
                     int offset=(int)Math.min(Integer.MAX_VALUE,((long)x.offset()+32L*(cycle.ordinal()-1))%count);
-                    String feedback=AuthorGame.feedback(c,id,x.authorTokens(),progress(id).accounted());
-                    String data=AuthorContext.build(c,cycle.parent(),offset);
-                    // Leave room for the game feedback within the existing prompt character cap.
-                    int remaining=64000-feedback.length();
-                    if(data.length()>remaining)data=data.substring(0,data.lastIndexOf('\n',remaining)+1);
-                    final String context=feedback+data;
                     final long cid=cycle.id(),parent=cycle.parent();
-                    long aid=Sql.transaction(c,()->{
-                        long a=new AuthorStore(c).begin(parent,x.authorModel(),context);
-                        // Reserve before dispatch under the writer lock; check global and stage caps here.
-                        if(population!=0&&x.authorReserve()>0)
-                            new dumbmachine.population.ResourceLedger(c).reserveInTransaction(population,dumbmachine.population.ResourceLedger.AUTHOR,dumbmachine.population.ResourceLedger.AUTHOR_RUN,a,x.authorReserve());
-                        Sql.update(c,"UPDATE improvement_cycles SET author_run=? WHERE id=?",a,cid);return a;
-                    });
+                    // Allocate the durable attempt identity BEFORE building its prompt so the proposal
+                    // namespace exp-r<runId>- is unique under concurrency and across retries/restarts.
+                    long aid=0;
+                    for(int attempt=0;;attempt++){
+                        try{
+                            aid=Sql.transaction(c,()->{
+                                long a=new AuthorStore(c).begin(parent,x.authorModel(),"");
+                                // Reserve before dispatch under the writer lock; check global and stage caps here.
+                                if(population!=0&&x.authorReserve()>0)
+                                    new dumbmachine.population.ResourceLedger(c).reserveInTransaction(population,dumbmachine.population.ResourceLedger.AUTHOR,dumbmachine.population.ResourceLedger.AUTHOR_RUN,a,x.authorReserve());
+                                Sql.update(c,"UPDATE improvement_cycles SET author_run=? WHERE id=?",a,cid);return a;
+                            });
+                            break;
+                        }catch(SQLException busy){
+                            if(!busy(busy)||attempt>=2)throw busy;
+                            try{Thread.sleep(100L*(attempt+1));}catch(InterruptedException e){Thread.currentThread().interrupt();throw e;}
+                        }
+                    }
+                    final long runId=aid;
                     try{
-                        var reply=author.propose(context);new AuthorStore(c).complete(aid,reply.content(),reply.input(),reply.output(),reply.cost(),reply.requestId());
+                        String feedback=AuthorGame.feedback(c,id,x.authorTokens(),progress(id).accounted());
+                        String data=AuthorContext.build(c,runId,parent,offset,seed);
+                        // Leave room for the game feedback within the existing prompt character cap.
+                        int remaining=64000-feedback.length();
+                        if(data.length()>remaining)data=data.substring(0,data.lastIndexOf('\n',remaining)+1);
+                        final String context=feedback+data;
+                        new AuthorStore(c).setPrompt(runId,context);
+                        var reply=author.propose(context);new AuthorStore(c).complete(runId,reply.content(),reply.input(),reply.output(),reply.cost(),reply.requestId());
                         if(population!=0)
-                            Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).settleInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,aid,reply.cost());return null;});
+                            Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).settleInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,runId,reply.cost());return null;});
                     }catch(Exception failure){
-                        new AuthorStore(c).fail(aid,failure);
+                        new AuthorStore(c).fail(runId,failure);
                         // Definitely pre-delivery connection failures release their unused reservation.
                         if(population!=0&&(failure instanceof java.net.http.HttpConnectTimeoutException||failure instanceof java.net.ConnectException))
-                            Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).releaseInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,aid);return null;});
+                            Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).releaseInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,runId);return null;});
                         SessionTelemetry.error("improvement.author",failure);
                         // A terminal token-exhaustion reply has a settled attempt: it is a scored penalty round, never replayed.
                         if(!AuthorGame.exhausted(ProviderDiagnostics.describe(failure))){
                             authorFailures++;
                             if(authorFailures<=recoverAuthorAttempts){
-                                boolean released=Sql.transaction(c,()->Sql.update(c,"UPDATE improvement_cycles SET author_run=NULL WHERE id=? AND author_run=?",cid,aid)==1);
+                                boolean released=Sql.transaction(c,()->Sql.update(c,"UPDATE improvement_cycles SET author_run=NULL WHERE id=? AND author_run=?",cid,runId)==1);
                                 if(released){
                                     say(id,"Author attempt "+authorFailures+" failed ("+ProviderDiagnostics.describe(failure)+"); a fresh proposal is prepared within budget",update);
                                     continue;
                                 }
                             }
-                            state(id,"BLOCKED","Author run "+aid+": "+ProviderDiagnostics.describe(failure)+"; no automatic replay");break;
+                            state(id,"BLOCKED","Author run "+runId+": "+ProviderDiagnostics.describe(failure)+"; no automatic replay");break;
                         }
                     }
                     cycle=current(id);

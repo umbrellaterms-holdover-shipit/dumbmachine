@@ -112,7 +112,9 @@ public final class LearnView {
                         retry.setOnAction(e->retryBlocked(row));
                         var end=new Button("End blocked");end.setVisible(row.blocked());end.managedProperty().bind(end.visibleProperty());
                         end.setOnAction(e->endBlocked(row));
-                        buttons.getChildren().addAll(pause,resume,retry,end);
+                        var adopt=new Button("Adopt version…");adopt.setTooltip(new Tooltip("Reparent this idle learner to an existing sealed grammar version (explicit non-destructive recovery). Refused while it has an active session."));
+                        adopt.setOnAction(e->reparent(row));
+                        buttons.getChildren().addAll(pause,resume,retry,end,adopt);
                         setGraphic(buttons);
                     }
                 });
@@ -136,6 +138,27 @@ public final class LearnView {
                 }};
                 task.setOnSucceeded(e->{busy=false;reload();});
                 task.setOnFailed(e->{busy=false;controls();status.setText("Could not resume learner: "+task.getException().getMessage());});
+                worker.execute(task);
+            }
+            void reparent(Row row){
+                if(busy||loading||runner!=null)return;
+                var prompt=new TextInputDialog(Long.toString(row.head()));
+                prompt.setTitle("Adopt a grammar version for "+row.name());
+                prompt.setHeaderText("Reparent learner "+row.learner()+" to an existing sealed version");
+                prompt.setContentText("Version ID (any sealed grammar version, including a prior legacy head):");
+                var answer=prompt.showAndWait();
+                if(answer.isEmpty())return;
+                long version;
+                try{version=Long.parseLong(answer.get().strip());}catch(NumberFormatException ex){status.setText("Enter a numeric version ID.");return;}
+                var confirm=new Alert(Alert.AlertType.CONFIRMATION,"Fork learner "+row.learner()+" from version "+version+"? This changes only that learner's head for its next session; no versions, evidence or ledger entries are modified.",ButtonType.OK,ButtonType.CANCEL);
+                if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;
+                busy=true;controls();
+                var task=new Task<Boolean>(){@Override protected Boolean call()throws Exception{
+                    try(var c=Database.open(db)){new PopulationStore(c).forkLearnerFromVersion(row.learner(),version);}
+                    return Boolean.TRUE;
+                }};
+                task.setOnSucceeded(e->{busy=false;reload();});
+                task.setOnFailed(e->{busy=false;controls();status.setText("Reparent refused: "+task.getException().getMessage());});
                 worker.execute(task);
             }
             void retryBlocked(Row row){
