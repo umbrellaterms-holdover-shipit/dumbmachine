@@ -8,7 +8,11 @@ New-Item -ItemType Directory -Path $out -Force | Out-Null
 Copy-Item -Path "$Root\src\test\resources\*" -Destination $out -Recurse -Force
 $cp = "$Root\out\classes;$($d.Classpath)"
 $sources = @(Get-ChildItem -LiteralPath "$Root\src\test\java" -Recurse -Filter '*.java' -File | ForEach-Object FullName)
-& $javac --release 17 -encoding UTF-8 -classpath $cp -d $out @sources
+# Invoke javac through cmd so compiler notes/warnings (stderr) cannot become terminating
+# errors under common.ps1's ErrorActionPreference; exit code still gates the compile step.
+$classpath = "$Root\out\classes;$([string]$d.Classpath)"
+$sourceArg = $sources -join ' '
+& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none -classpath `"$classpath`" -d `"$out`" $sourceArg 2>&1"
 Assert-Exit 'Test compilation'
 Push-Location $Root
 try {
