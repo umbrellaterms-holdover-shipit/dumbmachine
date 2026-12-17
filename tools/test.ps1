@@ -20,6 +20,8 @@ try {
     Assert-Exit 'Foundation tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.PersistenceTest
     Assert-Exit 'Persistence tests'
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.SourceCorpusTest
+    Assert-Exit 'Source corpus (Gate B) tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GenerationTest
     Assert-Exit 'Generation tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ContractTest

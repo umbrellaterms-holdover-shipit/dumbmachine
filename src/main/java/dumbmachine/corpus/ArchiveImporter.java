@@ -9,7 +9,9 @@ import java.sql.*;
 import java.util.*;
 import java.util.function.Consumer;
 
-/** Content-addressed messages, source occurrences, and sentence-level deduplication. */
+/** Content-addressed messages, source occurrences, sentence-level deduplication and ordered
+ *  transcript/archive ingestion. The exact contribution text is retained (lossless); role and
+ *  occurrence order are stable per source. */
 public final class ArchiveImporter {
     public record Progress(long messages,long duplicates,long utterances,long newSentences){}
     public record Result(long sourceId,Progress progress,boolean alreadyImported){}
@@ -21,22 +23,32 @@ public final class ArchiveImporter {
         try{
             Files.copy(source,snapshot,StandardCopyOption.REPLACE_EXISTING);
             String digest=fileHash(snapshot);
-            return Sql.transaction(c,()->{
-                try(var p=Sql.prepare(c,"SELECT id,split FROM corpus_sources WHERE digest=?",digest);var r=p.executeQuery()){
-                    if(r.next()){
-                        if(!r.getString(2).equals(split.name()))throw new SQLException("Identical source already belongs to another split");
-                        return new Result(r.getLong(1),new Progress(0,0,0,0),true);
-                    }
-                }
-                long sourceId=Sql.insert(c,"INSERT INTO corpus_sources(name,digest,split) VALUES(?,?,?) RETURNING id",source.getFileName().toString(),digest,split.name());
-                var state=new State(sourceId,split,progress);
-                try(var writer=new SentenceWriter(c,split)){
-                    ConversationArchive.read(snapshot,m->state.message(m,writer));
-                }catch(IOException e){throw new SQLException("Archive import: "+e.getMessage(),e);}
-                progress.accept(state.progress());
-                return new Result(sourceId,state.progress(),false);
-            });
+            var messages=new ArrayList<ConversationArchive.Message>();
+            try{ConversationArchive.read(snapshot,messages::add);}
+            catch(IOException e){throw new SQLException("Archive import: "+e.getMessage(),e);}
+            return importMessages(source.getFileName().toString(),messages,digest,split,"ARCHIVE",progress);
         }finally{Files.deleteIfExists(snapshot);}
+    }
+    /** Ordered message sequence with stable role delimiters; shared by ZIP archives and transcripts. */
+    public Result importMessages(String name,List<ConversationArchive.Message> messages,String digest,
+                                 CorpusImporter.Split split,String kind,Consumer<Progress> progress)throws SQLException{
+        if(name==null||name.isBlank())throw new IllegalArgumentException("Source name required");
+        if(messages.isEmpty())throw new IllegalArgumentException("No messages to import");
+        return Sql.transaction(c,()->{
+            try(var p=Sql.prepare(c,"SELECT id,split FROM corpus_sources WHERE digest=?",digest);var r=p.executeQuery()){
+                if(r.next()){
+                    if(!r.getString(2).equals(split.name()))throw new SQLException("Identical conversation already belongs to another split");
+                    return new Result(r.getLong(1),new Progress(0,0,0,0),true);
+                }
+            }
+            long sourceId=Sql.insert(c,"INSERT INTO corpus_sources(name,digest,split,kind) VALUES(?,?,?,?) RETURNING id",name,digest,split.name(),kind);
+            var state=new State(sourceId,split,progress);
+            try(var writer=new SentenceWriter(c,split)){
+                for(var m:messages)state.message(m,writer);
+            }
+            progress.accept(state.progress());
+            return new Result(sourceId,state.progress(),false);
+        });
     }
     private final class State {
         final long source;final CorpusImporter.Split split;final Consumer<Progress> report;
@@ -53,7 +65,7 @@ public final class ArchiveImporter {
             if(prior!=null&&!prior.equals(split.name()))throw new SQLException("Archive message overlaps another corpus split; import rolled back");
             List<Long> sentenceIds=new ArrayList<>();
             if(id==0){
-                id=Sql.insert(c,"INSERT INTO archive_messages(role,digest,split) VALUES(?,?,?) RETURNING id",m.role(),digest,split.name());
+                id=Sql.insert(c,"INSERT INTO archive_messages(role,digest,split,text) VALUES(?,?,?,?) RETURNING id",m.role(),digest,split.name(),m.text());
                 int position=0;
                 for(String surface:Utterances.fromMessage(m.text())){
                     var sentence=writer.write(surface);
@@ -126,10 +138,20 @@ public final class ArchiveImporter {
     private static MessageDigest digest(){
         try{return MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
     }
-    private static String sha(String text){return HexFormat.of().formatHex(digest().digest(text.getBytes(StandardCharsets.UTF_8)));}
+    static String sha(String text){return HexFormat.of().formatHex(digest().digest(text.getBytes(StandardCharsets.UTF_8)));}
     private static String fileHash(Path p)throws IOException{
         var md=digest();
         try(var in=Files.newInputStream(p)){byte[] buffer=new byte[65536];int n;while((n=in.read(buffer))!=-1)md.update(buffer,0,n);}
+        return HexFormat.of().formatHex(md.digest());
+    }
+    /** Ordered transcript manifest digest: name plus the ordered role/normalized-text sequence. */
+    public static String transcriptHash(String name,List<ConversationArchive.Message> messages){
+        var md=digest();
+        md.update(name.getBytes(StandardCharsets.UTF_8));md.update((byte)0);
+        for(var m:messages){
+            md.update(m.role().getBytes(StandardCharsets.UTF_8));md.update((byte)0);
+            md.update(m.text().replace("\r\n","\n").replace('\r','\n').strip().getBytes(StandardCharsets.UTF_8));md.update((byte)0);
+        }
         return HexFormat.of().formatHex(md.digest());
     }
 }

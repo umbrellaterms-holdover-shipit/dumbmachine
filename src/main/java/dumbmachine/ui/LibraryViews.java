@@ -2,6 +2,9 @@ package dumbmachine.ui;
 
 import dumbmachine.corpus.CorpusImporter;
 import dumbmachine.corpus.ArchiveImporter;
+import dumbmachine.corpus.FolderImporter;
+import dumbmachine.corpus.SourceFiles;
+import dumbmachine.corpus.TranscriptImporter;
 import dumbmachine.persistence.Database;
 import dumbmachine.persistence.Sql;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -9,6 +12,7 @@ import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 import java.nio.file.Path;
@@ -24,7 +28,7 @@ public final class LibraryViews {
     private static final int PAGE_SIZE=250;
     private record View(String sql,List<String> columns){}
     private static final Map<String,View> VIEWS=Map.of(
-        "Corpus",new View("SELECT id,name,split,(SELECT COUNT(*) FROM source_sentences WHERE source_id=cs.id) FROM corpus_sources cs ORDER BY id DESC",List.of("ID","Source","Split","Utterances")),
+        "Corpus",new View("SELECT id,name,kind,split,(SELECT COUNT(*) FROM source_sentences WHERE source_id=cs.id) FROM corpus_sources cs ORDER BY id DESC",List.of("ID","Source","Kind","Split","Utterances")),
         "Vocabulary / Colors",new View("SELECT t.id,t.surface,t.kind,COALESCE(f.id,0) FROM tokens t LEFT JOIN fragments f ON f.token_id=t.id ORDER BY t.id",List.of("ID","Token","Kind","Fragment ID")),
         "Fragments",new View("SELECT id,surface,token_count,depth,structural_key FROM fragments ORDER BY id",List.of("ID","Surface","Tokens","Depth","Structure")),
         "Productions / Versions",new View("SELECT g.id,g.label,g.sealed,(SELECT COUNT(*) FROM version_productions WHERE version_id=g.id),(SELECT COUNT(*) FROM version_memberships WHERE version_id=g.id) FROM grammar_versions g ORDER BY g.id DESC",List.of("ID","Version","Sealed","Rules","Memberships")),
@@ -35,6 +39,9 @@ public final class LibraryViews {
     private static final View SENTENCES=new View("SELECT id,surface FROM sentences WHERE split='TRAIN' ORDER BY id",List.of("ID","Training sentence"));
     private static final View ARCHIVES=new View("SELECT cs.id,cs.name,cs.split,am.role,COUNT(*),COUNT(DISTINCT am.id) FROM archive_message_occurrences a JOIN corpus_sources cs ON cs.id=a.source_id JOIN archive_messages am ON am.id=a.message_id GROUP BY cs.id,cs.name,cs.split,am.role ORDER BY cs.id DESC,am.role",List.of("Source ID","Source","Split","Role","Messages","Distinct messages"));
     private static final View RULES=new View("SELECT id,name,clips_text,provenance FROM productions ORDER BY id DESC",List.of("ID","Name","CLIPS","Provenance"));
+    // Gate B: lossless source snapshots (exact bytes + encoding) and ordered transcript contributions.
+    private static final View FILES=new View("SELECT sf.id,cs.name,sf.rel_path,sf.size,sf.encoding,substr(sf.digest,1,16) FROM source_files sf JOIN corpus_sources cs ON cs.id=sf.source_id ORDER BY sf.id DESC",List.of("File ID","Source","Path","Bytes","Encoding","Digest"));
+    private static final View TRANSCRIPTS=new View("SELECT ao.message_id,ao.ordinal,am.role,am.text FROM archive_message_occurrences ao JOIN archive_messages am ON am.id=ao.message_id JOIN corpus_sources cs ON cs.id=ao.source_id WHERE cs.kind='TRANSCRIPT' ORDER BY ao.source_id,ao.ordinal",List.of("Message ID","Ordinal","Role","Exact text"));
 
     public LibraryViews(Executor executor,Window owner,Path db){this.executor=executor;this.owner=owner;this.db=db;}
     public boolean supports(String name){return VIEWS.containsKey(name);}
@@ -95,28 +102,78 @@ public final class LibraryViews {
                 executor.execute(task);
             }
             void switchView(View nextView){if(busy)return;view=nextView;offset=0;columns();load();}
+            /** Preview a source snapshot's exact decoded content; capped so huge files stay responsive. */
+            void openPreview(long fileId,String relPath){
+                var area=new TextArea();
+                area.setEditable(false);area.setWrapText(false);
+                area.setPrefSize(960,620);
+                var dialog=new Dialog<ButtonType>();
+                dialog.setTitle("Snapshot preview — "+relPath);
+                dialog.getDialogPane().setContent(area);
+                dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+                area.setText("Loading…");
+                var task=new Task<String>(){
+                    @Override protected String call()throws Exception{
+                        try(var c=Database.open(db)){
+                            var sourceFiles=new SourceFiles(c);
+                            var file=sourceFiles.file(fileId);
+                            byte[] all=sourceFiles.bytes(fileId);
+                            var decoded=SourceFiles.decode(all);
+                            String text=decoded.text();
+                            if(text.length()>200000)text=text.substring(0,200000)+"\n… [preview truncated]";
+                            return "Encoding: "+decoded.label()+" | bytes: "+all.length+" | digest: "+file.digest()+"\n"+
+                                "──────────────────────────────────────────────\n"+text;
+                        }
+                    }
+                };
+                task.setOnSucceeded(e->area.setText(task.getValue()));
+                task.setOnFailed(e->area.setText("Preview failed: "+task.getException()));
+                executor.execute(task);
+                dialog.show();
+            }
         }
         var controller=new Controller();
+        // Double-click a snapshot row to preview its exact decoded content (loaded off the FX thread).
+        table.setOnMouseClicked(event->{
+            if(controller.view!=FILES||event.getClickCount()<2)return;
+            var row=table.getSelectionModel().getSelectedItem();
+            if(row==null||row.isEmpty())return;
+            try{
+                long fileId=Long.parseLong(row.get(0));
+                controller.openPreview(fileId,row.get(2));
+            }catch(NumberFormatException ignore){}
+        });
         previous.setOnAction(e->{controller.offset=Math.max(0,controller.offset-PAGE_SIZE);controller.load();});
         next.setOnAction(e->{controller.offset+=PAGE_SIZE;controller.load();});
         refresh.setOnAction(e->controller.load());
         if(name.equals("Corpus")){
             var split=new ComboBox<CorpusImporter.Split>(FXCollections.observableArrayList(CorpusImporter.Split.values()));
             split.setValue(CorpusImporter.Split.TRAIN);
+            var transcriptMode=new CheckBox("Transcript (USER:/ASSISTANT: delimited)");
             var importButton=new Button("Import text / archive ZIPs");
-            var importStatus=new Label("Text: one utterance per line. ZIP: visible user/assistant messages, split into utterances. TEST and DEV do not populate vocabulary.");
+            var folderButton=new Button("Import source folder…");
+            var importStatus=new Label("Text: one utterance per line. ZIP: visible user/assistant messages, split into utterances. Transcript: USER:/ASSISTANT: contributions kept in file order. TEST and DEV do not populate vocabulary.");
             importStatus.setWrapText(true);
             var sources=new Button("Sources");sources.setOnAction(e->controller.switchView(initial));
             var sentences=new Button("Training sentences");sentences.setOnAction(e->controller.switchView(SENTENCES));
             var archives=new Button("Archive messages");archives.setOnAction(e->controller.switchView(ARCHIVES));
-            toolbar.getChildren().addAll(sources,sentences,archives);
+            var snapshots=new Button("File snapshots");snapshots.setOnAction(e->controller.switchView(FILES));
+            var transcripts=new Button("Transcripts");transcripts.setOnAction(e->controller.switchView(TRANSCRIPTS));
+            snapshots.setTooltip(new Tooltip("Lossless source snapshots: exact bytes + encoding + digest. Double-click a row to preview."));
+            toolbar.getChildren().addAll(sources,sentences,archives,snapshots,transcripts);
+            Runnable finish=()->{
+                importStatus.textProperty().unbind();
+                importButton.setDisable(false);folderButton.setDisable(false);split.setDisable(false);transcriptMode.setDisable(false);
+                controller.load();
+            };
             importButton.setOnAction(e->{
                 var chooser=new FileChooser();chooser.setTitle("Import corpus or conversation archives");
                 chooser.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Corpus files","*.txt","*.zip"),new FileChooser.ExtensionFilter("All files","*.*"));
                 var selected=chooser.showOpenMultipleDialog(owner);
                 if(selected==null||selected.isEmpty()||split.getValue()==null)return;
                 var partition=split.getValue();
-                importButton.setDisable(true);split.setDisable(true);
+                boolean asTranscript=transcriptMode.isSelected();
+                importButton.setDisable(true);folderButton.setDisable(true);split.setDisable(true);transcriptMode.setDisable(true);
                 var task=new Task<String>(){
                     @Override protected String call()throws Exception{
                         var summary=new ArrayList<String>();int index=0;
@@ -125,12 +182,17 @@ public final class LibraryViews {
                                 index++;
                                 String prefix="["+index+"/"+selected.size()+"] "+file.getName();
                                 updateMessage(prefix+" — reading…");
-                                dumbmachine.telemetry.SessionTelemetry.event("corpus.import.start",Map.of("file",file.getName(),"bytes",file.length(),"split",partition.name()));
+                                dumbmachine.telemetry.SessionTelemetry.event("corpus.import.start",Map.of("file",file.getName(),"bytes",file.length(),"split",partition.name(),"mode",asTranscript?"transcript":"lines"));
                                 try{
-                                    if(file.getName().toLowerCase(Locale.ROOT).endsWith(".zip")){
+                                    String lower=file.getName().toLowerCase(Locale.ROOT);
+                                    if(lower.endsWith(".zip")){
                                         var result=new ArchiveImporter(c).importFile(file.toPath(),partition,p->updateMessage(prefix+" — "+p.messages()+" messages; "+p.duplicates()+" duplicate messages; "+p.newSentences()+" new utterances"));
                                         var p=result.progress();
                                         summary.add(file.getName()+": "+(result.alreadyImported()?"already imported":p.messages()+" messages, "+p.duplicates()+" duplicates, "+p.newSentences()+" new utterances"));
+                                    }else if(asTranscript){
+                                        var result=new TranscriptImporter(c).importFile(file.toPath(),partition,p->updateMessage(prefix+" — "+p.messages()+" messages; "+p.duplicates()+" duplicate messages; "+p.newSentences()+" new utterances"));
+                                        var p=result.progress();
+                                        summary.add(file.getName()+": "+(result.alreadyImported()?"already imported":p.messages()+" contributions, "+p.duplicates()+" duplicates, "+p.newSentences()+" new utterances"));
                                     }else{
                                         var result=new CorpusImporter(c).importFile(file.toPath(),partition);
                                         summary.add(file.getName()+": "+(result.alreadyImported()?"already imported":result.lines()+" lines, "+result.newSentences()+" new utterances"));
@@ -147,14 +209,39 @@ public final class LibraryViews {
                     }
                 };
                 importStatus.textProperty().bind(task.messageProperty());
-                task.setOnSucceeded(done->{
-                    importStatus.textProperty().unbind();importStatus.setText(task.getValue());
-                    importButton.setDisable(false);split.setDisable(false);controller.load();
-                });
-                task.setOnFailed(failed->{importStatus.textProperty().unbind();importStatus.setText("Import failed: "+task.getException());importButton.setDisable(false);split.setDisable(false);controller.load();});
+                task.setOnSucceeded(done->{importStatus.setText(task.getValue());finish.run();});
+                task.setOnFailed(failed->{importStatus.setText("Import failed: "+task.getException());finish.run();});
                 executor.execute(task);
             });
-            box.getChildren().add(0,new VBox(8,new HBox(8,new Label("Split"),split,importButton),importStatus));
+            folderButton.setOnAction(e->{
+                var chooser=new DirectoryChooser();chooser.setTitle("Import a source folder as a lossless snapshot");
+                var dir=chooser.showDialog(owner);
+                if(dir==null)return;
+                folderButton.setDisable(true);importButton.setDisable(true);split.setDisable(true);transcriptMode.setDisable(true);
+                var task=new Task<String>(){
+                    @Override protected String call()throws Exception{
+                        try(Connection c=Database.open(db)){
+                            updateMessage("Walking folder and hashing files…");
+                            var result=new FolderImporter(c).importFolder(dir.toPath(),p->updateMessage("Imported "+p.files()+" files ("+p.bytes()+" bytes); skipped "+p.secretsSkipped()+" secret, "+p.otherSkipped()+" other"));
+                            var p=result.progress();
+                            dumbmachine.telemetry.SessionTelemetry.event("corpus.folder.import",Map.of("folder",dir.getName(),"files",String.valueOf(p.files()),"bytes",String.valueOf(p.bytes()),"secretsSkipped",String.valueOf(p.secretsSkipped()),"otherSkipped",String.valueOf(p.otherSkipped())));
+                            var out=new StringBuilder(result.alreadyImported()?"Source already imported (identical snapshot: "
+                                :"Snapshot imported (lossless): ")
+                                .append(p.files()).append(" files, ").append(p.bytes()).append(" bytes")
+                                .append(", encoding detected per file");
+                            if(p.secretsSkipped()>0)out.append("; ").append(p.secretsSkipped()).append(" secret file(s) skipped");
+                            if(p.otherSkipped()>0)out.append("; ").append(p.otherSkipped()).append(" other entry/entries skipped");
+                            if(p.truncated())out.append(" [TRUNCATED at size/count limits]");
+                            return out.toString();
+                        }
+                    }
+                };
+                importStatus.textProperty().bind(task.messageProperty());
+                task.setOnSucceeded(done->{importStatus.setText(task.getValue());finish.run();});
+                task.setOnFailed(failed->{importStatus.setText("Folder import failed: "+task.getException());finish.run();});
+                executor.execute(task);
+            });
+            box.getChildren().add(0,new VBox(8,new HBox(8,new Label("Split"),split,importButton,folderButton),transcriptMode,importStatus));
         }else if(name.equals("Vocabulary / Colors")){
             var vocabulary=new Button("Tokens");vocabulary.setOnAction(e->controller.switchView(initial));
             var colors=new Button("Colors");colors.setOnAction(e->controller.switchView(COLORS));
