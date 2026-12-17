@@ -79,7 +79,15 @@ public final class AuthorStore {
                 while(r.next()){
                     long rid=r.getLong(1);
                     if(removed.remove(rid))continue;
-                    validateRule(false,rid,r.getString(2),r.getString(3));
+                    try{
+                        validateRule(false,rid,r.getString(2),r.getString(3));
+                    }catch(IllegalArgumentException retired){
+                        // Typed-era productions are retired with the rejected typed engine. A trial
+                        // inheriting any is not executable, so authoring on such a parent requires an
+                        // explicit conversion: remove the typed rule ids in this proposal.
+                        throw new IllegalArgumentException("Parent version contains the retired typed-era production '"
+                            +r.getString(2)+"'; add its id to \"remove\" to convert the version explicitly before authoring on it",retired);
+                    }
                     if(!names.add(r.getString(2)))throw new IllegalArgumentException("Duplicate parent rule");
                 }
             }
@@ -96,23 +104,13 @@ public final class AuthorStore {
             return trial;
         });
     }
-    /** A rule is either the restricted binary token form (CompositionRule) or the restricted typed form
-     *  (ProductionRule); both are host-validated. Returns canonical CLIPS text; checks colors when new. */
+    /** A rule is the validated binary composition form (CompositionRule), preserved as the exact
+     *  special case of the unified production model. Typed-era productions are retired; new rules
+     *  may not use the typed `item` form. Returns canonical CLIPS text; checks colors when new. */
     private String validateRule(boolean checkColors,long id,String name,String clips)throws SQLException{
-        try{
-            var parsed=dumbmachine.clips.CompositionRule.parse(id,name,clips);
-            if(checkColors){requireColor(parsed.left());requireColor(parsed.right());requireColor(parsed.output());}
-            return parsed.clips();
-        }catch(IllegalArgumentException token){
-            try{
-                var typed=dumbmachine.clips.ProductionRule.parse(id,name,clips);
-                if(checkColors){requireColor(typed.leftColor());requireColor(typed.rightColor());requireColor(typed.outColor());}
-                return typed.clips();
-            }catch(IllegalArgumentException typedFailure){
-                typedFailure.addSuppressed(token);
-                throw new IllegalArgumentException("Unsupported production rule: "+name,typedFailure);
-            }
-        }
+        var parsed=dumbmachine.clips.CompositionRule.parse(id,name,clips);
+        if(checkColors){requireColor(parsed.left());requireColor(parsed.right());requireColor(parsed.output());}
+        return parsed.clips();
     }
     private void requireColor(long id)throws SQLException{
         if(Sql.number(c,"SELECT COUNT(*) FROM colors WHERE id=?",id)!=1)throw new IllegalArgumentException("Unknown color "+id);

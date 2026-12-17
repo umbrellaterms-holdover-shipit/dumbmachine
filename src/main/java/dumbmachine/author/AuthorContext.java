@@ -100,9 +100,17 @@ public final class AuthorContext {
         var rules=new StringBuilder();
         try(var p=Sql.prepare(c,"SELECT p.id,p.name,p.clips_text FROM productions p JOIN version_productions v ON v.production_id=p.id WHERE v.version_id=? ORDER BY p.id",parent);var r=p.executeQuery()){
             while(r.next()){
-                var rule=CompositionRule.parse(r.getLong(1),r.getString(2),r.getString(3));
-                activeColors.add(rule.left());activeColors.add(rule.right());activeColors.add(rule.output());
-                rules.append(rule.id()).append(' ').append(Json.quote(rule.name())).append(' ').append(Json.quote(rule.clips())).append('\n');
+                long rid=r.getLong(1);
+                try{
+                    var rule=CompositionRule.parse(rid,r.getString(2),r.getString(3));
+                    activeColors.add(rule.left());activeColors.add(rule.right());activeColors.add(rule.output());
+                    rules.append(rule.id()).append(' ').append(Json.quote(rule.name())).append(' ').append(Json.quote(rule.clips())).append('\n');
+                }catch(IllegalArgumentException retired){
+                    // Typed-era productions are retired with the rejected typed engine: readable
+                    // history, not executable on the unified token surface, never reinterpreted.
+                    rules.append(rid).append(' ').append(Json.quote(r.getString(2)))
+                        .append(" (RETIRED typed-era production; unexecutable; visible for history)\n");
+                }
             }
         }
         out.append("New color namespace: exp-r").append(runId).append("- (prefix new names with this durable proposal identity; existing color definitions are immutable).\n");

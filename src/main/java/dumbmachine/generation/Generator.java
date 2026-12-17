@@ -41,8 +41,11 @@ public final class Generator {
                 if(excludedRules.contains(rows.getLong(1)))continue;
                 CompositionRule rule;
                 try{rule=CompositionRule.parse(rows.getLong(1),rows.getString(2),rows.getString(3));}
-                catch(IllegalArgumentException typedRule){
-                    continue; // typed productions belong to the typed engine (ProductionEngine), not the token surface
+                catch(IllegalArgumentException typedEraRule){
+                    // Typed-era productions were retired with the rejected typed engine (Gate A).
+                    // They stay readable in stored sealed versions but are not executable on the
+                    // unified token surface; they are never silently reinterpreted as English rules.
+                    continue;
                 }
                 if(!names.add(rule.name()))throw new IllegalArgumentException("Duplicate rule name "+rule.name());
                 rules.add(rule);byId.put(rule.id(),rule);
