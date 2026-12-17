@@ -12,11 +12,11 @@ import java.util.*;
  *  The legacy token surface remains handled by {@link Generator}; this engine is the same machinery,
  *  widened to typed intermediate structures, multiple inputs, links and typed outputs. */
 public final class ProductionEngine {
-    public record Item(long fragment,String kind,long color){}
+    public record Item(long fragment,String kind,String name,long color){}
     public record Link(long from,long to,String label,long ruleId){}
-    public record Output(String kind,long fragment,long left,long right,long color,Long derivation,long[] chain){}
+    public record Output(String kind,String name,long fragment,long left,long right,long color,Long derivation,long[] chain){}
     public record Result(List<Output> outputs,List<Link> links,long firings,int derivations,boolean truncated,String status){}
-    private record Node(long handle,long fragment,String kind,Long derivation,int depth,Set<Long> colors,String trace){}
+    private record Node(long handle,long fragment,String kind,String name,Long derivation,int depth,Set<Long> colors,String trace){}
     private final Connection c;
     public ProductionEngine(Connection c){this.c=c;}
 
@@ -43,7 +43,7 @@ public final class ProductionEngine {
         long next=1;
         for(var input:inputs){
             int depth=(int)Sql.number(c,"SELECT depth FROM fragments WHERE id=?",input.fragment());
-            nodes.put(next,new Node(next,input.fragment(),input.kind(),null,depth,Set.of(input.color()),"Input "+input.kind()+":"+input.fragment()));
+            nodes.put(next,new Node(next,input.fragment(),input.kind(),input.name(),null,depth,Set.of(input.color()),"Input "+input.kind()+":"+input.fragment()));
             next++;
         }
         var outputs=new ArrayList<Output>();
@@ -61,7 +61,7 @@ public final class ProductionEngine {
             if(active.size()>pool){truncated=true;active=new ArrayList<>(active.subList(0,pool));}
             var facts=new ArrayList<TypedRunner.Fact>();
             for(var n:active)for(long color:n.colors().stream().sorted().toList())
-                facts.add(new TypedRunner.Fact(n.handle(),n.kind(),color));
+                facts.add(new TypedRunner.Fact(n.handle(),n.kind(),n.name(),color));
             if(facts.size()>3000){truncated=true;facts=new ArrayList<>(facts.subList(0,3000));}
             var response=TypedRunner.run(rules,facts,(int)(maxFirings-fired),Duration.ofNanos(remaining));
             fired+=response.firings();truncated|=response.capped();
@@ -80,16 +80,21 @@ public final class ProductionEngine {
                 String signature=rule.id()+":"+a.fragment()+":"+a.derivation()+":"+b.fragment()+":"+b.derivation()+":"+candidate.color();
                 if(!signatures.add(signature))continue;
                 long fragment=fragments.compose(candidate.outKind(),List.of(a.fragment(),b.fragment()));
+                String outName=candidate.outName()==null||candidate.outName().equals("-")?null:candidate.outName();
+                if(outName!=null)fragments.setName(fragment,outName);
                 long derivation=record(version,rule.id(),fragment,signature,a.fragment(),a.derivation(),b.fragment(),b.derivation());
                 derivations++;
-                var node=new Node(next++,fragment,candidate.outKind(),derivation,depth,Set.of(candidate.color()),
+                var node=new Node(next++,fragment,candidate.outKind(),outName,derivation,depth,Set.of(candidate.color()),
                     rule.name()+" -> "+candidate.outKind()+" ["+a.fragment()+","+b.fragment()+"]\n  "+a.trace().replace("\n","\n  ")+"\n  "+b.trace().replace("\n","\n  "));
                 nodes.put(node.handle(),node);newCount++;
+                int linkPos=0;
                 for(var link:response.links()){
-                    if(link.from()==leftHandle&&link.to()==rightHandle)
+                    if(link.from()==leftHandle&&link.to()==rightHandle){
+                        Sql.update(c,"INSERT OR IGNORE INTO typed_links(fragment_id,position,from_id,to_id,label) VALUES(?,?,?,?,?)",fragment,linkPos++,a.fragment(),b.fragment(),link.label());
                         links.add(new Link(a.fragment(),b.fragment(),link.label(),rule.id()));
+                    }
                 }
-                if(wantedKinds.contains(candidate.outKind()))outputs.add(new Output(candidate.outKind(),fragment,a.fragment(),b.fragment(),candidate.color(),derivation,new long[]{a.fragment(),b.fragment()}));
+                if(wantedKinds.contains(candidate.outKind()))outputs.add(new Output(candidate.outKind(),outName,fragment,a.fragment(),b.fragment(),candidate.color(),derivation,new long[]{a.fragment(),b.fragment()}));
             }
             if(newCount==0)break;
         }

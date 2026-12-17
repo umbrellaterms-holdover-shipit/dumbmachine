@@ -29,15 +29,26 @@ public final class Fragments {
     }
     /** Typed structural leaf (depth 1, no token) with a caller-supplied canonical content. */
     public long typedLeaf(String kind,String canonical)throws SQLException{
-        return Sql.transaction(c,()->typedLeafInTransaction(kind,canonical));
+        return typedLeaf(kind,null,canonical);
+    }
+    /** Typed structural leaf with an optional meaningful name (e.g. a file or module name). */
+    public long typedLeaf(String kind,String name,String canonical)throws SQLException{
+        return Sql.transaction(c,()->typedLeafInTransaction(kind,name,canonical));
     }
     public long typedLeafInTransaction(String kind,String canonical)throws SQLException{
+        return typedLeafInTransaction(kind,null,canonical);
+    }
+    public long typedLeafInTransaction(String kind,String name,String canonical)throws SQLException{
         if(c.getAutoCommit())throw new SQLException("Transaction required");
         if(kind==null||kind.isBlank()||canonical==null||canonical.isBlank())
             throw new IllegalArgumentException("Typed leaf requires kind and canonical content");
-        String key="t:"+kind+":"+canonical;
-        Sql.update(c,"INSERT OR IGNORE INTO fragments(structural_key,kind,surface,token_id,token_count,depth) VALUES(?,?,?,NULL,1,1)",key,kind,canonical);
+        String key="t:"+kind+":"+(name==null?"":name+":")+canonical;
+        Sql.update(c,"INSERT OR IGNORE INTO fragments(structural_key,kind,name,surface,token_id,token_count,depth) VALUES(?,?,?,?,NULL,1,1)",key,kind,name,canonical);
         return Sql.number(c,"SELECT id FROM fragments WHERE structural_key=?",key);
+    }
+    /** Attach a meaningful name to a composed artifact (e.g. a file name). */
+    public void setName(long fragment,String name)throws SQLException{
+        if(name!=null&&!name.isBlank())Sql.update(c,"UPDATE fragments SET name=? WHERE id=? AND token_id IS NULL",name,fragment);
     }
     public long composeInTransaction(List<Long> children)throws SQLException {
         return composeInTransaction("tokens",children);

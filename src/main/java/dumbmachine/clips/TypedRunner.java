@@ -8,8 +8,8 @@ import java.util.concurrent.TimeUnit;
 
 /** Forks one quarantined worker JVM per typed round. Protocol v2; worker never parses author text. */
 public final class TypedRunner {
-    public record Fact(long id,String kind,long color){}
-    public record Candidate(long ruleId,String outKind,long left,long right,long color){}
+    public record Fact(long id,String kind,String name,long color){}
+    public record Candidate(long ruleId,String outKind,String outName,long left,long right,long color){}
     public record Link(long from,long to,String label){}
     public record Round(List<Candidate> candidates,List<Link> links,long firings,boolean capped){}
     private TypedRunner(){}
@@ -26,10 +26,11 @@ public final class TypedRunner {
                     .append(r.leftKind()).append('\t').append(r.leftColor()).append('\t')
                     .append(r.rightKind()).append('\t').append(r.rightColor()).append('\t')
                     .append(r.outKind()).append('\t').append(r.outColor());
+                row.append('\t').append(r.outName()==null?"-":r.outName());
                 if(r.linkLabel()!=null)row.append('\t').append(r.linkLabel());
                 lines.add(row.toString());
             }
-            for(var f:facts)lines.add("F\t"+f.id()+"\t"+f.kind()+"\t"+f.color());
+            for(var f:facts)lines.add("F\t"+f.id()+"\t"+f.kind()+"\t"+(f.name()==null?"-":f.name())+"\t"+f.color());
             Files.write(input,lines);
             String java=Path.of(System.getProperty("java.home"),"bin",System.getProperty("os.name").startsWith("Windows")?"java.exe":"java").toString();
             process=new ProcessBuilder(java,"-Xmx128m","--enable-native-access=ALL-UNNAMED","-Djava.library.path="+System.getProperty("java.library.path"),"-cp",System.getProperty("java.class.path"),TypedWorker.class.getName(),input.toString())
@@ -40,8 +41,9 @@ public final class TypedRunner {
             var candidates=new ArrayList<Candidate>();var links=new ArrayList<Link>();long fired=-1;
             for(String line:output){
                 var fields=line.split("\t",-1);
-                if(fields[0].equals("C")&&fields.length==6)
-                    candidates.add(new Candidate(Long.parseLong(fields[1]),fields[2],Long.parseLong(fields[3]),Long.parseLong(fields[4]),Long.parseLong(fields[5])));
+                if(fields[0].equals("C")&&fields.length==7)
+                    candidates.add(new Candidate(Long.parseLong(fields[1]),fields[2],fields[3],
+                        Long.parseLong(fields[4]),Long.parseLong(fields[5]),Long.parseLong(fields[6])));
                 else if(fields[0].equals("L")&&fields.length==4)links.add(new Link(Long.parseLong(fields[1]),Long.parseLong(fields[2]),fields[3]));
                 else if(fields[0].equals("DONE")&&fields.length==2)fired=Long.parseLong(fields[1]);
             }

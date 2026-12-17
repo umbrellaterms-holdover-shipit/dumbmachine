@@ -36,7 +36,7 @@ public final class TypedEngineTest {
                 long b=fragments.typedLeaf("claim","Bob watches from the gate");
                 var engine=new ProductionEngine(c);
                 var result=engine.generate(trialVersion,engine.typedRules(trialVersion),
-                    List.of(new ProductionEngine.Item(a,"claim",claim),new ProductionEngine.Item(b,"claim",claim)),
+                    List.of(new ProductionEngine.Item(a,"claim",null,claim),new ProductionEngine.Item(b,"claim",null,claim)),
                     Set.of("scene"),8,2,200,20,Duration.ofSeconds(30));
                 check(!result.outputs().isEmpty(),"Typed engine composed scene outputs: "+result.status());
                 check(!result.links().isEmpty(),"Intermediate links recorded");
