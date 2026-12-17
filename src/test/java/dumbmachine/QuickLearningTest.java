@@ -53,7 +53,9 @@ public final class QuickLearningTest {
             check(q.startOrResume(models,17)==unlimited,"Recovered session did not resume");
             Sql.update(c,"UPDATE improvement_sessions SET state='COMPLETE' WHERE id=?",unlimited);
             long successor=q.startOrResume(models,2);
-            check(AuthorGame.total(c,successor)==-25&&AuthorGame.feedback(c,successor,16384,0).contains("PENALTY:"),"Score and penalty lost at session boundary");
+            String nextFeedback=AuthorGame.feedback(c,successor,16384,0);
+            check(AuthorGame.total(c,successor)==-25&&nextFeedback.contains("PENALTY:"),"Score and penalty lost at session boundary");
+            check(nextFeedback.contains("No completed turns in this session.")&&!nextFeedback.contains("1 | -25 | RETAINED"),"Previous session leaked into the turn ledger");
 
             // Exercise the actual coordinator with no provider or native generator calls.
             var fake=new dumbmachine.oracle.FakeOracle();
@@ -62,10 +64,20 @@ public final class QuickLearningTest {
             var result=loop.run(scripted,prompt->{
                 if(calls.incrementAndGet()==1)throw exhausted;
                 check(prompt.contains("PENALTY:")&&prompt.contains("-25 points")&&prompt.contains("170 tokens"),"Next author did not receive score and target");
+                check(prompt.contains("1 | -25 | RETAINED | 50 | 16384/512 | $0.003000 | \"token budget exhausted\""),"Next author did not receive complete turn accounting");
                 return new dumbmachine.author.OpenRouterAuthor.Reply("{}",0,0,0L,null);
             },fake,()->false,p->{});
             check(result.state().equals("COMPLETE")&&result.finished()==2&&calls.get()==2,"Token exhaustion stopped the learner or replayed the attempt");
             check(result.version()==1&&result.accounted()==3000&&AuthorGame.total(c,scripted)==-25,"Failed proposal changed grammar, score, or accounting");
+            String ledger=AuthorGame.feedback(c,scripted,512,result.accounted());
+            check(ledger.contains("SESSION TURN LEDGER (2 completed; session score -25 points)")&&ledger.contains("2 | +0 | RETAINED"),"Ledger missing a completed turn");
+            check(ledger.contains("1 | -25 | RETAINED"),"Ledger replaced earlier turns with the latest result");
+
+            long longSession=loop.create(new Improvement.Config(1,"offline/scripted",fake.version(),0,512,0,10,0,20,0,0,-1,42,0));
+            Sql.update(c,"WITH RECURSIVE turns(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM turns WHERE n<1000) INSERT INTO improvement_cycles(session_id,ordinal,parent_version,outcome,detail,game_points) SELECT ?,n,1,'RETAINED','fixture',1 FROM turns",longSession);
+            String bounded=AuthorGame.feedback(c,longSession,512,0);
+            check(bounded.contains("1000 completed; session score +1000 points")&&bounded.contains("earlier turns summarized")&&bounded.contains("1000 | +1 | RETAINED"),"Unlimited ledger lost totals or newest round");
+            check(bounded.length()<25000,"Unlimited ledger exceeded context allocation");
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
         System.out.println("PASS: quick learning defaults, saved session reuse and blocked-session protection");
     }
