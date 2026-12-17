@@ -20,7 +20,8 @@ public final class Generator {
         }
     }
     public record Output(long fragment,Long derivation,String surface,List<String> tokens,long color,String trace){}
-    public record Result(List<Output> outputs,long firings,int candidates,int uniqueSurfaces,boolean truncated,String status){}
+    public record Result(List<Output> outputs,long firings,int candidates,int uniqueSurfaces,
+                         long intermediateFragments,long reusedIntermediates,boolean truncated,String status){}
     private record Node(long handle,long fragment,Long derivation,List<String> tokens,int depth,Set<Long> colors,String trace){}
     private final Connection c;
     public Generator(Connection c){this.c=c;}
@@ -68,6 +69,10 @@ public final class Generator {
         var outputs=new LinkedHashMap<String,Output>();
         var signatures=new HashSet<String>();
         var surfaces=new HashSet<String>();
+        // Intermediate-fragment productivity (reported separately from completed-surface productivity):
+        // composed fragments as distinct structures, plus those genuinely reused as inputs by a later composition.
+        var composedFragments=new HashSet<Long>();
+        var reusedFragments=new HashSet<Long>();
         long fired=0;
         int candidates=0;
         long deadline=System.nanoTime()+r.timeout().toNanos();
@@ -93,7 +98,10 @@ public final class Generator {
                 if(depth>r.depth()||a.tokens().size()+b.tokens().size()>r.maxTokens())continue;
                 String signature=rule.id()+":"+a.fragment()+":"+a.derivation()+":"+b.fragment()+":"+b.derivation()+":"+candidate.color();
                 if(!signatures.add(signature))continue;
+                if(a.derivation()!=null)reusedFragments.add(a.fragment());
+                if(b.derivation()!=null)reusedFragments.add(b.fragment());
                 long fragment=fragments.compose(List.of(a.fragment(),b.fragment()));
+                composedFragments.add(fragment);
                 long derivation=record(r.version(),rule.id(),fragment,signature,a,b);
                 var tokens=new ArrayList<>(a.tokens());tokens.addAll(b.tokens());
                 var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),
@@ -105,9 +113,10 @@ public final class Generator {
             if(newCount==0)break;
         }
         if(outputs.size()>=r.resultCap()||fired>=r.firingCap())truncated=true;
-        dumbmachine.telemetry.SessionTelemetry.event("generation.result",Map.of("version",r.version(),"seed",r.seed(),"firings",fired,"derivations",candidates,"unique",surfaces.size(),"truncated",truncated,"elapsedMs",(System.nanoTime()-telemetryStart)/1_000_000));
+        dumbmachine.telemetry.SessionTelemetry.event("generation.result",Map.of("version",r.version(),"seed",r.seed(),"firings",fired,"derivations",candidates,"unique",surfaces.size(),"intermediateFragments",composedFragments.size(),"reusedIntermediates",reusedFragments.size(),"truncated",truncated,"elapsedMs",(System.nanoTime()-telemetryStart)/1_000_000));
         for(var output:outputs.values())dumbmachine.telemetry.SessionTelemetry.event("generation.output",Map.of("version",r.version(),"surface",output.surface(),"fragment",output.fragment(),"derived",output.derivation()!=null,"color",output.color()));
-        return new Result(List.copyOf(outputs.values()),fired,candidates,surfaces.size(),truncated,
+        return new Result(List.copyOf(outputs.values()),fired,candidates,surfaces.size(),
+            composedFragments.size(),reusedFragments.size(),truncated,
             outputs.isEmpty()?"No match within bounded search (not evidence of invalidity)":"Generated locally; validity not yet judged");
     }
     private static void collect(Node n,Request r,Map<String,Output> results,Set<String> surfaces){

@@ -11,7 +11,7 @@ import java.util.regex.*;
 public final class AuthorStore {
     private final Connection c;
     public AuthorStore(Connection c){this.c=c;}
-    public record Run(long id,long parent,String model,String state,String prompt,String response,Long trial,String error){}
+    public record Run(long id,long parent,String model,String state,String prompt,String response,Long trial,String error,Long cost){}
     public long begin(long parent,String model,String prompt)throws SQLException{
         if(model.isBlank()||prompt.length()>64000||Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",parent)!=1)throw new IllegalArgumentException("Invalid author request");
         return Sql.insert(c,"INSERT INTO author_runs(parent_version,model,state,prompt) VALUES(?,?,'IN_FLIGHT',?) RETURNING id",parent,model,prompt);
@@ -39,9 +39,9 @@ public final class AuthorStore {
         if(Sql.update(c,"UPDATE author_runs SET state='REJECTED' WHERE id=? AND state IN ('READY','STAGED')",id)!=1)throw new SQLException("Run cannot be rejected");
     }
     public Run get(long id)throws SQLException{
-        try(var p=Sql.prepare(c,"SELECT id,parent_version,model,state,prompt,response,trial_version,error FROM author_runs WHERE id=?",id);var r=p.executeQuery()){
+        try(var p=Sql.prepare(c,"SELECT id,parent_version,model,state,prompt,response,trial_version,error,cost_micros FROM author_runs WHERE id=?",id);var r=p.executeQuery()){
             if(!r.next())throw new SQLException("Unknown author run");
-            return new Run(r.getLong(1),r.getLong(2),r.getString(3),r.getString(4),r.getString(5),r.getString(6),r.getObject(7)==null?null:r.getLong(7),r.getString(8));
+            return new Run(r.getLong(1),r.getLong(2),r.getString(3),r.getString(4),r.getString(5),r.getString(6),r.getObject(7)==null?null:r.getLong(7),r.getString(8),r.getObject(9)==null?null:r.getLong(9));
         }
     }
     public long stage(long id)throws SQLException{

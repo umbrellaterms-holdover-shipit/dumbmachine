@@ -22,7 +22,7 @@ public final class PopulationCompare {
     }
     public record Head(long comparison,long learner,String name,long version,long benchmark,long eligible,long sampled,
                        long valid,long invalid,long uncertain,long unknown,boolean bounded,double validNovelLow,
-                       double validNovelHigh,double validity,Double efficiency){
+                       double validNovelHigh,double validity,Double efficiency,long intermediateFragments,long reusedIntermediates){
         public boolean judged(){return sampled>0;}
         public boolean fullyBinary(){return sampled>0&&valid+invalid==sampled;}
     }
@@ -85,7 +85,7 @@ public final class PopulationCompare {
             validity=(double)m.valid()/m.sampled();
         }
         return new Head(0,learner,name,version,benchmark,m.eligible(),m.sampled(),m.valid(),m.invalid(),m.uncertain(),m.unknown(),
-            m.bounded(),low,high,validity,m.efficiency());
+            m.bounded(),low,high,validity,m.efficiency(),m.intermediateFragments(),m.reusedIntermediates());
     }
     private static String profile(Benchmark.Config config){
         return "seed="+config.seed()+", pool="+config.pool()+", depth="+config.depth()+", tokens="+config.minTokens()+"–"+config.maxTokens()+

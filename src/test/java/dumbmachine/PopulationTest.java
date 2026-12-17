@@ -20,7 +20,7 @@ public final class PopulationTest {
             var models=new ModelSettings("fixture-key","provider/author","provider/oracle",16384,256,"medium","none");
             try(var c=Database.memory()){
                 var population=new PopulationStore(c);
-                check(Database.SCHEMA_VERSION==15,"Schema version");
+                check(Database.SCHEMA_VERSION==17,"Schema version");
                 var pop=population.defaultPopulation();
                 check(pop.name().equals("Default")&&pop.state().equals("READY")&&pop.totalCapMicros()==-1,"Default population bootstrap");
                 var learner=population.defaultLearner();
@@ -79,6 +79,7 @@ public final class PopulationTest {
                 check(new PopulationStore(c).defaultLearner().id()==1,"Learner 1 bootstraps on fresh databases");
             }
             adoptionOrderingRecoveryAndSampling(dir);
+            staleAdoptionComparesOwningLineage(dir);
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
         System.out.println("PASS: population schema, learner ownership, legacy adoption, ordered forks, recovery and sampling");
     }
@@ -128,5 +129,38 @@ public final class PopulationTest {
             check(ps.defaultLearner().currentVersion()==1,"Fresh database starts at the legitimate root");
             for(var l:ps.learners(1))check(l.currentVersion()==1,"Fresh forks share the root");
         }
+    }
+    /** P1 regression: population.staleAdoption must compare durable adoption provenance with the session's
+     *  OWNING learner, never unrelated current heads. Different learners legitimately hold different heads. */
+    private static void staleAdoptionComparesOwningLineage(Path dir)throws Exception{
+        Path telemetry=dir.resolve("telemetry");dumbmachine.telemetry.SessionTelemetry.start(telemetry);
+        Path db=dir.resolve("stale.db");
+        try(var c=Database.open(db)){
+            new dumbmachine.corpus.CorpusImporter(c).importFile(dir.resolve("train.txt"),CorpusImporter.Split.TRAIN);
+            var ps=new PopulationStore(c);var grammar=new dumbmachine.production.GrammarStore(c);
+            long head=grammar.fork(1,"Lineage head",List.of(),List.of(),List.of());
+            long session=new Improvement(c).create(new Improvement.Config(head,"offline/scripted","fake/demo-v1",2,512,0,10,0,20,0,0,0,7,3),1L);
+            Sql.update(c,"UPDATE improvement_sessions SET state='COMPLETE' WHERE id=?",session);
+            Sql.update(c,"INSERT INTO settings(key,value) VALUES('quick-learning-session',?)",Long.toString(session));
+            Sql.update(c,"INSERT INTO settings(key,value) VALUES('population.adopted','1')");
+            ps.setHead(1,head);
+            ps.setLearnerCount(4);ps.ensureLearnerCount();
+            long a=grammar.fork(1,"Other head A",List.of(),List.of(),List.of());
+            long b=grammar.fork(1,"Other head B",List.of(),List.of(),List.of());
+            ps.setHead(2,a);ps.setHead(3,b);ps.setHead(4,a);
+            // Legitimate divergence: owners, siblings and unrelated heads all differ; nothing is stale.
+            ps.adoptLegacy();ps.adoptLegacy();ps.adoptLegacy();
+            check(!telemetryHas("population.staleAdoption",telemetry),"Legitimately different learner heads misreported as stale adoption");
+            // Genuine divergence on the owning learner is still reported, with owner provenance preserved.
+            long newer=grammar.fork(1,"Newer lineage head",List.of(),List.of(),List.of());
+            Sql.update(c,"UPDATE improvement_sessions SET current_version=?,state='RUNNING' WHERE id=?",newer,session);
+            ps.adoptLegacy();
+            check(telemetryHas("population.staleAdoption",telemetry),"Real stale divergence was not reported or lost owner provenance");
+        }finally{dumbmachine.telemetry.SessionTelemetry.stop();}
+    }
+    private static boolean telemetryHas(String event,Path telemetry)throws Exception{
+        Path snapshot=telemetry.resolve("snapshot-"+Math.abs(java.util.concurrent.ThreadLocalRandom.current().nextInt())+".jsonl");
+        dumbmachine.telemetry.SessionTelemetry.snapshot(snapshot);
+        return Files.readString(snapshot).contains("\""+event+"\"");
     }
 }

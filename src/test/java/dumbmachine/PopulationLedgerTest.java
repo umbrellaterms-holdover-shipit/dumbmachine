@@ -49,6 +49,8 @@ public final class PopulationLedgerTest {
             restartAndStaleOwnership(dir);
             authorReservationsSettle(dir);
             boundedAuthorRecoveryRecordsAttempts(dir);
+            settledAccountingSemantics(dir);
+            exhaustedAuthorSettlesLedger(dir);
         }finally{
             try{var paths=Files.walk(dir);
                 try{for(var p:paths.sorted(Comparator.reverseOrder()).toList()){try{Files.deleteIfExists(p);}catch(java.io.IOException ignored){}}}
@@ -208,6 +210,97 @@ public final class PopulationLedgerTest {
             long actual=Sql.number(c,"SELECT COUNT(*) FROM reservation_ledger WHERE population_id=1 AND kind='AUTHOR' AND state='ACTUAL' AND actual_micros=0");
             check(actual==authorRows,"Scripted author reservations settle with reported costs");
             check(new ResourceLedger(c).summary(1).knownMicros()==0,"Zero-cost scripted settle shows no known spend");
+        }
+    }
+    /** P0: settled reservations count their known actual charge; pending/unknown keep the reservation;
+     *  overruns stay explicit; cumulative and per-stage admission use committed spend, not inflated holds. */
+    private static void settledAccountingSemantics(Path dir)throws Exception{
+        Path db=dir.resolve("accounting.db");
+        try(var c=Database.open(db)){
+            var ledger=new ResourceLedger(c);
+            // Pending/unknown: the reservation is held, nothing fabricated.
+            Sql.transaction(c,()->ledger.reserveInTransaction(1,ResourceLedger.ORACLE,ResourceLedger.ORACLE_ATTEMPT,101,10_000));
+            var sum=ledger.summary(1);
+            check(sum.reservedMicros()==10_000&&sum.knownMicros()==0&&sum.accountedMicros()==10_000,"Pending reservation accounting");
+            // Settlement below the reservation releases the headroom but never rewrites history.
+            long row=Sql.number(c,"SELECT id FROM reservation_ledger WHERE ref_id=101");
+            Sql.transaction(c,()->{ledger.settleInTransaction(ResourceLedger.ORACLE_ATTEMPT,101,4_000L);return null;});
+            sum=ledger.summary(1);
+            check(sum.reservedMicros()==0&&sum.knownMicros()==4_000&&sum.accountedMicros()==4_000,"Settled reservation still counted at the reserved amount");
+            check(Sql.number(c,"SELECT amount_micros FROM reservation_ledger WHERE id=?",row)==10_000,"Settlement deleted or rewrote reservation history");
+            check(Sql.number(c,"SELECT actual_micros FROM reservation_ledger WHERE id=?",row)==4_000,"Settlement did not record the actual charge");
+            // Actual overruns flow through as known spend, never hidden.
+            Sql.transaction(c,()->ledger.reserveInTransaction(1,ResourceLedger.ORACLE,ResourceLedger.ORACLE_ATTEMPT,102,1_000));
+            Sql.transaction(c,()->{ledger.settleInTransaction(ResourceLedger.ORACLE_ATTEMPT,102,2_000L);return null;});
+            sum=ledger.summary(1);
+            check(sum.knownMicros()==6_000,"Actual overrun not counted");
+            // Cumulative accounting mixes settled and pending spend into committed spend.
+            Sql.transaction(c,()->ledger.reserveInTransaction(1,ResourceLedger.AUTHOR,ResourceLedger.AUTHOR_RUN,103,5_000));
+            sum=ledger.summary(1);
+            check(sum.accountedMicros()==11_000&&sum.knownMicros()==6_000&&sum.reservedMicros()==5_000,"Cumulative mixed accounting");
+            // Cap admission uses committed spend: headroom released by settlement is spendable again.
+            new PopulationStore(c).setBudget(1,11_500,-1,-1);
+            sum=ledger.summary(1);
+            check(sum.availableMicros()==500,"Available balance did not recover settled headroom");
+            Sql.transaction(c,()->ledger.reserveInTransaction(1,ResourceLedger.ORACLE,ResourceLedger.ORACLE_ATTEMPT,104,500));
+            Sql.transaction(c,()->{ledger.releaseInTransaction(ResourceLedger.ORACLE_ATTEMPT,104);return null;});
+            Sql.transaction(c,()->ledger.reserveInTransaction(1,ResourceLedger.ORACLE,ResourceLedger.ORACLE_ATTEMPT,109,500));
+            try{
+                Sql.transaction(c,()->ledger.reserveInTransaction(1,ResourceLedger.ORACLE,ResourceLedger.ORACLE_ATTEMPT,106,501));
+                throw new AssertionError("Reservation above the available headroom admitted");
+            }catch(ResourceLedger.BudgetExceeded expected){}
+        }
+        // Per-stage caps also adopt committed-spend admission on a clean ledger.
+        try(var c=Database.open(db.resolveSibling("stage.db"))){
+            var ledger=new ResourceLedger(c);
+            new PopulationStore(c).setBudget(1,-1,-1,400);
+            Sql.transaction(c,()->ledger.reserveInTransaction(1,ResourceLedger.ORACLE,ResourceLedger.ORACLE_ATTEMPT,1,400));
+            try{
+                Sql.transaction(c,()->ledger.reserveInTransaction(1,ResourceLedger.ORACLE,ResourceLedger.ORACLE_ATTEMPT,2,1));
+                throw new AssertionError("Stage cap exceeded admitted");
+            }catch(ResourceLedger.BudgetExceeded expected){}
+        }
+    }
+    /** P0: a provider terminal finish=length author reply is a completed paid request: the reported usage and
+     *  actual cost are preserved in both AuthorStore and the ResourceLedger, the penalty is retained, and the
+     *  next cycle proceeds under the ordinary budget checks. */
+    private static void exhaustedAuthorSettlesLedger(Path dir)throws Exception{
+        Path db=dir.resolve("exhaust.db");
+        long[] ids;
+        try(var c=Database.open(db)){
+            train(c,dir,"exhaust");ids=ids(c);
+            var ps=new PopulationStore(c);ps.adoptLegacy();
+            Sql.update(c,"UPDATE learners SET cycle_limit=2 WHERE id=1");
+        }
+        var proposalBlock=proposal(ids[0],ids[1]);
+        var terminal=ProviderDiagnostics.invalid("Author","{\"id\":\"exhausted\",\"choices\":[{\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":50,\"completion_tokens\":24192,\"cost\":0.006283}}");
+        var calls=new AtomicInteger();
+        long session;
+        try(var c=Database.open(db)){
+            session=new Improvement(c).create(new Improvement.Config(1,"offline/scripted","fake/demo-v1",2,512,5000,10,0,20,0,1000,-1,42,0),1L);
+            new Improvement(c).run(session,prompt->{
+                if(calls.incrementAndGet()==1)throw terminal;
+                return new dumbmachine.author.OpenRouterAuthor.Reply(proposalBlock,0,0,2000L,null);
+            },new FakeOracle(),()->false,p->{});
+        }
+        check(calls.get()==2,"Terminal-length round was replayed instead of allowing the next cycle");
+        try(var c=Database.open(db)){
+            var loop=new Improvement(c);var sessionNow=loop.get(session);
+            check(sessionNow.state().equals("COMPLETE"),"Session did not continue after exhaustion: "+sessionNow.state()+"/"+sessionNow.detail());
+            check(loop.progress(session).finished()==2,"Second cycle did not complete");
+            check(Sql.number(c,"SELECT COUNT(*) FROM author_runs")==2,"A paid author request was lost");
+            check(Sql.number(c,"SELECT COUNT(*) FROM author_runs WHERE state='FAILED' AND error='Author reply finish=length'")==1,
+                "Terminal-length reply not preserved as a completed paid failure");
+            check(Sql.number(c,"SELECT COUNT(*) FROM author_runs WHERE cost_micros=6283")==1,"Terminal-length usage cost not preserved in AuthorStore");
+            check(Sql.number(c,"SELECT COUNT(*) FROM reservation_ledger WHERE kind='AUTHOR' AND state='ACTUAL'")==2,
+                "Terminal-length reservation not settled in the ResourceLedger");
+            check(Sql.number(c,"SELECT COUNT(*) FROM reservation_ledger WHERE state='RESERVED'")==0,"Unknown reservation leaked after settlement");
+            var sum=new ResourceLedger(c).summary(1);
+            check(sum.knownMicros()==8_283&&sum.reservedMicros()==0&&sum.accountedMicros()==sum.knownMicros(),
+                "Ledger does not reflect reported usage cost: "+sum);
+            var cycles=loop.cycles(session);
+            check(dumbmachine.improvement.AuthorGame.points(c,cycles.get(0),new dumbmachine.improvement.Promotion.Decision("RETAINED",""))==dumbmachine.improvement.AuthorGame.EXHAUSTION_PENALTY,
+                "Scoring penalty for terminal exhaustion was not retained");
         }
     }
     private static Path train(Connection c,Path dir,String name)throws Exception{

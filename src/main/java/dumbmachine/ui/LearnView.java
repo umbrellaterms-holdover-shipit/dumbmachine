@@ -27,8 +27,8 @@ public final class LearnView {
     private LearnView(){}
     private record Row(long learner,String name,String state,long head,long session,int cyclesDone,int cyclesLimit,
                        String stage,long valid,long invalid,long sampled,String spend,long attributed,boolean resumable,boolean blocked){}
-    private record Snapshot(boolean running,List<Row> rows,long reservedMicros,long knownMicros,long availableMicros,
-                            boolean overrun,long attempts,long completed,long pending,long cacheHits,
+    private record Snapshot(boolean running,List<Row> rows,long reservedMicros,long knownMicros,long accountedMicros,
+                            long availableMicros,boolean overrun,long attempts,long completed,long pending,long cacheHits,
                             String corpus,String models,String status,List<String> comparison){}
     private static String USD(long micros){return String.format(Locale.ROOT,"$%.4f",micros/1e6);}
 
@@ -239,9 +239,13 @@ public final class LearnView {
                     else if(ModelSettings.credential().isBlank())statusText="Configure OpenRouter in Settings.";
                     else if(runner!=null)statusText="Population active. Pause settles in-flight requests at checkpoints.";
                     else if(blocked)statusText="One or more learners are blocked and need review; other learners are unaffected.";
-                    else statusText="Ready. Start runs every enabled learner; heads are compared only on matched settings.";
+                    else{
+                        long budgetLimited=learners.stream().filter(l->l.state().equals("PAUSED")&&l.detail()!=null&&l.detail().startsWith("Budget limited")).count();
+                        if(budgetLimited>0)statusText="Learner"+(budgetLimited==1?"":"s")+" paused on the shared spend limit; raise the shared budget (or release reservations) and resume — existing checkpoints continue and paid work is not repeated.";
+                        else statusText="Ready. Start runs every enabled learner; heads are compared only on matched settings.";
+                    }
                     var comparisonLines=comparisonLines(c);
-                    return new Snapshot(runner!=null,List.copyOf(rows),ledger.reservedMicros(),ledger.knownMicros(),ledger.availableMicros(),ledger.overrun(),
+                    return new Snapshot(runner!=null,List.copyOf(rows),ledger.reservedMicros(),ledger.knownMicros(),ledger.accountedMicros(),ledger.availableMicros(),ledger.overrun(),
                         attempts,completed,pending,cacheHits,
                         String.format(Locale.ROOT,"%,d training sentences · %,d vocabulary entries",sentences,words),
                         "Author: "+s.authorModel()+"\nOracle: "+s.oracleModel()+" · "+ModelSettings.keySource(),statusText,comparisonLines);
@@ -261,7 +265,7 @@ public final class LearnView {
             }
             void display(Snapshot s){
                 corpus.setText(s.corpus());models.setText(s.models());status.setText(s.status());
-                ledger.setText("Shared ledger: reserved/accounted "+USD(s.reservedMicros())+" · known "+USD(s.knownMicros())
+                ledger.setText("Shared ledger: pending reservations "+USD(s.reservedMicros())+" · known spend "+USD(s.knownMicros())+" · accounted "+USD(s.accountedMicros())
                     +(s.availableMicros()<0?" · no total cap":" · available "+USD(s.availableMicros()))+(s.overrun()?" · OVERRUN: further reservations stop":""));
                 queue.setText("Evidence: "+s.attempts()+" attempts · "+s.completed()+" judgments used · "+s.pending()+" pending · ~"+s.cacheHits()+" shared cache hits.");
                 table.setItems(FXCollections.observableArrayList(s.rows()));
@@ -389,7 +393,7 @@ public final class LearnView {
     private static long attribution(Connection c,long learner)throws java.sql.SQLException{
         String experiments="SELECT cy.active_experiment FROM improvement_cycles cy JOIN improvement_sessions s ON s.id=cy.session_id WHERE s.learner_id=? AND cy.active_experiment IS NOT NULL"
             +" UNION SELECT b.experiment_id FROM benchmark_runs b JOIN improvement_cycles cy ON b.id IN (cy.parent_benchmark,cy.trial_benchmark) JOIN improvement_sessions s ON s.id=cy.session_id WHERE s.learner_id=? AND b.experiment_id IS NOT NULL";
-        return Sql.number(c,"SELECT COALESCE(SUM(MAX(l.amount_micros,COALESCE(l.actual_micros,0))),0) FROM reservation_ledger l WHERE l.state IN ('RESERVED','ACTUAL') AND ((l.ref_kind='AUTHOR_RUN' AND l.ref_id IN (SELECT cy.author_run FROM improvement_cycles cy JOIN improvement_sessions s ON s.id=cy.session_id WHERE s.learner_id=?) ) OR (l.ref_kind='ORACLE_ATTEMPT' AND l.ref_id IN (SELECT a.id FROM oracle_attempts a WHERE a.experiment_id IN ("+experiments+"))))",learner,learner,learner);
+        return Sql.number(c,"SELECT COALESCE(SUM(CASE WHEN l.state='ACTUAL' THEN COALESCE(l.actual_micros,l.amount_micros) ELSE l.amount_micros END),0) FROM reservation_ledger l WHERE l.state IN ('RESERVED','ACTUAL') AND ((l.ref_kind='AUTHOR_RUN' AND l.ref_id IN (SELECT cy.author_run FROM improvement_cycles cy JOIN improvement_sessions s ON s.id=cy.session_id WHERE s.learner_id=?) ) OR (l.ref_kind='ORACLE_ATTEMPT' AND l.ref_id IN (SELECT a.id FROM oracle_attempts a WHERE a.experiment_id IN ("+experiments+"))))",learner,learner,learner);
     }
     private static List<String> comparisonLines(Connection c)throws java.sql.SQLException{
         var out=new ArrayList<String>();
@@ -398,7 +402,8 @@ public final class LearnView {
             for(var h:result.heads()){
                 String validity=h.fullyBinary()?String.format(Locale.ROOT,"valid-novel [%.3f, %.3f]",h.validNovelLow(),h.validNovelHigh()):"awaiting binary judgments";
                 String efficiency=h.efficiency()==null?"":" · payload "+String.format(Locale.ROOT,"%.2f",h.efficiency());
-                out.add("  "+h.name()+" #"+h.learner()+" · version "+h.version()+" · "+h.eligible()+" eligible, "+h.sampled()+" sampled, "+h.valid()+"/"+h.invalid()+"/"+h.uncertain()+" · "+(h.bounded()?"bounded":"exhaustive")+" · "+validity+efficiency);
+                String intermediates=h.intermediateFragments()==0&&h.reusedIntermediates()==0?"":" · intermediates "+h.intermediateFragments()+" (reused "+h.reusedIntermediates()+")";
+                out.add("  "+h.name()+" #"+h.learner()+" · version "+h.version()+" · "+h.eligible()+" eligible, "+h.sampled()+" sampled, "+h.valid()+"/"+h.invalid()+"/"+h.uncertain()+" · "+(h.bounded()?"bounded":"exhaustive")+" · "+validity+efficiency+intermediates);
             }
             if(result.heads().isEmpty())out.add("  (no heads recorded)");
         }

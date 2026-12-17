@@ -44,6 +44,13 @@ public final class BenchmarkTest {
             check(Sql.string(c,"SELECT surface FROM benchmark_surfaces WHERE run_id=? AND sampled=1",one).equals(Sql.string(c,"SELECT surface FROM benchmark_surfaces WHERE run_id=? AND sampled=1",two)),"Frozen sample reproducibility");
             check(benchmark.interval(0,10)[0]<1e-9&&benchmark.interval(10,10)[1]>.999,"Interval bounds");
             check(benchmark.recent(10).size()==4,"History");
+            // P1: intermediate-fragment productivity is reported separately from sentence productivity and
+            // historical fixture metrics stay comparable (no invented intermediate counts).
+            var recorded=benchmark.read(benchmark.register(cfg,pool,12,9,7,4,100,false));
+            check(recorded.intermediateFragments()==7&&recorded.reusedIntermediates()==4,"Intermediate-fragment productivity not persisted");
+            check(recorded.unique()==4&&recorded.eligible()==3,"Intermediate reporting altered sentence metrics");
+            var legacy=benchmark.read(benchmark.register(cfg,pool,12,9,100,false));
+            check(legacy.intermediateFragments()==0&&legacy.reusedIntermediates()==0,"Historical fixture reported invented intermediate counts");
             String identity=OpenRouterOracle.versionFor("provider/fixture");
             var fragmentOracle=new Oracle(){
                 public String version(){return identity;}

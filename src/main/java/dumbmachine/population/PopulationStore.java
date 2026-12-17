@@ -73,12 +73,17 @@ public final class PopulationStore {
         if(c.getAutoCommit())throw new SQLException("Transaction required");
         if(Sql.number(c,"SELECT COUNT(*) FROM settings WHERE key=?",ADOPTED_KEY)!=0){
             // Report an unexpected stale head rather than silently falling back to the root.
+            // Compare the durable adoption provenance with the session's OWNING learner (the lineage that
+            // adopted at migration); unrelated current heads legitimately diverge and are not stale.
             Long session=quickLearningSession(c);
             if(session!=null){
-                long sessionHead=Sql.number(c,"SELECT COALESCE((SELECT current_version FROM improvement_sessions WHERE id=?),0)",session);
-                long learnerHead=Sql.number(c,"SELECT COALESCE((SELECT MIN(current_version) FROM learners),0)");
-                if(sessionHead!=0&&sessionHead!=learnerHead)
-                    SessionTelemetry.event("population.staleAdoption",Map.of("session",session,"sessionHead",sessionHead,"learnerHead",learnerHead));
+                long owner=Sql.number(c,"SELECT COALESCE((SELECT learner_id FROM improvement_sessions WHERE id=?),0)",session);
+                if(owner!=0){
+                    long sessionHead=Sql.number(c,"SELECT COALESCE((SELECT current_version FROM improvement_sessions WHERE id=?),0)",session);
+                    long learnerHead=Sql.number(c,"SELECT COALESCE((SELECT current_version FROM learners WHERE id=?),0)",owner);
+                    if(sessionHead!=0&&sessionHead!=learnerHead)
+                        SessionTelemetry.event("population.staleAdoption",Map.of("session",session,"owner",owner,"sessionHead",sessionHead,"learnerHead",learnerHead));
+                }
             }
             return;
         }

@@ -28,6 +28,55 @@ public final class MultiLearnerTest {
     private static Improvement.Config config(PopulationStore.Learner l){
         return new Improvement.Config(l.currentVersion(),"offline/scripted",FAKE.version(),l.cycleLimit(),512,0,10,0,20,0,0,0,l.seed(),l.offset());
     }
+    /** P0 regression: normal budget exhaustion pauses learners in a clearly identified, resumable
+     *  budget-limited state (never BLOCKED); raising the shared budget continues the same checkpoints
+     *  without repeating paid work. */
+    private static void budgetExhaustionPausesNotBlocks(Path dir)throws Exception{
+        Path db=dir.resolve("budget.db");
+        long[] ids;
+        try(var c=Database.open(db)){
+            corpus(dir,c);ids=ids(c);
+            var ps=new PopulationStore(c);
+            ps.setLearnerCount(2);ps.ensureLearnerCount();
+            setLearnerCycles(c,1);
+            ps.setBudget(1,1,-1,-1); // nothing fits: the first author reservation of each cycle is refused
+            for(var l:ps.learners(1))new Improvement(c).create(configBudget(l),l.id());
+        }
+        var prop=proposal(ids[0],ids[1]);
+        var dispatched=new AtomicInteger();
+        try(var runner=new PopulationRunner(db)){
+            runner.start(1,new PopulationRunner.Limits(2,2,1),(c,l)->prompt->{dispatched.incrementAndGet();throw new AssertionError("No paid dispatch may happen while the shared cap is exhausted: "+l.id());},
+                FAKE,(c,l)->{throw new AssertionError("No new session creation for a budget-paused learner: "+l.id());},0,p->{});
+            runner.await();
+        }
+        try(var c=Database.open(db)){
+            var ps=new PopulationStore(c);
+            for(var learner:ps.learners(1)){
+                check(learner.state().equals("PAUSED"),"Budget exhaustion must pause, never block: "+learner.name()+"="+learner.state());
+                check(learner.detail()!=null&&learner.detail().startsWith(dumbmachine.improvement.Improvement.BUDGET_LIMITED_PREFIX),
+                    "Budget-limited pause is not clearly identified: "+learner.detail());
+            }
+            check(dispatched.get()==0,"Author contacted while the shared cap was exhausted");
+            check(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE state='BLOCKED'")==0,"Budget exhaustion recorded as an infrastructure block");
+        }
+        // Raising the shared budget lets the same checkpoints continue; no paid work repeats.
+        try(var c=Database.open(db)){new PopulationStore(c).setBudget(1,-1,-1,-1);}
+        try(var runner=new PopulationRunner(db)){
+            runner.start(1,new PopulationRunner.Limits(2,2,1),(c,l)->prompt->new OpenRouterAuthor.Reply(prop,0,0,0L,null),
+                FAKE,(c,l)->{throw new AssertionError("Existing paused sessions must be resumed, not duplicated");},0,p->{});
+            runner.await();
+        }
+        try(var c=Database.open(db)){
+            var ps=new PopulationStore(c);
+            for(var l:ps.learners(1))check(l.state().equals("COMPLETE"),"Learner did not complete after the budget was raised: "+l.name()+"="+l.state());
+            check(dispatched.get()==0,"Author dispatched during the exhausted phase");
+            check(Sql.number(c,"SELECT COUNT(*) FROM author_runs")==2,"Each learner ran exactly one paid author request: "+dispatched.get());
+        }
+    }
+    private static Improvement.Config configBudget(PopulationStore.Learner l){
+        // Population mode: session cap unlimited; the shared population cap governs spending.
+        return new Improvement.Config(l.currentVersion(),"offline/scripted",FAKE.version(),l.cycleLimit(),512,10_000,10,0,20,0,1000,-1,l.seed(),l.offset());
+    }
     private static Path corpus(Path dir,Connection c)throws Exception{
         Path train=dir.resolve("train.txt");Files.writeString(train,"red dogs run\nblue cats sleep\n");
         new CorpusImporter(c).importFile(train,CorpusImporter.Split.TRAIN);
@@ -58,6 +107,7 @@ public final class MultiLearnerTest {
             latchesAndLimits(dir);
             pauseOneWhileOthersProgress(dir);
             concurrentNamespaces(dir);
+            budgetExhaustionPausesNotBlocks(dir);
         }finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
         System.out.println("PASS: population coordinator isolation, overlap, limits, pause and per-attempt proposal namespaces");
     }

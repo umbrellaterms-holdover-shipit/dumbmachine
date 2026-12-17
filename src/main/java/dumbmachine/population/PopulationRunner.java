@@ -204,7 +204,10 @@ public final class PopulationRunner implements AutoCloseable {
                         case "PAUSED" -> {
                             ps.state(learner.id(),"PAUSED",after.detail());
                             states.put(learner.id(),"PAUSED");
-                            return null;
+                            // A budget-limited pause is terminal for this run: the coordinator ends so the operator
+                            // can raise the shared spend cap. Resuming later continues the exact checkpoint without
+                            // repeating paid work. User-initiated pauses stay parked and wait for resume.
+                            return after.detail()!=null&&after.detail().startsWith(Improvement.BUDGET_LIMITED_PREFIX)?"PAUSED":null;
                         }
                         case "BLOCKED" -> {
                             ps.state(learner.id(),"BLOCKED",after.detail());

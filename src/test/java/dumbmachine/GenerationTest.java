@@ -17,6 +17,9 @@ public final class GenerationTest {
             check(result.outputs().size()==8,"Expected eight distinct sentences, got "+result.outputs());
             check(result.outputs().stream().allMatch(x->x.derivation()!=null&&x.tokens().size()==3),"Derivation missing");
             check(Sql.number(c,"SELECT COUNT(*) FROM derivation_children")>=24,"Lineage missing");
+            // P1: intermediate-fragment productivity is tracked separately from completed surfaces.
+            check(result.intermediateFragments()>0,"No intermediate composed fragments recorded");
+            check(result.reusedIntermediates()>0,"Verb-object-style reusable intermediate structures not measured: "+result.reusedIntermediates());
             var directed=g.generate(new Generator.Request(demo.version(),42,64,3,3,3,500,100,demo.sentenceColor(),List.of("dogs","run"),Map.of(1,"red"),Duration.ofSeconds(30)));
             check(directed.outputs().size()==1&&directed.outputs().get(0).surface().equals("red dogs run"),"Directed constraints");
             check(g.generate(new Generator.Request(demo.version(),42,64,3,3,3,500,100,demo.sentenceColor(),List.of("dogs","dogs"),Map.of(),Duration.ofSeconds(30))).outputs().isEmpty(),"Repeated required word incorrectly satisfied");

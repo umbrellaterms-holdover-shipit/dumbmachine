@@ -47,6 +47,7 @@ public final class PerformanceView {
         column(table,"Novel",x->Long.toString(x.novel()));
         column(table,"Validity",x->percent(x.validity()));
         column(table,"Judged",x->(x.valid()+x.invalid())+"/"+x.sampled());
+        column(table,"Intermediate fragments",x->x.intermediateFragments()==0&&x.reusedIntermediates()==0?"—":(x.intermediateFragments()+" (+"+x.reusedIntermediates()+" reused)"));
         column(table,"Valid novel/KiB",x->decimal(x.efficiency()));
         var detail=new TextArea();detail.setEditable(false);detail.setWrapText(true);
         var x=new NumberAxis();x.setLabel("log10(1 + eligible distinct surfaces)");
@@ -115,6 +116,7 @@ public final class PerformanceView {
                     s.append("Estimated valid novel surfaces in observed eligible pool: ").append(decimal(selected.estimatedValidNovel())).append('\n');
                 }else s.append("Validity estimate withheld until all sample labels are binary.\n");
                 s.append("Payload proxy: ").append(selected.payloadBytes()).append(" bytes | seed fragments ").append(selected.seedFragments()).append(" | mean tokens ").append(decimal(selected.meanSeedTokens())).append('\n');
+                s.append("Intermediate fragment productivity (new criterion, reported separately from completed-sentence productivity): ").append(selected.intermediateFragments()).append(" distinct composed fragments, ").append(selected.reusedIntermediates()).append(" reused as inputs by later compositions").append(selected.intermediateFragments()==0&&selected.reusedIntermediates()==0?" (fixture runs before schema v16 measured none; not evidence of absence)":"").append('\n');
                 s.append("Valid novel / payload KiB: ").append(decimal(selected.efficiency())).append('\n');
                 s.append("Firings ").append(selected.firings()).append(" | constructed derivations ").append(selected.derivations()).append(" | elapsed ms ").append(selected.elapsedMs()).append(" | surfaces/sec ").append(decimal(selected.throughput())).append('\n');
                 s.append("Exact TEST surface hits: ").append(selected.heldoutHits()).append("/").append(selected.heldoutTotal()).append(" (bounded output intersection, not recognition recall)\n");

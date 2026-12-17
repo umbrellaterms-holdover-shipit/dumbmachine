@@ -21,7 +21,8 @@ public final class Benchmark {
     }
     public record Measurement(long id,long version,Long excludedRule,Long experiment,String oracleVersion,String profile,
                               long unique,long eligible,long novel,long sampled,long valid,long invalid,long uncertain,long unknown,
-                              long sampleValidNovel,long sampleNovel,long firings,long derivations,long elapsedMs,boolean bounded,
+                              long sampleValidNovel,long sampleNovel,long firings,long derivations,long intermediateFragments,
+                              long reusedIntermediates,long elapsedMs,boolean bounded,
                               long payloadBytes,long seedFragments,double meanSeedTokens,long heldoutHits,long heldoutTotal,
                               long attempts,long knownMicros,long accountedMicros){
         public boolean fullyBinary(){return sampled>0&&valid+invalid==sampled;}
@@ -42,7 +43,7 @@ public final class Benchmark {
         long elapsed=(System.nanoTime()-start)/1_000_000;
         var surfaces=new TreeSet<String>();
         for(var x:result.outputs())if(x.derivation()!=null)surfaces.add(x.surface());
-        return register(config,surfaces,result.firings(),result.candidates(),elapsed,result.truncated());
+        return register(config,surfaces,result.firings(),result.candidates(),result.intermediateFragments(),result.reusedIntermediates(),elapsed,result.truncated());
     }
     private void verify(Config config)throws SQLException{
         if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",config.version())!=1)throw new IllegalArgumentException("Unknown version");
@@ -51,8 +52,13 @@ public final class Benchmark {
     }
     /** Also used by offline fixtures. Caller supplies distinct composed surfaces from the specified run. */
     public long register(Config config,Collection<String> raw,long firings,long derivations,long elapsedMs,boolean bounded)throws SQLException{
+        return register(config,raw,firings,derivations,0,0,elapsedMs,bounded);
+    }
+    /** Full registration including intermediate-fragment productivity (0 when offline fixtures did not measure it). */
+    public long register(Config config,Collection<String> raw,long firings,long derivations,
+                         long intermediateFragments,long reusedIntermediates,long elapsedMs,boolean bounded)throws SQLException{
         verify(config);
-        if(firings<0||derivations<0||elapsedMs<0||raw.size()>config.resultCap())throw new IllegalArgumentException("Invalid benchmark result");
+        if(firings<0||derivations<0||elapsedMs<0||intermediateFragments<0||reusedIntermediates<0||raw.size()>config.resultCap())throw new IllegalArgumentException("Invalid benchmark result");
         return Sql.transaction(c,()->{
             var all=new ArrayList<Surface>();var eligible=new ArrayList<String>();
             for(String s:new TreeSet<>(raw)){
@@ -68,8 +74,8 @@ public final class Benchmark {
             Size size=size(config);
             long total=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TEST'");
             long hits=all.stream().filter(Surface::heldout).count();
-            long id=Sql.insert(c,"INSERT INTO benchmark_runs(version_id,excluded_rule,oracle_version,experiment_id,seed,pool,depth,min_tokens,max_tokens,firing_cap,result_cap,sample_cap,timeout_ms,firings,derivations,elapsed_ms,bounded,payload_bytes,seed_fragments,mean_seed_tokens,heldout_total,heldout_hits) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id",
-                config.version(),config.excludedRule(),config.oracle().oracleVersion(),experiment,config.seed(),config.pool(),config.depth(),config.minTokens(),config.maxTokens(),config.firingCap(),config.resultCap(),config.sampleCap(),config.timeout().toMillis(),firings,derivations,elapsedMs,bounded?1:0,size.bytes(),size.seeds(),size.mean(),total,hits);
+            long id=Sql.insert(c,"INSERT INTO benchmark_runs(version_id,excluded_rule,oracle_version,experiment_id,seed,pool,depth,min_tokens,max_tokens,firing_cap,result_cap,sample_cap,timeout_ms,firings,derivations,intermediate_fragments,reused_intermediates,elapsed_ms,bounded,payload_bytes,seed_fragments,mean_seed_tokens,heldout_total,heldout_hits) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id",
+                config.version(),config.excludedRule(),config.oracle().oracleVersion(),experiment,config.seed(),config.pool(),config.depth(),config.minTokens(),config.maxTokens(),config.firingCap(),config.resultCap(),config.sampleCap(),config.timeout().toMillis(),firings,derivations,intermediateFragments,reusedIntermediates,elapsedMs,bounded?1:0,size.bytes(),size.seeds(),size.mean(),total,hits);
             try(var p=c.prepareStatement("INSERT INTO benchmark_surfaces VALUES(?,?,?,?,?)")){
                 for(var s:all){p.setLong(1,id);p.setString(2,s.text());p.setInt(3,s.novel()?1:0);p.setInt(4,s.heldout()?1:0);p.setInt(5,sample.contains(s.text())?1:0);p.addBatch();}
                 p.executeBatch();
@@ -115,7 +121,7 @@ public final class Benchmark {
             }
             long attempts=0,known=0,accounted=0;
             if(experiment!=null){var progress=new OracleQueue(c).progress(experiment,"");attempts=progress.attempts();known=progress.knownCostMicros();accounted=progress.accountedMicros();}
-            return new Measurement(id,version,excluded,experiment,r.getString("oracle_version"),profile,unique,eligible,novel,sampled,valid,invalid,uncertain,unknown,sampleValidNovel,sampleNovel,r.getLong("firings"),r.getLong("derivations"),r.getLong("elapsed_ms"),r.getInt("bounded")!=0,r.getLong("payload_bytes"),r.getLong("seed_fragments"),r.getDouble("mean_seed_tokens"),r.getLong("heldout_hits"),r.getLong("heldout_total"),attempts,known,accounted);
+            return new Measurement(id,version,excluded,experiment,r.getString("oracle_version"),profile,unique,eligible,novel,sampled,valid,invalid,uncertain,unknown,sampleValidNovel,sampleNovel,r.getLong("firings"),r.getLong("derivations"),r.getLong("intermediate_fragments"),r.getLong("reused_intermediates"),r.getLong("elapsed_ms"),r.getInt("bounded")!=0,r.getLong("payload_bytes"),r.getLong("seed_fragments"),r.getDouble("mean_seed_tokens"),r.getLong("heldout_hits"),r.getLong("heldout_total"),attempts,known,accounted);
         }
     }
     public List<Measurement> recent(int limit)throws SQLException{

@@ -13,6 +13,11 @@ import java.util.function.Consumer;
 
 /** Persistent, manually started coordinator. No automatic network replay after ambiguous failure. */
 public final class Improvement {
+    /** Shared prefix identifying a budget-limited pause (resumable) as opposed to a review block. */
+    public static final String BUDGET_LIMITED_PREFIX="Budget limited";
+    private static String budgetLimited(String step){
+        return BUDGET_LIMITED_PREFIX+": "+step+"; raise the shared population spend cap (or release reservations), then resume. Paid checkpoints are retained and never replayed.";
+    }
     public record Config(long version,String authorModel,String oracleVersion,int cycles,int authorTokens,
                          long authorReserve,int activeRequests,long activeSpend,int sampleCap,long benchmarkSpend,
                          long oracleReserve,long totalCap,long seed,int offset){
@@ -128,6 +133,11 @@ public final class Improvement {
             if(cycle==null||cycle.outcome()!=null||cycle.author()==null||cycle.active()!=null||cycle.base()!=null||cycle.trial()!=null)return false;
             var author=new AuthorStore(c).get(cycle.author());
             if(!author.state().equals("FAILED")||author.trial()!=null||!AuthorGame.exhausted(author.error()))return false;
+            // A terminal finish=length reply is a completed paid request: settle the population reservation
+            // with the reported cost already recorded on the failed run (unknown stays reserved).
+            long population=dumbmachine.population.ResourceLedger.populationOf(c,id);
+            if(population!=0&&author.cost()!=null)
+                new dumbmachine.population.ResourceLedger(c).settleInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,author.id(),author.cost());
             int points=finishInTransaction(id,cycle,null,EXHAUSTED);
             var cfg=get(id).config();
             boolean complete=cfg.cycles()>0&&cycle.ordinal()>=cfg.cycles()||!enough(id,cfg.authorReserve()+cfg.activeSpend()+2*cfg.benchmarkSpend());
@@ -154,7 +164,11 @@ public final class Improvement {
         if(before.pending()==0)return true;
         var cfg=q.config(experiment);
         long remaining=Math.max(0,cfg.spendLimit()-before.accountedMicros());
-        if(!enough(session,remaining)){state(session,"BLOCKED","Session cap cannot cover remaining experiment reservation");return false;}
+        if(!enough(session,remaining)){
+            if(population!=0)state(session,"PAUSED",budgetLimited("shared spend cannot cover the remaining experiment reservation"));
+            else state(session,"BLOCKED","Session cap cannot cover remaining experiment reservation");
+            return false;
+        }
         var result=q.run(experiment,oracle,pause,p->{
             if(p.attempts()%4==0||p.pending()==0){
                 try{say(session,"Experiment "+experiment+": "+p.completed()+" judged, "+p.pending()+" pending",update);}
@@ -174,6 +188,10 @@ public final class Improvement {
         var s=get(id);var x=s.config();
         if(!oracle.version().equals(x.oracleVersion()))throw new IllegalArgumentException("Oracle identity mismatch");
         long population=dumbmachine.population.ResourceLedger.populationOf(c,id);
+        // Reconcile terminal-length author reservations recorded by earlier builds: they are completed paid
+        // requests whose cost is durable on the author run, so their reservations settle before any new spend.
+        if(population!=0)
+            Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).reconcileExhaustedInTransaction(population);return null;});
         if(recoverExhaustedAuthor(id)&&get(id).state().equals("COMPLETE"))return progress(id);
         if(Sql.update(c,"UPDATE improvement_sessions SET state='RUNNING',detail='Starting' WHERE id=? AND state IN ('READY','PAUSED')",id)!=1)
             throw new IllegalStateException("Session is not ready or paused");
@@ -193,7 +211,11 @@ public final class Improvement {
                 if(cycle.ordinal()!=failedOrdinal){failedOrdinal=cycle.ordinal();authorFailures=0;}
                 long seed=x.seed()+cycle.ordinal()-1;
                 if(cycle.author()==null){
-                    if(!enough(id,x.authorReserve())){state(id,"BLOCKED","Author reservation exceeds remaining cap");break;}
+                    if(!enough(id,x.authorReserve())){
+                        if(population!=0)state(id,"PAUSED",budgetLimited("author reservation exceeds the cap available for this cycle"));
+                        else state(id,"BLOCKED","Author reservation exceeds remaining cap");
+                        break;
+                    }
                     say(id,"Preparing author cycle "+cycle.ordinal(),update);
                     long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
                     if(count==0){state(id,"BLOCKED","Import a training corpus first");break;}
@@ -231,12 +253,18 @@ public final class Improvement {
                             Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).settleInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,runId,reply.cost());return null;});
                     }catch(Exception failure){
                         new AuthorStore(c).fail(runId,failure);
+                        boolean exhaustedNow=AuthorGame.exhausted(ProviderDiagnostics.describe(failure));
+                        // A terminal finish=length reply is a completed paid request with a reported usage cost:
+                        // settle its population reservation with that cost (unknown costs keep the reservation).
+                        if(population!=0&&exhaustedNow&&failure instanceof ProviderDiagnostics.Failure paid
+                            &&paid.usage()!=null&&paid.usage().cost()!=null)
+                            Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).settleInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,runId,paid.usage().cost());return null;});
                         // Definitely pre-delivery connection failures release their unused reservation.
                         if(population!=0&&(failure instanceof java.net.http.HttpConnectTimeoutException||failure instanceof java.net.ConnectException))
                             Sql.transaction(c,()->{new dumbmachine.population.ResourceLedger(c).releaseInTransaction(dumbmachine.population.ResourceLedger.AUTHOR_RUN,runId);return null;});
                         SessionTelemetry.error("improvement.author",failure);
                         // A terminal token-exhaustion reply has a settled attempt: it is a scored penalty round, never replayed.
-                        if(!AuthorGame.exhausted(ProviderDiagnostics.describe(failure))){
+                        if(!exhaustedNow){
                             authorFailures++;
                             if(authorFailures<=recoverAuthorAttempts){
                                 boolean released=Sql.transaction(c,()->Sql.update(c,"UPDATE improvement_cycles SET author_run=NULL WHERE id=? AND author_run=?",cid,runId)==1);
@@ -314,15 +342,28 @@ public final class Improvement {
                 say(id,"Validating fixed benchmark samples",update);
                 if(!validate(id,population,bench.read(cycle.base()).experiment(),oracle,pause,update))break;
                 if(!validate(id,population,bench.read(cycle.trial()).experiment(),oracle,pause,update))break;
-                if(!enough(id,0)){state(id,"BLOCKED","Reported costs exceeded the estimated cap; no promotion");break;}
+                if(!enough(id,0)){
+                    if(population!=0)state(id,"PAUSED",budgetLimited("reported costs exceeded the estimate"));
+                    else state(id,"BLOCKED","Reported costs exceeded the estimated cap; no promotion");
+                    break;
+                }
                 var decision=Promotion.decide(bench.read(cycle.base()),bench.read(cycle.trial()));
                 finish(id,cycle,decision.outcome().equals("PROMOTED")?proposal.trial():null,decision);
                 say(id,decision.outcome()+": "+decision.reason(),update);
                 if(decision.outcome().equals("INCONCLUSIVE")){state(id,"COMPLETE","Inconclusive comparison; inspect before starting another session");break;}
-                if(!enough(id,0)){state(id,"BLOCKED","Reported costs exceeded the estimated cap");break;}
+                if(!enough(id,0)){
+                    if(population!=0)state(id,"PAUSED",budgetLimited("reported costs exceeded the estimate"));
+                    else state(id,"BLOCKED","Reported costs exceeded the estimated cap");
+                    break;
+                }
             }
         }catch(Exception failure){
             SessionTelemetry.error("improvement.run",failure);
+            if(failure instanceof dumbmachine.population.ResourceLedger.BudgetExceeded){
+                // Normal budget exhaustion is a resumable budget-limited pause, never an infrastructure block.
+                state(id,"PAUSED",budgetLimited(Objects.toString(failure.getMessage(),"shared spend cap reached")));
+                return progress(id);
+            }
             state(id,"BLOCKED","Execution interrupted or failed: "+failure.getClass().getSimpleName());throw failure;
         }finally{
             if(get(id).state().equals("RUNNING"))state(id,"PAUSED","Paused at checkpoint");
