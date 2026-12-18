@@ -96,7 +96,7 @@ public final class GrammarStore {
                     continue;
                 }
                 carriedRules.add(rid);
-                requiredColors.add(rule.left());requiredColors.add(rule.right());requiredColors.add(rule.output());
+                requiredColors.addAll(rule.colors());
             }
             var carried=new ArrayList<Membership>();
             var seen=new HashSet<MembershipKey>();

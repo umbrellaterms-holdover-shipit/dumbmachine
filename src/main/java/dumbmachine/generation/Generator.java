@@ -7,6 +7,7 @@ import dumbmachine.persistence.Sql;
 import java.sql.*;
 import java.time.Duration;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public final class Generator {
     public record Request(long version,long seed,int pool,int depth,int minTokens,int maxTokens,int firingCap,int resultCap,
@@ -22,7 +23,9 @@ public final class Generator {
     public record Output(long fragment,Long derivation,String surface,List<String> tokens,long color,String trace){}
     public record Result(List<Output> outputs,long firings,int candidates,int uniqueSurfaces,
                          long intermediateFragments,long reusedIntermediates,boolean truncated,String status){}
-    private record Node(long handle,long fragment,Long derivation,List<String> tokens,int depth,Set<Long> colors,String trace){}
+    /** material: exact output material for canonical sequence rules (literals concatenated
+     *  byte-for-byte); null on legacy token-surface fragments whose surface renders from tokens. */
+    private record Node(long handle,long fragment,Long derivation,List<String> tokens,int depth,Set<Long> colors,String trace,String material){}
     private final Connection c;
     public Generator(Connection c){this.c=c;}
     public Result generate(Request r)throws Exception{
@@ -33,25 +36,8 @@ public final class Generator {
         long telemetryStart=System.nanoTime();
         dumbmachine.telemetry.SessionTelemetry.event("generation.start",Map.of("version",r.version(),"seed",r.seed(),"pool",r.pool(),"depth",r.depth(),"minTokens",r.minTokens(),"maxTokens",r.maxTokens(),"excludedRules",excludedRules,"composedOnly",composedOnly));
         if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",r.version())!=1)throw new IllegalArgumentException("Unknown grammar version");
-        var rules=new ArrayList<CompositionRule>();
-        var byId=new HashMap<Long,CompositionRule>();
-        var names=new HashSet<String>();
-        try(var p=Sql.prepare(c,"SELECT p.id,p.name,p.clips_text FROM productions p JOIN version_productions vp ON vp.production_id=p.id WHERE vp.version_id=? ORDER BY p.id",r.version());var rows=p.executeQuery()){
-            while(rows.next()){
-                if(excludedRules.contains(rows.getLong(1)))continue;
-                CompositionRule rule;
-                try{rule=CompositionRule.parse(rows.getLong(1),rows.getString(2),rows.getString(3));}
-                catch(IllegalArgumentException typedEraRule){
-                    // Typed-era productions were retired with the rejected typed engine (Gate A).
-                    // They stay readable in stored sealed versions but are not executable on the
-                    // unified token surface; they are never silently reinterpreted as English rules.
-                    continue;
-                }
-                if(!names.add(rule.name()))throw new IllegalArgumentException("Duplicate rule name "+rule.name());
-                rules.add(rule);byId.put(rule.id(),rule);
-            }
-        }
-        if(rules.size()>128)throw new IllegalArgumentException("At most 128 rules in this execution slice");
+        var bank=RuleBank.load(c,r.version(),excludedRules);
+        var rules=bank.rules();var byId=bank.byId();
         var fragments=new Fragments(c);
         var membership=new LinkedHashMap<Long,Set<Long>>();
         // Bounded seed reservoir; required tokens get first priority within this reservoir.
@@ -67,7 +53,7 @@ public final class Generator {
         for(long id:ids){
             var tokens=fragments.tokens(id);
             int depth=(int)Sql.number(c,"SELECT depth FROM fragments WHERE id=?",id);
-            seedNodes.add(new Node(next++,id,null,tokens,depth,Set.copyOf(membership.get(id)),"Seed "+id+": "+Tokenizer.render(tokens)));
+            seedNodes.add(new Node(next++,id,null,tokens,depth,Set.copyOf(membership.get(id)),"Seed "+id+": "+Tokenizer.render(tokens),null));
         }
         var wanted=new HashSet<>(r.required());wanted.addAll(r.positions().values());
         seedNodes.sort(Comparator.comparingInt((Node n)->(int)n.tokens().stream().filter(wanted::contains).count()).reversed());
@@ -99,22 +85,73 @@ public final class Generator {
             fired+=response.firings();truncated|=response.capped();
             int newCount=0;
             for(var candidate:response.candidates()){
-                var a=nodes.get(candidate.left());var b=nodes.get(candidate.right());var rule=byId.get(candidate.production());
-                if(a==null||b==null||rule==null||!a.colors().contains(rule.left())||!b.colors().contains(rule.right())||candidate.color()!=rule.output())throw new IllegalStateException("Invalid worker candidate");
-                int depth=Math.max(a.depth(),b.depth())+1;
-                if(depth>r.depth()||a.tokens().size()+b.tokens().size()>r.maxTokens())continue;
-                String signature=rule.id()+":"+a.fragment()+":"+a.derivation()+":"+b.fragment()+":"+b.derivation()+":"+candidate.color();
-                if(!signatures.add(signature))continue;
-                if(a.derivation()!=null)reusedFragments.add(a.fragment());
-                if(b.derivation()!=null)reusedFragments.add(b.fragment());
-                long fragment=fragments.compose(List.of(a.fragment(),b.fragment()));
-                composedFragments.add(fragment);
-                long derivation=record(r.version(),rule.id(),fragment,signature,a,b);
-                var tokens=new ArrayList<>(a.tokens());tokens.addAll(b.tokens());
-                var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),
-                    rule.name()+" -> "+Tokenizer.render(tokens)+"\n  "+a.trace().replace("\n","\n  ")+"\n  "+b.trace().replace("\n","\n  "));
-                nodes.put(node.handle(),node);newCount++;candidates++;
-                collect(node,r,outputs,surfaces);
+                var rule=byId.get(candidate.production());
+                if(rule==null||candidate.slots().size()!=rule.slotCount()||candidate.color()!=rule.output())throw new IllegalStateException("Invalid worker candidate");
+                if(rule.binary()){
+                    var a=nodes.get(candidate.slots().get(0));var b=nodes.get(candidate.slots().get(1));
+                    if(a==null||b==null||!a.colors().contains(rule.left())||!b.colors().contains(rule.right()))throw new IllegalStateException("Invalid worker candidate");
+                    int depth=Math.max(a.depth(),b.depth())+1;
+                    if(depth>r.depth()||a.tokens().size()+b.tokens().size()>r.maxTokens())continue;
+                    String signature=rule.id()+":"+a.fragment()+":"+a.derivation()+":"+b.fragment()+":"+b.derivation()+":"+candidate.color();
+                    if(!signatures.add(signature))continue;
+                    if(a.derivation()!=null)reusedFragments.add(a.fragment());
+                    if(b.derivation()!=null)reusedFragments.add(b.fragment());
+                    long fragment=fragments.compose(List.of(a.fragment(),b.fragment()));
+                    composedFragments.add(fragment);
+                    long derivation=recordRaw(r.version(),rule.id(),fragment,signature,
+                        Arrays.asList(a.fragment(),b.fragment()),Arrays.asList(a.derivation(),b.derivation()));
+                    var tokens=new ArrayList<>(a.tokens());tokens.addAll(b.tokens());
+                    var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),
+                        rule.name()+" -> "+Tokenizer.render(tokens)+"\n  "+a.trace().replace("\n","\n  ")+"\n  "+b.trace().replace("\n","\n  "),null);
+                    nodes.put(node.handle(),node);newCount++;candidates++;
+                    collect(node,r,outputs,surfaces);
+                }else{
+                    var binds=new ArrayList<Node>();
+                    for(long h:candidate.slots()){
+                        var n=nodes.get(h);
+                        if(n==null)throw new IllegalStateException("Invalid worker candidate");
+                        binds.add(n);
+                    }
+                    var slotColors=rule.slotColors();
+                    for(int i=0;i<binds.size();i++)if(!binds.get(i).colors().contains(slotColors.get(i)))throw new IllegalStateException("Invalid worker candidate");
+                    int depth=0,tokLen=0;
+                    var tokens=new ArrayList<String>();
+                    var children=new ArrayList<Long>();
+                    var slotChildren=new ArrayList<Node>();
+                    var childDerivations=new ArrayList<Long>();
+                    var material=new StringBuilder();
+                    int slotIdx=0;
+                    for(var e:rule.elements()){
+                        if(e instanceof CompositionRule.Literal lit){
+                            children.add(fragments.literal(lit.material()));
+                            childDerivations.add(null);
+                            tokens.add(lit.material());material.append(lit.material());
+                        }else{
+                            var child=binds.get(slotIdx++);
+                            children.add(child.fragment());slotChildren.add(child);
+                            childDerivations.add(child.derivation());
+                            tokens.addAll(child.tokens());
+                            material.append(child.material()!=null?child.material():Tokenizer.render(child.tokens()));
+                            depth=Math.max(depth,child.depth());
+                        }
+                    }
+                    depth+=1;
+                    tokLen=tokens.size();
+                    if(depth>r.depth()||tokLen>r.maxTokens())continue;
+                    String signature=rule.id()+":"+children.stream().map(String::valueOf).collect(Collectors.joining(","))
+                        +":"+slotChildren.stream().map(n->n.derivation()!=null?String.valueOf(n.derivation()):"-").collect(Collectors.joining(","))
+                        +":"+candidate.color();
+                    if(!signatures.add(signature))continue;
+                    for(var n:slotChildren)if(n.derivation()!=null)reusedFragments.add(n.fragment());
+                    long fragment=fragments.composeMaterial(children,material.toString());
+                    composedFragments.add(fragment);
+                    long derivation=recordRaw(r.version(),rule.id(),fragment,signature,children,childDerivations);
+                    var trace=new StringBuilder(rule.name()+" -> "+material);
+                    for(var n:slotChildren)trace.append("\n  ").append(n.trace().replace("\n","\n  "));
+                    var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),trace.toString(),material.toString());
+                    nodes.put(node.handle(),node);newCount++;candidates++;
+                    collect(node,r,outputs,surfaces);
+                }
                 if(outputs.size()>=r.resultCap()){truncated=true;break;}
             }
             if(newCount==0)break;
@@ -131,16 +168,19 @@ public final class Generator {
         var remaining=new ArrayList<>(n.tokens());
         for(String required:r.required())if(!remaining.remove(required))return;
         for(var p:r.positions().entrySet())if(p.getKey()>n.tokens().size()||!n.tokens().get(p.getKey()-1).equals(p.getValue()))return;
-        String surface=Tokenizer.render(n.tokens());
+        String surface=n.material()!=null?n.material():Tokenizer.render(n.tokens());
         surfaces.add(surface);
         if(results.size()<r.resultCap())results.putIfAbsent(surface,new Output(n.fragment(),n.derivation(),surface,n.tokens(),r.color()!=0?r.color():n.colors().stream().min(Long::compare).orElse(0L),n.trace()));
     }
-    private long record(long version,long rule,long fragment,String signature,Node a,Node b)throws SQLException{
+    /** Persist one derivation with position-keyed element children (literal fragments as leaves). */
+    private long recordRaw(long version,long rule,long fragment,String signature,
+                           java.util.List<Long> childFragments,java.util.List<Long> childDerivations)throws SQLException{
         return Sql.transaction(c,()->{
             Sql.update(c,"INSERT OR IGNORE INTO derivations(version_id,production_id,fragment_id,signature) VALUES(?,?,?,?)",version,rule,fragment,signature);
             long id=Sql.number(c,"SELECT id FROM derivations WHERE version_id=? AND signature=?",version,signature);
-            Sql.update(c,"INSERT OR IGNORE INTO derivation_children VALUES(?,?,?,?)",id,0,a.fragment(),a.derivation());
-            Sql.update(c,"INSERT OR IGNORE INTO derivation_children VALUES(?,?,?,?)",id,1,b.fragment(),b.derivation());
+            for(int i=0;i<childFragments.size();i++){
+                Sql.update(c,"INSERT OR IGNORE INTO derivation_children VALUES(?,?,?,?)",id,i,childFragments.get(i),childDerivations.get(i));
+            }
             return id;
         });
     }

@@ -104,13 +104,14 @@ public final class AuthorStore {
             return trial;
         });
     }
-    /** A rule is the validated binary composition form (CompositionRule), preserved as the exact
-     *  special case of the unified production model. Typed-era productions are retired; new rules
-     *  may not use the typed `item` form. Returns canonical CLIPS text; checks colors when new. */
+    /** A rule is the validated canonical production form (CompositionRule): an ordered sequence of
+     *  colored slots and fixed literal material with an output color; the original binary
+     *  combination is its exact special case. Typed-era productions are retired; new rules may not
+     *  use the typed `item` form. Returns canonical serialized text; checks colors when new. */
     private String validateRule(boolean checkColors,long id,String name,String clips)throws SQLException{
         var parsed=dumbmachine.clips.CompositionRule.parse(id,name,clips);
-        if(checkColors){requireColor(parsed.left());requireColor(parsed.right());requireColor(parsed.output());}
-        return parsed.clips();
+        if(checkColors){for(long color:parsed.colors())requireColor(color);}
+        return parsed.encode();
     }
     private void requireColor(long id)throws SQLException{
         if(Sql.number(c,"SELECT COUNT(*) FROM colors WHERE id=?",id)!=1)throw new IllegalArgumentException("Unknown color "+id);

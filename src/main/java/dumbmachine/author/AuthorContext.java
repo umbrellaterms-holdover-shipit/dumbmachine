@@ -103,8 +103,8 @@ public final class AuthorContext {
                 long rid=r.getLong(1);
                 try{
                     var rule=CompositionRule.parse(rid,r.getString(2),r.getString(3));
-                    activeColors.add(rule.left());activeColors.add(rule.right());activeColors.add(rule.output());
-                    rules.append(rule.id()).append(' ').append(Json.quote(rule.name())).append(' ').append(Json.quote(rule.clips())).append('\n');
+                    activeColors.addAll(rule.colors());
+                    rules.append(rule.id()).append(' ').append(Json.quote(rule.name())).append(' ').append(Json.quote(rule.encode())).append('\n');
                 }catch(IllegalArgumentException retired){
                     // Typed-era productions are retired with the rejected typed engine: readable
                     // history, not executable on the unified token surface, never reinterpreted.
