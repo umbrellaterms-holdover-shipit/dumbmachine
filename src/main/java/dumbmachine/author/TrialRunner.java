@@ -29,8 +29,9 @@ public final class TrialRunner {
     private Set<String> eligible(Generator.Result result)throws SQLException{
         var set=new LinkedHashSet<String>();
         for(var output:result.outputs()){
-            // Count newly composed surfaces, not pre-existing colored seed fragments.
-            if(output.derivation()!=null&&Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",output.surface())==0)set.add(output.surface());
+            // Count newly composed surfaces, not pre-existing colored seed fragments; exact material
+            // must also avoid TEST-corpus source spans, not only English TEST sentences.
+            if(output.derivation()!=null&&!dumbmachine.evaluation.Benchmark.heldoutMaterial(c,output.surface()))set.add(output.surface());
         }
         return set;
     }
@@ -40,8 +41,8 @@ public final class TrialRunner {
             var run=new AuthorStore(c).get(authorRun);
             if(!run.state().equals("STAGED")||run.trial()==null)throw new SQLException("Not a staged trial");
             var p=new LinkedHashSet<String>();var t=new LinkedHashSet<String>();
-            for(String surface:parent)if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",surface)==0)p.add(surface);
-            for(String surface:child)if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",surface)==0)t.add(surface);
+            for(String surface:parent)if(!dumbmachine.evaluation.Benchmark.heldoutMaterial(c,surface))p.add(surface);
+            for(String surface:child)if(!dumbmachine.evaluation.Benchmark.heldoutMaterial(c,surface))t.add(surface);
             var union=new LinkedHashSet<>(p);union.addAll(t);
             if(union.isEmpty())throw new SQLException("Neither version produced eligible composed surfaces");
             long experiment=new OracleQueue(c).createInTransaction(run.trial(),union,config,seed,false);

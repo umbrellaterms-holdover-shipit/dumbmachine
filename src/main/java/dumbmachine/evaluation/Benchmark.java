@@ -62,9 +62,12 @@ public final class Benchmark {
         return Sql.transaction(c,()->{
             var all=new ArrayList<Surface>();var eligible=new ArrayList<String>();
             for(String s:new TreeSet<>(raw)){
-                if(s.isBlank()||s.length()>4096||!s.equals(dumbmachine.corpus.Tokenizer.normalize(s)))throw new SQLException("Invalid generated surface");
-                boolean held=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",s)!=0;
-                boolean novel=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TRAIN'",s)==0;
+                // Canonical production outputs may carry exact literal material (tabs/newlines/indent),
+                // so surfaces are validated as material, not as normalized English text. English
+                // surfaces are unchanged (the renderer already normalizes them).
+                if(s.isBlank()||s.length()>4096)throw new SQLException("Invalid generated surface");
+                boolean held=heldoutMaterial(c,s);
+                boolean novel=!trainingMaterial(c,s);
                 all.add(new Surface(s,novel,held));if(!held)eligible.add(s);
             }
             // Separate seed stream from the generation seed; sample uniformly without replacement.
@@ -72,7 +75,7 @@ public final class Benchmark {
             var sample=new LinkedHashSet<>(eligible.subList(0,Math.min(eligible.size(),config.sampleCap())));
             Long experiment=sample.isEmpty()?null:new OracleQueue(c).createInTransaction(config.version(),sample,config.oracle(),config.seed(),false);
             Size size=size(config);
-            long total=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TEST'");
+            long total=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TEST'")+Sql.number(c,"SELECT COUNT(*) FROM source_spans sp JOIN source_files sf ON sf.id=sp.file_id JOIN corpus_sources cs ON cs.id=sf.source_id WHERE cs.split='TEST'");
             long hits=all.stream().filter(Surface::heldout).count();
             long id=Sql.insert(c,"INSERT INTO benchmark_runs(version_id,excluded_rule,oracle_version,experiment_id,seed,pool,depth,min_tokens,max_tokens,firing_cap,result_cap,sample_cap,timeout_ms,firings,derivations,intermediate_fragments,reused_intermediates,elapsed_ms,bounded,payload_bytes,seed_fragments,mean_seed_tokens,heldout_total,heldout_hits) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id",
                 config.version(),config.excludedRule(),config.oracle().oracleVersion(),experiment,config.seed(),config.pool(),config.depth(),config.minTokens(),config.maxTokens(),config.firingCap(),config.resultCap(),config.sampleCap(),config.timeout().toMillis(),firings,derivations,intermediateFragments,reusedIntermediates,elapsedMs,bounded?1:0,size.bytes(),size.seeds(),size.mean(),total,hits);
@@ -97,6 +100,16 @@ public final class Benchmark {
             if(!r.next())throw new SQLException("Missing seed statistics");
             return new Size(rules+surfaces+colors+16*memberships,r.getLong(1),r.getDouble(2));
         }
+    }
+    /** Exact surface present as a TEST sentence or a TEST-corpus source span (immutable holdout material). */
+    public static boolean heldoutMaterial(Connection c,String surface)throws SQLException{
+        return Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",surface)!=0
+            ||Sql.number(c,"SELECT COUNT(*) FROM source_spans sp JOIN source_files sf ON sf.id=sp.file_id JOIN corpus_sources cs ON cs.id=sf.source_id WHERE cs.split='TEST' AND sp.surface=?",surface)!=0;
+    }
+    /** Exact surface present as a TRAIN sentence or a TRAIN-corpus source span (seen training material). */
+    public static boolean trainingMaterial(Connection c,String surface)throws SQLException{
+        return Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TRAIN'",surface)!=0
+            ||Sql.number(c,"SELECT COUNT(*) FROM source_spans sp JOIN source_files sf ON sf.id=sp.file_id JOIN corpus_sources cs ON cs.id=sf.source_id WHERE cs.split='TRAIN' AND sp.surface=?",surface)!=0;
     }
     public Measurement read(long id)throws SQLException{
         try(var p=Sql.prepare(c,"SELECT * FROM benchmark_runs WHERE id=?",id);var r=p.executeQuery()){

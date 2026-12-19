@@ -30,6 +30,8 @@ try {
     Assert-Exit 'Unified engine (Gate A) tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateCMechanicsTest
     Assert-Exit 'Gate C mechanics tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateDLearningTest
+    Assert-Exit 'Gate D learning tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.OracleTest
     Assert-Exit 'Oracle tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveLearningTest

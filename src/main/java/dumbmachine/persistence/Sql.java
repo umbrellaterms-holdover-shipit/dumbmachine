@@ -40,6 +40,12 @@ public final class Sql {
             return r.getString(1);
         }
     }
+    /** Single string value, or null when no row matches (missing optionals stay null). */
+    public static String stringOrNull(Connection c, String sql, Object... args) throws SQLException {
+        try (var p = prepare(c,sql,args); var r = p.executeQuery()) {
+            return r.next() ? r.getString(1) : null;
+        }
+    }
     public static long insert(Connection c, String sql, Object... args) throws SQLException {
         try (var p = prepare(c,sql,args); var r = p.executeQuery()) {
             if (!r.next()) throw new SQLException("INSERT must return id");

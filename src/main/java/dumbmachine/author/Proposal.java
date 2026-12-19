@@ -4,13 +4,33 @@ import dumbmachine.oracle.Json;
 import java.util.*;
 import java.util.regex.Pattern;
 
-/** Strict, bounded author response. Actual CLIPS syntax is validated after resolving aliases. */
+/** Strict, bounded author response. Actual CLIPS syntax is validated after resolving aliases.
+ *  Spans are general immutable corpus references (spec §3.1/§5): a TRAIN sentence token range
+ *  {@code {"sentence","start","length"}}, a source-file exact byte range {@code {"file","start","end"}}
+ *  (start/end are byte offsets into the stored file bytes), or a conversation contribution
+ *  {@code {"message"}} resolving to the exact stored message text. */
 public record Proposal(String explanation,List<Color> colors,List<Span> spans,List<Membership> memberships,List<Rule> rules,List<Long> remove,List<Retraction> retract) {
     public record Color(String alias,String name,String description){}
-    public record Span(String alias,long sentence,int start,int length){}
+    public record Span(String alias,Long sentence,Integer start,Integer length,
+                       Long file,Long startOffset,Long endOffset,Long message){
+        public static Span sentence(String alias,long sentence,int start,int length){
+            return new Span(alias,sentence,start,length,null,null,null,null);
+        }
+        public static Span file(String alias,long file,long start,long end){
+            return new Span(alias,null,null,null,file,start,end,null);
+        }
+        public static Span message(String alias,long message){
+            return new Span(alias,null,null,null,null,null,null,message);
+        }
+        public boolean isSentence(){return sentence!=null;}
+        public boolean isFile(){return file!=null;}
+        public boolean isMessage(){return message!=null;}
+    }
     public record Membership(String fragment,String color){}
     public record Rule(String name,String clips){}
     public record Retraction(long fragment,long color){}
+    /** Folder importer caps single files at 16 MiB; any larger span would not fit a fragment. */
+    static final long MAX_SOURCE_OFFSET=16L*1024*1024;
     static final Pattern ALIAS=Pattern.compile("[A-Za-z][A-Za-z0-9_-]{0,47}");
     public static Proposal parse(String raw){
         if(raw==null||raw.length()>64000)throw new IllegalArgumentException("Proposal too large");
@@ -25,11 +45,22 @@ public record Proposal(String explanation,List<Color> colors,List<Span> spans,Li
             colors.add(new Color(a,string(m,"name",80),string(m,"description",500)));
         }
         for(var x:array(root,"spans",128)){
-            var m=Json.object(x);keys(m,"alias","sentence","start","length");String a=alias(m,"alias");
+            var m=Json.object(x);String a=alias(m,"alias");
             if(!fragmentNames.add(a))throw new IllegalArgumentException("Duplicate fragment alias");
-            long sentence=positive(m.get("sentence"));int start=Math.toIntExact(positive(m.get("start"))),length=Math.toIntExact(positive(m.get("length")));
-            if(start>4096||length>16)throw new IllegalArgumentException("Span bounds");
-            spans.add(new Span(a,sentence,start,length));
+            if(m.containsKey("sentence")){
+                keys(m,"alias","sentence","start","length");
+                long sentence=positive(m.get("sentence"));int start=Math.toIntExact(positive(m.get("start"))),length=Math.toIntExact(positive(m.get("length")));
+                if(start>4096||length>16)throw new IllegalArgumentException("Span bounds");
+                spans.add(Span.sentence(a,sentence,start,length));
+            }else if(m.containsKey("file")){
+                keys(m,"alias","file","start","end");
+                long file=positive(m.get("file")),start=nonnegative(m.get("start")),end=positive(m.get("end"));
+                if(end>MAX_SOURCE_OFFSET||start>=end)throw new IllegalArgumentException("Source span bounds");
+                spans.add(Span.file(a,file,start,end));
+            }else if(m.containsKey("message")){
+                keys(m,"alias","message");
+                spans.add(Span.message(a,positive(m.get("message"))));
+            }else throw new IllegalArgumentException("Span must be sentence, file or message");
         }
         for(var x:array(root,"memberships",256)){
             var m=Json.object(x);keys(m,"fragment","color");
@@ -73,4 +104,5 @@ public record Proposal(String explanation,List<Color> colors,List<Span> spans,Li
         String s=Json.text(value).strip();if(s.isEmpty()||s.length()>64||!s.matches("[1-9][0-9]*")&&!ALIAS.matcher(s).matches())throw new IllegalArgumentException("Invalid reference");return s;
     }
     private static long positive(Object v){long n=Json.number(v).longValueExact();if(n<=0)throw new IllegalArgumentException("Positive ID required");return n;}
+    private static long nonnegative(Object v){long n=Json.number(v).longValueExact();if(n<0)throw new IllegalArgumentException("Non-negative offset required");return n;}
 }

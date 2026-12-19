@@ -1,6 +1,7 @@
 package dumbmachine.author;
 
 import dumbmachine.clips.CompositionRule;
+import dumbmachine.corpus.SourceFiles;
 import dumbmachine.fragments.Fragments;
 import dumbmachine.persistence.Sql;
 import dumbmachine.production.GrammarStore;
@@ -52,13 +53,38 @@ public final class AuthorStore {
             var grammar=new GrammarStore(c);var fragments=new Fragments(c);
             var colors=new HashMap<String,Long>();var spans=new HashMap<String,Long>();
             for(var color:p.colors())colors.put(color.alias(),grammar.colorInTransaction(color.name(),color.description()));
+            var sourceFiles=new SourceFiles(c);
             for(var span:p.spans()){
-                List<Long> children=new ArrayList<>();
-                try(var q=Sql.prepare(c,"SELECT f.id FROM sentence_tokens st JOIN sentences s ON s.id=st.sentence_id JOIN fragments f ON f.token_id=st.token_id WHERE s.id=? AND s.split='TRAIN' AND st.position>=? AND st.position<? ORDER BY st.position",span.sentence(),span.start()-1,span.start()-1+span.length());var r=q.executeQuery()){
-                    while(r.next())children.add(r.getLong(1));
+                long fragment;
+                if(span.isSentence()){
+                    List<Long> children=new ArrayList<>();
+                    try(var q=Sql.prepare(c,"SELECT f.id FROM sentence_tokens st JOIN sentences s ON s.id=st.sentence_id JOIN fragments f ON f.token_id=st.token_id WHERE s.id=? AND s.split='TRAIN' AND st.position>=? AND st.position<? ORDER BY st.position",span.sentence(),span.start()-1,span.start()-1+span.length());var r=q.executeQuery()){
+                        while(r.next())children.add(r.getLong(1));
+                    }
+                    if(children.size()!=span.length())throw new IllegalArgumentException("Unknown or out-of-range training span "+span.alias());
+                    fragment=children.size()==1?children.get(0):fragments.composeInTransaction(children);
+                }else if(span.isFile()){
+                    // Exact source span: byte offsets into the stored file bytes; the decoded slice is
+                    // the exact material. Registered in source_spans for provenance and reuse.
+                    if(Sql.number(c,"SELECT COUNT(*) FROM source_files sf JOIN corpus_sources cs ON cs.id=sf.source_id WHERE sf.id=? AND cs.split='TRAIN'",span.file())!=1)
+                        throw new IllegalArgumentException("Unknown training source file "+span.alias());
+                    // Same decoding path as SourceFiles.registerSpanInTransaction, so the registered
+                    // surface and the literal material are the exact canonical slice text.
+                    String surface=new SourceFiles(c).sliceText(span.file(),span.startOffset(),span.endOffset());
+                    if(surface.isEmpty())throw new IllegalArgumentException("Empty source span "+span.alias());
+                    if(surface.length()>4096)throw new IllegalArgumentException("Source span too large for a fragment "+span.alias());
+                    sourceFiles.registerSpanInTransaction(span.file(),span.startOffset(),span.endOffset(),surface);
+                    fragment=fragments.literalInTransaction(surface);
+                }else{
+                    // Conversation contribution: the exact stored message text (role delimiters are
+                    // authored separately as literal boundary material, never stored in the text).
+                    String text=Sql.stringOrNull(c,"SELECT text FROM archive_messages WHERE id=? AND split='TRAIN'",span.message());
+                    if(text==null)throw new IllegalArgumentException("Unknown training message span "+span.alias());
+                    if(text.isEmpty())throw new IllegalArgumentException("Empty message span "+span.alias());
+                    if(text.length()>4096)throw new IllegalArgumentException("Conversation span too large for a fragment "+span.alias());
+                    fragment=fragments.literalInTransaction(text);
                 }
-                if(children.size()!=span.length())throw new IllegalArgumentException("Unknown or out-of-range training span "+span.alias());
-                spans.put(span.alias(),children.size()==1?children.get(0):fragments.composeInTransaction(children));
+                spans.put(span.alias(),fragment);
             }
             var changes=new ArrayList<GrammarStore.Membership>();
             for(var m:p.memberships()){

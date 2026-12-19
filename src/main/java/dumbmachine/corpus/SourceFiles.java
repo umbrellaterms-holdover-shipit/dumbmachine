@@ -85,10 +85,10 @@ public final class SourceFiles {
         if(start<0||end<start||end>all.length)throw new IllegalArgumentException("Span outside file bounds "+start+".."+end);
         return Arrays.copyOfRange(all,(int)start,(int)end);
     }
-    /** Exact slice decoded with the file's charset. */
+    /** Exact slice decoded with the file's charset (validated like {@link #sliceBytes}). */
     public String sliceText(long fileId,long start,long end)throws SQLException{
         Decoded d=decode(bytes(fileId));
-        return new String(Arrays.copyOfRange(bytes(fileId),(int)start,(int)end),d.charset());
+        return new String(sliceBytes(fileId,start,end),d.charset());
     }
     /** Register an exact arbitrary span; returns its id (existing span reused). */
     public long registerSpan(long fileId,long start,long end)throws SQLException{
@@ -99,7 +99,7 @@ public final class SourceFiles {
         String surface=new String(Arrays.copyOfRange(all,(int)start,(int)end),d.charset());
         return registerSpan(fileId,start,end,surface);
     }
-    long registerSpanInTransaction(long fileId,long start,long end,String surface)throws SQLException{
+    public long registerSpanInTransaction(long fileId,long start,long end,String surface)throws SQLException{
         Sql.update(c,"INSERT OR IGNORE INTO source_spans(file_id,start_offset,end_offset,surface) VALUES(?,?,?,?)",fileId,start,end,surface);
         return Sql.number(c,"SELECT id FROM source_spans WHERE file_id=? AND start_offset=? AND end_offset=?",fileId,start,end);
     }

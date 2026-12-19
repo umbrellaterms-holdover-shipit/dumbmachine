@@ -34,18 +34,23 @@ public final class OracleQueue {
     public long createInTransaction(long version,Collection<String> sentences,Config config,long seed,boolean explore)throws SQLException{
         if(c.getAutoCommit())throw new SQLException("Transaction required");
         if(sentences.isEmpty()||sentences.size()>10000)throw new IllegalArgumentException("Provide 1–10000 candidates");
+        // Canonical production surfaces may be exact material (literals carry tabs/newlines/indent), so
+        // candidates are stored byte-for-byte; the token-surface normalizer is not applied to them.
         var generated=new LinkedHashSet<String>();
-        for(String sentence:sentences)generated.add(dumbmachine.corpus.Tokenizer.normalize(sentence));
+        for(String sentence:sentences){
+            if(sentence.isBlank()||sentence.length()>4096)throw new SQLException("Empty or oversized candidate");
+            generated.add(sentence);
+        }
         var candidates=new LinkedHashSet<>(generated);
         if(explore)candidates.addAll(Frontier.mutations(generated,Math.min(10000-generated.size(),generated.size()),seed));
         {
             long experiment=Sql.insert(c,"INSERT INTO experiments(version_id,game,seed,budget) VALUES(?,'COMPOSITION',?,?) RETURNING id",version,seed,config.requests());
             Sql.update(c,"INSERT INTO oracle_configs VALUES(?,?,?,?,?,?)",experiment,config.oracleVersion(),config.spendLimit(),config.reserve(),config.selector(),config.parallelism());
             for(String sentence:candidates){
-                if(sentence.isBlank()||sentence.length()>4096)throw new SQLException("Empty or oversized candidate");
                 String criterion=OpenRouterOracle.criterionFor(config.oracleVersion());
-                // Prevent exact final holdout targets from entering the acquisition queue.
-                if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE surface=? AND split='TEST'",sentence)!=0)continue;
+                // Prevent exact final holdout material (English TEST sentences or TEST source spans)
+                // from entering the acquisition queue.
+                if(dumbmachine.evaluation.Benchmark.heldoutMaterial(c,sentence))continue;
                 Sql.update(c,"INSERT OR IGNORE INTO queries(kind,candidate,context,criterion,oracle_version) VALUES('composition',?,'',?,?)",sentence,criterion,config.oracleVersion());
                 long q=Sql.number(c,"SELECT id FROM queries WHERE kind='composition' AND candidate=? AND context='' AND criterion=? AND oracle_version=?",sentence,criterion,config.oracleVersion());
                 Sql.update(c,"INSERT OR IGNORE INTO experiment_candidates(experiment_id,query_id,information,reach,estimated_cost,reason) VALUES(?,?,0,1,1,?)",experiment,q,generated.contains(sentence)?"generated output":"mutation probe");
