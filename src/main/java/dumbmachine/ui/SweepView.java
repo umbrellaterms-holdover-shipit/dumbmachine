@@ -61,6 +61,13 @@ public final class SweepView {
             var task=new Task<ActiveSweep.Report>(){
                 @Override protected ActiveSweep.Report call()throws Exception{
                     try(var c=Database.open(db)){
+                        // Re-home online materialization (plan Section 7): materialize this learner's
+                        // eligible live Chat contributions once as context-scoped CONVERSATION queries
+                        // so they reach the sweep without automatic labeling (the oracle decides).
+                        var learner=cfg.learnerId();
+                        int online=new OnlineMaterializer(c).materialize(learner,cfg.contextKey(),oracleVersion,
+                            oracleVersion,cfg.materializeLimit(),1,8).materialized();
+                        updateMessage("Materialized "+online+" live contribution(s) into the sweep context");
                         var model=new RuleInformedSweepModel(c,cfg.contextKey(),cfg.fragments(),cfg.queries(),cfg.classifier());
                         var sweep=new ActiveSweep(c,cfg.contextKey(),model);
                         long runId=sweep.create("active",b,w,ex,System.currentTimeMillis(),1,p,oracleVersion);
@@ -100,6 +107,7 @@ public final class SweepView {
             var learners=ps.learners(pop.id());
             if(learners.isEmpty())return null;
             long version=learners.get(0).currentVersion();
+            long learnerId=learners.get(0).id();
             var settings=ModelSettings.current();
             String oracleVersion=OpenRouterOracle.versionFor(settings.oracleModel());
             var ruleBank=RuleBank.load(c,version,Set.of());
@@ -135,7 +143,7 @@ public final class SweepView {
                     case UNCERTAIN -> EvidenceStoreV2.Judgment.UNCERTAIN;
                 };
             };
-            return new ContextConfig(contextKey,epoch,version,fragments,queries,classifier,oracle,oracleVersion);
+            return new ContextConfig(contextKey,epoch,version,learnerId,64,fragments,queries,classifier,oracle,oracleVersion);
         }catch(Exception ex){return null;}
     }
     private static Map<Long,Double> confidences(RuleBank.Bank bank){
@@ -153,6 +161,7 @@ public final class SweepView {
         try(var p=Sql.prepare(c,"SELECT id FROM dm_v2_queries WHERE context_key=?",contextKey);var r=p.executeQuery()){while(r.next())out.add(r.getLong(1));}
         return out;
     }
-    private record ContextConfig(String contextKey,long epoch,long version,List<Long> fragments,List<Long> queries,
+    private record ContextConfig(String contextKey,long epoch,long version,long learnerId,int materializeLimit,
+                                 List<Long> fragments,List<Long> queries,
                                  RuleInformedSweepModel.ColorClassifier classifier,ActiveSweep.Oracle oracle,String oracleVersion){}
 }

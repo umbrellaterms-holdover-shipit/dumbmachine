@@ -40,6 +40,8 @@ try {
     Assert-Exit 'Rule task (Phase 5) tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.SentenceGenerationTest
     Assert-Exit 'Sentence generation (Phase 6) tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.OnlineLearningTest
+    Assert-Exit 'Online learning (Phase 7) tests'
     # Legacy AAC learning-flow gate tests (Improvement/QuickLearning/TrialRunner/AuthorGame and
     # scope/criterion/online variants) were retired with the author-driven learning path (owner
     # mandate 2026-12-19) and live on as history under src/test-retired, never compiled here.
