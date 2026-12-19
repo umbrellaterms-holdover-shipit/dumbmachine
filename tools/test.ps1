@@ -10,10 +10,14 @@ $cp = "$Root\out\classes;$($d.Classpath)"
 $sources = @(Get-ChildItem -LiteralPath "$Root\src\test\java" -Recurse -Filter '*.java' -File | ForEach-Object FullName)
 # Invoke javac through cmd so compiler notes/warnings (stderr) cannot become terminating
 # errors under common.ps1's ErrorActionPreference; exit code still gates the compile step.
+# The source list goes in a javac @argfile so the command line stays under the Windows limit.
 $classpath = "$Root\out\classes;$([string]$d.Classpath)"
-$sourceArg = $sources -join ' '
-& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none -classpath `"$classpath`" -d `"$out`" $sourceArg 2>&1"
+$argfile = Join-Path $Root 'out\test-sources.rsp'
+New-Item -ItemType Directory -Path (Split-Path $argfile) -Force | Out-Null
+Set-Content -Path $argfile -Value ($sources -join "`n") -Encoding ASCII
+& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none -classpath `"$classpath`" -d `"$out`" @`"$argfile`" 2>&1"
 Assert-Exit 'Test compilation'
+Remove-Item -LiteralPath $argfile -ErrorAction SilentlyContinue
 Push-Location $Root
 try {
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.FoundationTest
@@ -32,6 +36,8 @@ try {
     Assert-Exit 'Gate C mechanics tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ClassificationTest
     Assert-Exit 'Classification (Phase 3) tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.RuleTaskTest
+    Assert-Exit 'Rule task (Phase 5) tests'
     # Legacy AAC learning-flow gate tests (Improvement/QuickLearning/TrialRunner/AuthorGame and
     # scope/criterion/online variants) were retired with the author-driven learning path (owner
     # mandate 2026-12-19) and live on as history under src/test-retired, never compiled here.

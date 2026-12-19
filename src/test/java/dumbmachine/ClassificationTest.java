@@ -43,6 +43,8 @@ public final class ClassificationTest {
             check(rejected(() -> CompositionRule.parse(1,"bad","bad :: call(\"x\") => 3")),"free-form function atom accepted");
             check(rejected(() -> CompositionRule.parse(1,"bad","bad :: exact \"x\" and exact \"y\" => 3")),"unparenthesized combinator accepted");
             check(rejected(() -> CompositionRule.parse(1,"bad","bad :: and(suffix \"a\") => 3")),"single-part and() accepted");
+            var orRound=CompositionRule.parse(1,"words","words :: or(suffix \"a\", suffix \"b\") => 3");
+            check(orRound.predicate() instanceof CompositionRule.Or oo&&oo.parts().size()==2,"or() round-trip lost parts: "+orRound.predicate());
             check(rejected(() -> CompositionRule.parse(1,"bad","bad :: and(suffix \"a\", suffix \"b\" => 3")),"unterminated combinator accepted");
             check(rejected(() -> CompositionRule.parse(1,"bad",deep(6))),"nesting depth above 4 accepted");
             check(rejected(() -> CompositionRule.parse(1,"bad",manyAtoms(17))),"more than 16 atoms accepted");

@@ -75,7 +75,7 @@ public final class QueryStore {
             Sql.update(c, """
                 INSERT OR IGNORE INTO dm_v2_queries(context_key,kind,origin_type,origin_id,hole_start,hole_end,slot_min,slot_max,criterion,oracle_version)
                 VALUES(?,?,?,?,?,?,?,?,?,?)
-                """, contextKey, kind.name().toLowerCase(), originType.name(), originId, holeStart, holeEnd, slotMin, slotMax, criterion, oracleVersion);
+                """, contextKey, kindSql(kind), originType.name(), originId, holeStart, holeEnd, slotMin, slotMax, criterion, oracleVersion);
             return Sql.number(c, """
                 SELECT id FROM dm_v2_queries WHERE context_key=? AND origin_type=? AND origin_id=? AND
                 hole_start=? AND hole_end=? AND criterion=? AND oracle_version=?
@@ -141,8 +141,13 @@ public final class QueryStore {
     }
 
     private static Query row(ResultSet r) throws SQLException {
-        return new Query(r.getLong(1), r.getString(2), Kind.valueOf(r.getString(3).toUpperCase(Locale.ROOT)),
+        return new Query(r.getLong(1), r.getString(2), kindOf(r.getString(3)),
             OriginType.valueOf(r.getString(4)), r.getLong(5), (Integer) r.getObject(6), (Integer) r.getObject(7),
             r.getInt(8), r.getInt(9), r.getString(10), r.getString(11));
     }
+
+    /** Persisted kind values are the lowercase enum name with hyphens for multi-word kinds
+     *  (schema CHECK uses {@code 'rule-target'}, not the enum's {@code rule_target}). */
+    private static String kindSql(Kind k){return k==Kind.RULE_TARGET?"rule-target":k.name().toLowerCase(Locale.ROOT);}
+    private static Kind kindOf(String s){return s.equals("rule-target")?Kind.RULE_TARGET:Kind.valueOf(s.toUpperCase(Locale.ROOT));}
 }

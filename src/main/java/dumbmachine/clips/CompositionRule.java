@@ -314,7 +314,7 @@ public record CompositionRule(long id, String name, Kind kind, List<Element> ele
             skipWs();
             if(i>=s.length())throw new IllegalArgumentException("Missing predicate in: "+s);
             if(s.startsWith("and(",i)){ i+=4; return parseCombiner(depth,true); }
-            if(s.startsWith("or(",i)){ i+=4; return parseCombiner(depth,false); }
+            if(s.startsWith("or(",i)){ i+=3; return parseCombiner(depth,false); }
             return parseAtom();
         }
         Predicate parseCombiner(int depth,boolean isAnd){

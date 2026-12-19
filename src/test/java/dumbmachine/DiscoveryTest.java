@@ -161,7 +161,7 @@ public final class DiscoveryTest {
         check(svc.handleLine("{\"op\":\"nope\"}").contains("\"ok\":false"),"unknown op must fail");
         String hello=svc.handleLine("{\"op\":\"create\"}");
         check(hello.contains("\"ok\":true"),"create failed: "+hello);
-        check(svc.handleLine("{\"op\":\"hello\"}").contains("\"schema\":"+Database.SCHEMA_VERSION),"schema version not reported as 31");
+        check(svc.handleLine("{\"op\":\"hello\"}").contains("\"schema\":"+Database.SCHEMA_VERSION),"schema version not reported as 32");
         String corpusResp=svc.handleLine("{\"op\":\"corpus\"}");
         check(corpusResp.contains("\"ok\":true"),"corpus install failed: "+corpusResp);
         long version=longIn(corpusResp,"\"version\":");
