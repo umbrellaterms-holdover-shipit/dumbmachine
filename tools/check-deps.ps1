@@ -1,4 +1,7 @@
 . "$PSScriptRoot\common.ps1"
+# java -version writes to stderr; a host that turns native stderr into errors
+# (PowerShell 7.4+ default) must never abort this dependency check for that.
+if (Test-Path variable:PSNativeCommandUseErrorActionPreference) { $PSNativeCommandUseErrorActionPreference = $false }
 $d = Get-Dependencies
 $java = Get-JavaTool 'java'
 $javac = Get-JavaTool 'javac'
