@@ -133,61 +133,78 @@ public final class GateHOnlineLearningTest {
             check(advanced>parent,"follow-latest must now see a newer version than the learner started at");
 
             // ================= §7.2 conversational acquisition through online learning =================
-            // An untrained learner acquires a NEW conversational ability from a single UNSUPPORTED live
-            // input through the real learning→experimentation→promotion→Chat-completion machinery.
-            // Pure local completion on the reply path; the scripted author/evaluator are the bounded
-            // offline stand-ins for the configured provider.
+            // An untrained learner acquires TWO NEW conversational abilities from UNSUPPORTED live inputs
+            // through the real learning→experimentation→promotion→Chat-completion machinery. Two input
+            // classes under the SAME seed yield DIFFERENT eligible response slots (colors); replies are
+            // composed, never a verbatim memorized transcript. Pure local completion on the reply path;
+            // the scripted author/evaluator are the bounded offline stand-ins for the configured provider.
             {
                 long convParent=Sql.insert(c,"INSERT INTO grammar_versions(label,sealed) VALUES('conv-root',1) RETURNING id");
                 long cLearner=new PopulationStore(c).addLearner("GateHConv",convParent,7,1);
                 long cconv=Sql.insert(c,"INSERT INTO conversations(learner_id,label,follow_latest) VALUES(?,'GateH-conv','1') RETURNING id",cLearner);
-                final String newInput="make a widget that reports 42";
+                final String in1="make a widget that reports 42";
+                final String in2="pause the widget";
                 var mech=new Mechanics(c);
-                // send the new unsupported input via the real durable request/completion path
-                long umsg=ChatStore.appendUser(c,cconv,newInput,"req-1");
-                String prefix="USER: "+newInput+"\nASSISTANT: ";
-                var none=mech.complete(new Mechanics.CompleteRequest(convParent,prefix,0,0,BOUNDS));
-                check(none.status().equals(Mechanics.STATUS_NONE),"untrained learner must report NONE for the new input, got "+none.status());
-                check(none.completions().isEmpty(),"NONE must carry no fabricated assistant contribution");
-                ChatStore.resolveUser(c,umsg,Mechanics.STATUS_NONE,"no supported production yet");
-                check(Sql.string(c,"SELECT status FROM chat_messages WHERE id=?",umsg).equals(Mechanics.STATUS_NONE),
+                // send the new unsupported inputs via the real durable request/completion path
+                long umsg1=ChatStore.appendUser(c,cconv,in1,"req-1");
+                long umsg2=ChatStore.appendUser(c,cconv,in2,"req-2");
+                String prefix1="USER: "+in1+"\nASSISTANT: ";
+                String prefix2="USER: "+in2+"\nASSISTANT: ";
+                var n1=mech.complete(new Mechanics.CompleteRequest(convParent,prefix1,0,0,BOUNDS));
+                var n2=mech.complete(new Mechanics.CompleteRequest(convParent,prefix2,0,0,BOUNDS));
+                check(n1.status().equals(Mechanics.STATUS_NONE)&&n2.status().equals(Mechanics.STATUS_NONE),
+                    "untrained learner must report NONE for both new inputs, got "+n1.status()+"/"+n2.status());
+                check(n1.completions().isEmpty()&&n2.completions().isEmpty(),"NONE must carry no fabricated assistant contribution");
+                ChatStore.resolveUser(c,umsg1,Mechanics.STATUS_NONE,"no supported production yet");
+                ChatStore.resolveUser(c,umsg2,Mechanics.STATUS_NONE,"no supported production yet");
+                check(Sql.string(c,"SELECT status FROM chat_messages WHERE id=?",umsg1).equals(Mechanics.STATUS_NONE)
+                    &&Sql.string(c,"SELECT status FROM chat_messages WHERE id=?",umsg2).equals(Mechanics.STATUS_NONE),
                     "NONE status must be durably persisted");
 
-                // online learning over the live contribution: CONVERSATION scope/criterion
+                // online learning over the live contributions: CONVERSATION scope/criterion
                 var cLoop=new Improvement(c);
                 long csess=cLoop.create(new Improvement.Config(convParent,"offline/scripted","fake/gate-h-v1",1,512,0,10,0,10,0,0,0,9,0),
                     cLearner,AuthorContext.Scope.CONVERSATION,Criteria.CONVERSATION,true);
                 check(cLoop.get(csess).onlineLearning(),"conv session online flag not persisted");
                 check(cLoop.get(csess).scope().equals("CONVERSATION"),"conv session scope not persisted");
 
-                // materialize the live contribution as an immutable, exact, referenceable message span
+                // materialize the live contributions as immutable, exact, referenceable message spans
                 var cLive=ChatStore.materializeLiveAsMessages(c,cLearner,24);
-                check(cLive.size()==1,"expected exactly one live message span, got "+cLive);
-                long liveMsg=cLive.get(0);
-                check(Sql.string(c,"SELECT text FROM archive_messages WHERE id=?",liveMsg).equals(newInput),
-                    "live message span must preserve the exact contribution text");
+                check(cLive.size()==2,"expected exactly two live message spans, got "+cLive);
+                long live1=cLive.get(0),live2=cLive.get(1);
+                check(Sql.string(c,"SELECT text FROM archive_messages WHERE id=?",live1).equals(in1)
+                    &&Sql.string(c,"SELECT text FROM archive_messages WHERE id=?",live2).equals(in2),
+                    "live message spans must preserve the exact contribution texts");
                 String cctx=AuthorContext.build(c,1000,convParent,0,9,AuthorContext.Scope.CONVERSATION,Criteria.CONVERSATION,true,cLearner);
-                check(cctx.contains("live msg "+liveMsg),"author context must surface the live contribution as a referenceable message span");
-                check(cctx.contains(newInput),"live contribution text present in conversation context");
+                check(cctx.contains("live msg "+live1)&&cctx.contains("live msg "+live2),
+                    "author context must surface both live contributions as referenceable message spans");
 
-                // the scripted author references the REAL immutable message span in its proposal
+                // the scripted author references the REAL immutable message spans in its proposal, giving
+                // the two input classes distinct response-slot colors under the same seed
                 final String[] cbase={""};
                 Improvement.Author cauthor=prompt->{
                     var ns=Pattern.compile("exp-r(\\d+)-").matcher(prompt);
                     if(!ns.find())throw new AssertionError("experiment namespace missing from conv prompt");
                     cbase[0]="exp-r"+ns.group(1)+"-";
-                    String reply="rep-reply :: lit \"confirmed: \", slot @newuser => @newreply";
-                    String turn="rep-turn :: lit \"USER: \", slot @newuser, lit \"\\nASSISTANT: \", slot @newreply, lit \"\\n\" => @newturn";
+                    String r1="r1-reply :: lit \"confirmed: \", slot @u1 => @r1";
+                    String t1="t1-turn :: lit \"USER: \", slot @u1, lit \"\\nASSISTANT: \", slot @r1, lit \"\\n\" => @t1";
+                    String r2="r2-reply :: lit \"paused: \", slot @u2 => @r2";
+                    String t2="t2-turn :: lit \"USER: \", slot @u2, lit \"\\nASSISTANT: \", slot @r2, lit \"\\n\" => @t2";
                     String proposal="""
-                        {"explanation":"acquire a new conversational ability from the live unsupported contribution",
-                         "colors":[{"alias":"newuser","name":"%snewuser","description":"new user span"},
-                                   {"alias":"newreply","name":"%snewreply","description":"composed reply"},
-                                   {"alias":"newturn","name":"%snewturn","description":"complete new turn"}],
-                         "spans":[{"alias":"live_user","message":%d}],
-                         "memberships":[{"fragment":"live_user","color":"newuser"}],
-                         "rules":[{"name":"rep-reply","clips":%s},{"name":"rep-turn","clips":%s}],
+                        {"explanation":"acquire two conversational abilities with distinct response slots from live contributions",
+                         "colors":[{"alias":"u1","name":"%su1","description":"first user class"},
+                                   {"alias":"r1","name":"%sr1","description":"first response slot"},
+                                   {"alias":"t1","name":"%st1","description":"first complete turn"},
+                                   {"alias":"u2","name":"%su2","description":"second user class"},
+                                   {"alias":"r2","name":"%sr2","description":"second response slot"},
+                                   {"alias":"t2","name":"%st2","description":"second complete turn"}],
+                         "spans":[{"alias":"live1","message":%d},{"alias":"live2","message":%d}],
+                         "memberships":[{"fragment":"live1","color":"u1"},{"fragment":"live2","color":"u2"}],
+                         "rules":[{"name":"r1-reply","clips":%s},{"name":"t1-turn","clips":%s},
+                                  {"name":"r2-reply","clips":%s},{"name":"t2-turn","clips":%s}],
                          "remove":[],"retract":[]}
-                        """.formatted(cbase[0],cbase[0],cbase[0],liveMsg,Json.quote(reply),Json.quote(turn));
+                        """.formatted(cbase[0],cbase[0],cbase[0],cbase[0],cbase[0],cbase[0],
+                            live1,live2,Json.quote(r1),Json.quote(t1),Json.quote(r2),Json.quote(t2));
                     return new OpenRouterAuthor.Reply(proposal,0,0,0L,null);
                 };
                 var cres=cLoop.run(csess,cauthor,new PermissiveOracle(),()->false,p->{});
@@ -197,33 +214,49 @@ public final class GateHOnlineLearningTest {
                 check(new PopulationStore(c).getLearner(cLearner).currentVersion()==cnew,
                     "conv learner head must follow the promoted version");
 
-                // ---- retry the same input in follow-latest: real common completion now SUPPORTED ----
-                var sup=mech.complete(new Mechanics.CompleteRequest(cnew,prefix,0,0,BOUNDS));
-                check(sup.status().equals(Mechanics.STATUS_SUPPORTED),"new version must support the input, got "+sup.status());
-                String supMat=Mechanics.reconstructMaterial(c,sup.completions().get(0).derivation());
-                check(supMat.equals(prefix+"confirmed: "+newInput+"\n"),
-                    "supported reply derivation mismatch: ["+supMat.replace("\n","\\n")+"]");
-                // the same query on the OLD version still lacks support
-                var old=mech.complete(new Mechanics.CompleteRequest(convParent,prefix,0,0,BOUNDS));
-                check(old.status().equals(Mechanics.STATUS_NONE),"old version must still lack support for the new input");
-                // persist the supported reply through the real durable path with the new version/boundaries
-                long amsg=ChatStore.appendAssistant(c,cconv,"confirmed: "+newInput,prefix,Mechanics.STATUS_SUPPORTED,cnew,"req-1",
-                    sup.completions().get(0).production(),sup.firings(),sup.elapsedMs(),sup.truncated(),"",7);
-                check(Sql.string(c,"SELECT status FROM chat_messages WHERE id=?",amsg).equals(Mechanics.STATUS_SUPPORTED),
-                    "supported reply must be persisted");
-                check(Sql.number(c,"SELECT version FROM chat_messages WHERE id=?",amsg)==cnew,
-                    "supported reply must be persisted with the new version");
-                // input preserved; transcript round-trips with correct boundaries
-                check(Sql.string(c,"SELECT text FROM chat_messages WHERE id=?",umsg).equals(newInput),
-                    "user input must be preserved exactly");
-                check(ChatStore.transcriptMaterial(c,cconv).equals("USER: "+newInput+"\nASSISTANT: confirmed: "+newInput+"\n"),
+                // ---- retry both inputs in follow-latest: real common completion now SUPPORTED with
+                //      distinct response slots under the same seed ----
+                var s1=mech.complete(new Mechanics.CompleteRequest(cnew,prefix1,0,0,BOUNDS));
+                var s2=mech.complete(new Mechanics.CompleteRequest(cnew,prefix2,0,0,BOUNDS));
+                check(s1.status().equals(Mechanics.STATUS_SUPPORTED)&&s2.status().equals(Mechanics.STATUS_SUPPORTED),
+                    "new version must support both inputs, got "+s1.status()+"/"+s2.status());
+                check(s1.completions().get(0).color()!=s2.completions().get(0).color(),
+                    "two input classes under the same seed must use different response slots (colors)");
+                String m1=Mechanics.reconstructMaterial(c,s1.completions().get(0).derivation());
+                String m2=Mechanics.reconstructMaterial(c,s2.completions().get(0).derivation());
+                check(m1.equals(prefix1+"confirmed: "+in1+"\n"),
+                    "first reply derivation mismatch: ["+m1.replace("\n","\\n")+"]");
+                check(m2.equals(prefix2+"paused: "+in2+"\n"),
+                    "second reply derivation mismatch: ["+m2.replace("\n","\\n")+"]");
+                // the same queries on the OLD version still lack support
+                var o1=mech.complete(new Mechanics.CompleteRequest(convParent,prefix1,0,0,BOUNDS));
+                var o2=mech.complete(new Mechanics.CompleteRequest(convParent,prefix2,0,0,BOUNDS));
+                check(o1.status().equals(Mechanics.STATUS_NONE)&&o2.status().equals(Mechanics.STATUS_NONE),
+                    "old version must still lack support for the new inputs");
+                // persist both supported replies through the real durable path with the new version/boundaries
+                long a1=ChatStore.appendAssistant(c,cconv,"confirmed: "+in1,prefix1,Mechanics.STATUS_SUPPORTED,cnew,"req-1",
+                    s1.completions().get(0).production(),s1.firings(),s1.elapsedMs(),s1.truncated(),"",7);
+                long a2=ChatStore.appendAssistant(c,cconv,"paused: "+in2,prefix2,Mechanics.STATUS_SUPPORTED,cnew,"req-2",
+                    s2.completions().get(0).production(),s2.firings(),s2.elapsedMs(),s2.truncated(),"",7);
+                check(Sql.string(c,"SELECT status FROM chat_messages WHERE id=?",a1).equals(Mechanics.STATUS_SUPPORTED)
+                    &&Sql.string(c,"SELECT status FROM chat_messages WHERE id=?",a2).equals(Mechanics.STATUS_SUPPORTED),
+                    "supported replies must be persisted");
+                check(Sql.number(c,"SELECT version FROM chat_messages WHERE id=?",a1)==cnew
+                    &&Sql.number(c,"SELECT version FROM chat_messages WHERE id=?",a2)==cnew,
+                    "supported replies must be persisted with the new version");
+                // inputs preserved; transcript round-trips with correct boundaries
+                check(Sql.string(c,"SELECT text FROM chat_messages WHERE id=?",umsg1).equals(in1)
+                    &&Sql.string(c,"SELECT text FROM chat_messages WHERE id=?",umsg2).equals(in2),
+                    "user inputs must be preserved exactly");
+                check(ChatStore.transcriptMaterial(c,cconv).equals("USER: "+in1+"\nUSER: "+in2+"\nASSISTANT: confirmed: "+in1+"\nASSISTANT: paused: "+in2+"\n"),
                     "transcript boundary round-trip mismatch: ["+ChatStore.transcriptMaterial(c,cconv).replace("\n","\\n")+"]");
             }
         }
         System.out.println("PASS: Gate H online learning loop — §7.1 NONE eligibility + exact live message spans, "
             + "online session promotes and advances the learner head, and §7.2 conversational acquisition: an untrained "
-            + "learner acquires a NEW conversational ability from an unsupported live input through real "
-            + "learning→experimentation→promotion→Chat-completion; zero provider calls on the reply path");
+            + "learner acquires TWO NEW conversational abilities (distinct response slots under the same seed, composed "
+            + "replies) from unsupported live inputs through real learning→experimentation→promotion→Chat-completion; "
+            + "zero provider calls on the reply path");
         try(var paths=Files.walk(dir)){for(var path:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(path);}
     }
 }
