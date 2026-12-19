@@ -13,3 +13,4 @@
 .env.*
 *.class
 hs_err_pid*
+tools/_commit_msg.txt
