@@ -20,12 +20,18 @@ public final class Generator {
             for(int p:positions.keySet())if(p<1||p>maxTokens)throw new IllegalArgumentException("Position outside length bounds");
         }
     }
-    public record Output(long fragment,Long derivation,String surface,List<String> tokens,long color,String trace){}
+    /** {@code observedSlots}/{@code predictedSlots} count the immediate slot bindings of the output's
+     *  top composition that are filled by a seed (verified/provenance membership, basis OBSERVED/
+     *  PROVENANCE) versus by a composed child (derived color, basis INFERRED — predicted compatibility
+     *  from an executable color). A sentence output is admitted even when every slot is predicted; the
+     *  basis is carried honestly (plan Section 7). */
+    public record Output(long fragment,Long derivation,String surface,List<String> tokens,long color,String trace,
+                         int observedSlots,int predictedSlots){}
     public record Result(List<Output> outputs,long firings,int candidates,int uniqueSurfaces,
                          long intermediateFragments,long reusedIntermediates,boolean truncated,String status){}
     /** material: exact output material for canonical sequence rules (literals concatenated
      *  byte-for-byte); null on legacy token-surface fragments whose surface renders from tokens. */
-    private record Node(long handle,long fragment,Long derivation,List<String> tokens,int depth,Set<Long> colors,String trace,String material){}
+    private record Node(long handle,long fragment,Long derivation,List<String> tokens,int depth,Set<Long> colors,String trace,String material,int observedSlots,int predictedSlots){}
     private final Connection c;
     public Generator(Connection c){this.c=c;}
     public Result generate(Request r)throws Exception{
@@ -53,7 +59,7 @@ public final class Generator {
         for(long id:ids){
             var tokens=fragments.tokens(id);
             int depth=(int)Sql.number(c,"SELECT depth FROM fragments WHERE id=?",id);
-            seedNodes.add(new Node(next++,id,null,tokens,depth,Set.copyOf(membership.get(id)),"Seed "+id+": "+Tokenizer.render(tokens),null));
+            seedNodes.add(new Node(next++,id,null,tokens,depth,Set.copyOf(membership.get(id)),"Seed "+id+": "+Tokenizer.render(tokens),null,0,0));
         }
         var wanted=new HashSet<>(r.required());wanted.addAll(r.positions().values());
         seedNodes.sort(Comparator.comparingInt((Node n)->(int)n.tokens().stream().filter(wanted::contains).count()).reversed());
@@ -101,8 +107,9 @@ public final class Generator {
                     long derivation=recordRaw(r.version(),rule.id(),fragment,signature,
                         Arrays.asList(a.fragment(),b.fragment()),Arrays.asList(a.derivation(),b.derivation()));
                     var tokens=new ArrayList<>(a.tokens());tokens.addAll(b.tokens());
+                    int observed=(a.derivation()==null?1:0)+(b.derivation()==null?1:0);
                     var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),
-                        rule.name()+" -> "+Tokenizer.render(tokens)+"\n  "+a.trace().replace("\n","\n  ")+"\n  "+b.trace().replace("\n","\n  "),null);
+                        rule.name()+" -> "+Tokenizer.render(tokens)+"\n  "+a.trace().replace("\n","\n  ")+"\n  "+b.trace().replace("\n","\n  "),null,observed,2-observed);
                     nodes.put(node.handle(),node);newCount++;candidates++;
                     collect(node,r,outputs,surfaces);
                 }else{
@@ -148,7 +155,8 @@ public final class Generator {
                     long derivation=recordRaw(r.version(),rule.id(),fragment,signature,children,childDerivations);
                     var trace=new StringBuilder(rule.name()+" -> "+material);
                     for(var n:slotChildren)trace.append("\n  ").append(n.trace().replace("\n","\n  "));
-                    var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),trace.toString(),material.toString());
+                    int obs=0;for(var sc:slotChildren)if(sc.derivation()==null)obs++;
+                    var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),trace.toString(),material.toString(),obs,slotChildren.size()-obs);
                     nodes.put(node.handle(),node);newCount++;candidates++;
                     collect(node,r,outputs,surfaces);
                 }
@@ -170,7 +178,7 @@ public final class Generator {
         for(var p:r.positions().entrySet())if(p.getKey()>n.tokens().size()||!n.tokens().get(p.getKey()-1).equals(p.getValue()))return;
         String surface=n.material()!=null?n.material():Tokenizer.render(n.tokens());
         surfaces.add(surface);
-        if(results.size()<r.resultCap())results.putIfAbsent(surface,new Output(n.fragment(),n.derivation(),surface,n.tokens(),r.color()!=0?r.color():n.colors().stream().min(Long::compare).orElse(0L),n.trace()));
+        if(results.size()<r.resultCap())results.putIfAbsent(surface,new Output(n.fragment(),n.derivation(),surface,n.tokens(),r.color()!=0?r.color():n.colors().stream().min(Long::compare).orElse(0L),n.trace(),n.observedSlots(),n.predictedSlots()));
     }
     /** Persist one derivation with position-keyed element children (literal fragments as leaves). */
     private long recordRaw(long version,long rule,long fragment,String signature,

@@ -102,15 +102,25 @@ public final class GateGenerateUiSmoke {
         }
     }
 
-    /** Headless fixture on core APIs: install the tiny demo grammar and fork a learner onto its head. */
+    /** Headless fixture on core APIs: install the tiny demo grammar and fork a sentence grammar with
+     *  learned terminal punctuation onto the smoke learner's head, so the sentence path (GenerateView)
+     *  produces genuine complete sentence compositions ending in a period. */
     private static long buildFixture(Path db)throws Exception{
         try(var c=Database.open(db)){
             var demo=DemoGrammar.install(c);
+            // demo colors: demo-adjective, demo-noun, demo-verb, demo-phrase, demo-sentence.
+            var grammar=new dumbmachine.production.GrammarStore(c);
+            long phrase=grammar.colorBy("demo-phrase"),verb=grammar.colorBy("demo-verb"),sent=grammar.colorBy("demo-sentence");
+            var punctRule=dumbmachine.clips.CompositionRule.parse(9201,"smoke-sentence",dumbmachine.clips.CompositionRule.source("smoke-sentence",
+                List.of(new dumbmachine.clips.CompositionRule.Slot(phrase),new dumbmachine.clips.CompositionRule.Slot(verb),
+                    new dumbmachine.clips.CompositionRule.Literal(".")),sent));
+            long version=grammar.fork(demo.version(),"Smoke sentence grammar",
+                List.of(new dumbmachine.production.GrammarStore.Rule(punctRule.name(),punctRule.encode(),"fixture")),List.of(),List.of());
             var store=new PopulationStore(c);
             var pop=store.defaultPopulation();
-            long id=store.addLearner(pop.id(),"Smoke Learner",demo.version(),42,5);
+            long id=store.addLearner(pop.id(),"Smoke Learner",version,42,5);
             check(id>0,"learner not created");
-            return demo.version();
+            return version;
         }
     }
 

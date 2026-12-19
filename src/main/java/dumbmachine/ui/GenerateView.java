@@ -2,6 +2,7 @@ package dumbmachine.ui;
 
 import dumbmachine.generation.Generator;
 import dumbmachine.generation.Prose;
+import dumbmachine.generation.SentenceGenerator;
 import dumbmachine.persistence.Database;
 import dumbmachine.population.PopulationStore;
 import javafx.concurrent.Task;
@@ -87,24 +88,25 @@ public final class GenerateView {
             final int countF=n;
             final long seed=new Random().nextLong();
             run.setDisable(true);
-            status.setText("Generating up to "+countF+" distinct sentences under version "+version+" (seed "+seed+")…");
-            var task=new Task<Generator.Result>(){@Override protected Generator.Result call()throws Exception{
-                var request=new Generator.Request(version,seed,64,4,1,16,500,countF,0,List.of(),Map.of(),Duration.ofSeconds(30));
-                try(var c=Database.open(db)){return new Generator(c).generate(request);}
+            status.setText("Generating up to "+countF+" complete sentences under version "+version+" (seed "+seed+")…");
+            var task=new Task<SentenceGenerator.Result>(){@Override protected SentenceGenerator.Result call()throws Exception{
+                var request=new SentenceGenerator.Request(version,seed,64,countF,Duration.ofSeconds(30));
+                try(var c=Database.open(db)){return new SentenceGenerator(c).generate(request);}
             }};
             task.setOnSucceeded(x->{
                 var r=task.getValue();
-                var surfaces=r.outputs().stream().map(Generator.Output::surface).toList();
+                var surfaces=r.outputs().stream().map(SentenceGenerator.Output::surface).toList();
                 String prose=Prose.layout(surfaces,new Random(seed));
                 output.setText(prose);
                 int paragraphs=prose.isEmpty()?0:prose.split("\n\n",-1).length;
                 int sentences=surfaces.size();
                 dumbmachine.telemetry.SessionTelemetry.event("generate.prose",Map.of("version",version,"requested",countF,"produced",sentences,"paragraphs",paragraphs,"firings",r.firings(),"truncated",r.truncated(),"seed",seed));
                 StringBuilder msg=new StringBuilder();
-                if(sentences==0)msg.append("Requested "+countF+" sentences but the machine produced none under version "+version+" within the bounded search (not evidence of invalidity).");
-                else if(sentences<countF)msg.append("HONEST SHORTFALL: requested "+countF+" sentences, but the machine produced only "+sentences+" distinct sentences under version "+version+" within the bounded search — shown below; no canned text substituted.");
-                else msg.append("Generated exactly "+sentences+" sentences under version "+version+".");
-                msg.append(" "+paragraphs+" paragraph(s) · "+r.firings()+" firings"+(r.truncated()?" · bounded/truncated":"")+" · seed "+seed);
+                msg.append(r.status());
+                if(!r.outputs().isEmpty()){
+                    long predicted=r.outputs().stream().mapToLong(SentenceGenerator.Output::predictedSlots).sum();
+                    msg.append(" · "+paragraphs+" paragraph(s) · "+r.firings()+" firings"+(r.truncated()?" · bounded/truncated":"")+" · "+predicted+" predicted-compatibility slot(s)"+" · seed "+seed);
+                }
                 status.setText(msg.toString());
                 run.setDisable(false);
             });

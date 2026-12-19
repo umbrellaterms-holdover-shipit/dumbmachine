@@ -17,6 +17,11 @@ public final class GrammarStore {
     public long color(String name,String description)throws SQLException{
         return Sql.transaction(c,()->colorInTransaction(name,description));
     }
+    /** Resolve an existing color id by name, or -1 when absent. */
+    public long colorBy(String name)throws SQLException{
+        String id=Sql.stringOrNull(c,"SELECT id FROM colors WHERE name=?",name);
+        return id==null?-1:Long.parseLong(id);
+    }
     public long colorInTransaction(String name,String description)throws SQLException{
         if(name.isBlank())throw new IllegalArgumentException("Empty color");
         if(c.getAutoCommit())throw new SQLException("Transaction required");
