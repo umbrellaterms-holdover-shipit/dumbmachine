@@ -1,5 +1,8 @@
 # Standalone production architecture — corrective implementation mandate
 
+> **Superseded as a controlling specification (2026-12-19):** Follow [BIDIRECTIONAL_RULE_LEARNING.md](BIDIRECTIONAL_RULE_LEARNING.md) first. This document is historical context and compatible engineering guidance only; its author-driven learning, old learning preservation/adoption and acceptance sequencing are overridden. The AnaCat freeze and one-machine/data-preservation constraints remain.
+
+
 **Owner-approved direction, 2026-12-17. Active controlling specification.**
 Baseline: `8a5ea6e486a17eee235f0ad6d0334ef12086ba5c`.
 Audience: the DumbMachine implementation agent (OpenCode).

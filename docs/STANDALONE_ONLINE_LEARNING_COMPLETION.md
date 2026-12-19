@@ -1,5 +1,8 @@
 # Standalone completion: playable online learning and outstanding defects
 
+> **Superseded as a controlling specification (2026-12-19):** Follow [BIDIRECTIONAL_RULE_LEARNING.md](BIDIRECTIONAL_RULE_LEARNING.md) first. Its bidirectional learner, executable colors, safe invalidation and actual online learning acceptance replace conflicting old author-driven gates. Preserve compatible user-facing workflows and engineering constraints below, not the old critical path.
+
+
 **Owner-directed corrective extension, 2026-12-18. Active implementation mandate.**
 Baseline: `097d2869151bcec90be496440fa292e0eeddbb35` (Gate G handoff).
 Read with [STANDALONE_PRODUCTION_CORRECTION.md](STANDALONE_PRODUCTION_CORRECTION.md). This extension overrides any conflicting milestone completion claims, sequencing, fixture requirements and interpretation of “no paid inference while chatting.” The original one-machine architecture, preservation of data, engineering constraints and freeze on AnaCat integration remain in force.

@@ -1,5 +1,11 @@
 # Implementation status
 
+## Active architecture correction — 2026-12-19
+
+**Implementation outstanding.** [BIDIRECTIONAL_RULE_LEARNING.md](BIDIRECTIONAL_RULE_LEARNING.md) is the controlling mandate. Baseline `362a6304d0b8453403569f2db6b934292f75f8f4`. The previous author-driven pipeline and its learned state are rejected; prior checkpoints, demonstrations and tests do not establish acceptance of the restored learner. The assignment includes safe invalidation, V2 bidirectional acquisition, executable colors, code-only author tasks, sparse rule-informed prediction, and real corpus-backed generation. Begin at V2 reference `9e5f41c6aa6773a47eeaa0da1d9ed5fd7ab79d69`; keep prior status below as historical evidence and update this section with actual implementation/verification.
+
+---
+
 ## Active acceptance audit — 0418b7b (implementation outstanding)
 
 Controlling [STANDALONE_ONLINE_LEARNING_COMPLETION.md](STANDALONE_ONLINE_LEARNING_COMPLETION.md) **§7** reopens the attempted G2 delivery. Prior test results below are historical evidence of their actual tested behavior; they are not current acceptance. No owner approval has been given.
