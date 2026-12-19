@@ -1,8 +1,0 @@
-Gate H §7.2: pinned-vs-following head selection + durable selection
-
-After the online promotion, the test verifies that pinning the new version
-supports the input while pinning the OLD version still returns NONE (a pinned old
-head never inherits the new capability), and that the follow/pin selection is
-durably persisted on the conversation row (not transient UI state). Restart
-round-trip of follow/pin is already covered by GateF2ChatTest on a reopened file
-DB. docs/STATUS.md adds the §7.2 pinned-vs-following row.
