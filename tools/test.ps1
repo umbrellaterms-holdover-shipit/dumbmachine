@@ -70,5 +70,7 @@ try {
     Assert-Exit 'Recombination tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.TelemetryTest
     Assert-Exit 'Telemetry tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.DiscoveryTest
+    Assert-Exit 'Discovery bridge tests'
 } finally { Pop-Location }
 & "$PSScriptRoot\verify-headless.ps1"
