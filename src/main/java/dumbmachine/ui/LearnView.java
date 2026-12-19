@@ -81,10 +81,12 @@ public final class LearnView {
             if(b!=null&&(b.equals("SOURCE")||b.equals("CONVERSATION")))
                 criterionBox.setValue(b.equals("SOURCE")?dumbmachine.oracle.Criteria.SOURCE:dumbmachine.oracle.Criteria.CONVERSATION);
         });
+        var onlineBox=new CheckBox("Online learning");
+        onlineBox.setTooltip(new Tooltip("Opt in to online learning (spec §4/H): each cycle materializes eligible live Chat contributions for this learner as scoped TRAIN evidence, so a promotion can offer an improved grammar version that subsequent Chat turns follow. Budget/cost authorization for any provider calls is separate."));
         var box=new VBox(10,heading,intro,corpus,models,new HBox(8,importButton,settings),
             new HBox(8,new Label("Learners"),count,new Label("Cycles/learner"),cycles,new Label("Shared budget ($)"),budget),
             new HBox(8,new Label("Author"),authorLimit,new Label("Oracle"),oracleLimit,new Label("Gen"),genLimit),
-            new HBox(8,new Label("Scope"),scopeBox,new Label("Criterion"),criterionBox),
+            new HBox(8,new Label("Scope"),scopeBox,new Label("Criterion"),criterionBox,new Label("Online"),onlineBox),
             new HBox(8,start,pauseAll,compare,refresh),
             estimate,status,ledger,queue,new Label("Learners"),table,new Label("Head comparisons (matched settings only)"),comparison);
         VBox.setVgrow(table,Priority.ALWAYS);
@@ -328,6 +330,7 @@ public final class LearnView {
                 busy=true;allPaused=false;controls();status.setText("Starting population…");
                 final AuthorContext.Scope scope=AuthorContext.Scope.valueOf(scopeBox.getValue());
                 final String criterion=criterionBox.getValue();
+                final boolean online=onlineBox.isSelected();
                 final PopulationRunner.Limits limits=new PopulationRunner.Limits((int)authorL,(int)oracleL,(int)genL);
                 var task=new Task<Snapshot>(){@Override protected Snapshot call()throws Exception{
                     var models=ModelSettings.current();
@@ -340,7 +343,7 @@ public final class LearnView {
                         ps.ensureLearnerCount();
                         for(var learner:ps.learners(population)){
                             Sql.update(c,"UPDATE learners SET cycle_limit=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",cycleLimit,learner.id());
-                            new QuickLearning(c).startPopulationSession(new PopulationStore(c).getLearner(learner.id()),models,scope,criterion);
+                            new QuickLearning(c).startPopulationSession(new PopulationStore(c).getLearner(learner.id()),models,scope,criterion,online);
                         }
                     }
                     String ov=OpenRouterOracle.versionFor(models.oracleModel());
@@ -351,7 +354,7 @@ public final class LearnView {
                     Controller.this.runner=runner;
                     try(runner){
                         runner.start(population,limits,(c,l)->author::propose,oracle,
-                            (c,l)->new QuickLearning(c).startPopulationSession(l,models,scope,criterion),2,
+                            (c,l)->new QuickLearning(c).startPopulationSession(l,models,scope,criterion,online),2,
                             p->{long now=System.currentTimeMillis();if(now-lastUpdate>750){lastUpdate=now;Platform.runLater(Controller.this::reload);}});
                         Platform.runLater(Controller.this::controls);
                         runner.await();

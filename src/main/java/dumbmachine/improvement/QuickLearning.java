@@ -24,9 +24,15 @@ public final class QuickLearning {
         }
     }
     public long startOrResume(ModelSettings models,int cycles)throws SQLException{
-        return startOrResume(models,cycles,AuthorContext.Scope.ALL,null);
+        return startOrResume(models,cycles,AuthorContext.Scope.ALL,null,false);
     }
     public long startOrResume(ModelSettings models,int cycles,AuthorContext.Scope scope,String criterion)throws SQLException{
+        return startOrResume(models,cycles,scope,criterion,false);
+    }
+    /** Online-learning variant (spec §4/H): when {@code online}, eligible live Chat contributions for the
+     *  owning learner are materialized as scoped TRAIN evidence on each cycle and may be experimented
+     *  against, so a promotion can offer an improved version that subsequent Chat turns follow. */
+    public long startOrResume(ModelSettings models,int cycles,AuthorContext.Scope scope,String criterion,boolean online)throws SQLException{
         if(cycles<0||cycles>100)throw new IllegalArgumentException("Enter 0–100 cycles (0 = unlimited)");
         Long selected=session();
         if(selected!=null)new Improvement(c).recoverExhaustedAuthor(selected);
@@ -60,7 +66,7 @@ public final class QuickLearning {
                 throw new IllegalStateException("Another session in this population is marked running");
             if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
             long id=loop.create(new Improvement.Config(version,models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
-                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:CYCLE_CAP*cycles,seed,offset),learner.id(),scope,criterion);
+                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:CYCLE_CAP*cycles,seed,offset),learner.id(),scope,criterion,online);
             if(previous!=null)Sql.update(c,"UPDATE improvement_sessions SET previous_session_id=? WHERE id=?",previous,id);
             Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
             return id;
@@ -121,9 +127,14 @@ public final class QuickLearning {
      *  The population-level ledger and caps govern spending; session caps are unlimited in population mode.
      *  A stale learner snapshot is re-read inside this transaction after adoption, so the session parent is authoritative. */
     public long startPopulationSession(PopulationStore.Learner supplied,ModelSettings models)throws SQLException{
-        return startPopulationSession(supplied,models,AuthorContext.Scope.ALL,null);
+        return startPopulationSession(supplied,models,AuthorContext.Scope.ALL,null,false);
     }
     public long startPopulationSession(PopulationStore.Learner supplied,ModelSettings models,AuthorContext.Scope scope,String criterion)throws SQLException{
+        return startPopulationSession(supplied,models,scope,criterion,false);
+    }
+    /** Online-learning population variant (spec §4/H): threads the per-session online opt-in through to
+     *  {@code Improvement.create}. */
+    public long startPopulationSession(PopulationStore.Learner supplied,ModelSettings models,AuthorContext.Scope scope,String criterion,boolean online)throws SQLException{
         return Sql.transaction(c,()->{
             var store=new PopulationStore(c);
             store.adoptLegacyInTransaction();
@@ -147,7 +158,7 @@ public final class QuickLearning {
             int offset=(int)Math.min(Integer.MAX_VALUE,((long)learner.offset()+32L*Math.max(1,finished))%count);
             int cycles=learner.cycleLimit();
             long id=loop.create(new Improvement.Config(learner.currentVersion(),models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
-                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:-1,seed,offset),learner.id(),scope,criterion);
+                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:-1,seed,offset),learner.id(),scope,criterion,online);
             if(sid!=null)Sql.update(c,"UPDATE improvement_sessions SET previous_session_id=? WHERE id=?",sid,id);
             if(learner.id()==1)Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
             SessionTelemetry.event("learner.sessionStart",Map.of("learner",learner.id(),"session",id,"parent",learner.currentVersion(),"seed",seed,"offset",offset));
