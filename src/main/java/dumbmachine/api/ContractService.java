@@ -1,6 +1,5 @@
 package dumbmachine.api;
 
-import dumbmachine.author.AuthorStore;
 import dumbmachine.evaluation.Benchmark;
 import dumbmachine.generation.Generator;
 import dumbmachine.persistence.Sql;
@@ -82,7 +81,7 @@ public final class ContractService {
         var m=new LinkedHashMap<String,Object>();
         m.put("contractVersion",Contract.VERSION);
         m.put("majorVersion",Contract.MAJOR_VERSION);
-        m.put("operations",List.of("capabilities/describe","create","fork","modify","recombine","execute","evaluate","startLearning","submitObservation","select","promote","inspect"));
+        m.put("operations",List.of("capabilities/describe","create","fork","recombine","execute","evaluate","startLearning","submitObservation","select","promote","inspect"));
         m.put("schemas",List.of(
             Map.of("ref",Contract.SCHEMA_TOKEN_SURFACE,"kind","linear tokens")));
         m.put("suspendedSchemas",List.of(Contract.SCHEMA_SCENE_CLAIMS,Contract.SCHEMA_SOFTWARE_SOURCE));
@@ -196,21 +195,6 @@ public final class ContractService {
         Map<String,Object> request=Map.of("operation","fork","parent",parent.toMap(),"label",label==null?"":label);
         return mutateSystem(opIdArgument,"fork",request,()->
             system(Sql.transaction(c,()->new GrammarStore(c).forkInTransaction(grammarVersionId(parent),label,List.of(),List.of(),List.of()))));
-    }
-    /** External proposal patch; provenance links the producing author-run attempt. */
-    public ProductionSystem modify(Ref parent,String proposalJson,String model,Long attemptRefHint)throws Exception{
-        return modify(null,parent,proposalJson,model,attemptRefHint);
-    }
-    public ProductionSystem modify(String opIdArgument,Ref parent,String proposalJson,String model,Long attemptRefHint)throws Exception{
-        long parentVersion=grammarVersionId(parent);
-        Map<String,Object> request=Map.of("operation","modify","parent",parent.toMap(),"model",model==null?"":model);
-        return mutateSystem(opIdArgument,"modify",request,()->{
-            var store=new AuthorStore(c);
-            long run=store.begin(parentVersion,model==null||model.isBlank()?"external/proposal":model,proposalJson);
-            store.complete(run,proposalJson,0,0,0L,null);
-            long trial=store.stage(run); // staging is its own atomic transaction; never mutates the parent
-            return system(trial);
-        });
     }
     public ProductionSystem recombine(Ref recipient,Ref donor,Set<GrammarStore.MembershipKey> memberships,
                                       Set<Long> ruleIds,String label)throws Exception{

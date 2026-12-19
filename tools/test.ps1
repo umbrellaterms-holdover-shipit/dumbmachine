@@ -30,42 +30,27 @@ try {
     Assert-Exit 'Unified engine (Gate A) tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateCMechanicsTest
     Assert-Exit 'Gate C mechanics tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateDLearningTest
-    Assert-Exit 'Gate D learning tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateD2ScopeTest
-    Assert-Exit 'Gate D2 scope and criterion tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateESourceTest
-    Assert-Exit 'Gate E source output tests'
+    # Legacy AAC learning-flow gate tests (Improvement/QuickLearning/TrialRunner/AuthorGame and
+    # scope/criterion/online variants) were retired with the author-driven learning path (owner
+    # mandate 2026-12-19) and live on as history under src/test-retired, never compiled here.
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateFChatTest
     Assert-Exit 'Gate F chat tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateF2ChatTest
     Assert-Exit 'Gate F2 persistent chat tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateHOnlineLearningTest
-    Assert-Exit 'Gate H online learning tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.OracleTest
     Assert-Exit 'Oracle tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveLearningTest
     Assert-Exit 'Active learning tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ArchiveTest
     Assert-Exit 'Archive tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.AuthorTest
-    Assert-Exit 'Author tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.BenchmarkTest
     Assert-Exit 'Benchmark tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ImprovementTest
-    Assert-Exit 'Improvement tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.MultiLearnerTest
-    Assert-Exit 'Multi-learner tests'
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.LearningContextTest
+    Assert-Exit 'Learning context (Phase 1) tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ModelSettingsTest
     Assert-Exit 'Model settings tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.GenerateProseTest
     Assert-Exit 'Generate prose tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.QuickLearningTest
-    Assert-Exit 'Quick learning tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.PopulationTest
-    Assert-Exit 'Population tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.PopulationLedgerTest
-    Assert-Exit 'Population ledger tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.PopulationCompareTest
     Assert-Exit 'Population comparison tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.RecombinationTest

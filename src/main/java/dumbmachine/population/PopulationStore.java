@@ -15,7 +15,7 @@ public final class PopulationStore {
     public record Population(long id,String name,String state,long totalCapMicros,long seed){}
     public record Budget(long totalCapMicros,long authorCapMicros,long oracleCapMicros){}
     public record Learner(long id,long population,String name,long currentVersion,long seed,int offset,
-                           int cycleLimit,boolean enabled,String state,String detail){}
+                           int cycleLimit,boolean enabled,String state,String detail,String contextKey){}
     private final Connection c;
     public PopulationStore(Connection c){this.c=c;}
 
@@ -38,14 +38,14 @@ public final class PopulationStore {
         Sql.update(c,"UPDATE populations SET total_cap_micros=?,author_cap_micros=?,oracle_cap_micros=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",totalCap,authorCap,oracleCap,population);
     }
     public Learner getLearner(long id)throws SQLException{
-        try(var p=Sql.prepare(c,"SELECT id,population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail FROM learners WHERE id=?",id);var r=p.executeQuery()){
+        try(var p=Sql.prepare(c,"SELECT id,population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail,context_key FROM learners WHERE id=?",id);var r=p.executeQuery()){
             if(!r.next())throw new SQLException("Unknown learner "+id);
             return learner(r);
         }
     }
     public List<Learner> learners(long population)throws SQLException{
         var out=new ArrayList<Learner>();
-        try(var p=Sql.prepare(c,"SELECT id,population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail FROM learners WHERE population_id=? ORDER BY id",population);var r=p.executeQuery()){
+        try(var p=Sql.prepare(c,"SELECT id,population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail,context_key FROM learners WHERE population_id=? ORDER BY id",population);var r=p.executeQuery()){
             while(r.next())out.add(learner(r));
         }
         return List.copyOf(out);
@@ -57,7 +57,7 @@ public final class PopulationStore {
     }
     private static Learner learner(ResultSet r)throws SQLException{
         return new Learner(r.getLong(1),r.getLong(2),r.getString(3),r.getLong(4),r.getLong(5),r.getInt(6),
-            r.getInt(7),r.getInt(8)!=0,r.getString(9),r.getString(10));
+            r.getInt(7),r.getInt(8)!=0,r.getString(9),r.getString(10),r.getString(11));
     }
     private static Long quickLearningSession(Connection c)throws SQLException{
         try(var p=Sql.prepare(c,"SELECT value FROM settings WHERE key=?",QUICK_SESSION_KEY);var r=p.executeQuery()){
@@ -109,7 +109,8 @@ public final class PopulationStore {
         if(count<0||count>64)throw new IllegalArgumentException("Learner count must be 0–64");
         Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",LEARNER_COUNT_KEY,Integer.toString(count));
     }
-    /** Add learners up to the configured count, forking the adopted population head with distinct seeds. */
+    /** Add learners up to the configured count, forking the adopted population head with distinct seeds.
+     *  New learners are registered under the current learning context so their heads stay readable. */
     public List<Learner> ensureLearnerCount()throws SQLException{
         return Sql.transaction(c,()->{
             // Legacy adoption must complete before additional learners fork, so their parent is the adopted head.
@@ -118,10 +119,11 @@ public final class PopulationStore {
             if(existing.isEmpty())throw new SQLException("Default population has no learners");
             int target=configuredLearnerCount();
             long forkParent=existing.get(0).currentVersion();
+            String contextKey=new dumbmachine.learning.LearningContext(c).current();
             for(int i=existing.size();target>existing.size()&&i<target;i++){
                 long seed=population.seed()+i;
-                long id=Sql.insert(c,"INSERT INTO learners(population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail) VALUES(?,?,?,?,?,0,1,'READY','Forked from the population head') RETURNING id",population.id(),"Learner "+(i+1),forkParent,seed,0);
-                SessionTelemetry.event("learner.forked",Map.of("learner",id,"parent",forkParent,"origin",isAdopted()?"adopted-legacy-head":"root"));
+                long id=Sql.insert(c,"INSERT INTO learners(population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail,context_key) VALUES(?,?,?,?,?,0,1,'READY','Forked from the population head',?) RETURNING id",population.id(),"Learner "+(i+1),forkParent,seed,0,contextKey);
+                SessionTelemetry.event("learner.forked",Map.of("learner",id,"parent",forkParent,"origin",isAdopted()?"adopted-legacy-head":"root","context",contextKey));
             }
             return learners(population.id());
         });
@@ -129,14 +131,27 @@ public final class PopulationStore {
     private boolean isAdopted()throws SQLException{
         return Sql.number(c,"SELECT COUNT(*) FROM settings WHERE key=?",ADOPTED_KEY)!=0;
     }
+    /** Region check: the learner's head belongs to the learning context that forked it; a write
+     *  targeting a learner whose context was invalidated is refused so stale state can never be
+     *  modified. Call inside the write transaction before committing. */
+    public void requireCurrentContext(long learnerId)throws SQLException{
+        String key;
+        try(var p=Sql.prepare(c,"SELECT context_key FROM learners WHERE id=?",learnerId);var r=p.executeQuery()){
+            if(!r.next())throw new SQLException("Unknown learner "+learnerId);
+            key=r.getString(1);
+        }
+        String now=new dumbmachine.learning.LearningContext(c).current();
+        if(!now.equals(key))
+            throw new IllegalStateException("Learner "+learnerId+" belongs to learning context "+key+" but the current context is "+now
+                +"; invalidated heads are frozen history and cannot be written");
+    }
     /** Explicit non-destructive recovery: reparent an idle learner to a chosen sealed version.
      *  Refused while the learner still has an active (READY/RUNNING/PAUSED/BLOCKED) session. */
     public void forkLearnerFromVersion(long learnerId,long version)throws SQLException{
         Sql.transaction(c,()->{
             if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",version)!=1)
                 throw new IllegalArgumentException("Choose an existing sealed grammar version");
-            if(Sql.number(c,"SELECT COUNT(*) FROM learners WHERE id=?",learnerId)!=1)
-                throw new SQLException("Unknown learner");
+            requireCurrentContext(learnerId);
             if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE learner_id=? AND state IN ('READY','RUNNING','PAUSED','BLOCKED')",learnerId)!=0)
                 throw new IllegalStateException("Learner has an active session; end or finish it before reparenting");
             Sql.update(c,"UPDATE learners SET current_version=?,seed=(SELECT seed FROM learners WHERE id=?),updated_at=CURRENT_TIMESTAMP WHERE id=?",version,learnerId,learnerId);
@@ -152,21 +167,27 @@ public final class PopulationStore {
             if(name==null||name.isBlank()||seed<0||cycleLimit<0||cycleLimit>100)
                 throw new IllegalArgumentException("Invalid learner configuration");
             if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",version)!=1)throw new SQLException("Unknown head version");
-            return Sql.insert(c,"INSERT INTO learners(population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail) VALUES(?,?,?,?,?,?,1,'READY','') RETURNING id",population,name,version,seed,0,cycleLimit);
+            String contextKey=new dumbmachine.learning.LearningContext(c).current();
+            return Sql.insert(c,"INSERT INTO learners(population_id,name,current_version,seed,corpus_offset,cycle_limit,enabled,state,detail,context_key) VALUES(?,?,?,?,?,?,1,'READY','',?) RETURNING id",population,name,version,seed,0,cycleLimit,contextKey);
         });
     }
-    /** Promotion updates only this learner's head, atomically with the cycle outcome (see Improvement.finishFor). */
+    /** Promotion updates only this learner's head, fenced to the current learning context. */
     public void setHead(long learner,long version)throws SQLException{
         Sql.transaction(c,()->{setHeadInTransaction(learner,version);return null;});
     }
     public void setHeadInTransaction(long learner,long version)throws SQLException{
         if(c.getAutoCommit())throw new SQLException("Transaction required");
+        requireCurrentContext(learner);
         if(Sql.update(c,"UPDATE learners SET current_version=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",version,learner)!=1)
             throw new SQLException("Unknown learner");
     }
     public void state(long learner,String value,String detail)throws SQLException{
-        if(Sql.update(c,"UPDATE learners SET state=?,detail=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",value,detail==null?"":detail,learner)!=1)
-            throw new SQLException("Unknown learner");
+        Sql.transaction(c,()->{
+            requireCurrentContext(learner);
+            if(Sql.update(c,"UPDATE learners SET state=?,detail=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",value,detail==null?"":detail,learner)!=1)
+                throw new SQLException("Unknown learner");
+            return null;
+        });
         SessionTelemetry.event("learner.state",Map.of("learner",learner,"state",value,"detail",detail));
     }
     /** Population-scoped RUNNING guard: legacy unowned sessions still count, but sessions of other populations do not. */

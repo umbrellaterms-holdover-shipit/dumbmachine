@@ -9,7 +9,8 @@ import java.nio.file.*;
 import java.util.*;
 
 /** Contract production/1.0: canonical boundaries, idempotent operations, event-based evidence,
- *  system create/fork/modify/recombine, legacy execute, and expected-head promote over real SQLite + CLIPS. */
+ *  system create/fork/recombine, legacy execute, and expected-head promote over real SQLite + CLIPS.
+ *  The external modify/proposal-patch operation was retired with the author-driven AAC learning path. */
 public final class ContractTest {
     private static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
     private static String resource(String name)throws Exception{
@@ -74,13 +75,6 @@ public final class ContractTest {
                 check(fork.parents().stream().anyMatch(p->p.id().equals("g"+demo)),"Fork parent recorded");
                 var merged=service.recombine(service.systemRef(1),demoRef,Set.of(),Set.of(),"Contract recombine");
                 check(merged.parents().size()==2&&merged.grammarVersionId()>demo,"Two-parent recombination recorded");
-                // ---- external modify proposal stages a trial without mutating the parent ----
-                long sentence=Sql.number(c,"SELECT id FROM sentences WHERE surface='red dogs run'");
-                String proposal=proposalJson(sentence);
-                long beforeMembers=Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=?",demo);
-                var trial=service.modify(demoRef,proposal,"offline/scripted",null);
-                check(trial.grammarVersionId()>demo,"Trials stage a new immutable version");
-                check(Sql.number(c,"SELECT COUNT(*) FROM version_memberships WHERE version_id=?",demo)==beforeMembers,"Parent not mutated by staging");
                 // ---- execute on the legacy domain: real CLIPS, artifacts stored, status vocabulary ----
                 var request=new ContractService.GenerationRequest("op-exec-1","production/1.0",demoRef,List.of(),
                     List.of(Map.of("port","output","schemaRef","dumbmachine/token-surface")),Map.of("required",List.of("red")),List.of(),
@@ -92,7 +86,7 @@ public final class ContractTest {
                 var artifact=result.outputs().get(0).artifactRef();
                 check(service.findArtifact(artifact.id())!=null,"Artifact content durably stored");
                 // ---- inspection is paged ----
-                check(service.systems(null,10).size()>=6,"Systems paged");
+                check(service.systems(null,10).size()>=5,"Systems paged");
                 check(service.artifacts(null,10).size()>=1,"Artifacts paged");
                 // ---- contract replay: the same op id + same request returns the ORIGINAL stored result ----
                 long derivationsBefore=Sql.number(c,"SELECT COUNT(*) FROM derivations");
@@ -121,12 +115,12 @@ public final class ContractTest {
                 // ---- expected-head CAS promote with a policy conclusion; stale conflict refused ----
                 long learner=1;
                 var learnerHead=new PopulationStore(c).getLearner(learner).currentVersion();
-                var newHeadRef=service.systemRef(trial.grammarVersionId());
+                var newHeadRef=service.systemRef(fork.grammarVersionId());
                 String conclusion=service.selectPromote(ref("l"+learner),service.systemRef(learnerHead),newHeadRef,"dumbmachine/promotion-policy/1",Map.of("decision","PROMOTED"),"matched development pools only");
-                check(!conclusion.isBlank()&&new PopulationStore(c).getLearner(learner).currentVersion()==trial.grammarVersionId(),"Head promoted with CAS");
+                check(!conclusion.isBlank()&&new PopulationStore(c).getLearner(learner).currentVersion()==fork.grammarVersionId(),"Head promoted with CAS");
                 try{service.selectPromote(ref("l"+learner),service.systemRef(learnerHead),newHeadRef,"x",Map.of(),"");throw new AssertionError("Stale head accepted");}
                 catch(IllegalStateException expected){}
-                check(new PopulationStore(c).getLearner(learner).currentVersion()==trial.grammarVersionId(),"CAS conflict did not move the head");
+                check(new PopulationStore(c).getLearner(learner).currentVersion()==fork.grammarVersionId(),"CAS conflict did not move the head");
             }
             // ---- fixture files are canonical and parse round-trip ----
             var parsedRef=Ref.parse((Map<?,?>)dumbmachine.oracle.Json.parse(resource("ref.json")));
@@ -146,13 +140,5 @@ public final class ContractTest {
         return new EvidenceService.Event(new EvidenceService.Flink(dumbmachine.oracle.Json.text(ref.get("sourceNamespace")),dumbmachine.oracle.Json.text(ref.get("eventId"))),
             List.of(Ref.parse(subject)),dumbmachine.oracle.Json.text(raw.get("eventKind")),dumbmachine.oracle.Json.text(raw.get("payloadSchemaRef")),
             raw.get("payload"),dumbmachine.oracle.Json.text(raw.get("observedAt")),dumbmachine.oracle.Json.text(raw.get("contextRef")),provenance);
-    }
-    private static String proposalJson(long sentence){
-        return """
-            {"explanation":"Contract modify fixture","colors":[{"alias":"p","name":"ct phrase","description":"subject"},{"alias":"v","name":"ct verb","description":"predicate"},{"alias":"s","name":"ct sentence","description":"utterance"}],
-            "spans":[{"alias":"p1","sentence":%d,"start":1,"length":2},{"alias":"p2","sentence":%d,"start":1,"length":2},{"alias":"v1","sentence":%d,"start":3,"length":1},{"alias":"v2","sentence":%d,"start":3,"length":1}],
-            "memberships":[{"fragment":"p1","color":"p"},{"fragment":"p2","color":"p"},{"fragment":"v1","color":"v"},{"fragment":"v2","color":"v"}],
-            "rules":[{"name":"combine-ct","clips":"(defrule combine-ct (has-color ?a @p) (has-color ?b @v) => (assert (candidate (left ?a) (right ?b) (color @s) (production combine-ct))))"}],"remove":[]}
-            """.formatted(sentence,sentence,sentence,sentence);
     }
 }

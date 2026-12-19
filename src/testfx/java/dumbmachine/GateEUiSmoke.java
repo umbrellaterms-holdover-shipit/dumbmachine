@@ -1,12 +1,12 @@
 package dumbmachine;
 
-import dumbmachine.author.AuthorStore;
-import dumbmachine.author.OpenRouterAuthor;
 import dumbmachine.corpus.*;
+import dumbmachine.fragments.Fragments;
 import dumbmachine.generation.*;
 import dumbmachine.oracle.Json;
 import dumbmachine.persistence.Database;
 import dumbmachine.persistence.Sql;
+import dumbmachine.production.GrammarStore;
 import dumbmachine.ui.GeneratorView;
 import javafx.application.Platform;
 import javafx.scene.Node;
@@ -121,10 +121,10 @@ public final class GateEUiSmoke {
         }
     }
 
-    /** Headless fixture on core APIs: import the tiny Java corpus, stage an exact-spans scripted
-     *  proposal (file byte ranges -> class-name and numeric-literal colors + one canonical
-     *  production), verify the novel mixed combination generates, and return the version/color
-     *  ids plus the expected novel surface and its export file name. */
+    /** Headless fixture on core APIs: import the tiny Java corpus, build an exact-spans fixture
+     *  grammar directly (file byte ranges -> fragments, class-name and numeric-literal colors,
+     *  memberships + one canonical production), verify the novel mixed combination generates, and
+     *  return the version/color ids plus the expected novel surface and its export file name. */
     private static String[] buildFixture(Path dir,Path db)throws Exception{
         Path src=Files.createDirectory(dir.resolve("src"));
         final String alpha="package shapes;\npublic class Alpha {\n  int size() { return 7; }\n}\n";
@@ -143,22 +143,33 @@ public final class GateEUiSmoke {
             String clips="java-unit :: lit "+Json.quote("package shapes;\npublic class ")
                 +", slot @classname, lit "+Json.quote(" {\n  int size() { return ")
                 +", slot @literal, lit "+Json.quote("; }\n}\n")+" => @unit";
-            String proposal="""
-                {"explanation":"Gate E UI fixture","colors":[
-                  {"alias":"classname","name":"ui-classname","description":"declared class name"},
-                  {"alias":"literal","name":"ui-literal","description":"numeric literal"},
-                  {"alias":"unit","name":"ui-unit","description":"complete compilation unit"}],
-                 "spans":[{"alias":"ca","file":%d,"start":%d,"end":%d},{"alias":"cb","file":%d,"start":%d,"end":%d},
-                          {"alias":"na","file":%d,"start":%d,"end":%d},{"alias":"nb","file":%d,"start":%d,"end":%d}],
-                 "memberships":[{"fragment":"ca","color":"classname"},{"fragment":"cb","color":"classname"},
-                                {"fragment":"na","color":"literal"},{"fragment":"nb","color":"literal"}],
-                 "rules":[{"name":"java-unit","clips":%s}],"remove":[],"retract":[]}
-                """.formatted(fa,aCls,aCls+"Alpha".length(),fb,bCls,bCls+"Beta".length(),fa,aNum,aNum+1,fb,bNum,bNum+1,Json.quote(clips));
-            var store=new AuthorStore(c);
-            long run=store.begin(1,"offline","Gate E UI fixture");
-            store.complete(run,proposal,0,0,0L,null);
-            trial=store.stage(run);
-            unit=Sql.number(c,"SELECT id FROM colors WHERE name='ui-unit'");
+            // The AAC proposal-staging path is retired; build the same fixture grammar directly from the
+            // exact source spans (byte ranges -> fragments, colors, memberships, one canonical rule).
+            final long[] tu=Sql.transaction(c,()->{
+                var grammar=new GrammarStore(c);
+                long classname=grammar.colorInTransaction("ui-classname","declared class name");
+                long literal=grammar.colorInTransaction("ui-literal","numeric literal");
+                long unitColor=grammar.colorInTransaction("ui-unit","complete compilation unit");
+                String canonical=dumbmachine.clips.CompositionRule.parse(1,"java-unit",
+                    clips.replace("@classname",Long.toString(classname)).replace("@literal",Long.toString(literal)).replace("@unit",Long.toString(unitColor))).encode();
+                var sourceFiles=new SourceFiles(c);
+                var fragments=new Fragments(c);
+                var memberships=new ArrayList<GrammarStore.Membership>();
+                long[] spans={fa,aCls,aCls+"Alpha".length(),classname,
+                              fb,bCls,bCls+"Beta".length(),classname,
+                              fa,aNum,aNum+1,literal,
+                              fb,bNum,bNum+1,literal};
+                for(int i=0;i<spans.length;i+=4){
+                    String surface=sourceFiles.sliceText(spans[i],spans[i+1],spans[i+2]);
+                    sourceFiles.registerSpanInTransaction(spans[i],spans[i+1],spans[i+2],surface);
+                    long fragment=fragments.literalInTransaction(surface);
+                    memberships.add(new GrammarStore.Membership(fragment,spans[i+3],GrammarStore.State.VALID,GrammarStore.Basis.INFERRED,.5,"Gate E UI fixture"));
+                }
+                long trialVersion=grammar.forkInTransaction(1,"Gate E UI trial",
+                    List.of(new GrammarStore.Rule("java-unit",canonical,"Gate E UI fixture")),List.of(),memberships);
+                return new long[]{trialVersion,unitColor};
+            });
+            trial=tu[0];unit=tu[1];
             String novel=alpha.replace("return 7","return 9");
             var gen=new Generator(c).generate(new Generator.Request(trial,42,64,4,1,24,1000,200,unit,List.of(),Map.of(),java.time.Duration.ofSeconds(30)));
             boolean found=false;

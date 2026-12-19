@@ -39,7 +39,7 @@ public final class DumbmachineApp extends Application {
         Thread.setDefaultUncaughtExceptionHandler((thread,error)->{dumbmachine.telemetry.SessionTelemetry.error("uncaught",error);error.printStackTrace();});
         var nav = new ListView<String>();
         var basic = java.util.List.of("Learn","Corpus","Chat","Generate","Performance","Settings");
-        var advanced = java.util.List.of("Learn","Corpus","Chat","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments","Theory Author","Improvement");
+        var advanced = java.util.List.of("Learn","Corpus","Chat","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments");
         nav.getItems().setAll(basic);
         var laboratory = new CheckBox("Laboratory tools");
         laboratory.setOnAction(e -> {
@@ -65,7 +65,6 @@ public final class DumbmachineApp extends Application {
         VBox.setVgrow(content, Priority.ALWAYS);
         var library = new LibraryViews(worker, stage, Path.of("data", "dumbmachine.db"));
         var body = new VBox(16, title, content);
-        var improvementView = new Node[1];
         var learnView = new Node[1];
         var chatView = new Node[1];
         // Preserve the corpus import task, progress, and controls across navigation.
@@ -88,13 +87,8 @@ public final class DumbmachineApp extends Application {
                 view = chatView[0];
             }
             else if (selected.equals("Experiments")) view = dumbmachine.ui.OracleView.open(worker, Path.of("data", "dumbmachine.db"));
-            else if (selected.equals("Theory Author")) view = dumbmachine.ui.AuthorView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Performance")) view = dumbmachine.ui.PerformanceView.open(worker, Path.of("data", "dumbmachine.db"));
-            else if (selected.equals("Improvement")) {
-                if (improvementView[0] == null) improvementView[0] = dumbmachine.ui.ImprovementView.open(worker, Path.of("data", "dumbmachine.db"));
-                view = improvementView[0];
-            }
-            else if (selected.equals("Settings")) view = dumbmachine.ui.SettingsView.open();
+            else if (selected.equals("Settings")) view = dumbmachine.ui.SettingsView.open(Path.of("data", "dumbmachine.db"), worker);
             else if (selected.equals("Corpus")) {
                 if (corpusView[0] == null) corpusView[0] = library.open(selected);
                 view = corpusView[0];

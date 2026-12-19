@@ -3,10 +3,17 @@ package dumbmachine.ui;
 import dumbmachine.settings.ModelSettings;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import java.nio.file.Path;
+import java.util.concurrent.Executor;
 
 public final class SettingsView {
     private SettingsView(){}
+    /** Plain settings form; the secondary invalidation control needs a database path. */
     public static VBox open(){
+        return open(Path.of("data","dumbmachine.db"),Runnable::run);
+    }
+    /** Settings form plus the secondary "Invalidate learning / Start fresh" control (Learn is primary). */
+    public static VBox open(Path db,Executor worker){
         var settings=ModelSettings.current();
         var key=new PasswordField();key.setText(settings.key());
         if(ModelSettings.keySource().startsWith("AnaCat"))key.setText(ModelSettings.credential());key.setPromptText("Local OpenRouter API key");
@@ -50,7 +57,26 @@ public final class SettingsView {
             }catch(Exception ex){status.setText("Could not load AnaCat settings.");}
         });
         clear.setOnAction(e->{key.clear();status.setText("Key cleared from form. Save to remove the local key and disable AnaCat fallback; environment key still works.");});
-        var form=new VBox(10,new Label("OpenRouter settings"),new Label("API key"),key,new Label("Default theory author model"),author,new Label("Default validation / oracle model"),oracle,new Separator(),inference,inferenceNote,reset,new HBox(8,save,inherit,clear),status,note);
+        var invalidateStatus=new Label();invalidateStatus.setWrapText(true);
+        var invalidate=new Button("Invalidate learning / Start fresh");
+        invalidate.setTooltip(new Tooltip("Archive current learned state under the old context and fork fresh active heads from the preserved root. No rows are deleted; the corpus, provenance, ledger and chat history stay byte-identical. Old learned state is read-only history, never used by the fresh context."));
+        invalidate.setOnAction(e->{
+            var confirm=new Alert(Alert.AlertType.CONFIRMATION,
+                "Invalidate learning and start fresh?\n\n• Current learned state is archived to quarantine_history under the old context.\n• Fresh sealed heads are forked from the preserved root under a new context.\n• Nothing is deleted; stale workers under the old context can no longer write into learning state.",
+                ButtonType.OK,ButtonType.CANCEL);
+            if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;
+            invalidate.setDisable(true);invalidateStatus.setText("Invalidating learning…");
+            var task=new javafx.concurrent.Task<dumbmachine.learning.LearningContext.Reset>(){
+                @Override protected dumbmachine.learning.LearningContext.Reset call()throws Exception{
+                    try(var c=dumbmachine.persistence.Database.open(db)){return new dumbmachine.learning.LearningContext(c).reset("user initiated from Settings");}
+                }};
+            task.setOnSucceeded(done->{invalidate.setDisable(false);var r=task.getValue();
+                invalidateStatus.setText("Learning invalidated: context "+r.contextKey()+", fresh heads for "+r.freshHeads().size()+" learner(s), "+r.archivedRows()+" archived row(s).");});
+            task.setOnFailed(done->{invalidate.setDisable(false);invalidateStatus.setText("Invalidation failed: "+java.util.Objects.toString(task.getException().getMessage(),"unknown error"));});
+            worker.execute(task);
+        });
+        var form=new VBox(10,new Label("OpenRouter settings"),new Label("API key"),key,new Label("Default theory author model"),author,new Label("Default validation / oracle model"),oracle,new Separator(),inference,inferenceNote,reset,new HBox(8,save,inherit,clear),status,note,
+            new Separator(),new Label("Learning context"),invalidate,invalidateStatus);
         var scroll=new ScrollPane(form);scroll.setFitToWidth(true);var result=new VBox(scroll);VBox.setVgrow(scroll,Priority.ALWAYS);return result;
     }
 }

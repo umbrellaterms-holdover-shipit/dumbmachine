@@ -20,7 +20,7 @@ import java.util.*;
  *  generation branches, expansion of a chosen derivation's children), scores the candidates itself
  *  (e.g. with the Ganglion score service), and returns the scores here; {@code choose} persists the
  *  chosen branch plus the director's oracle evidence in the {@code discovery_decisions} ledger
- *  (schema v27). Without scores the same budgeted run picks the deterministic first candidate
+ *  (schema v28). Without scores the same budgeted run picks the deterministic first candidate
  *  (unguided), so guided and unguided modes stay comparable. All symbolic meaning lives in the
  *  director; this machine stays domain-free over colors/rules/fragments.</p>
  *

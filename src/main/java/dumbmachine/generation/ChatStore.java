@@ -190,8 +190,7 @@ public final class ChatStore {
         return out;
     }
 
-    /** The archive message ids currently materialized into the learner's LIVE source (for AuthorContext to
-     *  present as referenceable spans). */
+    /** The archive message ids currently materialized into the learner's LIVE source. */
     public static List<Long> liveMessageIds(Connection c,long learnerId)throws SQLException{
         var out=new ArrayList<Long>();
         if(learnerId<=0)return out;

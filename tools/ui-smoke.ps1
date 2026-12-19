@@ -8,9 +8,10 @@ New-Item -ItemType Directory -Path $out -Force | Out-Null
 $source = Join-Path $Root 'src\testfx\java\dumbmachine\GateEUiSmoke.java'
 $sourceF = Join-Path $Root 'src\testfx\java\dumbmachine\GateFUiSmoke.java'
 $sourceG = Join-Path $Root 'src\testfx\java\dumbmachine\GateGenerateUiSmoke.java'
+$sourceL = Join-Path $Root 'src\testfx\java\dumbmachine\GateLearnUiSmoke.java'
 $classpath = "$Root\out\classes;$($d.Classpath)"
 # Compile with the same module path as the real app; run the views on a real FX toolkit.
-& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none --module-path `"$($d.Fx)`" --add-modules javafx.controls -classpath `"$classpath`" -d `"$out`" `"$source`" `"$sourceF`" `"$sourceG`" 2>&1"
+& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none --module-path `"$($d.Fx)`" --add-modules javafx.controls -classpath `"$classpath`" -d `"$out`" `"$source`" `"$sourceF`" `"$sourceG`" `"$sourceL`" 2>&1"
 Assert-Exit 'UI smoke compilation'
 & $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateEUiSmoke
 Assert-Exit 'UI smoke (Gate E generate/export)'
@@ -18,4 +19,6 @@ Assert-Exit 'UI smoke (Gate E generate/export)'
 Assert-Exit 'UI smoke (Gate F chat)'
 & $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateGenerateUiSmoke
 Assert-Exit 'UI smoke (Generate screen)'
-Write-Output "PASS: real JavaFX generate/export, chat, and Generate exercises"
+& $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateLearnUiSmoke
+Assert-Exit 'UI smoke (Learn / invalidation)'
+Write-Output "PASS: real JavaFX generate/export, chat, Generate, and Learn invalidation exercises"
