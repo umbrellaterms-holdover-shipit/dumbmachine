@@ -1,5 +1,7 @@
 package dumbmachine.generation;
 
+import dumbmachine.corpus.Tokenizer;
+import dumbmachine.fragments.Fragments;
 import dumbmachine.persistence.Sql;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -97,6 +99,59 @@ public final class ChatStore {
                     rows.getInt(11)==0?null:rows.getInt(11),rows.getLong(12)==0?null:rows.getLong(12),
                     rows.getInt(13)!=0,rows.getString(14)));
             }
+        }
+        return out;
+    }
+
+    /** Eligible live user contributions for online learning (spec §4/H): distinct, newest-first user texts
+     *  from real Chat conversations, optionally restricted to a owning learner. Unknown/partial recognition
+     *  hypotheses (cancelled/failed/NONE replies) are included exactly like supported ones — their text is
+     *  the observed evidence the learner may investigate on a later bounded cycle. TEST/holdout material is
+     *  never returned. Always returns at most {@code limit} contributions. */
+    public static List<String> liveContributions(Connection c,long learnerId,int limit)throws SQLException{
+        var out=new ArrayList<String>();
+        if(limit<=0)return out;
+        var seen=new java.util.HashSet<String>();
+        String sql=learnerId==0
+            ?"SELECT cm.text FROM chat_messages cm WHERE cm.role='USER' AND cm.status!='NONE' ORDER BY cm.id DESC LIMIT ?"
+            :"SELECT cm.text FROM chat_messages cm JOIN conversations cv ON cv.id=cm.conversation_id WHERE cm.role='USER' AND cm.status!='NONE' AND cv.learner_id=? ORDER BY cm.id DESC LIMIT ?";
+        try(var p=learnerId==0?Sql.prepare(c,sql,limit):Sql.prepare(c,sql,learnerId,limit);var rows=p.executeQuery()){
+            while(rows.next()){
+                String text=rows.getString(1);
+                if(text==null||text.isBlank()||text.length()>4096||!seen.add(text))continue;
+                if(dumbmachine.evaluation.Benchmark.heldoutMaterial(c,text))continue;
+                out.add(text);
+                if(out.size()>=limit)break;
+            }
+        }
+        return out;
+    }
+
+    /** Materialize eligible live user contributions as TRAIN corpus sentences (spec §4/H) so the author can
+     *  reference their exact spans and propose productions/memberships over them, and so the learner can
+     *  acquire a judgment about them on a later bounded cycle. Idempotent by surface; a contribution already
+     *  present as a TRAIN sentence is reused, and a surface that exists under TEST is never re-purposed into
+     *  TRAIN. Returns the sentence ids (deduplicated, bounded by {@code limit}). Materializing observed text
+     *  is NOT validation: the oracle decides membership on an experiment, never automatically. */
+    public static List<Long> materializeLiveAsTrain(Connection c,long learnerId,int limit)throws SQLException{
+        var out=new ArrayList<Long>();
+        var fragments=new Fragments(c);
+        for(String text:liveContributions(c,learnerId,limit)){
+            String surface=Tokenizer.normalize(text);
+            if(surface.isEmpty()||surface.length()>4096)continue;
+            long existing=Sql.number(c,"SELECT COALESCE((SELECT id FROM sentences WHERE surface=?),0)",surface);
+            if(existing!=0){
+                if(Sql.string(c,"SELECT split FROM sentences WHERE id=?",existing).equals("TRAIN")&&!out.contains(existing))out.add(existing);
+                continue;
+            }
+            long id=Sql.insert(c,"INSERT INTO sentences(surface,split) VALUES(?,?) RETURNING id",surface,"TRAIN");
+            int i=0;
+            for(var token:Tokenizer.tokenize(surface)){
+                long atom=fragments.atomInTransaction(token);
+                long tid=Sql.number(c,"SELECT token_id FROM fragments WHERE id=?",atom);
+                Sql.update(c,"INSERT INTO sentence_tokens VALUES(?,?,?)",id,i++,tid);
+            }
+            out.add(id);
         }
         return out;
     }

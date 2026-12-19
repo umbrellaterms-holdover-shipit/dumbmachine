@@ -33,7 +33,7 @@ public final class Improvement {
             if(totalCap>=0&&authorReserve+activeSpend+2*benchmarkSpend>totalCap)throw new IllegalArgumentException("Total cap must cover one cycle's reservations");
         }
     }
-    public record Session(long id,long version,Config config,String state,String detail,Long learner,String scope,String criterion){};
+    public record Session(long id,long version,Config config,String state,String detail,Long learner,String scope,String criterion,boolean onlineLearning){};
     public record Cycle(long id,int ordinal,long parent,Long author,Long active,Long base,Long trial,String outcome,String detail){}
     public record Progress(long session,long version,int finished,long accounted,String state,String detail){}
     @FunctionalInterface public interface Author {OpenRouterAuthor.Reply propose(String prompt)throws Exception;}
@@ -61,18 +61,25 @@ public final class Improvement {
         return create(x,null);
     }
     public long create(Config x,Long learner)throws SQLException{
-        return create(x,learner,AuthorContext.Scope.ALL,null);
+        return create(x,learner,AuthorContext.Scope.ALL,null,false);
     }
     /** Create a session restricted to a single TRAIN corpus scope (spec D2). The scope is durable on the
      *  session and used when sampling evidence for the author and for the training-material count, so
      *  source-only and conversation-only learning never conflate domains and never read English sentences. */
     public long create(Config x,Long learner,AuthorContext.Scope scope)throws SQLException{
-        return create(x,learner,scope,null);
+        return create(x,learner,scope,null,false);
     }
     /** Create a session with a selected corpus scope and evaluation criterion. The criterion defaults to
      *  the oracle's English rubric and is durable on the session, recorded on every query, and drives the
      *  evaluator rubric so source/conversation sessions are never silently judged with the English prompt. */
     public long create(Config x,Long learner,AuthorContext.Scope scope,String criterion)throws SQLException{
+        return create(x,learner,scope,criterion,false);
+    }
+    /** Create a session with a selected corpus scope, evaluation criterion, and online-learning opt-in
+     *  (spec §4/H). When {@code online} is true the learner's cycles may draw on live user contributions
+     *  from the real Chat as scoped, deduplicated, ordered evidence, so a promotion can enable subsequent
+     *  turns. The flag is durable on the session and never changes an existing/historical session. */
+    public long create(Config x,Long learner,AuthorContext.Scope scope,String criterion,boolean online)throws SQLException{
         if(learner!=null){
             if(Sql.number(c,"SELECT COUNT(*) FROM learners WHERE id=?",learner)!=1)throw new SQLException("Unknown learner owner");
             if(Sql.number(c,"SELECT COUNT(*) FROM improvement_sessions WHERE learner_id=? AND state IN ('READY','RUNNING','PAUSED','BLOCKED')",learner)!=0)
@@ -82,13 +89,13 @@ public final class Improvement {
         if(criterion==null||criterion.isBlank())criterion=dumbmachine.oracle.OpenRouterOracle.criterionFor(x.oracleVersion());
         if(!dumbmachine.oracle.Criteria.known(criterion))throw new IllegalArgumentException("Unknown criterion: "+criterion);
         if(Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",x.version())!=1)throw new SQLException("Unknown parent version");
-        return Sql.insert(c,"INSERT INTO improvement_sessions(current_version,author_model,oracle_version,cycle_limit,author_tokens,author_reserve,active_requests,active_spend,sample_cap,benchmark_spend,oracle_reserve,total_cap,seed,corpus_offset,scope,criterion,state,learner_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'READY',?) RETURNING id",x.version(),x.authorModel(),x.oracleVersion(),x.cycles(),x.authorTokens(),x.authorReserve(),x.activeRequests(),x.activeSpend(),x.sampleCap(),x.benchmarkSpend(),x.oracleReserve(),x.totalCap(),x.seed(),x.offset(),scope.name(),criterion,learner);
+        return Sql.insert(c,"INSERT INTO improvement_sessions(current_version,author_model,oracle_version,cycle_limit,author_tokens,author_reserve,active_requests,active_spend,sample_cap,benchmark_spend,oracle_reserve,total_cap,seed,corpus_offset,scope,criterion,online_learning,state,learner_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'READY',?) RETURNING id",x.version(),x.authorModel(),x.oracleVersion(),x.cycles(),x.authorTokens(),x.authorReserve(),x.activeRequests(),x.activeSpend(),x.sampleCap(),x.benchmarkSpend(),x.oracleReserve(),x.totalCap(),x.seed(),x.offset(),scope.name(),criterion,online?1:0,learner);
     }
     public Session get(long id)throws SQLException{
         try(var p=Sql.prepare(c,"SELECT * FROM improvement_sessions WHERE id=?",id);var r=p.executeQuery()){
             if(!r.next())throw new SQLException("Unknown improvement session");
             long version=r.getLong("current_version");
-            return new Session(id,version,new Config(version,r.getString("author_model"),r.getString("oracle_version"),r.getInt("cycle_limit"),r.getInt("author_tokens"),r.getLong("author_reserve"),r.getInt("active_requests"),r.getLong("active_spend"),r.getInt("sample_cap"),r.getLong("benchmark_spend"),r.getLong("oracle_reserve"),r.getLong("total_cap"),r.getLong("seed"),r.getInt("corpus_offset")),r.getString("state"),r.getString("detail"),r.getObject("learner_id")==null?null:r.getLong("learner_id"),r.getString("scope"),r.getString("criterion"));
+            return new Session(id,version,new Config(version,r.getString("author_model"),r.getString("oracle_version"),r.getInt("cycle_limit"),r.getInt("author_tokens"),r.getLong("author_reserve"),r.getInt("active_requests"),r.getLong("active_spend"),r.getInt("sample_cap"),r.getLong("benchmark_spend"),r.getLong("oracle_reserve"),r.getLong("total_cap"),r.getLong("seed"),r.getInt("corpus_offset")),r.getString("state"),r.getString("detail"),r.getObject("learner_id")==null?null:r.getLong("learner_id"),r.getString("scope"),r.getString("criterion"),r.getInt("online_learning")!=0);
         }
     }
     private static Long nullable(ResultSet r,String column)throws SQLException{return r.getObject(column)==null?null:r.getLong(column);}
@@ -161,6 +168,10 @@ public final class Improvement {
             return true;
         });
     }
+    /** The owning learner id of a session (0 when unowned), used to scope live Chat contributions. */
+    static long learnerOwner(Connection c,long session)throws SQLException{
+        return Sql.number(c,"SELECT COALESCE(learner_id,0) FROM improvement_sessions WHERE id=?",session);
+    }
     /** Count of TRAIN material within the selected scope, used to derive the deterministic author-sample
      *  offset. SOURCE/CONVERSATION scopes count their span/message carriers instead of English sentences
      *  so a scope with no English training sentences is still schedulable. */
@@ -213,6 +224,7 @@ public final class Improvement {
         var s=get(id);var x=s.config();
         final AuthorContext.Scope scope=AuthorContext.Scope.valueOf(s.scope());
         final String criterion=s.criterion()==null||s.criterion().isBlank()?dumbmachine.oracle.OpenRouterOracle.criterionFor(x.oracleVersion()):s.criterion();
+        final boolean online=s.onlineLearning();
         if(!oracle.version().equals(x.oracleVersion()))throw new IllegalArgumentException("Oracle identity mismatch");
         long population=dumbmachine.population.ResourceLedger.populationOf(c,id);
         // Reconcile terminal-length author reservations recorded by earlier builds: they are completed paid
@@ -244,6 +256,12 @@ public final class Improvement {
                         break;
                     }
                     say(id,"Preparing author cycle "+cycle.ordinal(),update);
+                    if(online){
+                        // Make eligible live Chat contributions TRAIN-scoped evidence before sampling so the
+                        // author can reference their exact spans and propose productions over new material.
+                        try{dumbmachine.generation.ChatStore.materializeLiveAsTrain(c,learnerOwner(c,id),24);}
+                        catch(SQLException liveFailure){SessionTelemetry.error("improvement.liveMaterialize",liveFailure);}
+                    }
                     long count=scopeTrainingCount(c,scope);
                     if(count==0){state(id,"BLOCKED","Import a training corpus for the selected scope ("+scope+") first");break;}
                     int offset=(int)Math.min(Integer.MAX_VALUE,((long)x.offset()+32L*(cycle.ordinal()-1))%count);
@@ -269,7 +287,7 @@ public final class Improvement {
                     final long runId=aid;
                     try{
                         String feedback=AuthorGame.feedback(c,id,x.authorTokens(),progress(id).accounted());
-                        String data=AuthorContext.build(c,runId,parent,offset,seed,scope);
+                        String data=AuthorContext.build(c,runId,parent,offset,seed,scope,criterion,online,learnerOwner(c,id));
                         // Leave room for the game feedback within the existing prompt character cap.
                         int remaining=64000-feedback.length();
                         if(data.length()>remaining)data=data.substring(0,data.lastIndexOf('\n',remaining)+1);

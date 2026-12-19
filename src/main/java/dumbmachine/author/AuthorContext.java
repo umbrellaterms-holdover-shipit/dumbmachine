@@ -107,8 +107,18 @@ public final class AuthorContext {
         return build(c,runId,parent,offset,seed,Scope.ALL);
     }
     public static String build(Connection c,long runId,long parent,int offset,long seed,Scope scope)throws SQLException{
+        return build(c,runId,parent,offset,seed,scope,null,false,0);
+    }
+    /** Online-learning variant (spec §4/H): when {@code online}, live user contributions from the real
+     *  Chat (restricted to {@code learnerOwner} if non-zero) are included as additional TRAIN-scoped
+     *  evidence in the brief, so the author can propose productions/memberships over newly encountered
+     *  spans and unknown/partial recognition hypotheses. The selected criterion is declared explicitly. */
+    public static String build(Connection c,long runId,long parent,int offset,long seed,Scope scope,
+                               String criterion,boolean online,long learnerOwner)throws SQLException{
         if(offset<0||Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",parent)!=1)throw new IllegalArgumentException("Invalid parent or offset");
         if(scope==null)scope=Scope.ALL;
+        if(criterion==null||criterion.isBlank())criterion=dumbmachine.oracle.OpenRouterOracle.criterionFor("openrouter/placeholder/fragment-v2");
+        List<String> live=online?dumbmachine.generation.ChatStore.liveContributions(c,learnerOwner,24):List.of();
         var selected=sample(c,offset,seed,scope);
         SessionTelemetry.event("context.sample",Map.of("run",runId,"parent",parent,"offset",offset,"seed",seed,"corpus",fingerprint(c),"algorithm",1,"scope",scope.name(),"selected",selected));
         var out=new StringBuilder("Parent version "+parent+"\n");
@@ -147,6 +157,16 @@ public final class AuthorContext {
         }
         if(scope==Scope.SOURCE||scope==Scope.ALL)appendSources(c,out,offset,seed);
         if(scope==Scope.CONVERSATION||scope==Scope.ALL)appendConversation(c,out,offset,seed);
+        if(!live.isEmpty()){
+            out.append("Live Chat user contributions (scoped TRAIN evidence for online learning; exact stored text, newest first; user text is observed evidence, never auto-validated):\n");
+            int shown=0;
+            for(String text:live){
+                if(shown>=8||out.length()>60000)break;
+                shown++;
+                out.append("  live ").append(shown).append(": ").append(Json.quote(bounded(text,2000))).append('\n');
+            }
+        }
+        out.append("Evaluation criterion: ").append(criterion).append(online?" (online learning; live contributions are eligible TRAIN-scoped evidence)":"\n");
         out.append("Parent colors (ID, name, description; no unrelated versions):\n");
         if(activeColors.isEmpty())out.append("(none)\n");
         else for(long id:activeColors)append(c,out,"SELECT id,name,description FROM colors WHERE id=?",id);
