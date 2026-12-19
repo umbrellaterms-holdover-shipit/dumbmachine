@@ -4,6 +4,16 @@
 
 **Implementation outstanding.** [BIDIRECTIONAL_RULE_LEARNING.md](BIDIRECTIONAL_RULE_LEARNING.md) is the controlling mandate. Baseline `362a6304d0b8453403569f2db6b934292f75f8f4`. The previous author-driven pipeline and its learned state are rejected; prior checkpoints, demonstrations and tests do not establish acceptance of the restored learner. The assignment includes safe invalidation, V2 bidirectional acquisition, executable colors, code-only author tasks, sparse rule-informed prediction, and real corpus-backed generation. Begin at V2 reference `9e5f41c6aa6773a47eeaa0da1d9ed5fd7ab79d69`; keep prior status below as historical evidence and update this section with actual implementation/verification.
 
+### Mandate 2026-12-19 — implementation ledger (this is the controlling record)
+
+Approved plan: `C:\Users\Admin\.opencode\plan\dumbmachine-v3-bidirectional-plan.md` (owner-approved 2026-12-19 with implementation corrections 1–13; Phase P0–P8). Working head: `09481bb`. Each phase reports the owner's Section Checklist: (1) build locally, (2) tests pass locally, (3) UI smoke runs locally, (4) native smoke (CLIPS native binding) passes locally, (5) no paid inference paid/charged this round.
+
+| Phase | Deliverable | Build | Tests | UI smoke | Native smoke | No paid | Status |
+|---|---|---|---|---|---|---|---|
+| P0 | Baseline protection: untouched baseline verified | PASS | PASS | PASS | PASS | confirmed | Complete |
+
+- **P0 baseline verification (2026-12-19, real local JDK 27.0.1.1 + native CLIPSJNI + real Windows JavaFX 27, no paid inference):** `tools\test.ps1` full run PASS (exit 0) including every retained test group and headless core verification; `tools\ui-smoke.ps1` PASS (exit 0, real-FX generate/export, chat, and Generate screens); explicit native worker smoke `dumbmachine.clips.SmokeWorker` prints `CLIPS_SMOKE_OK` (exit 0). Tooling fix: `tools/build-lib.ps1` invoked `javac` directly so the compiler's stderr "Note:" line became a terminating NativeCommandError under PS 7.3+ `$ErrorActionPreference=Stop`, aborting the headless-verify step despite green tests; `build-lib.ps1` now routes javac through `cmd /c` exactly like `tools/build.ps1` (exit-code-gated, notes cannot terminate). Item 5 confirmed: no provider calls were made this round.
+
 ---
 
 ## Active acceptance audit — 0418b7b (implementation outstanding)
