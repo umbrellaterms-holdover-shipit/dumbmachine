@@ -1,5 +1,6 @@
 package dumbmachine.corpus;
 
+import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,5 +32,20 @@ public final class Tokenizer {
             previous=token;
         }
         return out.toString();
+    }
+    /** Byte offsets (UTF-8) of each token in the exact material, in {@link #tokenize} order.
+     *  Corpus material is stored normalized, so scanning the stored material with the same
+     *  token pattern reproduces the token stream; offsets are used for byte-exact one-hole
+     *  queries (plan Section 2.2) and are never a reconstruction primitive. */
+    public static List<int[]> tokenByteSpans(String text) {
+        var result = new ArrayList<int[]>();
+        var matcher = TOKEN.matcher(text);
+        while (matcher.find()) {
+            result.add(new int[]{charToByte(text, matcher.start()), charToByte(text, matcher.end())});
+        }
+        return List.copyOf(result);
+    }
+    private static int charToByte(String text, int charOffset) {
+        return text.substring(0, charOffset).getBytes(StandardCharsets.UTF_8).length;
     }
 }
