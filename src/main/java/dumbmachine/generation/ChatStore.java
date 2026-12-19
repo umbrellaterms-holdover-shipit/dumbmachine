@@ -207,6 +207,39 @@ public final class ChatStore {
     }
 
     /** Reconstruct the exact boundary-delimited transcript material from stored contribution texts. */
+    /** User-authorized feedback capture (spec §7.1.4): an OPTIONAL explicit user judgment on a specific
+     *  assistant contribution, stored durably and separately from observed user text and machine output.
+     *  {@code vote} is one of GOOD/BAD/CORRECTION; {@code learnerId} (may be 0) ties the judgment to the
+     *  learner whose evidence cycles may consume it. Idempotent per assistant message: re-recording
+     *  replaces the prior judgment rather than appending a duplicate. */
+    public static void recordFeedback(Connection c,long chatMessageId,long learnerId,String vote,String note)throws SQLException{
+        if(chatMessageId<=0)throw new IllegalArgumentException("Feedback requires an assistant message id");
+        if(vote==null||!(vote.equals("GOOD")||vote.equals("BAD")||vote.equals("CORRECTION")))
+            throw new IllegalArgumentException("Feedback vote must be GOOD, BAD or CORRECTION");
+        String role=Sql.string(c,"SELECT role FROM chat_messages WHERE id=?",chatMessageId);
+        if(!role.equals("ASSISTANT"))throw new IllegalArgumentException("Feedback applies to an assistant contribution only");
+        Sql.transaction(c,()->{
+            Sql.update(c,"DELETE FROM chat_feedback WHERE chat_message_id=?",chatMessageId);
+            Sql.insert(c,"INSERT INTO chat_feedback(chat_message_id,learner_id,vote,note) VALUES(?,?,?,?) RETURNING id",
+                chatMessageId,learnerId==0?null:learnerId,vote,note);
+            return null;
+        });
+    }
+
+    /** Durable user judgments for a learner, newest first, bounded — available as external evidence that
+     *  online learning can consume (spec §7.1.4). Returns [assistant text, vote, note] rows. */
+    public static List<String[]> feedbackEvidence(Connection c,long learnerId,int limit)throws SQLException{
+        var out=new ArrayList<String[]>();
+        if(limit<=0)return out;
+        String sql=learnerId==0
+            ?"SELECT cm.text,f.vote,f.note FROM chat_feedback f JOIN chat_messages cm ON cm.id=f.chat_message_id ORDER BY f.id DESC LIMIT ?"
+            :"SELECT cm.text,f.vote,f.note FROM chat_feedback f JOIN chat_messages cm ON cm.id=f.chat_message_id WHERE f.learner_id=? ORDER BY f.id DESC LIMIT ?";
+        try(var p=learnerId==0?Sql.prepare(c,sql,limit):Sql.prepare(c,sql,learnerId,limit);var rows=p.executeQuery()){
+            while(rows.next())out.add(new String[]{rows.getString(1),rows.getString(2),rows.getString(3)});
+        }
+        return out;
+    }
+
     public static String transcriptMaterial(Connection c,long convId)throws SQLException{
         var sb=new StringBuilder();
         for(var m:messages(c,convId)){

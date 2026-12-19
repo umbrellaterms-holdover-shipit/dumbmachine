@@ -250,6 +250,31 @@ public final class GateHOnlineLearningTest {
                     "user inputs must be preserved exactly");
                 check(ChatStore.transcriptMaterial(c,cconv).equals("USER: "+in1+"\nUSER: "+in2+"\nASSISTANT: confirmed: "+in1+"\nASSISTANT: paused: "+in2+"\n"),
                     "transcript boundary round-trip mismatch: ["+ChatStore.transcriptMaterial(c,cconv).replace("\n","\\n")+"]");
+
+                // ---- §7.1.4 user-authorized feedback capture: OPTIONAL explicit judgment on an assistant
+                //      contribution, durable external evidence, idempotent per message, learner-tied ----
+                check(Sql.number(c,"SELECT COUNT(*) FROM chat_feedback")==0,"no feedback before any judgment");
+                ChatStore.recordFeedback(c,a1,cLearner,"GOOD","reports 42 correctly");
+                var ev=ChatStore.feedbackEvidence(c,cLearner,24);
+                check(ev.size()==1,"expected one feedback evidence row, got "+ev.size());
+                check(ev.get(0)[1].equals("GOOD")&&ev.get(0)[0].equals("confirmed: "+in1),
+                    "feedback evidence must carry the judged assistant text and vote");
+                check(Sql.number(c,"SELECT COUNT(*) FROM chat_feedback WHERE chat_message_id=?",a1)==1,
+                    "feedback must be durable per message");
+                // idempotent re-judgment replaces, not duplicates
+                ChatStore.recordFeedback(c,a1,cLearner,"BAD","was wrong");
+                check(Sql.number(c,"SELECT COUNT(*) FROM chat_feedback WHERE chat_message_id=?",a1)==1,
+                    "re-judgment must replace, not duplicate");
+                check(ChatStore.feedbackEvidence(c,cLearner,24).get(0)[1].equals("BAD"),
+                    "re-judgment must overwrite the prior vote");
+                // learner-scoped query returns only that learner's judgments
+                long other=new PopulationStore(c).addLearner("GateHOther",convParent,9,1);
+                check(ChatStore.feedbackEvidence(c,other,24).isEmpty(),
+                    "another learner must not see this learner's feedback");
+                // feedback applies to assistant contributions only
+                try{ChatStore.recordFeedback(c,umsg1,cLearner,"GOOD","user turn");throw new AssertionError("feedback on a USER message allowed");}
+                catch(IllegalArgumentException expected){check(expected.getMessage().contains("assistant"),"feedback must be restricted to assistant contributions");}
+                check(Sql.number(c,"SELECT COUNT(*) FROM chat_feedback")==1,"no feedback may attach to a USER contribution");
             }
         }
         System.out.println("PASS: Gate H online learning loop — §7.1 NONE eligibility + exact live message spans, "

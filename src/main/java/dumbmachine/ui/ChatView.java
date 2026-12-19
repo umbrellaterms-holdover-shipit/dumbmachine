@@ -8,6 +8,7 @@ import dumbmachine.persistence.Sql;
 import dumbmachine.population.PopulationStore;
 import javafx.concurrent.Task;
 import javafx.scene.control.Button;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -106,6 +107,15 @@ public final class ChatView {
         var derivation=new Label("");
         derivation.setWrapText(true);
         derivation.setId("chat-derivation");
+        // user-authorized feedback/correction/example capture (spec §7.1.4): OPTIONAL explicit judgment
+        // on the most recent assistant contribution, persisted as durable external evidence.
+        var feedbackNote=new TextField();feedbackNote.setPromptText("Feedback note (optional)");
+        var fbGood=new Button("Good");var fbBad=new Button("Bad");var fbFix=new Button("Correction");
+        fbGood.setTooltip(new Tooltip("Endorse the latest assistant reply as good evidence"));
+        fbBad.setTooltip(new Tooltip("Mark the latest assistant reply as a bad judgment"));
+        fbFix.setTooltip(new Tooltip("Provide a correction for the latest assistant reply"));
+        var feedbackStatus=new Label("");feedbackStatus.setWrapText(true);
+        feedbackStatus.setId("chat-feedback-status");
 
         // mutable chat state
         final AtomicLong convId=new AtomicLong(-1);
@@ -319,6 +329,22 @@ public final class ChatView {
             transcript.clear();derivation.setText("");
             status.setText("Conversation cleared.");
         });
+        // user-authorized feedback capture: apply to the latest assistant contribution in the open
+        // conversation, tied to the selected follow-latest learner when present.
+        java.util.function.Consumer<String> applyFeedback=vote->{
+            if(convId.get()<0){feedbackStatus.setText("Open a conversation to record feedback.");return;}
+            Long learner=(follow.isSelected()&&!learnerIds.isEmpty())?learnerIds.get(learnerBox.getSelectionModel().getSelectedIndex()):null;
+            try(var c=Database.open(db)){
+                long latest=Sql.number(c,"SELECT COALESCE((SELECT id FROM chat_messages WHERE conversation_id=? AND role='ASSISTANT' ORDER BY ord DESC LIMIT 1),0)",convId.get());
+                if(latest==0){feedbackStatus.setText("No assistant reply yet to judge.");return;}
+                ChatStore.recordFeedback(c,latest,learner==null?0:learner,vote,feedbackNote.getText()==null?null:feedbackNote.getText().strip());
+                feedbackStatus.setText("Recorded "+vote+" on the latest reply"+(learner!=null?" for learner "+learner:"")+" · durable external evidence.");
+                feedbackNote.clear();
+            }catch(Exception x){feedbackStatus.setText("Feedback failed: "+x.getMessage());}
+        };
+        fbGood.setOnAction(e->applyFeedback.accept("GOOD"));
+        fbBad.setOnAction(e->applyFeedback.accept("BAD"));
+        fbFix.setOnAction(e->applyFeedback.accept("CORRECTION"));
         install.setOnAction(e->{
             // clearly-labeled laboratory demonstration only — never required for normal use
             requestEpoch.incrementAndGet();
@@ -342,6 +368,8 @@ public final class ChatView {
             new HBox(8,new Label("Conversation:"),convBox,newConv),
             new HBox(8,new Label("Learner:"),learnerBox,follow,new Label("Pin:"),pin),
             new HBox(8,install,clear));
-        return new VBox(10,top,transcript,derivation,new HBox(8,input,new VBox(4,send,stop)),status);
+        var feedbackRow=new HBox(8,new Label("Feedback:"),fbGood,fbBad,fbFix,feedbackNote);
+        var feedbackBox=new VBox(4,feedbackRow,feedbackStatus);
+        return new VBox(10,top,transcript,derivation,feedbackBox,new HBox(8,input,new VBox(4,send,stop)),status);
     }
 }
