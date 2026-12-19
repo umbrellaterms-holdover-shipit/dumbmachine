@@ -38,8 +38,8 @@ public final class DumbmachineApp extends Application {
         catch(java.io.IOException ex){System.err.println("Telemetry unavailable: "+ex.getClass().getSimpleName());}
         Thread.setDefaultUncaughtExceptionHandler((thread,error)->{dumbmachine.telemetry.SessionTelemetry.error("uncaught",error);error.printStackTrace();});
         var nav = new ListView<String>();
-        var basic = java.util.List.of("Learn","Corpus","Performance","Settings");
-        var advanced = java.util.List.of("Learn","Corpus","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments","Theory Author","Improvement");
+        var basic = java.util.List.of("Learn","Corpus","Chat","Performance","Settings");
+        var advanced = java.util.List.of("Learn","Corpus","Chat","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments","Theory Author","Improvement");
         nav.getItems().setAll(basic);
         var laboratory = new CheckBox("Laboratory tools");
         laboratory.setOnAction(e -> {
@@ -67,6 +67,7 @@ public final class DumbmachineApp extends Application {
         var body = new VBox(16, title, content);
         var improvementView = new Node[1];
         var learnView = new Node[1];
+        var chatView = new Node[1];
         // Preserve the corpus import task, progress, and controls across navigation.
         var corpusView = new Node[1];
         body.setPadding(new Insets(24));
@@ -81,6 +82,10 @@ public final class DumbmachineApp extends Application {
             }
             else if (selected.equals("Overview")) view = overview;
             else if (selected.equals("Generator")) view = dumbmachine.ui.GeneratorView.open(worker, Path.of("data", "dumbmachine.db"));
+            else if (selected.equals("Chat")) {
+                if (chatView[0] == null) chatView[0] = dumbmachine.ui.ChatView.open(worker, Path.of("data", "dumbmachine.db"));
+                view = chatView[0];
+            }
             else if (selected.equals("Experiments")) view = dumbmachine.ui.OracleView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Theory Author")) view = dumbmachine.ui.AuthorView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Performance")) view = dumbmachine.ui.PerformanceView.open(worker, Path.of("data", "dumbmachine.db"));

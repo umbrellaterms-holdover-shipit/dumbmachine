@@ -52,6 +52,36 @@ public final class Mechanics {
         STATUS_INSUFFICIENTLY_BOUNDED="INSUFFICIENTLY_BOUNDED",STATUS_NONE="NONE",STATUS_SUPPORTED="SUPPORTED",
         STATUS_CANCELLED="CANCELLED";
 
+    /** Byte-exact material reconstructed from a production derivation parse tree: the production's
+     *  literal elements interleave the slot children in element order (exactly the persisted
+     *  derivation layout), and membership leaves carry their exact stored surface. The
+     *  reconstruction must equal the parse's own material or the derivation is not faithful. */
+    public static String reconstructMaterial(Connection c,Parse p)throws SQLException{
+        var sb=new StringBuilder();
+        append(c,p,sb);
+        if(!sb.toString().equals(p.material()))throw new IllegalStateException("derivation does not reconstruct its material");
+        return sb.toString();
+    }
+    private static void append(Connection c,Parse p,StringBuilder sb)throws SQLException{
+        if(p.children().isEmpty()){sb.append(p.material());return;}
+        if(p.production()<=0)throw new IllegalStateException("composed derivation without a production");
+        var rule=ruleById(c,p.production());
+        int k=0;
+        for(var e:rule.elements()){
+            if(e instanceof CompositionRule.Literal lit)sb.append(lit.material());
+            else append(c,p.children().get(k++),sb);
+        }
+        if(k!=p.children().size())throw new IllegalStateException("derivation children do not match the rule");
+    }
+    private static CompositionRule ruleById(Connection c,long id)throws SQLException{
+        String name,clips;
+        try(var p=Sql.prepare(c,"SELECT name,clips_text FROM productions WHERE id=?",id);var r=p.executeQuery()){
+            if(!r.next())throw new IllegalStateException("Unknown production "+id);
+            name=r.getString(1);clips=r.getString(2);
+        }
+        return CompositionRule.parse(id,name,clips);
+    }
+
     public RecognizeResult recognize(RecognizeRequest req)throws Exception{
         long start=System.nanoTime();
         try{return recognizeInternal(req,start);}
