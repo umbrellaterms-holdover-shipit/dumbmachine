@@ -295,6 +295,13 @@ public final class ChatView {
                 var conv=ChatStore.conversation(c,id);
                 follow.setSelected(conv.followLatest());
                 pin.setText(conv.pinnedVersion()==null?"":(""+conv.pinnedVersion()));
+                // §7.1.4 persist selected learner consistently: if the conversation is learner-owned,
+                // point the follow-latest learner selector at that learner.
+                if(conv.learnerId()!=null){
+                    for(int i=0;i<learnerIds.size();i++){
+                        if(learnerIds.get(i)==conv.learnerId()){learnerBox.getSelectionModel().select(i);break;}
+                    }
+                }
             }catch(Exception x){/* best-effort */reloadTranscript.run();}
         });
         clear.setOnAction(e->{
