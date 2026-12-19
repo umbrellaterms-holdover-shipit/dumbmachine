@@ -9,6 +9,7 @@ import dumbmachine.oracle.*;
 import javafx.concurrent.Task;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.stage.DirectoryChooser;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.*;
@@ -18,25 +19,34 @@ public final class GeneratorView {
     private GeneratorView(){}
     public static VBox open(Executor executor,Path db){
         var version=new TextField("1");var color=new TextField("0");var seed=new TextField("42");
+        version.setPromptText("Version id");color.setPromptText("Color id");seed.setPromptText("Seed");
         var required=new TextField();required.setPromptText("Required tokens (repetition supported)");
         var positions=new TextField();positions.setPromptText("Optional positions: 1=red,3=run");
         var min=new TextField("2");var max=new TextField("16");var depth=new TextField("4");
         var pool=new TextField("64");var cap=new TextField("500");var count=new TextField("100");
         var run=new Button("Generate locally");var demo=new Button("Install demonstration grammar");
         var queue=new Button("Queue outputs for validation");queue.setDisable(true);
+        var exportName=new TextField();exportName.setPromptText("Output file name (.java)");
+        var exportDir=new TextField();exportDir.setPromptText("Export folder");
+        var browse=new Button("Browse…");var export=new Button("Export output");
+        export.setDisable(true);
         var lastVersion=new long[]{0};
         var status=new Label("Select a grammar version and optional constraints. Color 0 means any.");
         status.setWrapText(true);
         var list=new ListView<Generator.Output>();
         list.setCellFactory(v->new ListCell<>(){@Override protected void updateItem(Generator.Output x,boolean empty){super.updateItem(x,empty);setText(empty||x==null?null:x.surface());}});
         var trace=new TextArea();trace.setEditable(false);trace.setPromptText("Select a result to inspect its derivation");
-        list.getSelectionModel().selectedItemProperty().addListener((o,a,b)->trace.setText(b==null?"":b.trace()));
+        list.getSelectionModel().selectedItemProperty().addListener((o,a,b)->{
+            trace.setText(b==null?"":b.trace());
+            if(b!=null){exportName.setText(SourceExport.fileName(b.surface()));export.setDisable(b.derivation()==null);}
+        });
         var grid=new GridPane();grid.setHgap(8);grid.setVgap(6);
         String[] labels={"Version ID","Color ID","Seed","Min tokens","Max tokens","Depth","Pool","Firing cap","Results"};
         TextField[] fields={version,color,seed,min,max,depth,pool,cap,count};
         for(int i=0;i<fields.length;i++){fields[i].setPrefColumnCount(7);grid.add(new Label(labels[i]),(i%3)*2,i/3);grid.add(fields[i],(i%3)*2+1,i/3);}
         var split=new SplitPane(list,trace);split.setDividerPositions(.48);
-        var box=new VBox(10,grid,required,positions,new HBox(8,run,demo,queue),status,split);VBox.setVgrow(split,Priority.ALWAYS);
+        var box=new VBox(10,grid,required,positions,new HBox(8,run,demo,queue),
+            new HBox(8,new Label("Export:"),exportName,exportDir,browse,export),status,split);VBox.setVgrow(split,Priority.ALWAYS);
         demo.setOnAction(e->{
             run.setDisable(true);demo.setDisable(true);
             var task=new Task<DemoGrammar.Demo>(){@Override protected DemoGrammar.Demo call()throws Exception{try(var c=Database.open(db)){return DemoGrammar.install(c);}}};
@@ -59,6 +69,29 @@ public final class GeneratorView {
             var task=new Task<Generator.Result>(){@Override protected Generator.Result call()throws Exception{try(var c=Database.open(db)){return new Generator(c).generate(request);}}};
             task.setOnSucceeded(x->{var r=task.getValue();list.getItems().setAll(r.outputs());lastVersion[0]=request.version();queue.setDisable(r.outputs().isEmpty());status.setText(r.status()+" | "+r.outputs().size()+" distinct results | "+r.firings()+" firings | "+r.candidates()+" new derivations"+(r.truncated()?" | bounded/truncated":""));run.setDisable(false);demo.setDisable(false);});
             task.setOnFailed(x->{status.setText("Generation failed: "+task.getException());run.setDisable(false);demo.setDisable(false);});
+            executor.execute(task);
+        });
+        browse.setOnAction(e->{
+            var chooser=new DirectoryChooser();
+            if(!exportDir.getText().isBlank())chooser.setInitialDirectory(Path.of(exportDir.getText()).toFile());
+            var choice=chooser.showDialog(list.getScene().getWindow());
+            if(choice!=null)exportDir.setText(choice.toString());
+        });
+        export.setOnAction(e->{
+            var selected=list.getSelectionModel().getSelectedItem();
+            if(selected==null){status.setText("Select a generated result to export first.");return;}
+            if(selected.derivation()==null){status.setText("Only derived (composed) results carry exact source bytes to export.");return;}
+            final String name=exportName.getText();
+            final String target=exportDir.getText();
+            if(name.isBlank()||target.isBlank()){status.setText("Set an output file name and export folder first.");return;}
+            export.setDisable(true);
+            var task=new Task<Path>(){@Override protected Path call()throws Exception{
+                try(var c=Database.open(db)){return SourceExport.write(c,Path.of(target),name,selected.derivation(),selected.surface());}
+            }};
+            task.setOnSucceeded(x->{
+                dumbmachine.telemetry.SessionTelemetry.event("generation.export",java.util.Map.of("version",lastVersion[0],"file",task.getValue().toString()));
+                status.setText("Exported exact source bytes to "+task.getValue());export.setDisable(false);});
+            task.setOnFailed(x->{status.setText("Export failed: "+task.getException().getMessage());export.setDisable(false);});
             executor.execute(task);
         });
         queue.setOnAction(e->{
