@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.sql.*;
 
 public final class Database {
-    public static final int SCHEMA_VERSION = 30;
+    public static final int SCHEMA_VERSION = 31;
     private Database() {}
 
     public static Connection open(Path path) throws SQLException, IOException {

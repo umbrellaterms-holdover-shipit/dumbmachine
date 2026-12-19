@@ -51,6 +51,8 @@ try {
     Assert-Exit 'Learning context (Phase 1) tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.QuerySubstrateTest
     Assert-Exit 'Query substrate (Phase 2) tests'
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveSweepTest
+    Assert-Exit 'Active sweep (Phase 4) tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ModelSettingsTest
     Assert-Exit 'Model settings tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.GenerateProseTest
