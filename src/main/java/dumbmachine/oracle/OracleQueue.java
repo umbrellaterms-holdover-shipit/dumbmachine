@@ -11,14 +11,20 @@ import java.util.function.Consumer;
 
 /** Coordinator owns JDBC; only oracle calls run concurrently. A reserved attempt is never blindly resent. */
 public final class OracleQueue {
-    public record Config(String oracleVersion,int requests,long spendLimit,long reserve,String selector,int parallelism){
+    public record Config(String oracleVersion,int requests,long spendLimit,long reserve,String selector,int parallelism,String criterion){
         public Config {
             if(requests<0||spendLimit< -1||reserve<0||parallelism<1||parallelism>16||
                !Set.of("RANDOM","IMPACT").contains(selector)||oracleVersion.isBlank()||
                (spendLimit>=0&&!oracleVersion.startsWith("fake/")&&reserve==0))
                 throw new IllegalArgumentException("Invalid budget or selector; paid finite budgets require a positive reservation");
+            if(criterion==null)criterion=OpenRouterOracle.criterionFor(oracleVersion);
+            if(!Criteria.known(criterion))throw new IllegalArgumentException("Unknown criterion: "+criterion);
         }
-    }
+        /** 6-argument form defaults the criterion to the oracle's default (English unless a synthetic/fake). */
+        public Config(String oracleVersion,int requests,long spendLimit,long reserve,String selector,int parallelism){
+            this(oracleVersion,requests,spendLimit,reserve,selector,parallelism,OpenRouterOracle.criterionFor(oracleVersion));
+        }
+        }
     public record Progress(long experiment,long attempts,long completed,long unresolved,long accountedMicros,long knownCostMicros,long pending,String status){}
     private record Job(long id,long candidate,long query,EvidenceStore.Query question){}
     private record Answer(Job job,EvidenceStore.Observation observation,String error,Long actualMicros,boolean preDelivery){}
@@ -45,9 +51,9 @@ public final class OracleQueue {
         if(explore)candidates.addAll(Frontier.mutations(generated,Math.min(10000-generated.size(),generated.size()),seed));
         {
             long experiment=Sql.insert(c,"INSERT INTO experiments(version_id,game,seed,budget) VALUES(?,'COMPOSITION',?,?) RETURNING id",version,seed,config.requests());
-            Sql.update(c,"INSERT INTO oracle_configs VALUES(?,?,?,?,?,?)",experiment,config.oracleVersion(),config.spendLimit(),config.reserve(),config.selector(),config.parallelism());
+            String criterion=config.criterion();
+            Sql.update(c,"INSERT INTO oracle_configs(experiment_id,oracle_version,spend_limit,reserve_micros,selector,parallelism,criterion) VALUES(?,?,?,?,?,?,?)",experiment,config.oracleVersion(),config.spendLimit(),config.reserve(),config.selector(),config.parallelism(),criterion);
             for(String sentence:candidates){
-                String criterion=OpenRouterOracle.criterionFor(config.oracleVersion());
                 // Prevent exact final holdout material (English TEST sentences or TEST source spans)
                 // from entering the acquisition queue.
                 if(dumbmachine.evaluation.Benchmark.heldoutMaterial(c,sentence))continue;
@@ -68,9 +74,11 @@ public final class OracleQueue {
         }
     }
     public Config config(long experiment)throws SQLException{
-        try(var p=Sql.prepare(c,"SELECT o.oracle_version,e.budget,o.spend_limit,o.reserve_micros,o.selector,o.parallelism FROM oracle_configs o JOIN experiments e ON e.id=o.experiment_id WHERE experiment_id=?",experiment);var r=p.executeQuery()){
+        try(var p=Sql.prepare(c,"SELECT o.oracle_version,e.budget,o.spend_limit,o.reserve_micros,o.selector,o.parallelism,o.criterion FROM oracle_configs o JOIN experiments e ON e.id=o.experiment_id WHERE experiment_id=?",experiment);var r=p.executeQuery()){
             if(!r.next())throw new SQLException("Unknown oracle experiment");
-            return new Config(r.getString(1),r.getInt(2),r.getLong(3),r.getLong(4),r.getString(5),r.getInt(6));
+            String criterion=r.getString(7);
+            return new Config(r.getString(1),r.getInt(2),r.getLong(3),r.getLong(4),r.getString(5),r.getInt(6),
+                criterion==null||criterion.isBlank()?OpenRouterOracle.criterionFor(r.getString(1)):criterion);
         }
     }
     public Progress progress(long experiment,String status)throws SQLException{

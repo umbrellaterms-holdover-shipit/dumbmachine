@@ -1,6 +1,7 @@
 package dumbmachine.improvement;
 
 import dumbmachine.settings.ModelSettings;
+import dumbmachine.author.AuthorContext;
 import dumbmachine.oracle.OpenRouterOracle;
 import dumbmachine.persistence.Sql;
 import dumbmachine.population.PopulationStore;
@@ -23,13 +24,16 @@ public final class QuickLearning {
         }
     }
     public long startOrResume(ModelSettings models,int cycles)throws SQLException{
+        return startOrResume(models,cycles,AuthorContext.Scope.ALL,null);
+    }
+    public long startOrResume(ModelSettings models,int cycles,AuthorContext.Scope scope,String criterion)throws SQLException{
         if(cycles<0||cycles>100)throw new IllegalArgumentException("Enter 0–100 cycles (0 = unlimited)");
         Long selected=session();
         if(selected!=null)new Improvement(c).recoverExhaustedAuthor(selected);
         return Sql.transaction(c,()->{
             // Serialize creation, including from two application windows.
             Sql.update(c,"INSERT OR IGNORE INTO settings(key,value) VALUES('quick-learning-lock','1')");
-            if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'")==0)throw new IllegalStateException("Import a training corpus first");
+            if(Improvement.scopeTrainingCount(c,scope)==0)throw new IllegalStateException("Import a training corpus for the selected scope ("+scope+") first");
             var population=new dumbmachine.population.PopulationStore(c);
             population.adoptLegacyInTransaction();
             var learner=population.defaultLearner();
@@ -46,7 +50,7 @@ public final class QuickLearning {
                 if(!last.state().equals("COMPLETE"))throw new IllegalStateException("Previous learning session requires review: "+last.state());
                 version=last.version();
                 long completed=loop.progress(previous).finished();
-                long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
+                long count=Math.max(1,Improvement.scopeTrainingCount(c,scope));
                 offset=(int)Math.min(Integer.MAX_VALUE,((long)last.config().offset()+32*Math.max(1,completed))%count);
                 seed=last.config().seed()+Math.max(1,completed);
             }else{
@@ -56,7 +60,7 @@ public final class QuickLearning {
                 throw new IllegalStateException("Another session in this population is marked running");
             if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
             long id=loop.create(new Improvement.Config(version,models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
-                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:CYCLE_CAP*cycles,seed,offset),learner.id());
+                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:CYCLE_CAP*cycles,seed,offset),learner.id(),scope,criterion);
             if(previous!=null)Sql.update(c,"UPDATE improvement_sessions SET previous_session_id=? WHERE id=?",previous,id);
             Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
             return id;
@@ -117,12 +121,15 @@ public final class QuickLearning {
      *  The population-level ledger and caps govern spending; session caps are unlimited in population mode.
      *  A stale learner snapshot is re-read inside this transaction after adoption, so the session parent is authoritative. */
     public long startPopulationSession(PopulationStore.Learner supplied,ModelSettings models)throws SQLException{
+        return startPopulationSession(supplied,models,AuthorContext.Scope.ALL,null);
+    }
+    public long startPopulationSession(PopulationStore.Learner supplied,ModelSettings models,AuthorContext.Scope scope,String criterion)throws SQLException{
         return Sql.transaction(c,()->{
             var store=new PopulationStore(c);
             store.adoptLegacyInTransaction();
             // Read the authoritative learner state now; never trust a stale UI snapshot for the parent/seed/offset.
             var learner=store.getLearner(supplied.id());
-            if(Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'")==0)throw new IllegalStateException("Import a training corpus first");
+            if(Improvement.scopeTrainingCount(c,scope)==0)throw new IllegalStateException("Import a training corpus for the selected scope ("+scope+") first");
             if(models.authorModel().startsWith("fake/")||models.oracleModel().startsWith("fake/"))throw new IllegalArgumentException("Select live OpenRouter models in Settings");
             var loop=new Improvement(c);
             Long sid=null;
@@ -135,12 +142,12 @@ public final class QuickLearning {
                 if(!s.state().equals("COMPLETE"))throw new IllegalStateException("Learner session requires review: "+s.state());
             }
             long finished=Sql.number(c,"SELECT COUNT(*) FROM improvement_cycles cy JOIN improvement_sessions s ON s.id=cy.session_id WHERE s.learner_id=? AND cy.outcome IS NOT NULL",learner.id());
-            long count=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
+            long count=Math.max(1,Improvement.scopeTrainingCount(c,scope));
             long seed=learner.seed()+Math.max(1,finished);
             int offset=(int)Math.min(Integer.MAX_VALUE,((long)learner.offset()+32L*Math.max(1,finished))%count);
             int cycles=learner.cycleLimit();
             long id=loop.create(new Improvement.Config(learner.currentVersion(),models.authorModel(),OpenRouterOracle.versionFor(models.oracleModel()),
-                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:-1,seed,offset),learner.id());
+                cycles,models.authorTokens(),10_000,10,10_000,20,20_000,1000,cycles==0?-1:-1,seed,offset),learner.id(),scope,criterion);
             if(sid!=null)Sql.update(c,"UPDATE improvement_sessions SET previous_session_id=? WHERE id=?",sid,id);
             if(learner.id()==1)Sql.update(c,"INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",SESSION_KEY,Long.toString(id));
             SessionTelemetry.event("learner.sessionStart",Map.of("learner",learner.id(),"session",id,"parent",learner.currentVersion(),"seed",seed,"offset",offset));
@@ -155,6 +162,7 @@ public final class QuickLearning {
         if(id==null)return new Snapshot(count,words,version,null,"NEW","Ready for the first learning cycle.","No learned examples yet.");
         var loop=new Improvement(c);loop.recoverExhaustedAuthor(id);var s=loop.get(id);var progress=loop.progress(id);
         version=s.version();
+        final String criterion=s.criterion()==null||s.criterion().isBlank()?OpenRouterOracle.criterionFor(s.config().oracleVersion()):s.criterion();
         StringBuilder details=new StringBuilder("Session "+id+" · "+s.state()+" · "+progress.finished()+"/"+(s.config().cycles()==0?"unlimited":s.config().cycles())+" cycles\n");
         details.append(s.config().totalCap()<0?String.format(Locale.ROOT,"Accounted $%.4f / no session spend cap\n",progress.accounted()/1e6):String.format(Locale.ROOT,"Accounted $%.4f / $%.2f estimated cap\n",progress.accounted()/1e6,s.config().totalCap()/1e6));
         details.append("Research score: ").append(AuthorGame.total(c,id)).append(" points\n");
@@ -177,9 +185,9 @@ public final class QuickLearning {
             if(cycle.trial()==null)continue;
             var m=new Benchmark(c).read(cycle.trial());
             examples.append("Latest trial version ").append(m.version()).append(m.version()==version?" (current grammar)":" (not current grammar)").append('\n');
-            examples.append("Criterion: ").append(OpenRouterOracle.criterionFor(m.oracleVersion())).append("\n");
+            examples.append("Criterion: ").append(criterion).append("\n");
             examples.append(m.eligible()).append(" observed composed outputs; ").append(m.valid()).append(" valid, ").append(m.invalid()).append(" invalid, ").append(m.uncertain()).append(" uncertain, ").append(m.unknown()).append(" unjudged in sample.\n\n");
-            try(var p=Sql.prepare(c,"SELECT s.surface,COALESCE(o.judgment,'UNJUDGED'),s.novel FROM benchmark_surfaces s LEFT JOIN queries q ON q.kind='composition' AND q.candidate=s.surface AND q.context='' AND q.criterion=? AND q.oracle_version=? LEFT JOIN observations o ON o.query_id=q.id WHERE s.run_id=? AND s.heldout=0 ORDER BY CASE o.judgment WHEN 'VALID' THEN 0 WHEN 'INVALID' THEN 1 ELSE 2 END,s.novel DESC,s.surface LIMIT 30",OpenRouterOracle.criterionFor(m.oracleVersion()),m.oracleVersion(),m.id());var r=p.executeQuery()){
+            try(var p=Sql.prepare(c,"SELECT s.surface,COALESCE(o.judgment,'UNJUDGED'),s.novel FROM benchmark_surfaces s LEFT JOIN queries q ON q.kind='composition' AND q.candidate=s.surface AND q.context='' AND q.criterion=? AND q.oracle_version=? LEFT JOIN observations o ON o.query_id=q.id WHERE s.run_id=? AND s.heldout=0 ORDER BY CASE o.judgment WHEN 'VALID' THEN 0 WHEN 'INVALID' THEN 1 ELSE 2 END,s.novel DESC,s.surface LIMIT 30",criterion,m.oracleVersion(),m.id());var r=p.executeQuery()){
                 while(r.next())examples.append('[').append(r.getString(2)).append(r.getInt(3)==1?", novel":"").append("] ").append(r.getString(1)).append('\n');
             }
             break;

@@ -11,6 +11,10 @@ import java.util.*;
 /** Experimental brief: select evidence without changing its corpus coordinates. */
 public final class AuthorContext {
     private AuthorContext(){}
+    /** The TRAIN corpus scope to present to an author (spec D2): which material kinds are sampled and
+     *  shown, so source-only, conversation-only and legacy English learning select the right evidence
+     *  and do not conflate domains. The scope lives at the author/evaluation boundary, not the engine. */
+    public enum Scope { ENGLISH, SOURCE, CONVERSATION, ALL }
     public static final String SYSTEM="""
         You play a research game in Dumbmachine. Discover grammar and maximize your measured score per dollar. Only the laboratory calculates the score: 5 points per fully assessed comparison, up to 10 evidence points for fresh definitive oracle judgments, and 100 points per doubling of measured valid-novel productivity per payload byte (100 for a productive baseline, max 1000) on promotion. Exhausting the response token budget costs 25 points and forfeits the round; rejected experiments still earn evidence points.
         Each round submit ONE small testable patch: pick a hypothesis, select a few corpus spans, write the patch and submit promptly. Decide as fast as possible and stop: your score comes from finished experiments, not from prose. If no clearly better patch appears, submit the smallest plausible one. Reasoning is useful only until the patch is chosen; do not outline alternatives or restate the brief.
@@ -35,9 +39,17 @@ public final class AuthorContext {
     public static String build(Connection c,long parent,int offset)throws SQLException{
         return build(c,provisionalNamespace(),parent,offset,42);
     }
+    public static String build(Connection c,long parent,int offset,Scope scope)throws SQLException{
+        return build(c,provisionalNamespace(),parent,offset,42,scope);
+    }
     /** Four bounded local neighborhoods, spread through TRAIN under a per-learner deterministic permutation.
      *  Same (offset, seed) always reproduces the exact selection; different seeds diverge on realistic corpora. */
     public static List<Long> sample(Connection c,int offset,long seed)throws SQLException{
+        return sample(c,offset,seed,Scope.ALL);
+    }
+    public static List<Long> sample(Connection c,int offset,long seed,Scope scope)throws SQLException{
+        if(scope==null)scope=Scope.ALL;
+        if(scope==Scope.SOURCE||scope==Scope.CONVERSATION)return List.of(); // sampled as spans/messages, not sentences
         long total=Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
         if(total==0)return List.of();
         int n=(int)Math.min(1_000_000L,total);
@@ -92,9 +104,13 @@ public final class AuthorContext {
         }
     }
     public static String build(Connection c,long runId,long parent,int offset,long seed)throws SQLException{
+        return build(c,runId,parent,offset,seed,Scope.ALL);
+    }
+    public static String build(Connection c,long runId,long parent,int offset,long seed,Scope scope)throws SQLException{
         if(offset<0||Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",parent)!=1)throw new IllegalArgumentException("Invalid parent or offset");
-        var selected=sample(c,offset,seed);
-        SessionTelemetry.event("context.sample",Map.of("run",runId,"parent",parent,"offset",offset,"seed",seed,"corpus",fingerprint(c),"algorithm",1,"selected",selected));
+        if(scope==null)scope=Scope.ALL;
+        var selected=sample(c,offset,seed,scope);
+        SessionTelemetry.event("context.sample",Map.of("run",runId,"parent",parent,"offset",offset,"seed",seed,"corpus",fingerprint(c),"algorithm",1,"scope",scope.name(),"selected",selected));
         var out=new StringBuilder("Parent version "+parent+"\n");
         var activeColors=new TreeSet<Long>();
         try(var p=Sql.prepare(c,"SELECT DISTINCT color_id FROM version_memberships WHERE version_id=?",parent);var r=p.executeQuery()){
@@ -118,16 +134,19 @@ public final class AuthorContext {
         }
         out.append("New color namespace: exp-r").append(runId).append("- (prefix new names with this durable proposal identity; existing color definitions are immutable).\n");
         out.append("Parent status: ").append(activeColors.isEmpty()&&rules.isEmpty()?"empty grammar; establish a baseline hypothesis":"existing grammar; propose a measured revision").append('\n');
-        out.append("TRAIN sample, numbered tokens (deterministic per-learner sample, seed ").append(seed).append(" offset ").append(offset).append("; curated from several corpus neighborhoods; not a validation set):\n");
-        for(long id:selected){
-            out.append("sentence ").append(id).append(": ");
-            try(var t=Sql.prepare(c,"SELECT st.position,t.surface FROM sentence_tokens st JOIN tokens t ON t.id=st.token_id WHERE st.sentence_id=? ORDER BY st.position LIMIT 64",id);var rows=t.executeQuery()){
-                while(rows.next())out.append(rows.getInt(1)+1).append('=').append(Json.quote(rows.getString(2))).append(' ');
+        out.append("Corpus scope: ").append(scope.name()).append(" (TRAIN only; TEST/holdout material is never sampled or quoted).\n");
+        if(!selected.isEmpty()){
+            out.append("TRAIN sample, numbered tokens (deterministic per-learner sample, seed ").append(seed).append(" offset ").append(offset).append("; curated from several corpus neighborhoods; not a validation set):\n");
+            for(long id:selected){
+                out.append("sentence ").append(id).append(": ");
+                try(var t=Sql.prepare(c,"SELECT st.position,t.surface FROM sentence_tokens st JOIN tokens t ON t.id=st.token_id WHERE st.sentence_id=? ORDER BY st.position LIMIT 64",id);var rows=t.executeQuery()){
+                    while(rows.next())out.append(rows.getInt(1)+1).append('=').append(Json.quote(rows.getString(2))).append(' ');
+                }
+                out.append('\n');
             }
-            out.append('\n');
         }
-        appendSources(c,out);
-        appendConversation(c,out);
+        if(scope==Scope.SOURCE||scope==Scope.ALL)appendSources(c,out,offset,seed);
+        if(scope==Scope.CONVERSATION||scope==Scope.ALL)appendConversation(c,out,offset,seed);
         out.append("Parent colors (ID, name, description; no unrelated versions):\n");
         if(activeColors.isEmpty())out.append("(none)\n");
         else for(long id:activeColors)append(c,out,"SELECT id,name,description FROM colors WHERE id=?",id);
@@ -159,8 +178,22 @@ public final class AuthorContext {
     }
     /** Bounded source-file sampling: a few TRAIN source files with their exact line segments and
      *  byte ranges, so the author can compute exact byte spans. Never holds the FX thread. */
-    private static void appendSources(Connection c,StringBuilder out)throws SQLException{
-        try(var p=Sql.prepare(c,"SELECT sf.id,sf.rel_path,sf.size,sf.encoding FROM source_files sf JOIN corpus_sources cs ON cs.id=sf.source_id WHERE cs.split='TRAIN' AND cs.kind='FOLDER' ORDER BY sf.id LIMIT 4");var r=p.executeQuery()){
+    private static void appendSources(Connection c,StringBuilder out,int offset,long seed)throws SQLException{
+        // Deterministic spread beyond the first files: pick a bounded set of TRAIN FOLDER source files
+        // across the whole source corpus under the (offset,seed) permutation, so source-only learning is
+        // not confined to the first imported folder.
+        List<Long> fileIds=new ArrayList<>();
+        try(var p=Sql.prepare(c,"SELECT sf.id FROM source_files sf JOIN corpus_sources cs ON cs.id=sf.source_id WHERE cs.split='TRAIN' AND cs.kind='FOLDER' ORDER BY sf.id");var r=p.executeQuery()){
+            while(r.next())fileIds.add(r.getLong(1));
+        }
+        if(fileIds.isEmpty())return;
+        var picked=new LinkedHashSet<Long>();
+        var random=new Random(seed ^ 0xA5A5A5A55A5A5A5L ^ (long)offset*0x9E3779B97F4A7C15L);
+        var ids=new ArrayList<>(fileIds);
+        java.util.Collections.shuffle(ids,random);
+        for(int i=0;i<Math.min(4,ids.size());i++)picked.add(ids.get(i));
+        var placeholders=String.join(",",java.util.Collections.nCopies(picked.size(),"?"));
+        try(var p=Sql.prepare(c,"SELECT sf.id,sf.rel_path,sf.size,sf.encoding FROM source_files sf JOIN corpus_sources cs ON cs.id=sf.source_id WHERE cs.split='TRAIN' AND cs.kind='FOLDER' AND sf.id IN ("+placeholders+") ORDER BY sf.id",picked.toArray());var r=p.executeQuery()){
             if(!r.next())return;
             out.append("TRAIN source files (exact stored bytes; offsets are BYTE offsets, not character positions; encoding is listed):\n");
             do{
@@ -179,19 +212,33 @@ public final class AuthorContext {
     }
     /** Bounded conversation sampling: the chronological TRAIN contributions of the first archive or
      *  transcript source, with exact stored text and message ids for proposal references. */
-    private static void appendConversation(Connection c,StringBuilder out)throws SQLException{
-        try(var p=Sql.prepare(c,"SELECT cs.id,cs.name FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT') ORDER BY cs.id LIMIT 1");var r=p.executeQuery()){
-            if(!r.next())return;
+    private static void appendConversation(Connection c,StringBuilder out,int offset,long seed)throws SQLException{
+        // Deterministic spread beyond the first conversation: pick a bounded set of TRAIN archive/
+        // transcript sources across the whole corpus under the (offset,seed) permutation.
+        List<Long> sourceIds=new ArrayList<>();
+        try(var p=Sql.prepare(c,"SELECT cs.id FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT') ORDER BY cs.id");var r=p.executeQuery()){
+            while(r.next())sourceIds.add(r.getLong(1));
+        }
+        if(sourceIds.isEmpty())return;
+        var picked=new LinkedHashSet<Long>();
+        var random=new Random(seed ^ 0x123456789ABCDEFL ^ (long)offset*0x9E3779B97F4A7C15L);
+        var ids=new ArrayList<>(sourceIds);
+        java.util.Collections.shuffle(ids,random);
+        for(int i=0;i<Math.min(2,ids.size());i++)picked.add(ids.get(i));
+        var placeholders=String.join(",",java.util.Collections.nCopies(picked.size(),"?"));
+        try(var p=Sql.prepare(c,"SELECT cs.id,cs.name FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT') AND cs.id IN ("+placeholders+") ORDER BY cs.id",picked.toArray());var r=p.executeQuery()){
             out.append("Conversation TRAIN contributions (exact stored text; role delimiters are boundary material you author yourself as literal rule elements; message order is chronological):\n");
-            out.append("conversation ").append(r.getLong(1)).append(" (").append(bounded(r.getString(2),80)).append("):\n");
-            int shown=0;
-            try(var q=Sql.prepare(c,"SELECT am.id,am.role,am.text FROM archive_message_occurrences ao JOIN archive_messages am ON am.id=ao.message_id WHERE ao.source_id=? ORDER BY ao.ordinal LIMIT 24",r.getLong(1));var rows=q.executeQuery()){
-                while(rows.next()&&shown<20&&out.length()<56000){
-                    shown++;
-                    out.append("  msg ").append(rows.getLong(1)).append(" [").append(rows.getString(2)).append("] ").append(Json.quote(bounded(rows.getString(3),2000))).append('\n');
+            while(r.next()){
+                out.append("conversation ").append(r.getLong(1)).append(" (").append(bounded(r.getString(2),80)).append("):\n");
+                int shown=0;
+                try(var q=Sql.prepare(c,"SELECT am.id,am.role,am.text FROM archive_message_occurrences ao JOIN archive_messages am ON am.id=ao.message_id WHERE ao.source_id=? ORDER BY ao.ordinal LIMIT 24",r.getLong(1));var rows=q.executeQuery()){
+                    while(rows.next()&&shown<20&&out.length()<56000){
+                        shown++;
+                        out.append("  msg ").append(rows.getLong(1)).append(" [").append(rows.getString(2)).append("] ").append(Json.quote(bounded(rows.getString(3),2000))).append('\n');
+                    }
                 }
+                if(shown==0)out.append("  (no contributions)\n");
             }
-            if(shown==0)out.append("  (no contributions)\n");
         }
     }
     private static String bounded(String value,int cap){

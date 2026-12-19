@@ -1,5 +1,6 @@
 package dumbmachine.ui;
 
+import dumbmachine.author.AuthorContext;
 import dumbmachine.author.OpenRouterAuthor;
 import dumbmachine.evaluation.Benchmark;
 import dumbmachine.improvement.QuickLearning;
@@ -68,9 +69,22 @@ public final class LearnView {
         var queue=new Label();queue.setWrapText(true);
         var comparison=new TextArea();comparison.setEditable(false);comparison.setWrapText(true);comparison.setPrefRowCount(4);
         comparison.setPromptText("Prepare and refresh head comparisons to see matched per-learner measurements here.");
+        // Corpus scope and evaluation criterion selection (spec D2): source-only and conversation-only
+        // learning select their own TRAIN material and criterion; the legacy English workflow keeps its default.
+        var scopeBox=new ComboBox<String>();scopeBox.getItems().setAll("ALL","SOURCE","CONVERSATION");scopeBox.setValue("ALL");
+        scopeBox.setTooltip(new Tooltip("TRAIN corpus scope the learners sample evidence from. SOURCE/CONVERSATION use only those kinds of material and stay usable with no English sentences."));
+        var criterionBox=new ComboBox<String>();criterionBox.getItems().setAll(
+            dumbmachine.oracle.Criteria.ENGLISH,dumbmachine.oracle.Criteria.ENGLISH_LEGACY,
+            dumbmachine.oracle.Criteria.SOURCE,dumbmachine.oracle.Criteria.CONVERSATION);criterionBox.setValue(dumbmachine.oracle.Criteria.ENGLISH);
+        criterionBox.setTooltip(new Tooltip("Evaluation criterion the oracle rubric follows. Source/conversation learning must pick its own criterion, never silently the English prompt."));
+        scopeBox.valueProperty().addListener((o,a,b)->{
+            if(b!=null&&(b.equals("SOURCE")||b.equals("CONVERSATION")))
+                criterionBox.setValue(b.equals("SOURCE")?dumbmachine.oracle.Criteria.SOURCE:dumbmachine.oracle.Criteria.CONVERSATION);
+        });
         var box=new VBox(10,heading,intro,corpus,models,new HBox(8,importButton,settings),
             new HBox(8,new Label("Learners"),count,new Label("Cycles/learner"),cycles,new Label("Shared budget ($)"),budget),
             new HBox(8,new Label("Author"),authorLimit,new Label("Oracle"),oracleLimit,new Label("Gen"),genLimit),
+            new HBox(8,new Label("Scope"),scopeBox,new Label("Criterion"),criterionBox),
             new HBox(8,start,pauseAll,compare,refresh),
             estimate,status,ledger,queue,new Label("Learners"),table,new Label("Head comparisons (matched settings only)"),comparison);
         VBox.setVgrow(table,Priority.ALWAYS);
@@ -312,6 +326,8 @@ public final class LearnView {
                 var confirm=new Alert(Alert.AlertType.CONFIRMATION,message,ButtonType.OK,ButtonType.CANCEL);
                 if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;
                 busy=true;allPaused=false;controls();status.setText("Starting population…");
+                final AuthorContext.Scope scope=AuthorContext.Scope.valueOf(scopeBox.getValue());
+                final String criterion=criterionBox.getValue();
                 final PopulationRunner.Limits limits=new PopulationRunner.Limits((int)authorL,(int)oracleL,(int)genL);
                 var task=new Task<Snapshot>(){@Override protected Snapshot call()throws Exception{
                     var models=ModelSettings.current();
@@ -324,7 +340,7 @@ public final class LearnView {
                         ps.ensureLearnerCount();
                         for(var learner:ps.learners(population)){
                             Sql.update(c,"UPDATE learners SET cycle_limit=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",cycleLimit,learner.id());
-                            new QuickLearning(c).startPopulationSession(new PopulationStore(c).getLearner(learner.id()),models);
+                            new QuickLearning(c).startPopulationSession(new PopulationStore(c).getLearner(learner.id()),models,scope,criterion);
                         }
                     }
                     String ov=OpenRouterOracle.versionFor(models.oracleModel());
@@ -335,7 +351,7 @@ public final class LearnView {
                     Controller.this.runner=runner;
                     try(runner){
                         runner.start(population,limits,(c,l)->author::propose,oracle,
-                            (c,l)->new QuickLearning(c).startPopulationSession(l,models),2,
+                            (c,l)->new QuickLearning(c).startPopulationSession(l,models,scope,criterion),2,
                             p->{long now=System.currentTimeMillis();if(now-lastUpdate>750){lastUpdate=now;Platform.runLater(Controller.this::reload);}});
                         Platform.runLater(Controller.this::controls);
                         runner.await();
