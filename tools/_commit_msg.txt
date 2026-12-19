@@ -1,8 +1,0 @@
-GateFUiSmoke: drive user-authorized feedback through the real FX Chat controls
-
-The real off-screen JavaFX smoke now clicks the Good button on the latest
-assistant reply and verifies the feedbackStatus label reports it, that the
-judgment is persisted as one durable chat_feedback row tied to the judged
-assistant message, and that feedbackEvidence returns the judged text/vote —
-proving feedback capture is available in the ordinary UI, not just the store
-APIs. docs/STATUS.md adds the §7.1.4 feedback-UI row.
