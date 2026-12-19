@@ -35,6 +35,7 @@ public final class GeneratorView {
         var lastVersion=new long[]{0};
         var status=new Label("Select a grammar version and optional constraints. Color 0 means any.");
         status.setWrapText(true);
+        status.setId("gen-status");
         var list=new ListView<Generator.Output>();
         list.setCellFactory(v->new ListCell<>(){@Override protected void updateItem(Generator.Output x,boolean empty){super.updateItem(x,empty);setText(empty||x==null?null:x.surface());}});
         var trace=new TextArea();trace.setEditable(false);trace.setPromptText("Select a result to inspect its derivation");

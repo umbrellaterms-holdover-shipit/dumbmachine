@@ -1,0 +1,9 @@
+GateEUiSmoke: exercise the E2 prefix/material control in the real FX view
+
+The real off-screen GeneratorView smoke now drives the required-literal-prefix
+field through two regeneration passes: a newline-free prefix that is genuinely a
+prefix of every .java surface ("package shapes;") keeps only outputs that begin
+with it, and an impossible prefix ("zzz") narrows the filtered result to none.
+This proves the prefix/material control narrows generation output through the
+ordinary UI, not just the store API. GeneratorView's status label gains an id
+for assertion. docs/STATUS.md adds the E2 prefix/material FX row.

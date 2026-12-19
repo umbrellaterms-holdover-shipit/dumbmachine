@@ -37,6 +37,7 @@ Every row is a distinct, real assertion actually run by the listed test on the l
 | 7.1.4 feedback UI | Feedback/correction capture driven through the ordinary real-FX Chat controls, persisted as evidence | `ChatView` Good/Bad/Correction buttons + note | `GateFUiSmoke` clicks Good in the real off-screen stage → feedbackStatus shows "Recorded GOOD", `feedbackEvidence` returns the judged assistant text/vote, one `chat_feedback` row tied to the judged message | PASS (real FX, exit 0) |
 | E2 safe overwrite | Refuse to silently clobber an existing export; authorize overwrite explicitly | `SourceExport.write(..., overwrite)` | `GateESourceTest`: 5-arg write throws on existing file (file untouched); `overwrite=true` re-exports exact bytes | PASS (exit 0) |
 | E2 encoding validation | Export bytes are lossless UTF-8 | `SourceExport.write` round-trip check | `GateESourceTest` + `GateEUiSmoke` (66-byte byte-for-byte export) | PASS (exit 0) |
+| E2 prefix/material FX | Prefix/material control exercised in the real FX view: matching prefix keeps, impossible prefix excludes | `GeneratorView` required-literal-prefix filter (newline-free) | `GateEUiSmoke`: with `package shapes;` every shown output starts with it; with `zzz` the filtered result is empty (status reports the prefix) | PASS (real FX, exit 0) |
 
 ## Active owner-directed architecture correction (2026-12-17)
 

@@ -82,7 +82,37 @@ public final class GateEUiSmoke {
             byte[] written=Files.readAllBytes(exportDir.resolve(fileName));
             check(Arrays.equals(written,novel.getBytes(StandardCharsets.UTF_8)),
                 "Exported bytes differ from the generated novel source");
-            System.out.println("PASS: real JavaFX generate + derivation-exact export ("+written.length+" bytes)");
+            // E2 prefix/material control through the real FX view: constrain generation to outputs whose
+            // surface begins with an exact literal prefix. The novel surface is the only output starting
+            // with the "return 9" branch, so only it must remain in the results.
+            // E2 prefix/material control (newline-free prefix): a TextField is single-line, so use a prefix that
+            // is genuinely a prefix of every compilation-unit surface. "package shapes;" is always a prefix
+            // of the generated .java surfaces, so a matching prefix must show all outputs that begin with it
+            // (non-empty, every one matching); an impossible prefix ("zzz") must narrow to none. This proves
+            // the filter narrows the results deterministically regardless of the bounded generator's output.
+            final String matchPfx="package shapes;";
+            onFx(() -> {field(stage.get(),"Required literal prefix material").setText(matchPfx);return true;});
+            onFx(() -> {button(stage.get(),"Generate locally").fire();return true;});
+            boolean keptMatches=waitUntil(() -> fxBool(() -> {
+                var shown=outputs(stage.get());
+                if(shown.isEmpty())return false;
+                for(var item:shown)if(!item.surface().startsWith(matchPfx))return false;
+                return true;
+            }),60);
+            check(keptMatches,"prefix/material filter dropped outputs that begin with the literal prefix");
+            onFx(() -> {field(stage.get(),"Required literal prefix material").setText("zzz");return true;});
+            onFx(() -> {button(stage.get(),"Generate locally").fire();return true;});
+            // Wait for the run task to finish (status reports the filtered count with the prefix), then
+            // require that the shown results are empty — the impossible prefix must exclude every output.
+            boolean noMatchDone=waitUntil(() -> fxBool(() -> {
+                for(Node n:stage.get().getScene().getRoot().lookupAll(".label")){
+                    if(n instanceof Label l&&"gen-status".equals(l.getId())&&l.getText().contains("prefix \"zzz\""))
+                        return !button(stage.get(),"Generate locally").isDisabled() && outputs(stage.get()).isEmpty();
+                }
+                return false;
+            }),60);
+            check(noMatchDone,"prefix/material filter did not exclude outputs that do not begin with the literal prefix");
+            System.out.println("PASS: real JavaFX generate + derivation-exact export ("+written.length+" bytes) + prefix/material filter");
         }finally{
             try{onFxQuietly(() -> {if(stage.get()!=null)stage.get().close();});}catch(Throwable ignored){}
             try{Platform.exit();}catch(Throwable ignored){}
