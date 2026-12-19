@@ -6,7 +6,7 @@
 
 ### Mandate 2026-12-19 — implementation ledger (this is the controlling record)
 
-Approved plan: `C:\Users\Admin\.opencode\plan\dumbmachine-v3-bidirectional-plan.md` (owner-approved 2026-12-19 with implementation corrections 1–13; Phase P0–P8). Working head: `09481bb`. Each phase reports the owner's Section Checklist: (1) build locally, (2) tests pass locally, (3) UI smoke runs locally, (4) native smoke (CLIPS native binding) passes locally, (5) no paid inference paid/charged this round.
+Approved plan: `C:\Users\Admin\.opencode\plan\dumbmachine-v3-bidirectional-plan.md` (owner-approved 2026-12-19 with implementation corrections 1–13; Phase P0–P8). Working head: `f37059e` (P1 committed, pushed). Each phase reports the owner's Section Checklist: (1) build locally, (2) tests pass locally, (3) UI smoke runs locally, (4) native smoke (CLIPS native binding) passes locally, (5) no paid inference paid/charged this round.
 
 | Phase | Deliverable | Build | Tests | UI smoke | Native smoke | No paid | Status |
 |---|---|---|---|---|---|---|---|
