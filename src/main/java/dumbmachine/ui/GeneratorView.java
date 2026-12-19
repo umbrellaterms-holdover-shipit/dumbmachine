@@ -10,6 +10,7 @@ import javafx.concurrent.Task;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.DirectoryChooser;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.*;
@@ -22,6 +23,7 @@ public final class GeneratorView {
         version.setPromptText("Version id");color.setPromptText("Color id");seed.setPromptText("Seed");
         var required=new TextField();required.setPromptText("Required tokens (repetition supported)");
         var positions=new TextField();positions.setPromptText("Optional positions: 1=red,3=run");
+        var prefix=new TextField();prefix.setPromptText("Required literal prefix material");
         var min=new TextField("2");var max=new TextField("16");var depth=new TextField("4");
         var pool=new TextField("64");var cap=new TextField("500");var count=new TextField("100");
         var run=new Button("Generate locally");var demo=new Button("Install demonstration grammar");
@@ -45,7 +47,7 @@ public final class GeneratorView {
         TextField[] fields={version,color,seed,min,max,depth,pool,cap,count};
         for(int i=0;i<fields.length;i++){fields[i].setPrefColumnCount(7);grid.add(new Label(labels[i]),(i%3)*2,i/3);grid.add(fields[i],(i%3)*2+1,i/3);}
         var split=new SplitPane(list,trace);split.setDividerPositions(.48);
-        var box=new VBox(10,grid,required,positions,new HBox(8,run,demo,queue),
+        var box=new VBox(10,grid,required,positions,prefix,new HBox(8,run,demo,queue),
             new HBox(8,new Label("Export:"),exportName,exportDir,browse,export),status,split);VBox.setVgrow(split,Priority.ALWAYS);
         demo.setOnAction(e->{
             run.setDisable(true);demo.setDisable(true);
@@ -65,9 +67,14 @@ public final class GeneratorView {
                 }
                 request=new Generator.Request(Long.parseLong(version.getText()),Long.parseLong(seed.getText()),Integer.parseInt(pool.getText()),Integer.parseInt(depth.getText()),Integer.parseInt(min.getText()),Integer.parseInt(max.getText()),Integer.parseInt(cap.getText()),Integer.parseInt(count.getText()),Long.parseLong(color.getText()),Tokenizer.tokenize(required.getText()).stream().map(Tokenizer.Token::surface).toList(),p,Duration.ofSeconds(30));
             }catch(RuntimeException failure){status.setText("Invalid request: "+failure.getMessage());return;}
+            final String prefixF=prefix.getText()==null?null:prefix.getText().strip();
             run.setDisable(true);demo.setDisable(true);status.setText("Running bounded CLIPS inference…");list.getItems().clear();trace.clear();queue.setDisable(true);
             var task=new Task<Generator.Result>(){@Override protected Generator.Result call()throws Exception{try(var c=Database.open(db)){return new Generator(c).generate(request);}}};
-            task.setOnSucceeded(x->{var r=task.getValue();list.getItems().setAll(r.outputs());lastVersion[0]=request.version();queue.setDisable(r.outputs().isEmpty());status.setText(r.status()+" | "+r.outputs().size()+" distinct results | "+r.firings()+" firings | "+r.candidates()+" new derivations"+(r.truncated()?" | bounded/truncated":""));run.setDisable(false);demo.setDisable(false);});
+            task.setOnSucceeded(x->{var r=task.getValue();
+                // E2 prefix/material control: keep only results whose surface begins with the required literal prefix.
+                var shown=(prefixF==null||prefixF.isEmpty())?r.outputs():r.outputs().stream().filter(o->o.surface().startsWith(prefixF)).toList();
+                list.getItems().setAll(shown);lastVersion[0]=request.version();queue.setDisable(shown.isEmpty());
+                status.setText(r.status()+" | "+shown.size()+" distinct results"+(prefixF!=null&&!prefixF.isEmpty()?" (prefix \""+prefixF+"\")":"")+" | "+r.firings()+" firings | "+r.candidates()+" new derivations"+(r.truncated()?" | bounded/truncated":""));run.setDisable(false);demo.setDisable(false);});
             task.setOnFailed(x->{status.setText("Generation failed: "+task.getException());run.setDisable(false);demo.setDisable(false);});
             executor.execute(task);
         });
@@ -84,9 +91,16 @@ public final class GeneratorView {
             final String name=exportName.getText();
             final String target=exportDir.getText();
             if(name.isBlank()||target.isBlank()){status.setText("Set an output file name and export folder first.");return;}
+            // E2 safe overwrite: never silently clobber an existing file; ask first.
+            if(Files.exists(Path.of(target).resolve(name))){
+                var confirm=new Alert(Alert.AlertType.CONFIRMATION,"\""+name+"\" already exists in the export folder. Overwrite it?",
+                    new ButtonType("Overwrite",ButtonBar.ButtonData.OK_DONE),new ButtonType("Cancel",ButtonBar.ButtonData.CANCEL_CLOSE));
+                var choice=confirm.showAndWait();
+                if(choice.isEmpty()||choice.get().getButtonData()!=ButtonBar.ButtonData.OK_DONE){status.setText("Export cancelled — existing file not overwritten.");return;}
+            }
             export.setDisable(true);
             var task=new Task<Path>(){@Override protected Path call()throws Exception{
-                try(var c=Database.open(db)){return SourceExport.write(c,Path.of(target),name,selected.derivation(),selected.surface());}
+                try(var c=Database.open(db)){return SourceExport.write(c,Path.of(target),name,selected.derivation(),selected.surface(),true);}
             }};
             task.setOnSucceeded(x->{
                 dumbmachine.telemetry.SessionTelemetry.event("generation.export",java.util.Map.of("version",lastVersion[0],"file",task.getValue().toString()));

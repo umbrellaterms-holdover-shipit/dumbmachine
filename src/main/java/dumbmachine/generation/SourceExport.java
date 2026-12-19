@@ -46,8 +46,16 @@ public final class SourceExport {
     }
 
     /** Export the exact reconstructed bytes to {@code dir/fileName}. When a generated surface is
-     *  supplied, the reconstructed material must equal it byte-for-byte. Rejects unsafe names. */
+     *  supplied, the reconstructed material must equal it byte-for-byte. Rejects unsafe names. This
+     *  5-argument form never silently overwrites an existing file (spec §7 E2: safe overwrite). */
     public static Path write(Connection c,Path dir,String fileName,long derivation,String expectedSurface)throws IOException,SQLException{
+        return write(c,dir,fileName,derivation,expectedSurface,false);
+    }
+    /** Export with explicit overwrite authorization. When {@code overwrite} is false and the target
+     *  already exists, the export refuses rather than silently clobbering the file (spec §7 E2). The
+     *  exported bytes are the exact reconstructed material encoded as UTF-8, and are validated to
+     *  round-trip losslessly (encoding validation) so text material is never silently mis-encoded. */
+    public static Path write(Connection c,Path dir,String fileName,long derivation,String expectedSurface,boolean overwrite)throws IOException,SQLException{
         if(dir==null||fileName==null||!SAFE_NAME.matcher(fileName).matches()||fileName.endsWith("."))
             throw new IllegalArgumentException("Unsafe export file name: "+fileName);
         String material=reconstruct(c,derivation);
@@ -56,9 +64,15 @@ public final class SourceExport {
         byte[] bytes=material.getBytes(StandardCharsets.UTF_8);
         if(bytes.length==0)throw new IllegalStateException("Refusing to export an empty source file");
         if(bytes.length>4*1024*1024)throw new IllegalStateException("Export exceeds the source output bound");
+        // Encoding validation: the material must be losslessly representable as UTF-8 (no lone
+        // surrogates, no byte-level mangling). This guards the exported bytes against silent corruption.
+        if(!new String(bytes,StandardCharsets.UTF_8).equals(material))
+            throw new IllegalStateException("Source material is not losslessly encodable as UTF-8");
         Files.createDirectories(dir);
         Path target=dir.resolve(fileName).normalize();
         if(!target.startsWith(dir.normalize()))throw new IllegalArgumentException("Export escapes the chosen directory");
+        if(Files.exists(target)&&!overwrite)
+            throw new IllegalStateException("Refusing to overwrite existing file; confirm overwrite or choose a new name: "+fileName);
         Files.write(target,bytes);
         return target;
     }

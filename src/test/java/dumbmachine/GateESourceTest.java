@@ -121,6 +121,15 @@ public final class GateESourceTest {
                 Path file=SourceExport.write(c,out,"Alpha.java",novel.derivation(),novel.surface());
                 check(Arrays.equals(Files.readAllBytes(file),novelAlpha.getBytes(StandardCharsets.UTF_8)),
                     "exported .java bytes differ from the reconstructed source");
+
+                // ---- E2 safe overwrite + encoding validation: refuse to silently clobber; re-export with authorization ----
+                try{SourceExport.write(c,out,"Alpha.java",novel.derivation(),novel.surface());throw new AssertionError("unsafe overwrite allowed");}
+                catch(IllegalStateException expectedOverwrite){check(expectedOverwrite.getMessage().contains("overwrite"),"overwrite refusal must be explicit: "+expectedOverwrite.getMessage());}
+                check(Files.readAllBytes(file).length==novelAlpha.getBytes(StandardCharsets.UTF_8).length,
+                    "refused overwrite must leave the existing file untouched");
+                Path again=SourceExport.write(c,out,"Alpha.java",novel.derivation(),novel.surface(),true);
+                check(Arrays.equals(Files.readAllBytes(again),novelAlpha.getBytes(StandardCharsets.UTF_8)),
+                    "authorized overwrite must produce the exact source bytes");
                 Path classes=Files.createDirectory(dir.resolve("classes"));
                 compile(file,classes);
                 check(Files.exists(classes.resolve("shapes").resolve("Alpha.class")),""); // path check fused in compile

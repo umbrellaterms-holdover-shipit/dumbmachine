@@ -1,16 +1,17 @@
-Gate H: exact live message spans, NONE eligibility, §7.2 conversational acquisition
+E2 safe overwrite + encoding validation, F2 reply-boundary validation, STATUS §7.3 matrix
 
-§7.1.1: ChatStore.liveContributions no longer filters status!='NONE' so
-unsupported inputs are eligible online-learning evidence.
-§7.1.2: materializeLiveAsMessages materializes eligible live contributions as
-exact, immutable, learner-scoped TRAIN archive_messages under a LIVE corpus
-source with provenance occurrences (replacing the flatten-to-sentences path);
-AuthorContext and Improvement present/reference them as message spans.
-§7.1.3: ChatView.completeOnce validates the completion reproduces the exact
-prefix and is exactly one assistant contribution ending at its boundary.
-§7.1.4: appendUser is idempotent by request id.
-§7.2: GateHOnlineLearningTest acquires a NEW conversational ability from an
-unsupported live input through the real learning->experimentation->promotion->
-Chat-completion path, with NONE+no-fabrication, exact live-span proposal,
-promotion, follow-latest retry, old-version-lacks-support, persistence, and
-zero provider calls on the reply path.
+E2 (spec §7): SourceExport.write gains an explicit overwrite authorization and
+refuses to silently clobber an existing file; the reconstructed material is
+validated to be losslessly encodable as UTF-8. GeneratorView adds a required
+literal-prefix material control that filters outputs, and the export action
+confirms before overwriting. GateESourceTest asserts the overwrite refusal
+(leaves the file untouched) and the authorized re-export.
+F2 §7.1.3: ChatView.completeOnce now validates that the completion reproduces
+the exact prefix and is exactly ONE assistant contribution (boundary + reply)
+ending at its closed boundary, rejecting invented exchanges before display.
+F2 §7.1.4: ChatStore.appendUser is idempotent by request id so a retried send
+does not duplicate a turn.
+docs/STATUS.md: §7.3 requirement -> file/symbol -> assertion -> result matrix
+with distinct rows for initial NONE, exact live-span proposal reference,
+actual promotion, old-vs-new completion, persistent reply, multi-turn, safe
+overwrite and encoding validation.

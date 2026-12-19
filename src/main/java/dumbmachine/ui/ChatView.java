@@ -54,13 +54,15 @@ public final class ChatView {
             String material=Mechanics.reconstructMaterial(c,comp.derivation()); // exact or throw
             // Chat correctness (spec §7.1.3): the completion must reproduce the supplied prefix EXACTLY
             // (history and user input are never rewritten), and the missing tail must be exactly ONE
-            // assistant contribution ending at its legitimate boundary. Multiple invented exchanges or a
-            // fabricated future user turn are rejected, never displayed or persisted.
+            // assistant contribution — its boundary plus the reply text ending at the closed boundary.
+            // Multiple invented exchanges or a fabricated future user turn are rejected, never displayed
+            // or persisted.
             if(!material.startsWith(prefix))throw new IllegalStateException("Completion did not reproduce the exact prefix");
             String suffix=material.substring(prefix.length());
-            if(suffix.isEmpty()||!suffix.endsWith("\n"))throw new IllegalStateException("Completion lacks a closed assistant boundary");
-            String body=suffix.substring(0,suffix.length()-1);
-            if(body.contains("USER: ")||body.contains("ASSISTANT: "))
+            if(!suffix.startsWith("\nASSISTANT: ")||!suffix.endsWith("\n"))
+                throw new IllegalStateException("Completion lacks exactly one closed assistant boundary");
+            String body=suffix.substring("\nASSISTANT: ".length(),suffix.length()-1);
+            if(body.contains("\nUSER: ")||body.contains("\nASSISTANT: "))
                 throw new IllegalStateException("Completion invented additional turns beyond the single assistant reply");
             String replyText=body;
             String name=Sql.string(c,"SELECT name FROM productions WHERE id=?",comp.production());
