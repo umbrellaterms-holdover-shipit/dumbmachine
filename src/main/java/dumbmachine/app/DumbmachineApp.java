@@ -38,7 +38,7 @@ public final class DumbmachineApp extends Application {
         catch(java.io.IOException ex){System.err.println("Telemetry unavailable: "+ex.getClass().getSimpleName());}
         Thread.setDefaultUncaughtExceptionHandler((thread,error)->{dumbmachine.telemetry.SessionTelemetry.error("uncaught",error);error.printStackTrace();});
         var nav = new ListView<String>();
-        var basic = java.util.List.of("Learn","Corpus","Chat","Performance","Settings");
+        var basic = java.util.List.of("Learn","Corpus","Chat","Generate","Performance","Settings");
         var advanced = java.util.List.of("Learn","Corpus","Chat","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments","Theory Author","Improvement");
         nav.getItems().setAll(basic);
         var laboratory = new CheckBox("Laboratory tools");
@@ -82,6 +82,7 @@ public final class DumbmachineApp extends Application {
             }
             else if (selected.equals("Overview")) view = overview;
             else if (selected.equals("Generator")) view = dumbmachine.ui.GeneratorView.open(worker, Path.of("data", "dumbmachine.db"));
+            else if (selected.equals("Generate")) view = dumbmachine.ui.GenerateView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Chat")) {
                 if (chatView[0] == null) chatView[0] = dumbmachine.ui.ChatView.open(Path.of("data", "dumbmachine.db"));
                 view = chatView[0];

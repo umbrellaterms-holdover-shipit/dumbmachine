@@ -58,6 +58,8 @@ try {
     Assert-Exit 'Multi-learner tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ModelSettingsTest
     Assert-Exit 'Model settings tests'
+    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.GenerateProseTest
+    Assert-Exit 'Generate prose tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.QuickLearningTest
     Assert-Exit 'Quick learning tests'
     & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.PopulationTest
