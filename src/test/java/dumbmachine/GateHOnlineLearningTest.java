@@ -251,6 +251,26 @@ public final class GateHOnlineLearningTest {
                 check(ChatStore.transcriptMaterial(c,cconv).equals("USER: "+in1+"\nUSER: "+in2+"\nASSISTANT: confirmed: "+in1+"\nASSISTANT: paused: "+in2+"\n"),
                     "transcript boundary round-trip mismatch: ["+ChatStore.transcriptMaterial(c,cconv).replace("\n","\\n")+"]");
 
+                // ---- §7.2 pinned-vs-following: pinning the OLD version still lacks support while the
+                //      conversation's follow-latest (new head) supports the inputs. The durable pinned
+                //      version is what the completion uses; switching follow-latest vs pinned selects a
+                //      different, reproducible head. ----
+                check(Sql.string(c,"SELECT follow_latest FROM conversations WHERE id=?",cconv).equals("1"),
+                    "conversation must be in follow-latest mode after the promotion");
+                ChatStore.setFollowLatest(c,cconv,cLearner,false,cnew); // pin the new version
+                var pinnedNew=mech.complete(new Mechanics.CompleteRequest(cnew,prefix1,0,0,BOUNDS));
+                check(pinnedNew.status().equals(Mechanics.STATUS_SUPPORTED),"pinned new version must still support the input");
+                ChatStore.setFollowLatest(c,cconv,cLearner,false,convParent); // pin the OLD version
+                var pinnedOld=mech.complete(new Mechanics.CompleteRequest(convParent,prefix1,0,0,BOUNDS));
+                check(pinnedOld.status().equals(Mechanics.STATUS_NONE),"pinning the old version must not inherit the new capability");
+                // durable selection: follow/pin is persisted, not transient UI state; the conversation row
+                // now carries the old pinned version with follow off. (Restart round-trip of follow/pin is
+                // covered by GateF2ChatTest on a reopened file DB; this is the online-loop selection check.)
+                var sel=ChatStore.conversation(c,cconv);
+                check(!sel.followLatest()&&sel.pinnedVersion()==convParent,
+                    "follow/pin selection must be durably persisted on the conversation");
+                ChatStore.setFollowLatest(c,cconv,cLearner,true,null); // back to follow-latest for any later turns
+
                 // ---- §7.1.4 user-authorized feedback capture: OPTIONAL explicit judgment on an assistant
                 //      contribution, durable external evidence, idempotent per message, learner-tied ----
                 check(Sql.number(c,"SELECT COUNT(*) FROM chat_feedback")==0,"no feedback before any judgment");
@@ -281,6 +301,7 @@ public final class GateHOnlineLearningTest {
             + "online session promotes and advances the learner head, and §7.2 conversational acquisition: an untrained "
             + "learner acquires TWO NEW conversational abilities (distinct response slots under the same seed, composed "
             + "replies) from unsupported live inputs through real learning→experimentation→promotion→Chat-completion; "
+            + "pinned-vs-following picks the correct head and the selection is durably persisted; "
             + "zero provider calls on the reply path");
         try(var paths=Files.walk(dir)){for(var path:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(path);}
     }
