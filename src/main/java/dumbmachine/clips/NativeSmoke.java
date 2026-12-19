@@ -28,7 +28,7 @@ public final class NativeSmoke {
             if (process.exitValue() != 0 || !output.lines().anyMatch("CLIPS_SMOKE_OK"::equals)) {
                 throw new IOException("CLIPS worker exit " + process.exitValue() + ": " + output);
             }
-            return "CLIPSJNI: one production fired and expected composition verified";
+            return "CLIPSJNI: composition + suffix/has-color classification with derived-color composition verified";
         } finally {
             if (process != null && process.isAlive()) {
                 process.destroyForcibly();

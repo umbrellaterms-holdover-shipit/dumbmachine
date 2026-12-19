@@ -30,6 +30,8 @@ try {
     Assert-Exit 'Unified engine (Gate A) tests'
     & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateCMechanicsTest
     Assert-Exit 'Gate C mechanics tests'
+    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ClassificationTest
+    Assert-Exit 'Classification (Phase 3) tests'
     # Legacy AAC learning-flow gate tests (Improvement/QuickLearning/TrialRunner/AuthorGame and
     # scope/criterion/online variants) were retired with the author-driven learning path (owner
     # mandate 2026-12-19) and live on as history under src/test-retired, never compiled here.
