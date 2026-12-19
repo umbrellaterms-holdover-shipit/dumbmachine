@@ -1,16 +1,18 @@
 # Implementation status
 
-## Active completion mandate (2026-12-18; implementation outstanding)
+## Active acceptance audit — 0418b7b (implementation outstanding)
 
-Read [STANDALONE_ONLINE_LEARNING_COMPLETION.md](STANDALONE_ONLINE_LEARNING_COMPLETION.md) with the original controlling specification. Baseline `097d286` is a fixture/verification handoff, not completed standalone acceptance. **D2, E2, F2, H and G2 are open.**
+Controlling [STANDALONE_ONLINE_LEARNING_COMPLETION.md](STANDALONE_ONLINE_LEARNING_COMPLETION.md) **§7** reopens the attempted G2 delivery. Prior test results below are historical evidence of their actual tested behavior; they are not current acceptance. No owner approval has been given.
 
-- D2: **implemented — see "Gate D2" below** (scope/criterion selection in Learn + session; source-only/conversation-only usable with no English; sampling beyond first file; criterion persisted at the evaluation boundary and never silently English).
-- E2: complete the real source import/learn/generate/export path, learned-version/prefix controls, overwrite and encoding safeguards.
-- F2: **implemented — see "Gate F2" below** (durable conversations schema v22 + ChatStore + reworked ChatView with own executor, cancellation, follow-latest/pin, bounded suffix; real FX smoke passes).
-- H: **implemented — see "Gate H" below** (per-session online-learning opt-in; live Chat contributions materialized as scoped TRAIN evidence; online session promotes and advances the learner head; Chat follow-latest reads the improved version). No paid inference on the reply path.
-- G2: **implemented — see "Gate G2" below** (corrected owner handoff superseding the old Gate G checklist: no-fixture-install runbook, exact commands, separate owner-authorized budgeted live-provider experiment with success/failure criteria, honest unverified checks). Independent testing/approval remains the final gate.
+| Checkpoint | Current audit status |
+|---|---|
+| D2 | Partial. Scope/criteria landed; complete remaining exact span, owner-accessible workflow, scope and evidence criteria. |
+| E2 | Open; no implementation commit. Complete source workflow, prefix/production selection, overwrite and encoding safeguards. |
+| F2 | Partial. Durable Chat and independent worker landed; raw delimiter encoding, reply boundary validation, selection/retry/idempotency, cancellation/provenance and multi-turn/feedback checks remain. |
+| H | Partial. Online opt-in and head advance landed; NONE inputs excluded, exact scoped span acquisition and feedback incomplete; current H test promotes an unrelated Java rule, never a new Chat reply. |
+| G2 | Rejected handoff, reopen after implementation and decisive tests. No paid verification; AnaCat frozen. |
 
-Update this checklist with concrete implementation and verification evidence at each commit. Finish all unblocked checkpoints in one assignment.
+Maintain the criterion → code → decisive assertion → command/result matrix required by §7 and update each tested increment. Complete every unblocked item before stopping. Do not count the old handoff or weaker passing tests as completion.
 
 ## Active owner-directed architecture correction (2026-12-17)
 

@@ -1,4 +1,6 @@
-# Gate G2 — corrected owner independent-testing handoff
+# Gate G2 — historical attempted owner handoff
+
+> **Not accepted; superseded as an active handoff at baseline `0418b7b`.** The code/test review found that E2 is open, live NONE observations are excluded, and Gate H verifies a source-rule promotion without producing a newly supported Chat reply. See [the controlling specification §7](STANDALONE_ONLINE_LEARNING_COMPLETION.md#7-reopened-acceptance-after-the-attempted-g2-delivery-baseline-0418b7b). Retain the reported prior test results below as historical evidence only. The implementation agent must finish the corrective work and revised acceptance tests before supplying a new owner handoff.
 
 > **Supersedes the old Gate G checklist** (`GATE_G_OWNER_TESTING.md`, commit `097d286`), which
 > described a fixture-only workflow and the earlier two-turn chat. Per
