@@ -52,12 +52,17 @@ public final class ChatView {
         if(r.status().equals(Mechanics.STATUS_SUPPORTED)){
             var comp=r.completions().get(0);
             String material=Mechanics.reconstructMaterial(c,comp.derivation()); // exact or throw
-            // The completion returns the full prefix + missing assistant contribution; strip the
-            // leading boundary to keep only the new assistant reply text (exact continuation).
-            String tail=material.startsWith(prefix)?material.substring(prefix.length()):material;
-            String replyText=tail;
-            if(replyText.startsWith("\nASSISTANT: "))replyText=replyText.substring("\nASSISTANT: ".length());
-            if(replyText.endsWith("\n"))replyText=replyText.substring(0,replyText.length()-1);
+            // Chat correctness (spec §7.1.3): the completion must reproduce the supplied prefix EXACTLY
+            // (history and user input are never rewritten), and the missing tail must be exactly ONE
+            // assistant contribution ending at its legitimate boundary. Multiple invented exchanges or a
+            // fabricated future user turn are rejected, never displayed or persisted.
+            if(!material.startsWith(prefix))throw new IllegalStateException("Completion did not reproduce the exact prefix");
+            String suffix=material.substring(prefix.length());
+            if(suffix.isEmpty()||!suffix.endsWith("\n"))throw new IllegalStateException("Completion lacks a closed assistant boundary");
+            String body=suffix.substring(0,suffix.length()-1);
+            if(body.contains("USER: ")||body.contains("ASSISTANT: "))
+                throw new IllegalStateException("Completion invented additional turns beyond the single assistant reply");
+            String replyText=body;
             String name=Sql.string(c,"SELECT name FROM productions WHERE id=?",comp.production());
             return new Reply(Mechanics.STATUS_SUPPORTED,replyText,name,comp.production(),r.firings(),r.elapsedMs(),r.truncated(),"",version);
         }

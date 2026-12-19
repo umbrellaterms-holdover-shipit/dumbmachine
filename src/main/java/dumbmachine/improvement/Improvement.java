@@ -178,7 +178,7 @@ public final class Improvement {
     public static long scopeTrainingCount(Connection c,AuthorContext.Scope scope)throws SQLException{
         switch(scope==null?AuthorContext.Scope.ALL:scope){
             case SOURCE: return Sql.number(c,"SELECT COUNT(*) FROM source_files sf JOIN corpus_sources cs ON cs.id=sf.source_id WHERE cs.split='TRAIN' AND cs.kind='FOLDER'");
-            case CONVERSATION: return Sql.number(c,"SELECT COUNT(*) FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT')");
+            case CONVERSATION: return Sql.number(c,"SELECT COUNT(*) FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT','LIVE')");
             default: return Sql.number(c,"SELECT COUNT(*) FROM sentences WHERE split='TRAIN'");
         }
     }
@@ -259,7 +259,7 @@ public final class Improvement {
                     if(online){
                         // Make eligible live Chat contributions TRAIN-scoped evidence before sampling so the
                         // author can reference their exact spans and propose productions over new material.
-                        try{dumbmachine.generation.ChatStore.materializeLiveAsTrain(c,learnerOwner(c,id),24);}
+                        try{dumbmachine.generation.ChatStore.materializeLiveAsMessages(c,learnerOwner(c,id),24);}
                         catch(SQLException liveFailure){SessionTelemetry.error("improvement.liveMaterialize",liveFailure);}
                     }
                     long count=scopeTrainingCount(c,scope);

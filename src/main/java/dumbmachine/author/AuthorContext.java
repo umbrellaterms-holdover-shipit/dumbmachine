@@ -118,7 +118,7 @@ public final class AuthorContext {
         if(offset<0||Sql.number(c,"SELECT COUNT(*) FROM grammar_versions WHERE id=? AND sealed=1",parent)!=1)throw new IllegalArgumentException("Invalid parent or offset");
         if(scope==null)scope=Scope.ALL;
         if(criterion==null||criterion.isBlank())criterion=dumbmachine.oracle.OpenRouterOracle.criterionFor("openrouter/placeholder/fragment-v2");
-        List<String> live=online?dumbmachine.generation.ChatStore.liveContributions(c,learnerOwner,24):List.of();
+        List<Long> live=online?dumbmachine.generation.ChatStore.liveMessageIds(c,learnerOwner):List.of();
         var selected=sample(c,offset,seed,scope);
         SessionTelemetry.event("context.sample",Map.of("run",runId,"parent",parent,"offset",offset,"seed",seed,"corpus",fingerprint(c),"algorithm",1,"scope",scope.name(),"selected",selected));
         var out=new StringBuilder("Parent version "+parent+"\n");
@@ -158,12 +158,14 @@ public final class AuthorContext {
         if(scope==Scope.SOURCE||scope==Scope.ALL)appendSources(c,out,offset,seed);
         if(scope==Scope.CONVERSATION||scope==Scope.ALL)appendConversation(c,out,offset,seed);
         if(!live.isEmpty()){
-            out.append("Live Chat user contributions (scoped TRAIN evidence for online learning; exact stored text, newest first; user text is observed evidence, never auto-validated):\n");
+            out.append("Live Chat user contributions (scoped TRAIN evidence for online learning; exact stored text; user text is observed evidence, never auto-validated; reference each as {\"message\": <id>}):\n");
             int shown=0;
-            for(String text:live){
+            for(long mid:live){
                 if(shown>=8||out.length()>60000)break;
+                String text=Sql.stringOrNull(c,"SELECT text FROM archive_messages WHERE id=?",mid);
+                if(text==null)continue;
                 shown++;
-                out.append("  live ").append(shown).append(": ").append(Json.quote(bounded(text,2000))).append('\n');
+                out.append("  live msg ").append(mid).append(": ").append(Json.quote(bounded(text,2000))).append('\n');
             }
         }
         out.append("Evaluation criterion: ").append(criterion).append(online?" (online learning; live contributions are eligible TRAIN-scoped evidence)":"\n");
@@ -236,7 +238,7 @@ public final class AuthorContext {
         // Deterministic spread beyond the first conversation: pick a bounded set of TRAIN archive/
         // transcript sources across the whole corpus under the (offset,seed) permutation.
         List<Long> sourceIds=new ArrayList<>();
-        try(var p=Sql.prepare(c,"SELECT cs.id FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT') ORDER BY cs.id");var r=p.executeQuery()){
+        try(var p=Sql.prepare(c,"SELECT cs.id FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT','LIVE') ORDER BY cs.id");var r=p.executeQuery()){
             while(r.next())sourceIds.add(r.getLong(1));
         }
         if(sourceIds.isEmpty())return;
@@ -246,7 +248,7 @@ public final class AuthorContext {
         java.util.Collections.shuffle(ids,random);
         for(int i=0;i<Math.min(2,ids.size());i++)picked.add(ids.get(i));
         var placeholders=String.join(",",java.util.Collections.nCopies(picked.size(),"?"));
-        try(var p=Sql.prepare(c,"SELECT cs.id,cs.name FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT') AND cs.id IN ("+placeholders+") ORDER BY cs.id",picked.toArray());var r=p.executeQuery()){
+        try(var p=Sql.prepare(c,"SELECT cs.id,cs.name FROM corpus_sources cs WHERE cs.split='TRAIN' AND cs.kind IN ('ARCHIVE','TRANSCRIPT','LIVE') AND cs.id IN ("+placeholders+") ORDER BY cs.id",picked.toArray());var r=p.executeQuery()){
             out.append("Conversation TRAIN contributions (exact stored text; role delimiters are boundary material you author yourself as literal rule elements; message order is chronological):\n");
             while(r.next()){
                 out.append("conversation ").append(r.getLong(1)).append(" (").append(bounded(r.getString(2),80)).append("):\n");

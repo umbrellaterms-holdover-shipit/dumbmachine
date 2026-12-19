@@ -1,11 +1,14 @@
 package dumbmachine.generation;
 
 import dumbmachine.corpus.Tokenizer;
-import dumbmachine.fragments.Fragments;
 import dumbmachine.persistence.Sql;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.List;
 
 /** Gate F2 — durable conversations for the real Chat view. Persists every user contribution even when
@@ -62,8 +65,15 @@ public final class ChatStore {
         return Sql.number(c,"SELECT COALESCE(MAX(ord),-1)+1 FROM chat_messages WHERE conversation_id=?",convId);
     }
 
-    /** Persist a user contribution immediately (before any completion). Idempotent by ord. Returns the message id. */
+    /** Persist a user contribution immediately (before any completion). Idempotent by request id (spec
+     *  §7.1.4): a retried send carrying the same {@code requestId} returns the already-persisted USER
+     *  message instead of duplicating a turn; a genuinely new message (or a caller that has no stable id)
+     *  allocates the next ord. Returns the message id. */
     public static long appendUser(Connection c,long convId,String text,String requestId)throws SQLException{
+        if(requestId!=null&&!requestId.isBlank()){
+            long existing=Sql.number(c,"SELECT COALESCE((SELECT id FROM chat_messages WHERE conversation_id=? AND request_id=? AND role='USER' LIMIT 1),0)",convId,requestId);
+            if(existing!=0)return existing;
+        }
         long ord=nextOrd(c,convId);
         return Sql.insert(c,"INSERT INTO chat_messages(conversation_id,role,ord,text,status,request_id,truncated) VALUES(?,?,?,?,'PENDING',?,0) RETURNING id",
             convId,"USER",ord,text,requestId);
@@ -104,17 +114,18 @@ public final class ChatStore {
     }
 
     /** Eligible live user contributions for online learning (spec §4/H): distinct, newest-first user texts
-     *  from real Chat conversations, optionally restricted to a owning learner. Unknown/partial recognition
-     *  hypotheses (cancelled/failed/NONE replies) are included exactly like supported ones — their text is
-     *  the observed evidence the learner may investigate on a later bounded cycle. TEST/holdout material is
-     *  never returned. Always returns at most {@code limit} contributions. */
+     *  from real Chat conversations, optionally restricted to an owning learner. **Every** contribution is an
+     *  observation — supported, unknown (NONE), cancelled, failed or blocked — never a validated membership.
+     *  The {@code status!='NONE'} filter is deliberately absent (spec §7.1): an unsupported input is exactly
+     *  the evidence the learner needs. TEST/holdout material is never returned. Always returns at most
+     *  {@code limit} distinct contributions. */
     public static List<String> liveContributions(Connection c,long learnerId,int limit)throws SQLException{
         var out=new ArrayList<String>();
         if(limit<=0)return out;
         var seen=new java.util.HashSet<String>();
         String sql=learnerId==0
-            ?"SELECT cm.text FROM chat_messages cm WHERE cm.role='USER' AND cm.status!='NONE' ORDER BY cm.id DESC LIMIT ?"
-            :"SELECT cm.text FROM chat_messages cm JOIN conversations cv ON cv.id=cm.conversation_id WHERE cm.role='USER' AND cm.status!='NONE' AND cv.learner_id=? ORDER BY cm.id DESC LIMIT ?";
+            ?"SELECT cm.text FROM chat_messages cm WHERE cm.role='USER' ORDER BY cm.id DESC LIMIT ?"
+            :"SELECT cm.text FROM chat_messages cm JOIN conversations cv ON cv.id=cm.conversation_id WHERE cm.role='USER' AND cv.learner_id=? ORDER BY cm.id DESC LIMIT ?";
         try(var p=learnerId==0?Sql.prepare(c,sql,limit):Sql.prepare(c,sql,learnerId,limit);var rows=p.executeQuery()){
             while(rows.next()){
                 String text=rows.getString(1);
@@ -127,33 +138,72 @@ public final class ChatStore {
         return out;
     }
 
-    /** Materialize eligible live user contributions as TRAIN corpus sentences (spec §4/H) so the author can
-     *  reference their exact spans and propose productions/memberships over them, and so the learner can
-     *  acquire a judgment about them on a later bounded cycle. Idempotent by surface; a contribution already
-     *  present as a TRAIN sentence is reused, and a surface that exists under TEST is never re-purposed into
-     *  TRAIN. Returns the sentence ids (deduplicated, bounded by {@code limit}). Materializing observed text
-     *  is NOT validation: the oracle decides membership on an experiment, never automatically. */
-    public static List<Long> materializeLiveAsTrain(Connection c,long learnerId,int limit)throws SQLException{
+    private record LiveSource(long chatMessageId,long conversationId,String text){}
+
+    /** The LIVE corpus source that materializes eligible live contributions for a learner, created
+     *  idempotently (kind 'LIVE', TRAIN, digest stable per learner). */
+    private static long liveSource(Connection c,long learnerId)throws SQLException{
+        String digest="live-learner-"+learnerId;
+        long id=Sql.number(c,"SELECT COALESCE((SELECT id FROM corpus_sources WHERE digest=?),0)",digest);
+        if(id!=0)return id;
+        return Sql.insert(c,"INSERT INTO corpus_sources(name,digest,split,kind) VALUES(?,?,?,?) RETURNING id",
+            "Live Chat (learner "+learnerId+")",digest,"TRAIN","LIVE");
+    }
+
+    /** Materialize eligible live user contributions as exact, referenceable TRAIN conversation messages
+     *  (spec §4/H, §7.1). Each eligible contribution becomes an {@code archive_messages} row whose
+     *  {@code text} is the EXACT stored contribution (Unicode/whitespace/case/boundaries preserved, never
+     *  normalized), under a learner-scoped LIVE corpus source, with a provenance occurrence recording the
+     *  source chat message and conversation ids. A proposal may reference it as an immutable
+     *  {@code {"message": <archiveMessageId>}} span. Idempotent by chat message id (a contribution already
+     *  materialized is never duplicated, even across restart). TEST/holdout material is never acquired.
+     *  Returns the archive message ids, ordered by chat message id. Materializing observed text is NOT
+     *  validation: the oracle decides membership on an experiment, never automatically. */
+    public static List<Long> materializeLiveAsMessages(Connection c,long learnerId,int limit)throws SQLException{
         var out=new ArrayList<Long>();
-        var fragments=new Fragments(c);
-        for(String text:liveContributions(c,learnerId,limit)){
-            String surface=Tokenizer.normalize(text);
-            if(surface.isEmpty()||surface.length()>4096)continue;
-            long existing=Sql.number(c,"SELECT COALESCE((SELECT id FROM sentences WHERE surface=?),0)",surface);
-            if(existing!=0){
-                if(Sql.string(c,"SELECT split FROM sentences WHERE id=?",existing).equals("TRAIN")&&!out.contains(existing))out.add(existing);
-                continue;
+        if(learnerId<=0||limit<=0)return out;
+        long source=liveSource(c,learnerId);
+        // eligible contributions: ALL statuses (incl NONE), newest-first, learner-scoped, heldout excluded
+        var eligible=new ArrayList<LiveSource>();
+        try(var p=Sql.prepare(c,"SELECT cm.id,cv.id,cm.text FROM chat_messages cm JOIN conversations cv ON cv.id=cm.conversation_id WHERE cm.role='USER' AND cv.learner_id=? ORDER BY cm.id DESC LIMIT ?",learnerId,Math.max(64,limit*4));var r=p.executeQuery()){
+            while(r.next()){
+                String text=r.getString(3);
+                if(text==null||text.isBlank()||text.length()>4096)continue;
+                if(dumbmachine.evaluation.Benchmark.heldoutMaterial(c,text))continue;
+                eligible.add(new LiveSource(r.getLong(1),r.getLong(2),text));
             }
-            long id=Sql.insert(c,"INSERT INTO sentences(surface,split) VALUES(?,?) RETURNING id",surface,"TRAIN");
-            int i=0;
-            for(var token:Tokenizer.tokenize(surface)){
-                long atom=fragments.atomInTransaction(token);
-                long tid=Sql.number(c,"SELECT token_id FROM fragments WHERE id=?",atom);
-                Sql.update(c,"INSERT INTO sentence_tokens VALUES(?,?,?)",id,i++,tid);
-            }
-            out.add(id);
+        }
+        java.util.Collections.reverse(eligible); // oldest-first for stable ordinals
+        for(var s:eligible){
+            if(out.size()>=limit)break;
+            // already materialized? provenance occurrence keyed by the source chat message id.
+            if(Sql.number(c,"SELECT COUNT(*) FROM archive_message_occurrences WHERE source_id=? AND external_message_key=?",source,Long.toString(s.chatMessageId()))!=0)continue;
+            String digest=sha(s.text());
+            long message=Sql.number(c,"SELECT COALESCE((SELECT id FROM archive_messages WHERE role='user' AND digest=?),0)",digest);
+            if(message==0)
+                message=Sql.insert(c,"INSERT INTO archive_messages(role,digest,split,text) VALUES('user',?,?,?) RETURNING id",digest,"TRAIN",s.text());
+            long ordinal=Sql.number(c,"SELECT COALESCE(MAX(ordinal),0)+1 FROM archive_message_occurrences WHERE source_id=?",source);
+            Sql.update(c,"INSERT INTO archive_message_occurrences(source_id,ordinal,message_id,entry_name,conversation_key,external_message_key) VALUES(?,?,?,?,?,?)",
+                source,ordinal,message,"live",Long.toString(s.conversationId()),Long.toString(s.chatMessageId()));
+            if(!out.contains(message))out.add(message);
         }
         return out;
+    }
+
+    /** The archive message ids currently materialized into the learner's LIVE source (for AuthorContext to
+     *  present as referenceable spans). */
+    public static List<Long> liveMessageIds(Connection c,long learnerId)throws SQLException{
+        var out=new ArrayList<Long>();
+        if(learnerId<=0)return out;
+        try(var p=Sql.prepare(c,"SELECT ao.message_id FROM archive_message_occurrences ao JOIN corpus_sources cs ON cs.id=ao.source_id WHERE cs.kind='LIVE' AND cs.split='TRAIN' AND cs.name=? ORDER BY ao.message_id", "Live Chat (learner "+learnerId+")");var r=p.executeQuery()){
+            while(r.next())out.add(r.getLong(1));
+        }
+        return out;
+    }
+
+    private static String sha(String text){
+        try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)));}
+        catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
     }
 
     /** Reconstruct the exact boundary-delimited transcript material from stored contribution texts. */
