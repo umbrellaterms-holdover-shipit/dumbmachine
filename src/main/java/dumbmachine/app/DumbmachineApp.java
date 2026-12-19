@@ -83,7 +83,7 @@ public final class DumbmachineApp extends Application {
             else if (selected.equals("Overview")) view = overview;
             else if (selected.equals("Generator")) view = dumbmachine.ui.GeneratorView.open(worker, Path.of("data", "dumbmachine.db"));
             else if (selected.equals("Chat")) {
-                if (chatView[0] == null) chatView[0] = dumbmachine.ui.ChatView.open(worker, Path.of("data", "dumbmachine.db"));
+                if (chatView[0] == null) chatView[0] = dumbmachine.ui.ChatView.open(Path.of("data", "dumbmachine.db"));
                 view = chatView[0];
             }
             else if (selected.equals("Experiments")) view = dumbmachine.ui.OracleView.open(worker, Path.of("data", "dumbmachine.db"));

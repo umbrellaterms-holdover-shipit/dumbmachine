@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.sql.*;
 
 public final class Database {
-    public static final int SCHEMA_VERSION = 21;
+    public static final int SCHEMA_VERSION = 22;
     private Database() {}
 
     public static Connection open(Path path) throws SQLException, IOException {
@@ -64,7 +64,15 @@ public final class Database {
                     try (var in = Database.class.getResourceAsStream("/schema/v" + next + ".sql")) {
                         if (in == null) throw new SQLException("Missing migration " + next);
                         // Migration contains plain statements only; no trigger bodies.
-                        for (String statement : new String(in.readAllBytes(), StandardCharsets.UTF_8).split(";")) {
+                        String source = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                        // Strip whole-line -- comments before splitting so a comment can never be cut
+                        // apart at a semicolon (the statements themselves contain no comments).
+                        StringBuilder clean = new StringBuilder();
+                        for (String line : source.split("\r?\n", -1)) {
+                            if (line.stripLeading().startsWith("--")) continue;
+                            clean.append(line).append('\n');
+                        }
+                        for (String statement : clean.toString().split(";")) {
                             if (!statement.isBlank()) s.execute(statement);
                         }
                     } catch (IOException e) { throw new SQLException("Reading migration", e); }

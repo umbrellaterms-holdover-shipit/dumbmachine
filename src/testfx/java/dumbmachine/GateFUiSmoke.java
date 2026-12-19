@@ -1,8 +1,8 @@
 package dumbmachine;
 
-import dumbmachine.corpus.CorpusImporter;
-import dumbmachine.corpus.TranscriptImporter;
 import dumbmachine.generation.ChatFixture;
+import dumbmachine.generation.ChatStore;
+import dumbmachine.generation.Mechanics;
 import dumbmachine.persistence.Database;
 import dumbmachine.ui.ChatView;
 import javafx.application.Platform;
@@ -18,16 +18,16 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 
-/** Gate F UX exercise on a REAL JavaFX toolkit: the actual ChatView in a real off-screen Stage —
- *  install the chat fixture grammar through its own button, send messages through the real Send
- *  action (worker-task completions on the FX event loop), verify multi-turn boundary retention
- *  and a truthful unknown-input diagnostic, and confirm the view stays responsive across sends.
- *  Real glass/event-loop/layout/skins; no mocks; no provider requests. */
+/** Gate F2 UX exercise on a REAL JavaFX toolkit: the actual ChatView in a real off-screen Stage.
+ *  The normal workflow requires no fixture install — the user pins a sealed version, types, and
+ *  every contribution is persisted and the multi-turn transcript is reconstructed from the durable
+ *  conversation. Real glass/event-loop/layout/skins; no mocks; no provider requests. */
 public final class GateFUiSmoke {
+    private static final String FOLLOW="Follow latest";
     private static void check(boolean b,String s){if(!b)throw new AssertionError(s);}
 
     public static void main(String[] args)throws Exception{
-        Path dir=Files.createTempDirectory("dm-gate-f-ui-");
+        Path dir=Files.createTempDirectory("dm-gate-f2-ui-");
         try{main2(dir);}
         finally{deleteBestEffort(dir);}
     }
@@ -35,14 +35,13 @@ public final class GateFUiSmoke {
     private static void main2(Path dir)throws Exception{
         final Path db=dir.resolve("chat-ui.db");
         final long version=buildFixture(dir,db);
-        final ExecutorService executor=Executors.newSingleThreadExecutor(r->{var t=new Thread(r,"gate-f-ui-worker");t.setDaemon(true);return t;});
         final AtomicReference<Stage> stage=new AtomicReference<>();
         try{
             Platform.startup(() -> {});
             onFx(() -> {
-                var box=ChatView.open(executor,db);
+                var box=ChatView.open(db);
                 var s=new Stage();
-                s.setTitle("Gate F UI smoke");
+                s.setTitle("Gate F2 UI smoke");
                 s.setX(-10000);s.setY(-10000);
                 s.setScene(new Scene(box,1000,700));
                 s.show();
@@ -50,18 +49,16 @@ public final class GateFUiSmoke {
                 stage.set(s);
                 return true;
             });
-            // Install the fixture through the real view.
-            onFx(() -> {button(stage.get(),"Install chat fixture grammar").fire();return true;});
-            check(waitUntil(() -> fxBool(() -> versionField(stage.get()).getText().equals(""+version)),60),
-                "install action did not select the fixture version");
-            // First turn: 'hi' completes with the question-class reply.
+            // Normal workflow: no fixture install. Pin the fixture version and follow=false.
+            onFx(() -> {checkbox(stage.get(),"Follow latest").setSelected(false);return true;});
+            onFx(() -> {pinField(stage.get()).setText(""+version);return true;});
+            // First turn.
             onFx(() -> {input(stage.get()).setText("hi");return true;});
             onFx(() -> {button(stage.get(),"Send").fire();return true;});
             check(waitUntil(() -> fxBool(() -> transcript(stage.get()).getText().contains("understood \"hi\"")),60),
-                "no supported reply to 'hi' in the transcript");
-            check(waitUntil(() -> fxBool(() -> status(stage.get()).contains("reconstructed byte-for-byte")),10),
-                "reply diagnostics missing");
-            // Second turn: context and boundaries retained.
+                "no supported reply to 'hi'; status=["+onFx(()->status(stage.get()))+"] transcript=["+onFx(()->transcript(stage.get()).getText())+"] pin=["+onFx(()->pinField(stage.get()).getText())+"] follow=["+onFx(()->checkbox(stage.get(),FOLLOW).isSelected())+"]");
+            check(waitUntil(() -> fxBool(() -> status(stage.get()).contains("SUPPORTED")),10),"SUPPORTED status missing");
+            // Second turn: context and boundaries retained, persisted and reconstructed.
             onFx(() -> {input(stage.get()).setText("bye");return true;});
             onFx(() -> {button(stage.get(),"Send").fire();return true;});
             check(waitUntil(() -> fxBool(() -> transcript(stage.get()).getText().contains("understood \"bye\"")),60),
@@ -69,28 +66,41 @@ public final class GateFUiSmoke {
             String expected="USER: hi\nASSISTANT: understood \"hi\"\nUSER: bye\nASSISTANT: understood \"bye\"\n";
             check(onFx(() -> transcript(stage.get()).getText()).equals(expected),
                 "multi-turn transcript lost boundaries: ["+onFx(()->transcript(stage.get()).getText()).replace("\n","\\n")+"]");
-            // Unknown input: truthful diagnostic, view still responsive.
+            // Unknown input: truthful diagnostic, contribution still persisted, view responsive.
             onFx(() -> {input(stage.get()).setText("qzx");return true;});
             onFx(() -> {button(stage.get(),"Send").fire();return true;});
-            check(waitUntil(() -> fxBool(() -> status(stage.get()).contains("NONE")&&status(stage.get()).contains("no supported reply")),60),
+            check(waitUntil(() -> fxBool(() -> status(stage.get()).contains("NONE")),60),
                 "unknown input did not get a truthful diagnostic");
             check(waitUntil(() -> fxBool(() -> !button(stage.get(),"Send").isDisabled()),10),"Send stayed disabled (UI freeze)");
-            System.out.println("PASS: real JavaFX chat — fixture install, same-seed completions, multi-turn boundaries, honest unknown diagnostic");
+            // Durable persistence: contributions (including the failed qzx) are stored.
+            long[] counts={-1,-1,-1};
+            try(var c=Database.open(db)){
+                var convs=ChatStore.conversations(c);
+                check(convs.size()==1,"expected exactly one conversation");
+                var msgs=ChatStore.messages(c,convs.get(0).id());
+                counts[0]=msgs.size();
+                counts[1]=msgs.stream().filter(m->m.role().equals("USER")).count();
+                counts[2]=msgs.stream().filter(m->m.status().equals(Mechanics.STATUS_NONE)).count();
+                String persistedExpected=expected+"USER: qzx\n"; // the failed contribution is still durable
+                check(ChatStore.transcriptMaterial(c,convs.get(0).id()).equals(persistedExpected),"persisted transcript mismatch: ["
+                    +ChatStore.transcriptMaterial(c,convs.get(0).id()).replace("\n","\\n")+"]");
+            }
+            check(counts[0]==5&&counts[1]==3,"persisted contributions not durable: messages="+counts[0]+" user="+counts[1]);
+            check(counts[2]==1,"failed (NONE) contribution not persisted as a distinct record");
+            System.out.println("PASS: real JavaFX chat — no fixture in the normal workflow, pinned version, multi-turn boundaries, honest unknown diagnostic, durable conversation");
         }finally{
             try{onFxQuietly(() -> {if(stage.get()!=null)stage.get().close();});}catch(Throwable ignored){}
             try{Platform.exit();}catch(Throwable ignored){}
-            executor.shutdownNow();
-            try{executor.awaitTermination(5,TimeUnit.SECONDS);}catch(InterruptedException ie){Thread.currentThread().interrupt();}
         }
     }
 
-    /** Headless fixture on core APIs: import a tiny conversation corpus and install the labeled
-     *  chat fixture grammar; return its sealed version id. */
+    /** Headless fixture on core APIs: import a tiny conversation corpus and install the labeled chat
+     *  fixture grammar; return its sealed version id (used only as a pinned demo version here). */
     private static long buildFixture(Path dir,Path db)throws Exception{
         Path conv=dir.resolve("conv.txt");
         Files.writeString(conv,"USER: hi\nASSISTANT: understood \"hi\"\nUSER: bye\nASSISTANT: understood \"bye\"\n",StandardCharsets.UTF_8);
         try(var c=Database.open(db)){
-            new TranscriptImporter(c).importFile(conv,CorpusImporter.Split.TRAIN);
+            new dumbmachine.corpus.TranscriptImporter(c).importFile(conv,dumbmachine.corpus.CorpusImporter.Split.TRAIN);
             var chat=ChatFixture.install(c);
             check(chat.version()>0,"fixture not installed");
             return chat.version();
@@ -129,9 +139,13 @@ public final class GateFUiSmoke {
         out.add(n);
         if(n instanceof Parent p)for(var child:p.getChildrenUnmodifiable())collect(child,out);
     }
-    private static TextField versionField(Stage stage){
-        for(Node n:nodes(stage))if(n instanceof TextField tf&&"Version id (sealed)".equals(tf.getPromptText()))return tf;
-        throw new AssertionError("version field missing");
+    private static TextField pinField(Stage stage){
+        for(Node n:nodes(stage))if(n instanceof TextField tf&&"Pinned version id".equals(tf.getPromptText()))return tf;
+        throw new AssertionError("pinned version field missing");
+    }
+    private static CheckBox checkbox(Stage stage,String text){
+        for(Node n:nodes(stage))if(n instanceof CheckBox cb&&text.equals(cb.getText()))return cb;
+        throw new AssertionError("No CheckBox labeled "+text);
     }
     private static TextArea input(Stage stage){
         for(Node n:nodes(stage))if(n instanceof TextArea ta&&"Type a message — Enter sends, Shift+Enter inserts a newline".equals(ta.getPromptText()))return ta;
