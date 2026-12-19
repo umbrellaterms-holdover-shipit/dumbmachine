@@ -1,8 +1,8 @@
-ChatView §7.1.4: explicit JavaFX cancellation callback + stale-result handling
+GateFUiSmoke: drive user-authorized feedback through the real FX Chat controls
 
-The Chat completion task now uses the real setOnCancelled callback (not only
-setOnFailed) to interrupt the in-flight query, persist the user contribution as
-CANCELLED, and re-enable the send controls; a switch/clear/restart that invalidates
-the in-flight request is reported as a stale result (epoch guard) and the
-contribution is durably persisted rather than dropped. Real FX chat smoke passes.
-docs/STATUS.md adds the §7.1.4 cancel/stale row.
+The real off-screen JavaFX smoke now clicks the Good button on the latest
+assistant reply and verifies the feedbackStatus label reports it, that the
+judgment is persisted as one durable chat_feedback row tied to the judged
+assistant message, and that feedbackEvidence returns the judged text/vote —
+proving feedback capture is available in the ordinary UI, not just the store
+APIs. docs/STATUS.md adds the §7.1.4 feedback-UI row.

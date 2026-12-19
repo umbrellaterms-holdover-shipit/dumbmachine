@@ -4,6 +4,7 @@ import dumbmachine.generation.ChatFixture;
 import dumbmachine.generation.ChatStore;
 import dumbmachine.generation.Mechanics;
 import dumbmachine.persistence.Database;
+import dumbmachine.persistence.Sql;
 import dumbmachine.ui.ChatView;
 import javafx.application.Platform;
 import javafx.scene.Node;
@@ -87,7 +88,22 @@ public final class GateFUiSmoke {
             }
             check(counts[0]==5&&counts[1]==3,"persisted contributions not durable: messages="+counts[0]+" user="+counts[1]);
             check(counts[2]==1,"failed (NONE) contribution not persisted as a distinct record");
-            System.out.println("PASS: real JavaFX chat — no fixture in the normal workflow, pinned version, multi-turn boundaries, honest unknown diagnostic, durable conversation");
+            // User-authorized feedback capture through the ordinary UI (spec §7.1.4): judging the latest
+            // assistant reply ("understood \"bye\"") records durable, learner-scoped external evidence.
+            onFx(() -> {button(stage.get(),"Good").fire();return true;});
+            check(waitUntil(() -> fxBool(() -> feedbackStatus(stage.get()).contains("Recorded GOOD")),10),
+                "feedback did not record through the UI; status=["+onFx(()->feedbackStatus(stage.get()))+"]");
+            try(var c=Database.open(db)){
+                var convs=ChatStore.conversations(c);
+                var msgs=ChatStore.messages(c,convs.get(0).id());
+                long lastAssistant=msgs.stream().filter(m->m.role().equals("ASSISTANT")).reduce((a,b)->b).orElseThrow().id();
+                var ev=ChatStore.feedbackEvidence(c,0,10);
+                check(ev.size()==1&&ev.get(0)[1].equals("GOOD")&&ev.get(0)[0].equals("understood \"bye\""),
+                    "UI feedback not persisted as evidence: "+java.util.Arrays.toString(ev.get(0)));
+                check(Sql.number(c,"SELECT COUNT(*) FROM chat_feedback WHERE chat_message_id=?",lastAssistant)==1,
+                    "feedback not tied to the judged assistant message");
+            }
+            System.out.println("PASS: real JavaFX chat — no fixture in the normal workflow, pinned version, multi-turn boundaries, honest unknown diagnostic, durable conversation, user-authorized feedback capture");
         }finally{
             try{onFxQuietly(() -> {if(stage.get()!=null)stage.get().close();});}catch(Throwable ignored){}
             try{Platform.exit();}catch(Throwable ignored){}
@@ -162,6 +178,10 @@ public final class GateFUiSmoke {
     private static String status(Stage stage){
         for(Node n:nodes(stage))if(n instanceof Label l&&"chat-status".equals(l.getId()))return l.getText();
         throw new AssertionError("status label missing");
+    }
+    private static String feedbackStatus(Stage stage){
+        for(Node n:nodes(stage))if(n instanceof Label l&&"chat-feedback-status".equals(l.getId()))return l.getText();
+        throw new AssertionError("feedback status label missing");
     }
 
     /** Windows keeps WAL handles briefly after the last close; deleting is best-effort here. */
