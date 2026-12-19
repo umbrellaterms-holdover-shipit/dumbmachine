@@ -1,4 +1,6 @@
-# Gate G — owner independent testing (handoff)
+# Gate G — owner independent testing (historical handoff)
+
+> **Superseded as the acceptance handoff on 2026-12-18.** See [STANDALONE_ONLINE_LEARNING_COMPLETION.md](STANDALONE_ONLINE_LEARNING_COMPLETION.md). The tests below describe their actual historical revision; the fixture-only workflow, live English-only source evaluator, nonpersistent two-turn Chat and shared learning worker do not meet the corrected standalone milestone. Do not use this document to declare the assignment complete. Replace the runbook at G2 after D2/E2/F2/H are implemented and verified; no owner sign-off has been given.
 
 Controlling specification: [STANDALONE_PRODUCTION_CORRECTION.md](STANDALONE_PRODUCTION_CORRECTION.md) §7, Gate G.
 This document is the build/run handoff for the owner's independent test of the one

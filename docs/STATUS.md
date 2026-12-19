@@ -1,5 +1,17 @@
 # Implementation status
 
+## Active completion mandate (2026-12-18; implementation outstanding)
+
+Read [STANDALONE_ONLINE_LEARNING_COMPLETION.md](STANDALONE_ONLINE_LEARNING_COMPLETION.md) with the original controlling specification. Baseline `097d286` is a fixture/verification handoff, not completed standalone acceptance. **D2, E2, F2, H and G2 are open.**
+
+- D2: actual corpus scope and appropriate criterion selection in Learn/experiments; source-only and conversation-only learning; exact arbitrary spans and owner-accessible authoring. The live oracle is still English-only.
+- E2: complete the real source import/learn/generate/export path, learned-version/prefix controls, overwrite and encoding safeguards.
+- F2: remove fixture dependency from normal Chat, persistent history and turn provenance, cancellation, reversible boundaries, bounded long conversations, selected learner/version, single-next-reply correctness and independent scheduling from Learn.
+- H: connect durable live observations and feedback to existing learners/experiments, honor actual budgets, follow promoted versions in Chat, verify new local abilities acquired during an ordinary open session without fixture installation. No paid inference on the reply path.
+- G2: run all available offline tests and real FX smokes, updated owner runbook and independent testing/approval, no paid verification or AnaCat integration. Historical results below remain evidence of the revisions tested, not proof these reopened requirements are met.
+
+Update this checklist with concrete implementation and verification evidence at each commit. Finish all unblocked checkpoints in one assignment.
+
 ## Active owner-directed architecture correction (2026-12-17)
 
 - Controlling implementation specification: [STANDALONE_PRODUCTION_CORRECTION.md](STANDALONE_PRODUCTION_CORRECTION.md). The owner rejected the parallel typed production architecture and requires one corpus-backed fragment/color/fixed-material-and-slot production machine with recognition and completion.
