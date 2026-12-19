@@ -254,14 +254,26 @@ public final class ChatView {
                 }
                 send.setDisable(false);install.setDisable(false);
             });
+            task.setOnCancelled(x->{
+                // §7.1.4: the real JavaFX cancelled callback (not only failure handling). The in-flight
+                // query was interrupted and the user contribution is durably persisted as CANCELLED.
+                currentTask.compareAndSet(task,null);
+                try(var c=Database.open(db)){
+                    ChatStore.resolveUser(c,userMsgF,Mechanics.STATUS_CANCELLED,"cancelled by user");
+                }catch(Exception ignored){}
+                status.setText("Cancelled — no reply produced; contribution persisted as CANCELLED.");
+                derivation.setText("");
+                send.setDisable(false);stop.setDisable(true);install.setDisable(false);
+                reloadTranscript.run();
+            });
             task.setOnFailed(x->{
                 currentTask.compareAndSet(task,null);
-                boolean cancelled=task.isCancelled()||epoch!=requestEpoch.get();
+                boolean stale=epoch!=requestEpoch.get();
                 try(var c=Database.open(db)){
-                    ChatStore.resolveUser(c,userMsgF,cancelled?Mechanics.STATUS_CANCELLED:"FAILED",
-                        cancelled?"cancelled by user":String.valueOf(task.getException()));
+                    ChatStore.resolveUser(c,userMsgF,stale?Mechanics.STATUS_CANCELLED:"FAILED",
+                        stale?"stale result after switch/clear":String.valueOf(task.getException()));
                 }catch(Exception ignored){}
-                status.setText(cancelled?"Cancelled — no reply produced; contribution persisted."
+                status.setText(stale?"Stale result ignored after conversation switch/clear; contribution persisted."
                     :"Chat failed: "+task.getException()+" · contribution persisted.");
                 derivation.setText("");
                 send.setDisable(false);stop.setDisable(true);install.setDisable(false);

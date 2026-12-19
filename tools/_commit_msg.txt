@@ -1,11 +1,8 @@
-Gate H §7.1.4: durable user-authorized feedback/correction capture
+ChatView §7.1.4: explicit JavaFX cancellation callback + stale-result handling
 
-The Chat UI now offers OPTIONAL explicit user judgments (Good / Bad / Correction)
-on the latest assistant contribution, tied to the selected follow-latest learner,
-stored durably in a new chat_feedback table (schema v26) and surfaced as bounded,
-learner-scoped external evidence (ChatStore.recordFeedback/feedbackEvidence) that
-online learning can consume. Feedback is per-message idempotent (re-judgment
-replaces, never duplicates), restricted to assistant contributions, and isolated
-between learners. GateHOnlineLearningTest asserts the capture/evidence/replace/
-isolation/USER-rejection behaviors; PopulationTest schema expectation bumped to 26;
-real FX chat smoke still passes. docs/STATUS.md adds the §7.1.4 feedback row.
+The Chat completion task now uses the real setOnCancelled callback (not only
+setOnFailed) to interrupt the in-flight query, persist the user contribution as
+CANCELLED, and re-enable the send controls; a switch/clear/restart that invalidates
+the in-flight request is reported as a stale result (epoch guard) and the
+contribution is durably persisted rather than dropped. Real FX chat smoke passes.
+docs/STATUS.md adds the §7.1.4 cancel/stale row.
