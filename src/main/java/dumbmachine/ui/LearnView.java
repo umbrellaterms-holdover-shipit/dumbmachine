@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.util.*;
 import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
@@ -92,13 +93,25 @@ public final class LearnView {
         var learningStatus=new Label("Idle.");learningStatus.setWrapText(true);
         var learningLog=new TextArea();learningLog.setEditable(false);learningLog.setWrapText(true);
         learningLog.setPrefRowCount(8);learningLog.setPromptText("Live learning progress appears here.");
+        // ---- OPERATIONAL VISIBILITY (P1): structured live telemetry, distinct from the raw log ----
+        var stageLabel=new Label("—");var stageTimeLabel=new Label("—");var elapsedLabel=new Label("—");
+        var validLabel=new Label("0");var invalidLabel=new Label("0");
+        var authoredLabel=new Label("0");var rejectedLabel=new Label("0");var promotedLabel=new Label("0");var composedLabel=new Label("0");
+        var headLabel=new Label("—");var stopReasonLabel=new Label("—");
+        var telemetry=new GridPane();telemetry.setHgap(12);telemetry.setVgap(4);
+        telemetry.addRow(0,new Label("Stage"),stageLabel,new Label("In stage"),stageTimeLabel);
+        telemetry.addRow(1,new Label("Elapsed"),elapsedLabel,new Label("Head"),headLabel);
+        telemetry.addRow(2,new Label("Valid"),validLabel,new Label("Invalid"),invalidLabel);
+        telemetry.addRow(3,new Label("Authored"),authoredLabel,new Label("Rejected"),rejectedLabel);
+        telemetry.addRow(4,new Label("Promoted"),promotedLabel,new Label("Composed"),composedLabel);
+        telemetry.addRow(5,new Label("Stop reason"),stopReasonLabel,new Label(""),new Label(""));
         var learningBox=new VBox(10,learnControls,learnIntro,
             new HBox(8,new Label("Budget/cycle"),budget,new Label("Workers"),workers,new Label("Exploration"),exploration,
                 new Label("Pool"),poolSize,new Label("Max tasks"),maxTasks,
                 new Label("Session limit"),sessionLimit),
             sessionBudgetLabel,
             new HBox(8,startLearning,pauseLearning,resumeLearning,stopLearning),
-            learningStatus,new Label("Live progress"),learningLog);
+            learningStatus,new Label("Live telemetry"),telemetry,new Label("Live progress"),learningLog);
         VBox.setVgrow(learningLog,Priority.ALWAYS);
 
         var box=new VBox(10,heading,intro,corpus,models,contextLabel,
@@ -200,6 +213,51 @@ public final class LearnView {
             boolean learningPauseRequested=false; // Pause clicked, still draining to the safe boundary
             boolean learningStopped=false;     // Stop clicked -> terminal, no resume
             Timeline budgetTimeline;
+            // ---- P1 operational visibility: structured telemetry derived from coordinator progress ----
+            long learningStartNanos=0, stageStartNanos=0;
+            String currentStage="—";
+            int cycleCount=0, validCount=0, invalidCount=0, authoredCount=0, rejectedCount=0, promotedCount=0, composedCount=0;
+            void applyProgress(String message){
+                if(message==null||message.isBlank())return;
+                if(message.startsWith("[")){
+                    int close=message.indexOf(']');
+                    if(close>0){
+                        String name=message.substring(1,close).trim();
+                        String detail=message.substring(close+1).trim();
+                        if(!name.equals(currentStage)&&!name.isBlank()){currentStage=name;stageStartNanos=System.nanoTime();}
+                        // Counters carried by the coordinator's stage/detail progress lines.
+                        var matcher=java.util.regex.Pattern.compile("(\\d+)/(\\d+) judged \\((\\d+) valid, (\\d+) invalid\\)").matcher(detail);
+                        if(matcher.find()){
+                            try{cycleCount=Math.max(cycleCount,Integer.parseInt(matcher.group(1)));}catch(Exception ignored){}
+                            try{validCount=Math.max(validCount,Integer.parseInt(matcher.group(3)));}catch(Exception ignored){}
+                            try{invalidCount=Math.max(invalidCount,Integer.parseInt(matcher.group(4)));}catch(Exception ignored){}
+                        }
+                        if(name.equals("task.open"))authoredCount++;
+                        if(name.equals("task.reject"))rejectedCount++;
+                        if(name.equals("task.promote"))promotedCount++;
+                        if(name.equals("task.compose"))composedCount++;
+                    }
+                }
+                if(message.contains("cycle"))stageStartNanos=System.nanoTime();
+                updateTelemetry();
+            }
+            void updateTelemetry(){
+                long now=System.nanoTime();
+                long elapsedMs=TimeUnit.NANOSECONDS.toMillis(now-learningStartNanos);
+                long stageMs=TimeUnit.NANOSECONDS.toMillis(now-stageStartNanos);
+                stageLabel.setText(currentStage+" · "+formatDuration(stageMs));
+                elapsedLabel.setText(formatDuration(elapsedMs));
+                validLabel.setText(Integer.toString(validCount));
+                invalidLabel.setText(Integer.toString(invalidCount));
+                authoredLabel.setText(Integer.toString(authoredCount));
+                rejectedLabel.setText(Integer.toString(rejectedCount));
+                promotedLabel.setText(Integer.toString(promotedCount));
+                composedLabel.setText(Integer.toString(composedCount));
+            }
+            static String formatDuration(long ms){
+                long s=ms/1000;long m=s/60;s%=60;
+                return m+"m "+s+"s";
+            }
             void learningControls(){
                 boolean running=learningTask!=null;
                 boolean pausing=running&&learningPauseRequested;
@@ -221,6 +279,12 @@ public final class LearnView {
                 learningCancel.set(false);
                 learningStatus.setText(resume?"Resuming continuous learning…":"Starting continuous learning…");
                 learningLog.clear();
+                learningStartNanos=System.nanoTime();stageStartNanos=learningStartNanos;
+                currentStage="starting";cycleCount=validCount=invalidCount=authoredCount=rejectedCount=promotedCount=composedCount=0;
+                stageLabel.setText("—");stageTimeLabel.setText("—");elapsedLabel.setText("0m 0s");
+                headLabel.setText("—");stopReasonLabel.setText("—");
+                validLabel.setText("0");invalidLabel.setText("0");authoredLabel.setText("0");rejectedLabel.setText("0");
+                promotedLabel.setText("0");composedLabel.setText("0");
                 int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();
                 double ex=exploration.getValue();int mt=maxTasks.getValue();int sessionLimitValue=sessionLimit.getValue();
                 startBudgetTimeline();
@@ -243,7 +307,7 @@ public final class LearnView {
                         }
                     }
                 };
-                task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())learningLog.appendText(n+"\n");});
+                task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank()){learningLog.appendText(n+"\n");applyProgress(n);}});
                 task.setOnSucceeded(e->finishLearning(task));
                 task.setOnFailed(e->{
                     learningTask=null;learningPaused=false;learningPauseRequested=false;
@@ -261,17 +325,23 @@ public final class LearnView {
                 var con=task.getValue();
                 learningTask=null;learningPauseRequested=false;
                 stopBudgetTimeline();
+                // Finalize structured telemetry: adopted head, stop reason, elapsed.
+                headLabel.setText(con.head()>=0?"#"+con.head():"—");
+                updateTelemetry();
                 if(learningStopped||con.budgetExhausted()){
                     learningPaused=false;
-                    String reason=con.budgetExhausted()?"session budget exhausted":"stopped";
+                    String reason=con.budgetExhausted()?"session budget exhausted":"stopped by operator";
+                    stopReasonLabel.setText(reason);
                     learningStatus.setText("Continuous learning "+reason+": "+con.summary());
                     learningLog.appendText("RUN "+(con.budgetExhausted()?"STOPPED (SESSION BUDGET EXHAUSTED)":"STOPPED")+": "+con.summary()+"\n");
                 }else if(con.paused()){
                     learningPaused=true;
+                    stopReasonLabel.setText("paused");
                     learningStatus.setText("Continuous learning PAUSED: "+con.summary());
                     learningLog.appendText("RUN PAUSED: "+con.summary()+"\n");
                 }else{
                     learningPaused=false;
+                    stopReasonLabel.setText(con.noProgress()?"no-progress (candidate space exhausted)":(con.exhausted()?"completed (cycle cap)":"completed"));
                     learningStatus.setText("Continuous learning "+con.summary());
                     learningLog.appendText("RUN ENDED: "+con.summary()+"\n");
                 }
