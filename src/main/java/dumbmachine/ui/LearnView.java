@@ -6,11 +6,15 @@ import dumbmachine.persistence.Database;
 import dumbmachine.persistence.Sql;
 import dumbmachine.population.*;
 import dumbmachine.settings.ModelSettings;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.util.Duration;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.util.*;
@@ -74,16 +78,26 @@ public final class LearnView {
         var exploration=new Spinner<Double>(0.0,1.0,0.15,0.05);exploration.setEditable(true);
         var poolSize=new Spinner<Integer>(16,512,96);poolSize.setEditable(true);
         var maxTasks=new Spinner<Integer>(1,16,2);maxTasks.setEditable(true);
+        // OPERATIONAL SAFETY (P0): the SESSION budget is a cumulative limit across ALL external
+        // inference (oracle + authoring + retries), separate from the per-cycle budget above. It is
+        // enforced centrally and durably; consumed is never silently replenished by resume/restart.
+        var sessionLimit=new Spinner<Integer>(1,10000,SessionBudget.DEFAULT_LIMIT);sessionLimit.setEditable(true);
+        sessionLimit.setTooltip(new Tooltip("Cumulative session request budget across ALL external inference (oracle judgments, authoring, retries), separate from the per-cycle budget. Enforced before every dispatch; never replenished by resume or restart."));
+        var sessionBudgetLabel=new Label("Session budget: —");sessionBudgetLabel.setWrapText(true);
         var startLearning=new Button("Start learning");startLearning.getStyleClass().add("primary-button");
         var pauseLearning=new Button("Pause (resume-safe)");pauseLearning.setDisable(true);
         var resumeLearning=new Button("Resume");resumeLearning.setDisable(true);
+        var stopLearning=new Button("Stop");stopLearning.setDisable(true);
+        stopLearning.setTooltip(new Tooltip("Stop the current learning run and do not allow resume. All acquired learning is preserved."));
         var learningStatus=new Label("Idle.");learningStatus.setWrapText(true);
         var learningLog=new TextArea();learningLog.setEditable(false);learningLog.setWrapText(true);
         learningLog.setPrefRowCount(8);learningLog.setPromptText("Live learning progress appears here.");
         var learningBox=new VBox(10,learnControls,learnIntro,
             new HBox(8,new Label("Budget/cycle"),budget,new Label("Workers"),workers,new Label("Exploration"),exploration,
-                new Label("Pool"),poolSize,new Label("Max tasks"),maxTasks),
-            new HBox(8,startLearning,pauseLearning,resumeLearning),
+                new Label("Pool"),poolSize,new Label("Max tasks"),maxTasks,
+                new Label("Session limit"),sessionLimit),
+            sessionBudgetLabel,
+            new HBox(8,startLearning,pauseLearning,resumeLearning,stopLearning),
             learningStatus,new Label("Live progress"),learningLog);
         VBox.setVgrow(learningLog,Priority.ALWAYS);
 
@@ -174,28 +188,47 @@ public final class LearnView {
                 invalidate.setDisable(busy||loading);
                 refresh.setDisable(loading||busy);
             }
-            // ---- STANDALONE P1: continuous learning lifecycle (shared production coordinator) ----
+            // ---- STANDALONE P1/P0: continuous learning lifecycle (shared production coordinator) ----
+            // Control state machine (OPERATIONAL SAFETY): Idle / Running / Pausing / Paused / Completed.
+            //   Idle:      Start E, Pause D, Resume D, Stop D
+            //   Running:   Start D, Pause E, Resume D, Stop E
+            //   Pausing:   Start D, Pause D, Resume D, Stop E
+            //   Paused:    Start D, Pause D, Resume E, Stop E
+            //   Completed: Start E, Pause D, Resume D, Stop D
             final AtomicBoolean learningCancel=new AtomicBoolean(false);
+            boolean learningPaused=false;      // a pause completed -> resumable
+            boolean learningPauseRequested=false; // Pause clicked, still draining to the safe boundary
+            boolean learningStopped=false;     // Stop clicked -> terminal, no resume
+            Timeline budgetTimeline;
             void learningControls(){
                 boolean running=learningTask!=null;
-                startLearning.setDisable(running||loading);
-                pauseLearning.setDisable(!running);
-                resumeLearning.setDisable(!running||!learningPaused);
+                boolean pausing=running&&learningPauseRequested;
+                boolean paused=!running&&learningPaused;
+                startLearning.setDisable(running||paused);   // Idle/Completed enable
+                pauseLearning.setDisable(!(running&&!pausing)); // only in Running
+                resumeLearning.setDisable(!paused);          // only in Paused
+                stopLearning.setDisable(!(running||paused)); // Running/Pausing/Paused
             }
-            boolean learningPaused=false;
             Task<LearningCoordinator.Continuous> learningTask;
             void startLearning(boolean resume){
                 if(learningTask!=null)return; // already running (or resuming)
-                learningPaused=false;
+                // Prevent a second simultaneous coordinator (across Learn AND Sweep).
+                if(!LearningLock.tryAcquire()){
+                    learningStatus.setText("A learning run is already in progress (on Learn or Sweep). Stop it before starting another.");
+                    return;
+                }
+                learningPaused=false;learningPauseRequested=false;learningStopped=false;
                 learningCancel.set(false);
                 learningStatus.setText(resume?"Resuming continuous learning…":"Starting continuous learning…");
                 learningLog.clear();
-                startLearning.setDisable(true);pauseLearning.setDisable(true);resumeLearning.setDisable(true);
                 int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();
-                double ex=exploration.getValue();int mt=maxTasks.getValue();
+                double ex=exploration.getValue();int mt=maxTasks.getValue();int sessionLimitValue=sessionLimit.getValue();
+                startBudgetTimeline();
                 var task=new Task<LearningCoordinator.Continuous>(){
                     @Override protected LearningCoordinator.Continuous call()throws Exception{
                         try(var c=Database.open(db)){
+                            // Operator-set SESSION budget limit; durable and never silently replenished.
+                            new SessionBudget(c).setLimit(sessionLimitValue);
                             var coordinator=new LearningCoordinator(c);
                             var spec=CoordinatorRuntime.spec(c,b,w,ex,p,mt,
                                 OpenRouterOracle.versionFor(ModelSettings.current().oracleModel()));
@@ -203,7 +236,7 @@ public final class LearnView {
                             updateMessage("Continuous learning starting under context "+spec.contextKey()+"…");
                             CoordinatorRuntime.clearScriptedProviders();
                             // Run up to a generous per-launch cycle cap; the loop keeps going until
-                            // pause/stop, no-progress, or the cap (owner re-runs for more).
+                            // pause/stop, session-budget exhaustion, no-progress, or the cap.
                             return coordinator.runContinuous(spec,
                                 (name,detail)->updateMessage("["+name+"] "+(detail==null?"":detail)),
                                 learningCancel::get,()->false,4096);
@@ -211,37 +244,99 @@ public final class LearnView {
                     }
                 };
                 task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())learningLog.appendText(n+"\n");});
-                task.setOnSucceeded(e->{
-                    var con=task.getValue();
-                    learningTask=null;learningPaused=false;
-                    learningStatus.setText("Continuous learning "+con.summary());
-                    learningLog.appendText("RUN ENDED: "+con.summary()+"\n");
-                    startLearning.setDisable(false);pauseLearning.setDisable(true);resumeLearning.setDisable(true);
-                    reload();
-                });
+                task.setOnSucceeded(e->finishLearning(task));
                 task.setOnFailed(e->{
-                    learningTask=null;learningPaused=false;
+                    learningTask=null;learningPaused=false;learningPauseRequested=false;
+                    stopBudgetTimeline();
                     learningStatus.setText("Continuous learning failed: "+task.getException().getMessage());
                     learningLog.appendText("FAILED: "+task.getException().getMessage()+"\n");
-                    startLearning.setDisable(false);pauseLearning.setDisable(true);resumeLearning.setDisable(true);
+                    LearningLock.release();
+                    learningControls();reload();
                 });
                 learningTask=task;
+                learningControls();
                 worker.execute(task);
+            }
+            void finishLearning(Task<LearningCoordinator.Continuous> task){
+                var con=task.getValue();
+                learningTask=null;learningPauseRequested=false;
+                stopBudgetTimeline();
+                if(learningStopped||con.budgetExhausted()){
+                    learningPaused=false;
+                    String reason=con.budgetExhausted()?"session budget exhausted":"stopped";
+                    learningStatus.setText("Continuous learning "+reason+": "+con.summary());
+                    learningLog.appendText("RUN "+(con.budgetExhausted()?"STOPPED (SESSION BUDGET EXHAUSTED)":"STOPPED")+": "+con.summary()+"\n");
+                }else if(con.paused()){
+                    learningPaused=true;
+                    learningStatus.setText("Continuous learning PAUSED: "+con.summary());
+                    learningLog.appendText("RUN PAUSED: "+con.summary()+"\n");
+                }else{
+                    learningPaused=false;
+                    learningStatus.setText("Continuous learning "+con.summary());
+                    learningLog.appendText("RUN ENDED: "+con.summary()+"\n");
+                }
+                LearningLock.release();
+                learningControls();
+                reload();
             }
             void pauseLearning(){
                 if(learningTask==null)return;
+                learningPauseRequested=true;
                 learningCancel.set(true);
-                learningPaused=true;
-                learningStatus.setText("Pausing continuous learning at the next safe cycle boundary (state saved; resumable)…");
-                pauseLearning.setDisable(true);resumeLearning.setDisable(true);
+                learningStatus.setText("Pausing at the next safe cycle boundary (state saved; resumable)…");
+                learningControls();
             }
             void resumeLearning(){
                 if(learningTask!=null)return;
+                if(!learningPaused)return;
                 // A paused run terminated its task at a safe boundary; starting a fresh continuous
                 // run resumes from the durable head/context (bootstrap idempotent, sweep resumable,
-                // open queries already-resolved are never re-authored).
-                learningPaused=false;
+                // open queries already-resolved are never re-authored) WITHOUT replenishing the
+                // durable session budget.
                 startLearning(true);
+            }
+            void stopLearning(){
+                learningStopped=true;
+                if(learningTask!=null){
+                    learningPauseRequested=true;
+                    learningCancel.set(true);
+                    learningStatus.setText("Stopping continuous learning at the next safe boundary…");
+                    learningControls();
+                }else{
+                    // Paused with no active task: terminate, disallow resume.
+                    learningPaused=false;
+                    learningStatus.setText("Continuous learning stopped.");
+                    learningLog.appendText("RUN STOPPED\n");
+                    learningControls();
+                }
+            }
+            void pauseOnNavigateAway(){
+                // Never leave an inaccessible background paid session: leaving the Learn view asks the
+                // coordinator to pause at the next safe boundary (resumable on return).
+                if(learningTask!=null&&!learningPauseRequested){
+                    learningPauseRequested=true;
+                    learningCancel.set(true);
+                    learningControls();
+                }
+            }
+            // ---- Session-budget visibility (consumed / remaining / in-flight) ----
+            void startBudgetTimeline(){
+                stopBudgetTimeline();
+                budgetTimeline=new Timeline(new KeyFrame(Duration.seconds(1),e->refreshSessionBudget()));
+                budgetTimeline.setCycleCount(Animation.INDEFINITE);
+                budgetTimeline.play();
+            }
+            void stopBudgetTimeline(){if(budgetTimeline!=null){budgetTimeline.stop();budgetTimeline=null;}}
+            void refreshSessionBudget(){
+                var t=new Task<String>(){@Override protected String call(){
+                    try(var c=Database.open(db)){
+                        var s=new SessionBudget(c).snapshot();
+                        return String.format(Locale.ROOT,"Session budget: %d / %d used · %d remaining · %d in-flight",
+                            s.consumed(),s.limit(),s.remaining(),s.inFlight());
+                    }catch(Exception x){return null;}
+                }};
+                t.setOnSucceeded(ev->{if(t.getValue()!=null)sessionBudgetLabel.setText(t.getValue());});
+                worker.execute(t);
             }
             Snapshot load()throws Exception{
                 var s=ModelSettings.current();
@@ -304,8 +399,12 @@ public final class LearnView {
         startLearning.setOnAction(e->controller.startLearning(false));
         pauseLearning.setOnAction(e->controller.pauseLearning());
         resumeLearning.setOnAction(e->controller.resumeLearning());
+        stopLearning.setOnAction(e->controller.stopLearning());
         controller.columns();
-        box.parentProperty().addListener((o,a,n)->{if(n!=null&&!controller.busy)controller.reload();});
+        box.parentProperty().addListener((o,a,n)->{
+            if(n!=null){if(!controller.busy)controller.reload();}
+            else controller.pauseOnNavigateAway(); // never leave an inaccessible background paid run
+        });
         controller.reload();
         return box;
     }

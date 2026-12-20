@@ -28,6 +28,10 @@ public final class CoordinatorContinuousTest {
         try(var c=Database.memory()){
             Path dir=Files.createTempDirectory("dm-coord-cont-");
             try{
+                // OPERATIONAL SAFETY: the durable SESSION budget is operator-configurable and defaults
+                // conservatively to 100. This test deliberately runs 3 cycles x 40 sweep + authoring, so
+                // configure a generous session limit up front (the coordinator reads it from the DB).
+                new dumbmachine.learning.SessionBudget(c).setLimit(100000);
                 Path train=dir.resolve("train.txt");
                 Files.writeString(train,"red dogs run\nred cats sleep\ngreen birds fly\ngreen cats sing\nred dogs bark\ngreen birds chirp\nblue dogs leap\nyellow cats prowl\n");
                 new CorpusImporter(c).importFile(train,CorpusImporter.Split.TRAIN);

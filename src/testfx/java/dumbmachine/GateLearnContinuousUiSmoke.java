@@ -70,10 +70,11 @@ public final class GateLearnContinuousUiSmoke {
             // Deterministic opening matching the coordinator regression (budget/exploration/tasks).
             onFx(() -> {
                 var sp=spinners(stage.get());
-                check(sp.size()>=5,"expected budget/workers/exploration/pool/maxTasks spinners, got "+sp.size());
+                check(sp.size()>=6,"expected budget/workers/exploration/pool/maxTasks/sessionLimit spinners, got "+sp.size());
                 ((Spinner<Integer>)sp.get(0)).getValueFactory().setValue(40);   // budget
                 ((Spinner<Double>)sp.get(2)).getValueFactory().setValue(0.5);   // exploration
                 ((Spinner<Integer>)sp.get(4)).getValueFactory().setValue(2);    // max rule tasks
+                ((Spinner<Integer>)sp.get(5)).getValueFactory().setValue(100000); // session limit (durable)
                 return true;
             });
             onFx(() -> {button(stage.get(),"Start learning").fire();return true;});

@@ -46,6 +46,7 @@ public final class SweepView {
         var contextLabel=new Label("Context: …");contextLabel.setWrapText(true);
         var oracleInfo=new Label();oracleInfo.setWrapText(true);
         var status=new Label("Idle.");status.setWrapText(true);
+        var sessionBudgetLabel=new Label("Session budget: —");sessionBudgetLabel.setWrapText(true);
         var budget=new Spinner<Integer>(1,10000,64);budget.setEditable(true);
         var workers=new Spinner<Integer>(1,16,4);workers.setEditable(true);
         var exploration=new Spinner<Double>(0.0,1.0,0.15,0.05);exploration.setEditable(true);
@@ -64,7 +65,7 @@ public final class SweepView {
         report.setPromptText("Sweep report renders here.");
         var batchLog=new TextArea();batchLog.setEditable(false);batchLog.setWrapText(true);batchLog.setPrefRowCount(6);
         batchLog.setPromptText("Batch progress appears here.");
-        var box=new VBox(10,heading,intro,contextLabel,oracleInfo,
+        var box=new VBox(10,heading,intro,contextLabel,oracleInfo,sessionBudgetLabel,
             new HBox(8,new Label("Budget"),budget,new Label("Workers"),workers,new Label("Exploration"),exploration,new Label("Pool"),poolSize),
             new HBox(8,run,pause),new Label("Coordinator"),new HBox(8,cycle,new Label("Max rule tasks"),maxTasks),cycleReport,
             status,new Label("Report"),report,new Label("Batch log"),batchLog);
@@ -84,6 +85,9 @@ public final class SweepView {
             batchLog.clear();
             var task=new Task<ActiveSweep.Report>(){
                 @Override protected ActiveSweep.Report call()throws Exception{
+                    // Prevent a second simultaneous coordinator (across Sweep AND Learn).
+                    if(!LearningLock.tryAcquire())throw new IllegalStateException("A learning run is already in progress (on Learn or Sweep). Stop it first.");
+                    try{
                     // Worker-owned connection: stays open for the entire run so the classifier,
                     // oracle and model never touch a closed Connection.
                     try(var c=Database.open(db)){
@@ -100,12 +104,15 @@ public final class SweepView {
                             oracleVersion,oracleVersion,cfg.materializeLimit(),1,8).materialized();
                         updateMessage("Materialized "+online+" live contribution(s) into the sweep context");
                         var model=new RuleInformedSweepModel(c,cfg.contextKey(),cfg.fragments(),cfg.queries(),cfg.classifier());
-                        var sweep=new ActiveSweep(c,cfg.contextKey(),model);
+                        // SESSION budget: cumulative across ALL external inference, enforced centrally
+                        // inside ActiveSweep before each oracle dispatch.
+                        var sweep=new ActiveSweep(c,cfg.contextKey(),model,new SessionBudget(c));
                         long runId=openRun(c,sweep,cfg,b,w,p,ex,oracleVersion);
                         updateMessage("Sweep run "+runId+(resumed(c,runId)?" (resumed)":""));
                         Consumer<ActiveSweep.Counts> updates=counts->updateMessage(renderCounts(counts));
                         return sweep.run(runId,cfg.oracle(),cancel::get,updates);
                     }
+                    }finally{LearningLock.release();}
                 }
             };
             task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())batchLog.appendText(n+"\n");});
@@ -134,6 +141,9 @@ public final class SweepView {
             cancel.set(false);pause.setDisable(false);cycle.setDisable(true);
             var task=new Task<LearningCoordinator.Continuous>(){
                 @Override protected LearningCoordinator.Continuous call()throws Exception{
+                    // Prevent a second simultaneous coordinator (across Sweep AND Learn).
+                    if(!LearningLock.tryAcquire())throw new IllegalStateException("A learning run is already in progress (on Learn or Sweep). Stop it first.");
+                    try{
                     // Worker-owned connection for the WHOLE continuous run (defect 3): classifier,
                     // oracle, author and every promotion/composition share one open connection.
                     try(var c=Database.open(db)){
@@ -149,6 +159,7 @@ public final class SweepView {
                             (name,detail)->updateMessage("["+name+"] "+(detail==null?"":detail)),
                             cancel::get,()->false,mt);
                     }
+                    }finally{LearningLock.release();}
                 }
             };
             task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())batchLog.appendText("[cycle] "+n+"\n");});
@@ -172,8 +183,27 @@ public final class SweepView {
             worker.execute(task);
         });
 
-        box.parentProperty().addListener((o,a,n)->{if(n!=null){var meta=metadata(db);if(meta!=null)contextLabel.setText("Context: "+meta.contextKey()+" (epoch "+meta.epoch()+")");}});
+        box.parentProperty().addListener((o,a,n)->{
+            if(n!=null){
+                var meta=metadata(db);
+                if(meta!=null)contextLabel.setText("Context: "+meta.contextKey()+" (epoch "+meta.epoch()+")");
+                refreshSessionBudgetLabel(db,sessionBudgetLabel,worker);
+            }else{
+                // Leaving the Sweep view pauses any active run at the next safe boundary (resumable).
+                cancel.set(true);
+            }
+        });
         return box;
+    }
+    private static void refreshSessionBudgetLabel(Path db,Label label,Executor worker){
+        var task=new Task<String>(){@Override protected String call(){
+            try(var c=Database.open(db)){var s=new SessionBudget(c).snapshot();
+                return String.format(Locale.ROOT,"Session budget: %d / %d used · %d remaining · %d in-flight",
+                    s.consumed(),s.limit(),s.remaining(),s.inFlight());
+            }catch(Exception x){return null;}
+        }};
+        task.setOnSucceeded(ev->{if(task.getValue()!=null)label.setText(task.getValue());});
+        worker.execute(task);
     }
 
     private static String renderCounts(ActiveSweep.Counts c){

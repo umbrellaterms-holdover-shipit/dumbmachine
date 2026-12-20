@@ -48,7 +48,7 @@ public final class LearningCoordinator {
                        int pool, int maxTasks, String oracleVersion, ActiveSweep.Oracle oracle, Author author){}
 
     public record Cycle(int sweepJudgments,int queriesExamined,int queriesOpen,int tasksOpened,
-                        int promoted,int rejected,int composed,long head){}
+                        int promoted,int rejected,int composed,long head,boolean budgetExhausted){}
 
     private final Connection c;
     public LearningCoordinator(Connection c){this.c=c;}
@@ -73,11 +73,17 @@ public final class LearningCoordinator {
         var ps=new PopulationStore(c);
         var learner=ps.getLearner(s.learnerId());
         long version=learner.currentVersion();
+        // Session budget: cumulative limit across ALL external inference (sweep oracle judgments +
+        // theory authoring), distinct from the per-cycle sweep budget. Durable; never replenished on
+        // resume/restart. Enforced centrally before each oracle dispatch (inside ActiveSweep) and
+        // before each author call below.
+        var budget=new SessionBudget(c);
         // 3) Active sweep builds the empirical evidence the machine owns.
         progress.log("model","head "+version);
         var model=buildModel(s.contextKey(),version);
-        var sweep=new ActiveSweep(c,s.contextKey(),model);
-        progress.log("sweep.create","budget "+s.budget()+", exploration "+s.exploration());
+        var sweep=new ActiveSweep(c,s.contextKey(),model,budget);
+        progress.log("sweep.create","budget "+s.budget()+", exploration "+s.exploration()
+            +", session "+budget.snapshot().consumed()+"/"+budget.snapshot().limit());
         // Reproducible experiment draw per (context, head): the same evidence replans the same
         // candidate order on resume/re-run (mandate: experiments reproducible), while a fresh
         // context or a newly sealed head still produces a distinct draw.
@@ -87,6 +93,7 @@ public final class LearningCoordinator {
         progress.log("sweep.run","run "+runId);
         var report=sweep.run(runId,s.oracle(),pause,
             counts->progress.log("sweep",counts.complete()+"/"+s.budget()+" judged ("+counts.valid()+" valid, "+counts.invalid()+" invalid)"));
+        boolean budgetExhausted=Boolean.TRUE.equals(report.payload().get("budget_exhausted"));
         // 4) Mine supported open queries (observed-only constraints; zero oracle).
         progress.log("mine","");
         var miner=new GrammarMiner(c);
@@ -99,6 +106,8 @@ public final class LearningCoordinator {
         String authorModel=ModelSettings.current().authorModel();
         for(var open:opens){
             if(tasksOpened>=s.maxTasks())break;
+            // Pause stops the coordinator before it proceeds into another paid stage.
+            if(pause.getAsBoolean()||Thread.currentThread().isInterrupted())break;
             // Deduplicate: never re-open a task for a query that already reached a terminal state
             // (promoted/rejected/skipped) under this context. Prevents re-authoring the same open
             // query on every continuous cycle.
@@ -107,6 +116,12 @@ public final class LearningCoordinator {
                 WHERE t.context_key=? AND t.query_id=? AND a.state IN ('promoted','rejected','skipped')
                 """,s.contextKey(),open.queryId());
             if(resolved>0){progress.log("task.skip","query "+open.queryId()+" already resolved");continue;}
+            // Session budget gate BEFORE the (paid) author call. Exhausted -> stop authoring.
+            if(budget!=null){
+                boolean acquired;
+                try{acquired=budget.tryAcquire();}catch(SQLException e){acquired=false;}
+                if(!acquired){budgetExhausted=true;progress.log("task.stop","session budget exhausted before authoring");break;}
+            }
             var service=new RuleTaskService(c);
             progress.log("task.open","query "+open.queryId());
             var brief=service.open(open,s.contextKey(),head,"dm-v2-fragment",authorModel);
@@ -114,7 +129,8 @@ public final class LearningCoordinator {
             CompositionRule rule;
             progress.log("task.author","run "+brief.authorRunId());
             try{rule=s.author().call(brief);}
-            catch(Exception e){service.reject(brief.authorRunId());rejected++;continue;}
+            catch(Exception e){budget.release();service.reject(brief.authorRunId());rejected++;continue;}
+            budget.release();
             if(rule==null){service.reject(brief.authorRunId());rejected++;continue;}
             progress.log("task.score",rule.name());
             var score=service.score(brief.authorRunId(),rule,1L);
@@ -145,16 +161,17 @@ public final class LearningCoordinator {
             progress.log("task.head","sealed head "+built.version()+" (compose "+built.name()+")");
         }
         return new Cycle(report.counts().complete(),summary.queriesExamined(),summary.queriesOpen(),
-            tasksOpened,promoted,rejected,composed,head);
+            tasksOpened,promoted,rejected,composed,head,budgetExhausted);
     }
 
     public record Continuous(Cycle last,int cyclesRun,boolean paused,boolean stopped,
-                             boolean noProgress,boolean exhausted,long head){
+                             boolean noProgress,boolean exhausted,boolean budgetExhausted,long head){
         public String summary(){
             return "cycles="+cyclesRun+" head=#"+head+(last==null?"":" last sweep="+last.sweepJudgments()
                 +" tasks="+last.tasksOpened()+" promoted="+last.promoted()+" composed="+last.composed())
                 +(paused?" · PAUSED":"")+(stopped?" · STOPPED":"")+(noProgress?" · no-progress (exhausted)":"")
-                +(exhausted?" · budget/candidate-space exhausted":"");
+                +(exhausted?" · budget/candidate-space exhausted":"")
+                +(budgetExhausted?" · session budget exhausted — STOPPED":"");
         }
     }
 
@@ -170,9 +187,10 @@ public final class LearningCoordinator {
     public Continuous runContinuous(Spec s,StageLog progress,BooleanSupplier pause,BooleanSupplier stop,
                                     int maxCycles)throws Exception{
         if(maxCycles<1)throw new IllegalArgumentException("maxCycles must be >=1");
+        SessionBudget.resetInflight(); // fresh continuous run has no outstanding requests
         Cycle last=null;
         int cycles=0;
-        boolean stopped=false,noProgress=false,exhausted=false;
+        boolean stopped=false,noProgress=false,exhausted=false,budgetExhausted=false;
         long head=-1;
         while(cycles<maxCycles){
             if(stop.getAsBoolean()){stopped=true;break;}
@@ -186,6 +204,12 @@ public final class LearningCoordinator {
             last=runCycle(s,progress,pause);
             cycles++;
             head=last.head(); // the learner head after this cycle (post promotion/COMPOSE)
+            // Session budget exhausted -> stop gracefully, never replenish, keep all acquired learning.
+            if(last.budgetExhausted()){
+                budgetExhausted=true;
+                progress.log("cycle.stop","session budget exhausted — stopping");
+                break;
+            }
             if(stop.getAsBoolean()){stopped=true;break;}
             if(pause.getAsBoolean())break;
             // No-progress guard: a cycle that added no judgments, opened no task and promoted nothing
@@ -200,8 +224,8 @@ public final class LearningCoordinator {
                 if(last.tasksOpened()==0){noProgress=true;break;}
             }
         }
-        if(!stopped&&!noProgress&&cycles>=maxCycles)exhausted=true;
-        return new Continuous(last,cycles,pause.getAsBoolean(),stopped,noProgress,exhausted,head);
+        if(!stopped&&!noProgress&&!budgetExhausted&&cycles>=maxCycles)exhausted=true;
+        return new Continuous(last,cycles,pause.getAsBoolean(),stopped,noProgress,exhausted,budgetExhausted,head);
     }
 
     /** Rule-informed sweep model over the current head with lazy executable color classification. */
