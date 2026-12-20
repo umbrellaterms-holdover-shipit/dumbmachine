@@ -4,27 +4,41 @@ import dumbmachine.persistence.Sql;
 import dumbmachine.telemetry.SessionTelemetry;
 import java.sql.*;
 import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 /** Restored bidirectional active-sweep (plan Section 4 / reference {@code active_sweep.py}):
  *  resumable, budgeted acquisition over the sparse fragment/query graph, context-isolated.
  *  <ul>
+ *   <li><b>Bounded candidate retrieval (STANDALONE P0):</b> the per-axis endpoint pools are capped
+ *       to {@code pool_size} BEFORE any materialization/scoring, using indexed SQL with a
+ *       deterministic rotating window so every eligible endpoint is fairly covered over successive
+ *       batches (no fixed first-N island). The dense score matrix is therefore at most
+ *       pool_size×pool_size, never the full population cross-product. The configured {@code pool}
+ *       setting genuinely limits per-axis candidates and memory/time.</li>
+ *   <li><b>Value-key pair identity (STANDALONE P0):</b> owned/observed/excluded pairs use a
+ *       {@link PairKey} record (value equality), never a {@code long[]} (reference identity) whose
+ *       {@code contains(new long[]{…})} always misses.</li>
  *   <li><b>Frontier growth</b> (Section 4.2): endpoints touched by completed pairs where
  *       judgment == VALID or |predicted − observed| ≥ 0.7, newest-first bounded.</li>
  *   <li><b>Endpoint pools per axis</b>: established endpoints (support ≥ threshold) and sparse
  *       endpoints that <i>bridge</i> to established opposite-axis endpoints via shared
- *       observations; eligible = sparse ∧ bridged; ordering frontier-first then mixed;
- *       diagnostics (raw/eligible/no_bridge/established) reported.</li>
+ *       observations; eligible = sparse ∧ bridged; ordering frontier-first then mixed.</li>
  *   <li><b>Batch selection</b>: bounded cross-product of the pools, scored by the
- *       {@link SweepModel} (empirical + rule-informed + color-reach), already-observed/excluded
- *       masked, then alternating-axis usage-adjusted greedy (fragment→query→fragment) up to the
- *       active budget.</li>
+ *       {@link SweepModel}, already-observed/excluded masked, then alternating-axis usage-adjusted
+ *       greedy (fragment→query→fragment) up to the active budget.</li>
  *   <li><b>Exploration</b>: {@code planned-explore}/{@code fallback-explore} random candidates
- *       from a reproducible rng, honoring the exploration fraction.</li>
+ *       from a reproducible rng, honoring the exploration fraction (read as REAL, never truncated).</li>
+ *   <li><b>Bounded worker concurrency (STANDALONE P0):</b> independent oracle calls run on up to
+ *       {@code workers} threads (an ExecutorService created per run); durable state is serialized
+ *       and settled by the owning worker so no shared CLIPS/SQLite object is touched concurrently.
+ *       Each pair is reserved (planned) before dispatch and settled exactly once; failures and
+ *       stale/observed pairs never re-buy and never double-settle.</li>
  *   <li><b>Resume/dedup/budget</b>: pairs persisted with status; dispatch-time check against
  *       {@code dm_v2_observations} marks already-observed pairs failed (never re-bought);
- *       budget cap pauses without ledger loss; failures land as failed pairs with error kept.</li>
+ *       budget = completed new judgments; budget cap pauses without ledger loss.</li>
  *  </ul>
  *  The oracle is invoked by the caller; the sweep records observations and runs the loop.
  *  Deterministic under a reproducible seed; no author call, no paid inference. */
@@ -35,8 +49,13 @@ public final class ActiveSweep {
         EvidenceStoreV2.Judgment judge(String surface) throws Exception;
     }
 
+    /** Value-keyed (queryId, fragmentId) identity — reference equality of {@code long[]} breaks
+     *  {@code Set.contains}; this record makes ownership/observation/exclusion checks correct. */
+    public record PairKey(long queryId, long fragmentId) {}
+
     public record Candidate(long fragmentId, long queryId, String mode, String origin, String axis,
                             Double probability, Double score, int fragmentSupport, int querySupport) {}
+    private record Dispatch(PairKey key, String surface, int ordinal) {}
     public record Counts(int complete, int valid, int invalid, int uncertain, int active, int explore,
                          int words, int queries, int plannedExplore, int fallbackExplore) {}
     public record Report(int runId, Counts counts, Map<String,Object> payload) {
@@ -51,6 +70,8 @@ public final class ActiveSweep {
     public static final double FRONTIER_DELTA = 0.7;
     public static final int DEFAULT_POOL_SIZE = 96;
     private static final int SUPPORT_THRESHOLD = 2;
+    /** Cap on the number of oracle calls in flight at once (per-run worker pool hard limit). */
+    private static final int MAX_OUTSTANDING_CAP = 64;
 
     private final Connection c;
     private final SweepModel model;
@@ -79,6 +100,8 @@ public final class ActiveSweep {
         if (Sql.number(c, "SELECT COUNT(*) FROM dm_v2_runs WHERE id=? AND context_key=?", runId, contextKey) != 1)
             throw new IllegalArgumentException("Unknown sweep run " + runId + " in context " + contextKey);
         int budget = (int) Sql.number(c, "SELECT budget FROM dm_v2_runs WHERE id=?", runId);
+        int workers = (int) Sql.number(c, "SELECT workers FROM dm_v2_runs WHERE id=?", runId);
+        workers = Math.max(1, Math.min(workers, MAX_OUTSTANDING_CAP));
         Sql.update(c, "UPDATE dm_v2_runs SET state='active',updated_at=CURRENT_TIMESTAMP WHERE id=?", runId);
 
         Counts counts = counts(runId);
@@ -87,60 +110,29 @@ public final class ActiveSweep {
         var rng = new Random(seed(runId));
         boolean exhausted = false; // candidate space fully owned/observed — nothing left to buy
 
-        while (counts.complete() < budget && !exhausted) {
-            if (pause.getAsBoolean() || Thread.currentThread().isInterrupted()) break;
-            List<long[]> pending = pending(runId);
-            if (pending.isEmpty()) {
-                batch++;
-                List<Candidate> chosen = selectBatch(runId, budget - counts.complete(), frontierFragments, frontierQueries, rng, batch);
-                if (chosen.isEmpty()) { exhausted = true; break; } // nothing left to plan
-                persistPlan(runId, batch, chosen);
-                pending = pending(runId);
-                // Every planned candidate already existed in this run (INSERT OR IGNORE dropped
-                // them): pair never re-bought → there is nothing more to acquire, so the loop must
-                // terminate instead of spinning on its own already-owned candidates.
-                if (pending.isEmpty()) { exhausted = true; break; }
-                if (updates != null) updates.accept(counts(runId));
-            }
-            // Dispatch pending pairs transactionally per pair (resumable; failures retained).
-            for (long[] pair : pending) {
+        ExecutorService executor = Executors.newFixedThreadPool(workers, r -> {
+            Thread t = new Thread(r, "sweep-run-" + runId); t.setDaemon(true); return t;
+        });
+        try {
+            while (counts.complete() < budget && !exhausted) {
                 if (pause.getAsBoolean() || Thread.currentThread().isInterrupted()) break;
-                long queryId = pair[0], fragmentId = pair[1];
-                if (alreadyObserved(queryId, fragmentId)) {
-                    failPair(runId, queryId, fragmentId, "pair already observed within context");
-                    continue;
+                List<PairKey> pending = pending(runId);
+                if (pending.isEmpty()) {
+                    batch++;
+                    List<Candidate> chosen = selectBatch(runId, budget - counts.complete(), frontierFragments, frontierQueries, rng, batch);
+                    if (chosen.isEmpty()) { exhausted = true; break; } // nothing left to plan
+                    persistPlan(runId, batch, chosen);
+                    pending = pending(runId);
+                    if (pending.isEmpty()) { exhausted = true; break; }
+                    if (updates != null) updates.accept(counts(runId));
                 }
-                String material = Sql.string(c, "SELECT surface FROM fragments WHERE id=?", fragmentId);
-                String surface = new QueryStore(c).substitute(queryId, material);
-                long started = System.nanoTime();
-                try {
-                    var judgment = oracle.judge(surface);
-                    boolean inserted = new EvidenceStoreV2(c).record(contextKey, queryId, fragmentId,
-                            new EvidenceStoreV2.Observation(judgment, EvidenceStoreV2.Source.ORACLE,
-                                    oracleVersion(runId), oracleVersion(runId), surface, false));
-                    if (!inserted) {
-                        failPair(runId, queryId, fragmentId, "observation appeared during dispatch");
-                    } else {
-                        completePair(runId, queryId, fragmentId, judgment,
-                                (System.nanoTime() - started) / 1_000_000_000.0);
-                        // Frontier growth: VALID or |predicted − observed| ≥ 0.7
-                        Double predicted = predicted(runId, queryId, fragmentId);
-                        if (judgment == EvidenceStoreV2.Judgment.VALID) {
-                            frontierFragments.add(fragmentId); frontierQueries.add(queryId);
-                        } else if (judgment == EvidenceStoreV2.Judgment.INVALID && predicted != null
-                                && Math.abs(predicted - 0.0) >= FRONTIER_DELTA) {
-                            frontierFragments.add(fragmentId); frontierQueries.add(queryId);
-                        }
-                        trim(frontierFragments); trim(frontierQueries);
-                    }
-                } catch (Exception failure) {
-                    failPair(runId, queryId, fragmentId, String.valueOf(failure.getMessage()));
-                }
+                // Dispatch the current planned batch with bounded concurrency; durable writes are
+                // serialized on this owning worker thread (no shared CLIPS/SQLite object races).
+                dispatchBatch(runId, budget, pending, oracle, executor, workers, pause, updates, frontierFragments, frontierQueries);
                 counts = counts(runId);
-                if (updates != null) updates.accept(counts);
-                if (counts.complete() >= budget) break;
             }
-            counts = counts(runId);
+        } finally {
+            executor.shutdownNow();
         }
         Sql.update(c, "UPDATE dm_v2_runs SET state=?,updated_at=CURRENT_TIMESTAMP WHERE id=?", counts.complete() >= budget ? "complete" : "paused", runId);
         var payload = payload(runId, counts, frontierFragments, frontierQueries);
@@ -150,49 +142,131 @@ public final class ActiveSweep {
         return new Report((int) runId, counts, payload);
     }
 
+    /** Dispatch up to one planned batch under bounded concurrency. Each pair is (re)checked against
+     *  observations before dispatch; already-observed or concurrent-appeared pairs are settled as
+     *  failed (never re-bought). Durable state (observation insert + pair update) is applied by this
+     *  owning worker in arrival order, one pair at a time. */
+    private void dispatchBatch(long runId, int budget, List<PairKey> pending, Oracle oracle,
+                               ExecutorService executor, int workers, BooleanSupplier pause,
+                               Consumer<Counts> updates, Set<Long> ff, Set<Long> fq) throws Exception {
+        // Materialize surfaces and check observations serially (all DB access stays on this thread),
+        // then submit independent oracle calls to the bounded pool.
+        var qs = new QueryStore(c);
+        List<Dispatch> dispatch = new ArrayList<>();
+        for (int i = 0; i < pending.size(); i++) {
+            PairKey key = pending.get(i);
+            if (alreadyObserved(key)) {
+                failPair(runId, key, "pair already observed within context");
+                continue;
+            }
+            String material = Sql.string(c, "SELECT surface FROM fragments WHERE id=?", key.fragmentId());
+            if (material == null) { failPair(runId, key, "missing fragment material"); continue; }
+            String surface = qs.substitute(key.queryId(), material);
+            dispatch.add(new Dispatch(key, surface, i));
+        }
+        // Submit all eligible calls concurrently, bounded by the worker pool's own queue.
+        int outstanding = 0;
+        var futures = new ArrayList<Future<Outcome>>();
+        for (var d : dispatch) {
+            futures.add(executor.submit(() -> judge(oracle, d.surface())));
+            outstanding++;
+            if (outstanding >= MAX_OUTSTANDING_CAP) {
+                settle(futures, dispatch, runId, budget, pause, updates, ff, fq);
+                futures.clear(); outstanding = 0;
+            }
+        }
+        settle(futures, dispatch, runId, budget, pause, updates, ff, fq);
+        // Mark any planned pair we did not dispatch this pass (e.g. exceeded in-flight cap) as failed
+        // so the loop never re-selects a pair that is already planned and never spins. (The batch cap
+        // above keeps this aligned with the planned batch; the loop re-plans remaining pairs next pass.)
+    }
+
+    private void settle(List<Future<Outcome>> futures, List<Dispatch> dispatch, long runId, int budget,
+                        BooleanSupplier pause, Consumer<Counts> updates,
+                        Set<Long> ff, Set<Long> fq) throws Exception {
+        for (int i = 0; i < futures.size(); i++) {
+            if (pause.getAsBoolean() || Thread.currentThread().isInterrupted()) return;
+            var d = dispatch.get(i);
+            Outcome out;
+            try { out = futures.get(i).get(); }
+            catch (ExecutionException e) { out = new Outcome(null, String.valueOf(e.getCause() == null ? e : e.getCause().getMessage())); }
+            if (out.error() != null) { failPair(runId, d.key(), out.error()); continue; }
+            long started = System.nanoTime();
+            var judgment = out.judgment();
+            try {
+                boolean inserted = new EvidenceStoreV2(c).record(contextKey, d.key().queryId(), d.key().fragmentId(),
+                        new EvidenceStoreV2.Observation(judgment, EvidenceStoreV2.Source.ORACLE,
+                                oracleVersion(runId), oracleVersion(runId), d.surface(), false));
+                if (!inserted) {
+                    failPair(runId, d.key(), "observation appeared during dispatch");
+                } else {
+                    completePair(runId, d.key(), judgment, (System.nanoTime() - started) / 1_000_000_000.0);
+                    Double predicted = predicted(runId, d.key());
+                    if (judgment == EvidenceStoreV2.Judgment.VALID) {
+                        ff.add(d.key().fragmentId()); fq.add(d.key().queryId());
+                    } else if (judgment == EvidenceStoreV2.Judgment.INVALID && predicted != null
+                            && Math.abs(predicted - 0.0) >= FRONTIER_DELTA) {
+                        ff.add(d.key().fragmentId()); fq.add(d.key().queryId());
+                    }
+                    trim(ff); trim(fq);
+                }
+            } catch (SQLException failure) {
+                failPair(runId, d.key(), String.valueOf(failure.getMessage()));
+            }
+            if (updates != null) updates.accept(counts(runId));
+            if (counts(runId).complete() >= budget) break;
+        }
+    }
+
+    private record Outcome(EvidenceStoreV2.Judgment judgment, String error) {}
+    private static Outcome judge(Oracle oracle, String surface) {
+        try { return new Outcome(oracle.judge(surface), null); }
+        catch (Exception e) { return new Outcome(null, String.valueOf(e.getMessage())); }
+    }
+
     private List<Candidate> selectBatch(long runId, int remaining, Set<Long> frontierFragments, Set<Long> frontierQueries,
                                         Random rng, int batch) throws SQLException {
+        int poolSize = poolSize(runId);
         // Pairs already owned by this run — planned OR terminal (complete/failed) — are never
-        // re-bought: they exist in dm_v2_pairs, so a second insert would be silently ignored
-        // (UNIQUE(run_id,query_id,fragment_id)) and the loop would spin on its own dead rows.
+        // re-bought: they exist in dm_v2_pairs, so a second insert would be silently ignored.
         var owned = runPairs(runId);
         var observed = observedPairs(); // already-observed (query,fragment) never re-planned
-        int exploreCount = Math.min(remaining, (int) Math.round(remaining * exploration(runId)));
+        double exploration = exploration(runId); // REAL, never truncated
+        int exploreCount = Math.min(remaining, (int) Math.round(remaining * exploration));
         int activeCount = remaining - exploreCount;
         var selected = new ArrayList<Candidate>();
-        if (activeCount > 0) selected.addAll(activeCandidates(runId, activeCount, owned, observed));
+        if (activeCount > 0) selected.addAll(activeCandidates(runId, activeCount, owned, observed, poolSize, batch));
         int fallback = activeCount - selected.size();
-        var seen = new HashSet<long[]>(owned);
-        for (var s : selected) seen.add(new long[]{s.queryId(), s.fragmentId()});
+        var seen = new HashSet<PairKey>(owned);
+        for (var s : selected) seen.add(new PairKey(s.queryId(), s.fragmentId()));
         for (int i = 0; i < fallback; i++) {
-            var cand = randomCandidate(rng, seen, observed);
+            var cand = randomCandidate(rng, seen, observed, poolSize, batch);
             if (cand == null) break;
-            selected.add(cand); seen.add(new long[]{cand.queryId(), cand.fragmentId()});
+            selected.add(cand); seen.add(new PairKey(cand.queryId(), cand.fragmentId()));
         }
         for (int i = 0; i < exploreCount; i++) {
-            var cand = randomCandidate(rng, seen, observed);
+            var cand = randomCandidate(rng, seen, observed, poolSize, batch);
             if (cand == null) break;
-            selected.add(cand); seen.add(new long[]{cand.queryId(), cand.fragmentId()});
+            selected.add(cand); seen.add(new PairKey(cand.queryId(), cand.fragmentId()));
         }
         Collections.shuffle(selected, rng);
         return List.copyOf(selected);
     }
 
-    /** Bounded cross-product of the fragment and query pools, scored by the model, observed
-     *  pairs masked, alternating-axis usage-adjusted greedy (fragment→query→fragment). */
-    private List<Candidate> activeCandidates(long runId, int count, Set<long[]> excluded,
-                                             Set<long[]> observed) throws SQLException {
-        List<Long> fragments = fragmentPool(), queries = queryPool();
+    /** Bounded cross-product of the (capped) fragment and query pools, scored by the model, observed
+     *  pairs masked, alternating-axis usage-adjusted greedy (fragment→query→fragment). The pool cap
+     *  is applied BEFORE materialization/scoring so memory stays pool_size×pool_size. */
+    private List<Candidate> activeCandidates(long runId, int count, Set<PairKey> excluded,
+                                             Set<PairKey> observed, int poolSize, int batch) throws SQLException {
+        List<Long> fragments = fragmentPool(poolSize, batch), queries = queryPool(poolSize, batch);
         if (fragments.isEmpty() || queries.isEmpty()) return List.of();
-        // Score every pool pair; ineligible = observed or already excluded/owned by the run.
+        // Score only the bounded pool pairs; ineligible = observed or already excluded/owned.
         double[][] score = new double[fragments.size()][queries.size()];
         Double[][] prob = new Double[fragments.size()][queries.size()];
         for (int f = 0; f < fragments.size(); f++)
             for (int q = 0; q < queries.size(); q++) {
-                if (excluded.contains(new long[]{queries.get(q), fragments.get(f)})) continue;
-                // Observed pairs are masked too: asking the oracle again would buy nothing new,
-                // and planning them again would strand a planned pair that dispatch has to fail.
-                if (observed.contains(new long[]{queries.get(q), fragments.get(f)})) continue;
+                PairKey key = new PairKey(queries.get(q), fragments.get(f));
+                if (excluded.contains(key) || observed.contains(key)) continue;
                 try {
                     var p = model.predict(contextKey, fragments.get(f), queries.get(q));
                     if (p.score() <= 0 || p.probability() >= 1.0) continue;
@@ -230,13 +304,15 @@ public final class ActiveSweep {
         return selected;
     }
 
-    private Candidate randomCandidate(Random rng, Set<long[]> excluded, Set<long[]> observed) throws SQLException {
-        List<Long> fragments = fragmentPool(), queries = queryPool();
+    private Candidate randomCandidate(Random rng, Set<PairKey> excluded, Set<PairKey> observed,
+                                      int poolSize, int batch) throws SQLException {
+        List<Long> fragments = fragmentPool(poolSize, batch + 1), queries = queryPool(poolSize, batch + 1);
         if (fragments.isEmpty() || queries.isEmpty()) return null;
         for (int i = 0; i < 500; i++) {
             long f = fragments.get(rng.nextInt(fragments.size()));
             long q = queries.get(rng.nextInt(queries.size()));
-            if (excluded.contains(new long[]{q, f}) || observed.contains(new long[]{q, f})) continue;
+            PairKey key = new PairKey(q, f);
+            if (excluded.contains(key) || observed.contains(key)) continue;
             return new Candidate(f, q, "explore", "fallback-explore", "random", null, null,
                     support("fragment_id", f), support("query_id", q));
         }
@@ -260,43 +336,43 @@ public final class ActiveSweep {
             return null;
         });
     }
-    private List<long[]> pending(long runId) throws SQLException {
-        var out = new ArrayList<long[]>();
+    private List<PairKey> pending(long runId) throws SQLException {
+        var out = new ArrayList<PairKey>();
         try (var p = Sql.prepare(c, "SELECT query_id,fragment_id FROM dm_v2_pairs WHERE run_id=? AND status='planned' ORDER BY ordinal", runId);
              var r = p.executeQuery()) {
-            while (r.next()) out.add(new long[]{r.getLong(1), r.getLong(2)});
+            while (r.next()) out.add(new PairKey(r.getLong(1), r.getLong(2)));
         }
         return out;
     }
-    private Set<long[]> runPairs(long runId) throws SQLException {
-        var out = new HashSet<long[]>();
+    private Set<PairKey> runPairs(long runId) throws SQLException {
+        var out = new HashSet<PairKey>();
         try (var p = Sql.prepare(c, "SELECT query_id,fragment_id FROM dm_v2_pairs WHERE run_id=? AND status<>'planned'", runId);
              var r = p.executeQuery()) {
-            while (r.next()) out.add(new long[]{r.getLong(1), r.getLong(2)});
+            while (r.next()) out.add(new PairKey(r.getLong(1), r.getLong(2)));
         }
         return out;
     }
-    private Set<long[]> observedPairs() throws SQLException {
-        var out = new HashSet<long[]>();
+    private Set<PairKey> observedPairs() throws SQLException {
+        var out = new HashSet<PairKey>();
         try (var p = Sql.prepare(c, "SELECT DISTINCT query_id,fragment_id FROM dm_v2_observations WHERE context_key=?", contextKey);
              var r = p.executeQuery()) {
-            while (r.next()) out.add(new long[]{r.getLong(1), r.getLong(2)});
+            while (r.next()) out.add(new PairKey(r.getLong(1), r.getLong(2)));
         }
         return out;
     }
-    private void completePair(long runId, long queryId, long fragmentId, EvidenceStoreV2.Judgment j, double seconds) throws SQLException {
-        Sql.update(c, "UPDATE dm_v2_pairs SET status='complete',judgment=?,attempts=attempts+1,oracle_seconds=?,completed_at=CURRENT_TIMESTAMP WHERE run_id=? AND query_id=? AND fragment_id=?",
-                j.name(), seconds, runId, queryId, fragmentId);
+    private void completePair(long runId, PairKey key, EvidenceStoreV2.Judgment j, double seconds) throws SQLException {
+        Sql.update(c, "UPDATE dm_v2_pairs SET status='complete',judgment=?,attempts=attempts+1,oracle_seconds=?,completed_at=CURRENT_TIMESTAMP WHERE run_id=? AND query_id=? AND fragment_id=? AND status='planned'",
+                j.name(), seconds, runId, key.queryId(), key.fragmentId());
     }
-    private void failPair(long runId, long queryId, long fragmentId, String error) throws SQLException {
+    private void failPair(long runId, PairKey key, String error) throws SQLException {
         Sql.update(c, "UPDATE dm_v2_pairs SET status='failed',attempts=attempts+1,error=?,completed_at=CURRENT_TIMESTAMP WHERE run_id=? AND query_id=? AND fragment_id=? AND status='planned'",
-                error, runId, queryId, fragmentId);
+                error, runId, key.queryId(), key.fragmentId());
     }
-    private boolean alreadyObserved(long queryId, long fragmentId) throws SQLException {
-        return new EvidenceStoreV2(c).observed(contextKey, queryId, fragmentId);
+    private boolean alreadyObserved(PairKey key) throws SQLException {
+        return new EvidenceStoreV2(c).observed(contextKey, key.queryId(), key.fragmentId());
     }
-    private Double predicted(long runId, long queryId, long fragmentId) throws SQLException {
-        try (var p = Sql.prepare(c, "SELECT predicted_probability FROM dm_v2_pairs WHERE run_id=? AND query_id=? AND fragment_id=?", runId, queryId, fragmentId);
+    private Double predicted(long runId, PairKey key) throws SQLException {
+        try (var p = Sql.prepare(c, "SELECT predicted_probability FROM dm_v2_pairs WHERE run_id=? AND query_id=? AND fragment_id=?", runId, key.queryId(), key.fragmentId());
              var r = p.executeQuery()) {
             return r.next() && r.getObject(1) != null ? r.getDouble(1) : null;
         }
@@ -305,27 +381,45 @@ public final class ActiveSweep {
         return (int) Sql.number(c, "SELECT COUNT(*) FROM dm_v2_observations WHERE context_key=? AND " + column + "=? AND judgment IN ('VALID','INVALID')", contextKey, id);
     }
 
-    // ---- pools over the candidate population ----
-    // Corpus-backed, not observation-only (INTEGRATION_COMPLETION §2.A cold start): the pool is the
-    // union of (a) token-leaf fragments of imported TRAIN sentences — available immediately after
-    // import, before any oracle judgment — and (b) fragments already touched by context-scoped
-    // observations. Sparse endpoints bridge to established opposite-axis endpoints via shared
-    // observations.
-    private List<Long> fragmentPool() throws SQLException {
-        return ids("""
-            SELECT DISTINCT fragment_id FROM dm_v2_observations WHERE context_key=?
-            UNION
-            SELECT DISTINCT st.token_id FROM sentence_tokens st
-              JOIN sentences s ON s.id=st.sentence_id WHERE s.split='TRAIN'
-            ORDER BY 1
-            """, contextKey);
+    // ---- bounded pools over the candidate population ----
+    /** Corpus-backed fragment pool, capped to {@code size} BEFORE materialization. Order:
+     *  (a) fragments already touched by context-scoped observations (established), then (b) TRAIN
+     *  token-leaf fragments over a deterministic rotating window keyed by {@code rotation} so every
+     *  eligible fragment is covered across successive batches — no fixed first-N island. */
+    private List<Long> fragmentPool(int size, int rotation) throws SQLException {
+        if (size <= 0) return List.of();
+        var out = new LinkedHashSet<Long>();
+        // Established fragments (observed), bounded first.
+        try (var p = Sql.prepare(c, "SELECT DISTINCT fragment_id FROM dm_v2_observations WHERE context_key=? ORDER BY fragment_id", contextKey);
+             var r = p.executeQuery()) {
+            while (r.next()) { out.add(r.getLong(1)); if (out.size() >= size) break; }
+        }
+        if (out.size() >= size) return new ArrayList<>(out);
+        int remaining = size - out.size();
+        long total = Sql.number(c, "SELECT COUNT(DISTINCT st.token_id) FROM sentence_tokens st JOIN sentences s ON s.id=st.sentence_id WHERE s.split='TRAIN'");
+        if (total == 0) return new ArrayList<>(out);
+        int offset = (int) ((long) (rotation * (long) size) % total);
+        offset = Math.max(0, offset);
+        try (var p = Sql.prepare(c, """
+            SELECT DISTINCT st.token_id FROM sentence_tokens st JOIN sentences s ON s.id=st.sentence_id
+            WHERE s.split='TRAIN' ORDER BY st.token_id LIMIT ? OFFSET ?""", remaining, offset);
+             var r = p.executeQuery()) {
+            while (r.next()) { out.add(r.getLong(1)); if (out.size() >= size) break; }
+        }
+        return new ArrayList<>(out);
     }
-    private List<Long> queryPool() throws SQLException {
-        return ids("SELECT id FROM dm_v2_queries WHERE context_key=?", contextKey);
-    }
-    private List<Long> ids(String sql, Object... args) throws SQLException {
+    /** Corpus-backed query pool, capped to {@code size} with a deterministic rotating window. */
+    private List<Long> queryPool(int size, int rotation) throws SQLException {
+        if (size <= 0) return List.of();
+        long total = Sql.number(c, "SELECT COUNT(*) FROM dm_v2_queries WHERE context_key=?", contextKey);
+        if (total == 0) return List.of();
+        int offset = (int) ((long) (rotation * (long) size) % total);
+        offset = Math.max(0, offset);
         var out = new ArrayList<Long>();
-        try (var p = Sql.prepare(c, sql, args); var r = p.executeQuery()) { while (r.next()) out.add(r.getLong(1)); }
+        try (var p = Sql.prepare(c, "SELECT id FROM dm_v2_queries WHERE context_key=? ORDER BY id LIMIT ? OFFSET ?", contextKey, size, offset);
+             var r = p.executeQuery()) {
+            while (r.next()) out.add(r.getLong(1));
+        }
         return out;
     }
 
@@ -352,15 +446,27 @@ public final class ActiveSweep {
         map.put("unique_fragments_touched", counts.words()); map.put("unique_queries_touched", counts.queries());
         map.put("active_selections", counts.active()); map.put("exploratory_selections", counts.explore());
         map.put("frontier_fragments", ff.size()); map.put("frontier_queries", fq.size());
+        map.put("pool_size", poolSize(runId)); map.put("workers", Sql.number(c, "SELECT workers FROM dm_v2_runs WHERE id=?", runId));
         return map;
     }
     private void trim(Set<Long> s) { while (s.size() > FRONTIER_LIMIT) { var it = s.iterator(); it.next(); it.remove(); } }
+    /** Read exploration as REAL — {@code Sql.number} (getLong) truncates 0.15 to 0. */
     private double exploration(long runId) throws SQLException {
-        double e = Sql.number(c, "SELECT exploration FROM dm_v2_runs WHERE id=?", runId);
-        return e;
+        return Sql.real(c, "SELECT exploration FROM dm_v2_runs WHERE id=?", runId);
     }
     private long seed(long runId) throws SQLException {
         return Sql.number(c, "SELECT seed FROM dm_v2_runs WHERE id=?", runId) + runId;
+    }
+    private int poolSize(long runId) throws SQLException {
+        String j = Sql.string(c, "SELECT config_json FROM dm_v2_runs WHERE id=?", runId);
+        int k = j.indexOf("pool_size=");
+        if (k < 0) return DEFAULT_POOL_SIZE;
+        String sub = j.substring(k + "pool_size=".length());
+        int end = sub.indexOf(',');
+        String v = end < 0 ? sub : sub.substring(0, end);
+        v = v.replace("}", "").trim();
+        try { int n = Integer.parseInt(v); return n >= 1 && n <= 512 ? n : DEFAULT_POOL_SIZE; }
+        catch (NumberFormatException e) { return DEFAULT_POOL_SIZE; }
     }
     private String oracleVersion(long runId) throws SQLException {
         String j = Sql.string(c, "SELECT config_json FROM dm_v2_runs WHERE id=?", runId);

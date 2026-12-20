@@ -34,6 +34,14 @@ public final class Sql {
             return r.getLong(1);
         }
     }
+    /** Read a REAL (double) column — {@link #number} uses {@code getLong} which truncates
+     *  fractional values such as exploration 0.15 to 0. Use this for any REAL column. */
+    public static double real(Connection c, String sql, Object... args) throws SQLException {
+        try (var p = prepare(c,sql,args); var r = p.executeQuery()) {
+            if (!r.next()) throw new SQLException("Expected a row");
+            return r.getDouble(1);
+        }
+    }
     public static String string(Connection c, String sql, Object... args) throws SQLException {
         try (var p = prepare(c,sql,args); var r = p.executeQuery()) {
             if (!r.next()) throw new SQLException("Expected a row");
