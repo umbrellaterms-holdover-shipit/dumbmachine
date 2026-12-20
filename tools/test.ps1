@@ -53,6 +53,7 @@ $tests = @(
     'dumbmachine.CoordinatorTest',
     'dumbmachine.CoordinatorContinuousTest',
     'dumbmachine.RuleTaskCorrectnessTest',
+    'dumbmachine.ColdStartAcceptanceTest',
     'dumbmachine.ModelSettingsTest',
     'dumbmachine.GenerateProseTest',
     'dumbmachine.PopulationCompareTest',
