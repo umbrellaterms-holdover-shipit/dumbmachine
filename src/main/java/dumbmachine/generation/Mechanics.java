@@ -411,6 +411,43 @@ public final class Mechanics {
                 rows++;
             }
         }
+        // Lazy executable color application (INTEGRATION_COMPLETION §2.C defect 7): classify eligible
+        // raw fragments under the head's CLASSIFY rules so learned colors are available as completion
+        // fills without materializing memberships. Bounded, honest inferred basis, zero oracle calls.
+        boolean hasClassify;
+        try(var chk=Sql.prepare(c,"SELECT COUNT(*) FROM version_productions v JOIN productions p ON p.id=v.production_id WHERE v.version_id=?",version);var cr=chk.executeQuery()){
+            hasClassify=cr.next()&&cr.getInt(1)>0;
+        }
+        if(hasClassify){
+            var bank=RuleBank.load(c,version,Set.of());
+            if(bank.rules().stream().anyMatch(r->r.kind()==CompositionRule.Kind.CLASSIFY)){
+                var lazyMaterials=new LinkedHashMap<Long,String>();
+                try(var p=Sql.prepare(c,"SELECT id,surface FROM fragments WHERE depth=0 AND token_count<=64 AND id NOT IN (SELECT fragment_id FROM version_memberships WHERE version_id=? AND state='VALID') ORDER BY id LIMIT 256",version);var lazyRows=p.executeQuery()){
+                    while(lazyRows.next()){long fid=lazyRows.getLong(1);String surface=lazyRows.getString(2);if(surface!=null&&!surface.isEmpty())lazyMaterials.put(fid,surface);}
+                }
+                if(!lazyMaterials.isEmpty()){
+                    try{
+                        var derivedBy=new HashMap<Long,List<Long>>();
+                        var resp=CompositionRunner.classify(bank.rules(),List.of(),lazyMaterials,Map.of(),derivedBy,1000,bounds.timeout());
+                        for(var d:resp.derived()){
+                            String surface=lazyMaterials.get(d.handle());
+                            if(surface==null)continue;
+                            long color=d.color();
+                            var list=byColor.get(color);
+                            if(list==null){list=new ArrayList<>();byColor.put(color,list);}
+                            String key=color+"|"+surface;
+                            if(saw.add(key)){
+                                if(list.size()<Math.max(8,bounds.resultCap()*2)){
+                                    list.add(new FragInfo(color,d.handle(),surface));
+                                    all.add(new FragInfo(color,d.handle(),surface));
+                                    rows++;
+                                }
+                            }
+                        }
+                    }catch(Exception unavailable){/* classification unavailable -> honest no lazy fills */}
+                }
+            }
+        }
         boolean truncated=rows>=Math.max(1,bounds.maxSpans()*4);
         return new Reservoir(List.copyOf(all),byColor,truncated);
     }

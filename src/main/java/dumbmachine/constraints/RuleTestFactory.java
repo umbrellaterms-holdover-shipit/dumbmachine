@@ -23,9 +23,9 @@ public final class RuleTestFactory {
         long color=grammar.color("color-q"+open.queryId(),"machine-allocated color for open query "+open.queryId());
         String samples=samplesJson(contextKey,open.queryId());
         return Sql.insert(c,"""
-            INSERT INTO dm_v2_rule_tests(context_key,version_id,color,samples,rubric)
-            VALUES(?,?,?,?,?) RETURNING id
-            """,contextKey,versionId,color,samples,rubric);
+            INSERT INTO dm_v2_rule_tests(context_key,version_id,color,samples,rubric,query_id)
+            VALUES(?,?,?,?,?,?) RETURNING id
+            """,contextKey,versionId,color,samples,rubric,open.queryId());
     }
 
     /** JSON array of observed evidence rows for the query's population (source always real). */
@@ -65,4 +65,39 @@ public final class RuleTestFactory {
     }
 
     public record Sample(long queryId,long fragmentId,String judgment,String source,String rendered){}
+
+    /** Draw and persist the machine's train/holdout split for a rule test (INTEGRATION_COMPLETION
+     *  §2.B defect 4): holdout fragments are chosen deterministically by fragment id and the test's
+     *  split seed, persisted once at task creation, and never re-split at scoring. Returns the
+     *  holdout fragment set. The holdout is hidden from the author brief (RuleTaskService filters
+     *  it out) and used only for the post-score generalization check. */
+    public Set<Long> persistSplit(long testId)throws SQLException{
+        long seed=testId;
+        var samples=samples(testId);
+        var holdout=new LinkedHashSet<Long>();
+        for(var s:samples)if((s.fragmentId()*31+seed)%4==0)holdout.add(s.fragmentId());
+        Sql.update(c,"UPDATE dm_v2_rule_tests SET split_seed=?,holdout_fragments=? WHERE id=?",
+            seed,jsonLongs(holdout),testId);
+        return Set.copyOf(holdout);
+    }
+
+    /** The persisted holdout fragment set of a rule test (empty when never split). */
+    public Set<Long> holdoutFragments(long testId)throws SQLException{
+        String s=Sql.string(c,"SELECT holdout_fragments FROM dm_v2_rule_tests WHERE id=?",testId);
+        if(s==null||s.isBlank())return Set.of();
+        var out=new LinkedHashSet<Long>();
+        for(var item:(List<?>)Json.parse(s))out.add(Json.number(item).longValueExact());
+        return Set.copyOf(out);
+    }
+
+    private static String jsonLongs(Set<Long> ids){
+        var sb=new StringBuilder("[");
+        boolean first=true;
+        for(long id:new java.util.TreeSet<>(ids)){
+            if(!first)sb.append(',');
+            first=false;
+            sb.append(id);
+        }
+        return sb.append(']').toString();
+    }
 }

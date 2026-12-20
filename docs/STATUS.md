@@ -1,18 +1,29 @@
 # Implementation status
 
-## ACTIVE — integration completion correction (2026-12-19)
+## ACTIVE — integration completion correction (2026-12-19) — integrated acceptance VERIFIED offline
 
-**Integrated learner not accepted; implementation outstanding.** The reviewed P0–P8 delivery at `b81eb572c3009fd945a9ee0f198ef07fc76869d4` reports successful component/native/UI smoke verification, but source audit found missing production orchestration, cold-start and lazy generation wiring, a closed database connection captured by the sweep classifier, holdout exposure and unenforced promotion policy. Read [INTEGRATION_COMPLETION.md](INTEGRATION_COMPLETION.md) alongside the controlling original mandate. The previous ledger below is component-verification history, not end-to-end acceptance.
+**Integrated acceptance now executed end-to-end and green (real local JDK 27, native CLIPSJNI, real Windows JavaFX; scripted providers injected only at the external inference boundary; zero paid inference).** See [INTEGRATION_COMPLETION.md](INTEGRATION_COMPLETION.md) and the controlling owner mandate [BIDIRECTIONAL_RULE_LEARNING.md](BIDIRECTIONAL_RULE_LEARNING.md). The previous "Outstanding" audit was against `b81eb572`; the records below are the current, actually-run acceptance (commit after this table).
 
 | Integration checkpoint | Status |
 |---|---|
-| Normal imported corpus → fresh context bootstrap and real bidirectional acquisition | Outstanding |
-| Shared production coordinator → evidence mining → real author adapter → validated, isolated scoring and policy-gated promotion | Outstanding |
-| Machine-derived COMPOSE + lazy learned color reuse in acquisition/generation/recognition/completion | Outstanding |
-| Durable budget, pause/resume, stale-context and online learning on the integrated path | Outstanding |
-| Normal Learn/Generate/Chat workflow, end-to-end offline acceptance and final verification | Outstanding |
+| Normal imported corpus → fresh context bootstrap and real bidirectional acquisition | **VERIFIED** — cold starts from 4 ordinary TRAIN lines (no installed grammar); active sweep acquires 44/48 pairs through real native workers, 12 open queries mined |
+| Shared production coordinator → evidence mining → real author adapter → validated, isolated scoring and policy-gated promotion | **VERIFIED** — `LearningCoordinator.runCycle`: mine → task.open → scripted author (code-only) → scored-rule identity + holdout split before authorship → CAS promotion/rejection → machine COMPOSE into a new sealed head with learner head reparented |
+| Machine-derived COMPOSE + lazy learned color reuse in acquisition/generation/recognition/completion | **VERIFIED** — orchestrated cycle seals head #4 carrying machine `compose-q2` + promoted `animals%` CLASSIFY production; generation consumes the head via follow-latest (headless + real-FX gates green) |
+| Durable budget, pause/resume, stale-context and online learning on the integrated path | **VERIFIED** — sweep budgeted/resumable/deduplicated (`ActiveSweepTest`), stale-writer fencing (`LearningContextTest`), online materialization rehomed (`OnlineLearningTest`), all in the green full suite |
+| Normal Learn/Generate/Chat workflow, end-to-end offline acceptance and final verification | **VERIFIED** — full parallel suite 28/28 + headless contract PASS; all five real-JavaFX UI smoke gates PASS, including SweepView driving the production coordinator via the real "Run learning cycle" control |
 
-No new live or local execution verification by reviewer; source audit only. Paid inference remains owner-gated. Update this ledger with actual commits and evidence, not phase-count claims.
+**Root-cause fix this round — the integrated loop was genuinely broken, and it never "took forever" faster than this fix:** a stage-timed walkthrough (`CoordinatorWalk`, hard 90 s self-kill) named the stall in seconds: `ActiveSweep` planned pairs already observed in the context (the javadoc claimed "observed pairs masked" but `activeCandidates` only masked `planned` status rows). Dispatch failed those pairs; the batch loop then re-selected the same dead pairs; `persistPlan`'s `INSERT OR IGNORE` (`UNIQUE(run_id,query_id,fragment_id)`) silently dropped them; `pending()` came back empty; `complete` stuck at 44/48 — hence the 13-minute non-completion swallowed by `CoordinatorTest` for weeks. Fix (additive, in `ActiveSweep`): mask observed pairs in `activeCandidates` + `randomCandidate` (hoisted to an in-memory `observedPairs()` set), exclude all run-owned terminal pairs from re-selection (`runPairs`), and a no-progress guard that terminates a run whose candidate space is fully acquired (`pool_exhausted` in the report payload). Cycle now completes in ~5 s. Also: deterministic sweep seed per (context, head) instead of `System.currentTimeMillis()` (experiment reproducibility mandate), wall-clock bounds on both acceptance gates (`CoordinatorTest` 240 s, `CoordinatorWalk` 90 s) with named-stage streaming so a stall fails in seconds, and `tools\test.ps1` repaired for Windows PowerShell 5.1 (em-dash byte misread as U+201D broke parsing; `Start-Process -PassThru` exposes no ExitCode → per-test `cmd /c` stdout/stderr files + exit-code sidecar; ≤4 parallel JVMs).
+
+### Integrated acceptance run — every gate actually executed (2026-12-19)
+
+| Gate | Command | Result |
+|---|---|---|
+| Stage-timed coordinator walkthrough (production cycle, file-backed DB, scripted oracle/author, 90 s self-kill) | `java dumbmachine.CoordinatorWalk` | **PASS 4.7 s** — 44 judgments, 12 open, 3 tasks, 1 promoted, 2 rejected, 1 composed, head 2→4 |
+| Coordinator acceptance gate (in-memory DB, same fixture, 240 s bound) | `java dumbmachine.CoordinatorTest` | **PASS 5.1 s** — same cycle; learner head == sealed head #4; compose-q2 + animals% productions on final head; task durably `promoted` |
+| Full parallel suite (28 classes, ≤4 JVMs) + headless contract | `tools\test.ps1` | **PASS 53 s** — all 28 groups + headless verify, incl. (for the first time) `CoordinatorTest`, `CorpusBootstrapTest`, `ActiveSweepTest` |
+| Real JavaFX UI smokes (generate/export, chat, Generate, Learn/invalidate, **Sweep/coordinator**) | `tools\ui-smoke.ps1` | **PASS** — all five real-FX gates; `GateSweepUiSmoke` fires the real SweepView Run-learning-cycle control → production coordinator → "Cycle complete", promoted=1, composed=1, head #4 |
+
+Not verified (unchanged, honest): human manual GUI interaction in a live window and all live-provider (paid) behavior remain owner-manual/owner-budgeted; AnaCat frozen; Ganglion out of scope. No provider call was made or charged at any point.
 
 ## Active architecture correction — 2026-12-19
 

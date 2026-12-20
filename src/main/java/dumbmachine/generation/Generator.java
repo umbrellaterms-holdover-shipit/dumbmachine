@@ -31,7 +31,7 @@ public final class Generator {
                          long intermediateFragments,long reusedIntermediates,boolean truncated,String status){}
     /** material: exact output material for canonical sequence rules (literals concatenated
      *  byte-for-byte); null on legacy token-surface fragments whose surface renders from tokens. */
-    private record Node(long handle,long fragment,Long derivation,List<String> tokens,int depth,Set<Long> colors,String trace,String material,int observedSlots,int predictedSlots){}
+    private record Node(long handle,long fragment,Long derivation,List<String> tokens,int depth,Set<Long> colors,String trace,String material,int observedSlots,int predictedSlots,boolean inferredColor){}
     private final Connection c;
     public Generator(Connection c){this.c=c;}
     public Result generate(Request r)throws Exception{
@@ -59,7 +59,34 @@ public final class Generator {
         for(long id:ids){
             var tokens=fragments.tokens(id);
             int depth=(int)Sql.number(c,"SELECT depth FROM fragments WHERE id=?",id);
-            seedNodes.add(new Node(next++,id,null,tokens,depth,Set.copyOf(membership.get(id)),"Seed "+id+": "+Tokenizer.render(tokens),null,0,0));
+            seedNodes.add(new Node(next++,id,null,tokens,depth,Set.copyOf(membership.get(id)),"Seed "+id+": "+Tokenizer.render(tokens),null,0,0,false));
+        }
+        // Lazy executable color application (INTEGRATION_COMPLETION §2.C defect 7): classify eligible raw
+        // fragments under the head's CLASSIFY rules so learned colors reach composition without
+        // materializing memberships. The basis is carried honestly — an inferred-color leaf counts as a
+        // predicted slot binding, never an auto-labeled observed one.
+        boolean hasClassify=rules.stream().anyMatch(x->x.kind()==CompositionRule.Kind.CLASSIFY);
+        if(hasClassify){
+            var lazyMaterials=new LinkedHashMap<Long,String>();
+            try(var p=Sql.prepare(c,"SELECT id,surface FROM fragments WHERE depth=0 AND token_count<=? AND id NOT IN (SELECT fragment_id FROM version_memberships WHERE version_id=? AND state='VALID') ORDER BY id LIMIT 512",r.maxTokens(),r.version());var rows=p.executeQuery()){
+                while(rows.next()){long fid=rows.getLong(1);String surface=rows.getString(2);if(surface!=null&&!surface.isEmpty())lazyMaterials.put(fid,surface);}
+            }
+            if(!lazyMaterials.isEmpty()){
+                try{
+                    var derivedBy=new HashMap<Long,List<Long>>();
+                    var cr=CompositionRunner.classify(rules,List.of(),lazyMaterials,Map.of(),derivedBy,1000,r.timeout());
+                    var byColor=new HashMap<Long,Set<Long>>();
+                    for(var d:cr.derived())byColor.computeIfAbsent(d.handle(),k->new LinkedHashSet<>()).add(d.color());
+                    for(var e:lazyMaterials.entrySet()){
+                        var colors=byColor.get(e.getKey());
+                        if(colors==null||colors.isEmpty())continue;
+                        long fid=e.getKey();
+                        var tokens=fragments.tokens(fid);
+                        int depth=(int)Sql.number(c,"SELECT depth FROM fragments WHERE id=?",fid);
+                        seedNodes.add(new Node(next++,fid,null,tokens,depth,Set.copyOf(colors),"Inferred "+fid+": "+Tokenizer.render(tokens),null,0,0,true));
+                    }
+                }catch(Exception unavailable){/* classification unavailable -> honest no lazy reach */}
+            }
         }
         var wanted=new HashSet<>(r.required());wanted.addAll(r.positions().values());
         seedNodes.sort(Comparator.comparingInt((Node n)->(int)n.tokens().stream().filter(wanted::contains).count()).reversed());
@@ -107,9 +134,9 @@ public final class Generator {
                     long derivation=recordRaw(r.version(),rule.id(),fragment,signature,
                         Arrays.asList(a.fragment(),b.fragment()),Arrays.asList(a.derivation(),b.derivation()));
                     var tokens=new ArrayList<>(a.tokens());tokens.addAll(b.tokens());
-                    int observed=(a.derivation()==null?1:0)+(b.derivation()==null?1:0);
+                    int observed=(a.derivation()==null&&!a.inferredColor()?1:0)+(b.derivation()==null&&!b.inferredColor()?1:0);
                     var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),
-                        rule.name()+" -> "+Tokenizer.render(tokens)+"\n  "+a.trace().replace("\n","\n  ")+"\n  "+b.trace().replace("\n","\n  "),null,observed,2-observed);
+                        rule.name()+" -> "+Tokenizer.render(tokens)+"\n  "+a.trace().replace("\n","\n  ")+"\n  "+b.trace().replace("\n","\n  "),null,observed,2-observed,false);
                     nodes.put(node.handle(),node);newCount++;candidates++;
                     collect(node,r,outputs,surfaces);
                 }else{
@@ -155,8 +182,8 @@ public final class Generator {
                     long derivation=recordRaw(r.version(),rule.id(),fragment,signature,children,childDerivations);
                     var trace=new StringBuilder(rule.name()+" -> "+material);
                     for(var n:slotChildren)trace.append("\n  ").append(n.trace().replace("\n","\n  "));
-                    int obs=0;for(var sc:slotChildren)if(sc.derivation()==null)obs++;
-                    var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),trace.toString(),material.toString(),obs,slotChildren.size()-obs);
+                    int obs=0;for(var sc:slotChildren)if(sc.derivation()==null&&!sc.inferredColor())obs++;
+                    var node=new Node(next++,fragment,derivation,List.copyOf(tokens),depth,Set.of(candidate.color()),trace.toString(),material.toString(),obs,slotChildren.size()-obs,false);
                     nodes.put(node.handle(),node);newCount++;candidates++;
                     collect(node,r,outputs,surfaces);
                 }

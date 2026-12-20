@@ -18,62 +18,108 @@ Set-Content -Path $argfile -Value ($sources -join "`n") -Encoding ASCII
 & cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none -classpath `"$classpath`" -d `"$out`" @`"$argfile`" 2>&1"
 Assert-Exit 'Test compilation'
 Remove-Item -LiteralPath $argfile -ErrorAction SilentlyContinue
-Push-Location $Root
-try {
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.FoundationTest
-    Assert-Exit 'Foundation tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.PersistenceTest
-    Assert-Exit 'Persistence tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.SourceCorpusTest
-    Assert-Exit 'Source corpus (Gate B) tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GenerationTest
-    Assert-Exit 'Generation tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ContractTest
-    Assert-Exit 'Contract tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.UnifiedEngineTest
-    Assert-Exit 'Unified engine (Gate A) tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateCMechanicsTest
-    Assert-Exit 'Gate C mechanics tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.ClassificationTest
-    Assert-Exit 'Classification (Phase 3) tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.RuleTaskTest
-    Assert-Exit 'Rule task (Phase 5) tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.SentenceGenerationTest
-    Assert-Exit 'Sentence generation (Phase 6) tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.OnlineLearningTest
-    Assert-Exit 'Online learning (Phase 7) tests'
+
+# ---- Run the independent groups concurrently ----
+# Each test opens its own temp/in-memory SQLite and never touches shared on-disk state, so
+# there is no correctness reason to serialize the whole suite. Launch up to 4 JVMs at a time,
+# capture each group's output to out\test-logs\<class>.log (with the last lines echoed on
+# failure), and fail loudly if ANY group exits non-zero. Native flag is harmless for the rest.
+$tests = @(
+    'dumbmachine.FoundationTest',
+    'dumbmachine.PersistenceTest',
+    'dumbmachine.SourceCorpusTest',
+    'dumbmachine.GenerationTest',
+    'dumbmachine.ContractTest',
+    'dumbmachine.UnifiedEngineTest',
+    'dumbmachine.GateCMechanicsTest',
+    'dumbmachine.ClassificationTest',
+    'dumbmachine.RuleTaskTest',
+    'dumbmachine.SentenceGenerationTest',
+    'dumbmachine.OnlineLearningTest',
     # Legacy AAC learning-flow gate tests (Improvement/QuickLearning/TrialRunner/AuthorGame and
     # scope/criterion/online variants) were retired with the author-driven learning path (owner
     # mandate 2026-12-19) and live on as history under src/test-retired, never compiled here.
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateFChatTest
-    Assert-Exit 'Gate F chat tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.GateF2ChatTest
-    Assert-Exit 'Gate F2 persistent chat tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.OracleTest
-    Assert-Exit 'Oracle tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveLearningTest
-    Assert-Exit 'Active learning tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ArchiveTest
-    Assert-Exit 'Archive tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.BenchmarkTest
-    Assert-Exit 'Benchmark tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.LearningContextTest
-    Assert-Exit 'Learning context (Phase 1) tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.QuerySubstrateTest
-    Assert-Exit 'Query substrate (Phase 2) tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ActiveSweepTest
-    Assert-Exit 'Active sweep (Phase 4) tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.ModelSettingsTest
-    Assert-Exit 'Model settings tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.GenerateProseTest
-    Assert-Exit 'Generate prose tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.PopulationCompareTest
-    Assert-Exit 'Population comparison tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.RecombinationTest
-    Assert-Exit 'Recombination tests'
-    & $java --enable-native-access=ALL-UNNAMED -classpath "$out;$cp" dumbmachine.TelemetryTest
-    Assert-Exit 'Telemetry tests'
-    & $java --enable-native-access=ALL-UNNAMED "-Djava.library.path=$($d.Clips)" -classpath "$out;$cp" dumbmachine.DiscoveryTest
-    Assert-Exit 'Discovery bridge tests'
-} finally { Pop-Location }
+    'dumbmachine.GateFChatTest',
+    'dumbmachine.GateF2ChatTest',
+    'dumbmachine.OracleTest',
+    'dumbmachine.ActiveLearningTest',
+    'dumbmachine.ArchiveTest',
+    'dumbmachine.BenchmarkTest',
+    'dumbmachine.LearningContextTest',
+    'dumbmachine.QuerySubstrateTest',
+    'dumbmachine.ActiveSweepTest',
+    'dumbmachine.CorpusBootstrapTest',
+    'dumbmachine.CoordinatorTest',
+    'dumbmachine.ModelSettingsTest',
+    'dumbmachine.GenerateProseTest',
+    'dumbmachine.PopulationCompareTest',
+    'dumbmachine.RecombinationTest',
+    'dumbmachine.TelemetryTest',
+    'dumbmachine.DiscoveryTest'
+)
+$logDir = Join-Path $Root 'out\test-logs'
+New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+$results = @{}          # class -> { Process, ExitCode }
+$queue = New-Object System.Collections.Generic.List[string]
+foreach ($t in $tests) { $queue.Add($t) }
+$running = [System.Collections.Generic.List[string]]::new()
+
+function LogPath([string]$t) {
+    return (Join-Path $logDir (($t -replace '\.', '_') + '.log'))
+}
+function Start-One([string]$t) {
+    # Windows PowerShell's Start-Process -PassThru never exposes ExitCode, so each JVM runs under
+    # cmd /c with per-test stdout/stderr files plus a shell-written exit-code sidecar. The &&/||
+    # groups evaluate only AFTER the JVM exits, so the sidecar is authoritative. Processes still
+    # run in parallel; the poll loop below only checks HasExited and reads the sidecar.
+    $log = LogPath $t
+    $outFile = $log + '.out'
+    $errFile = $log + '.err'
+    $codeFile = $log + '.code'
+    Remove-Item -LiteralPath $outFile, $errFile, $codeFile -ErrorAction SilentlyContinue
+    $inner = '"' + $java + '" --enable-native-access=ALL-UNNAMED "-Djava.library.path=' + $d.Clips +
+        '" -classpath "' + $out + ';' + $cp + '" ' + $t +
+        ' > "' + $outFile + '" 2> "' + $errFile + '"' +
+        ' && (echo 0> "' + $codeFile + '") || (echo 1> "' + $codeFile + '")'
+    $cmdline = '/c "' + $inner + '"'
+    try {
+        $p = Start-Process -FilePath 'cmd.exe' -ArgumentList $cmdline -NoNewWindow -PassThru
+        $results[$t] = [pscustomobject]@{ Process = $p; Exit = -1; Log = $log }
+        [void]$running.Add($t)
+    } catch {
+        $results[$t] = [pscustomobject]@{ Process = $null; Exit = 1; Log = $log }
+    }
+}
+
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+while ($queue.Count -gt 0 -or $running.Count -gt 0) {
+    while ($queue.Count -gt 0 -and $running.Count -lt 4) {
+        Start-One ($queue[0]); [void]$queue.RemoveAt(0)
+    }
+    foreach ($t in @($running)) {
+        $proc = $results[$t].Process
+        if ($proc -and $proc.HasExited) {
+            [void]$running.Remove($t)
+            $codeFile = $results[$t].Log + '.code'
+            $code = if (Test-Path -LiteralPath $codeFile) { [int](Get-Content -LiteralPath $codeFile -Raw) } else { -1 }
+            $results[$t] = [pscustomobject]@{ Process = $proc; Exit = $code; Log = $results[$t].Log }
+            if ($code -eq 0) {
+                Write-Host "PASS: $t"
+            } else {
+                $log = $results[$t].Log
+                Write-Host "FAIL ($code): $t - last lines:"
+                foreach ($lf in @($log + '.out', $log + '.err')) {
+                    if (Test-Path -LiteralPath $lf) {
+                        Get-Content -LiteralPath $lf -Tail 8 | ForEach-Object { Write-Host "  $_" }
+                    }
+                }
+            }
+        }
+    }
+    if ($running.Count -gt 0) { Start-Sleep -Milliseconds 200 }
+}
+Write-Host "Suite elapsed: $($sw.Elapsed)"
+$failed = @($tests | Where-Object { $results[$_].Exit -ne 0 })
+if ($failed.Count -gt 0) { throw "Test failures: $($failed -join ', ')" }
+
 & "$PSScriptRoot\verify-headless.ps1"

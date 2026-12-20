@@ -6,6 +6,7 @@ import dumbmachine.persistence.Sql;
 import dumbmachine.production.GrammarStore;
 import dumbmachine.population.PopulationStore;
 import dumbmachine.learning.LearningContext;
+import dumbmachine.oracle.Json;
 import dumbmachine.author.AuthorStore;
 import java.time.Duration;
 import java.sql.*;
@@ -34,7 +35,7 @@ public final class RuleTaskService {
         }
     }
     public record Score(double balancedAccuracy,double coverage,double uncertainty,double discrimination,
-                        double usefulness,int complexity,long costMicros){}
+                        double usefulness,int complexity,long costMicros,double holdoutAccuracy){}
     private static final String CAPABILITY_SURFACE=
         "exact/prefix/suffix/substr \"…\", len <=/>= n, words <=/>= n, token N \"…\", has-token \"…\", "
         +"has-color C, derived-by P, and(...)/or(...) (depth<=4, <=16 atoms). No free text, no calls, "
@@ -50,59 +51,93 @@ public final class RuleTaskService {
                       String authorModel)throws SQLException{
         long testId=new RuleTestFactory(c).createForOpenQuery(contextKey,versionId,open,rubric);
         long targetColor=Sql.number(c,"SELECT color FROM dm_v2_rule_tests WHERE id=?",testId);
+        // Persist the train/holdout split BEFORE the author request (INTEGRATION_COMPLETION §2.B
+        // defect 4). The brief carries ONLY the train samples; the holdout never reaches the author.
+        var factory=new RuleTestFactory(c);
+        var holdout=factory.persistSplit(testId);
         long authorRunId=new AuthorStore(c).begin(versionId,authorModel,briefBody(testId));
         Sql.update(c,"INSERT INTO dm_v2_rule_task_authors(test_id,author_run,state) VALUES(?,?,'authoring')",testId,authorRunId);
-        var evidence=new RuleTestFactory(c).samples(testId);
-        return new Brief(testId,authorRunId,targetColor,CAPABILITY_SURFACE,CANONICAL_FORM,evidence,rubric,contextKey);
+        var evidence=new ArrayList<RuleTestFactory.Sample>();
+        for(var s:factory.samples(testId))if(!holdout.contains(s.fragmentId()))evidence.add(s);
+        return new Brief(testId,authorRunId,targetColor,CAPABILITY_SURFACE,CANONICAL_FORM,List.copyOf(evidence),rubric,contextKey);
     }
 
     private String briefBody(long testId)throws SQLException{
         return "RULE TASK for test "+testId;
     }
 
-    /** Score an author-submitted CLASSIFY rule against the evidence plus a fresh holdout slice.
-     *  Runs locally (Section 3 worker), zero oracle calls. */
+    /** Score an author-submitted CLASSIFY rule against the measured evidence, using the persisted
+     *  train/holdout split (INTEGRATION_COMPLETION §2.B defect 4). Balanced accuracy and the other
+     *  metrics are measured over the observed evidence; the hidden holdout is used only for a
+     *  post-score generalization check. Runs locally (Section 3 worker), zero oracle calls. */
     public Score score(long authorRunId,CompositionRule rule,long seed)throws Exception{
         var t=taskByAuthorRun(authorRunId);
         if(t==null)throw new IllegalArgumentException("Unknown author run for task");
-        var samples=new RuleTestFactory(c).samples(t.testId());
-        if(samples.isEmpty())throw new IllegalArgumentException("Rule test has no evidence");
-        // Fresh holdout slice per scoring round (correction 13): deterministic by fragment, seeded.
-        var split=split(samples,seed);
-        List<RuleTestFactory.Sample> train=split.train(),holdout=split.holdout();
+        var all=new RuleTestFactory(c).samples(t.testId());
+        if(all.isEmpty())throw new IllegalArgumentException("Rule test has no evidence");
+        // Reuse the persisted split (never re-split). The holdout was decided at open time.
+        var factory=new RuleTestFactory(c);
+        var holdoutFragments=factory.holdoutFragments(t.testId());
+        var holdout=new ArrayList<RuleTestFactory.Sample>();
+        for(var s:all)if(holdoutFragments.contains(s.fragmentId()))holdout.add(s);
         // Predict target color per sample fragment under the author's rule.
-        var predictions=predict(t.testId(),t.targetColor(),rule,holdout);
-        double holdoutAcc=accuracy(holdout,predictions);
-        double holdoutCoverage=coverage(holdout,predictions);
-        double holdoutUncertainty=uncertainty(holdout,predictions);
-        double holdoutDiscrimination=discrimination(holdout,predictions);
-        double usefulness=usefulness(holdout,predictions);
+        var predictions=predict(t.testId(),t.targetColor(),rule,all);
+        double balanced=accuracy(all,predictions);
+        double coverage=coverage(all,predictions);
+        double uncertainty=uncertainty(all,predictions);
+        double discrimination=discrimination(all,predictions);
+        double usefulness=usefulness(all,predictions);
+        double holdoutAcc=holdout.isEmpty()?Double.NaN:accuracy(holdout,predictions);
         int complexity=ruleComplexity(rule);
         long cost=authorCost(authorRunId);
-        Score score=new Score(holdoutAcc,holdoutCoverage,holdoutUncertainty,holdoutDiscrimination,usefulness,complexity,cost);
+        Score score=new Score(balanced,coverage,uncertainty,discrimination,usefulness,complexity,cost,holdoutAcc);
         // Retain competing/refined rule with measured support + components.
         Sql.update(c,"UPDATE dm_v2_rule_task_authors SET state='scored',result=?,score=?,score_components=? WHERE author_run=?",
             rule.name(),Double.toString(score.balancedAccuracy()),componentsJson(score),authorRunId);
         return score;
     }
 
-    /** Promote on measured improvement: fork a sealed version from the head carrying the author's
-     *  rule and reparent the current learner head under the context. Even imperfect rules that
-     *  improve over the baseline are promoted; failing development cases stay in the brief. */
+    /** Promote ONLY a successfully scored submission that measures improvement over the baseline,
+     *  matches the scored rule identity, owns the task's target color, and survives an atomic head
+     *  CAS (INTEGRATION_COMPLETION §2.B defect 5). Forks a sealed version from the task's head and
+     *  reparents exactly the learners still pointing at that head. Never promotes an un-scored or
+     *  non-improving rule, and never mutates a wrong/older head. */
     public long promote(long authorRunId,CompositionRule rule)throws SQLException{
         var t=taskByAuthorRun(authorRunId);
         if(t==null)throw new IllegalArgumentException("Unknown author run for task");
-        if(t.state().equals("scored")||t.state().equals("authoring")){
+        if(!t.state().equals("scored"))throw new IllegalStateException("Task must be scored before promotion");
+        // Scored-rule identity: the promoted rule must be exactly the one that was scored.
+        String recorded=Sql.string(c,"SELECT result FROM dm_v2_rule_task_authors WHERE author_run=?",authorRunId);
+        if(recorded==null||!recorded.equals(rule.name()))
+            throw new IllegalStateException("Promoted rule does not match the scored submission");
+        // Target ownership: the rule's output color must be the task's machine-allocated target.
+        if(rule.output()!=t.targetColor())
+            throw new IllegalStateException("Promoted rule output color does not own the task target");
+        // Measured improvement over the majority baseline (from the persisted score components).
+        double usefulness=storedUsefulness(authorRunId);
+        double holdoutAcc=storedHoldout(authorRunId);
+        if(!(usefulness>0.0))
+            throw new IllegalStateException("No measured improvement over baseline; refusing to promote");
+        if(!(Double.isNaN(holdoutAcc)||holdoutAcc>=0.5))
+            throw new IllegalStateException("Rule fails to generalize to the hidden holdout; refusing to promote");
+        // Atomic, fenced promotion: fork + head CAS in one transaction. Only learners still on the
+        // task's head are reparented; a head that moved during promotion is a CAS failure.
+        return Sql.transaction(c,()->{
             long head=t.versionId();
-            long trial=new GrammarStore(c).fork(head,"Rule task "+t.testId()+" (+ "+rule.name()+")",
+            long trial=new GrammarStore(c).forkInTransaction(head,"Rule task "+t.testId()+" (+ "+rule.name()+")",
                 List.of(new GrammarStore.Rule(rule.name(),rule.encode(),"rule-task "+t.testId())),List.of(),List.of());
             var ps=new PopulationStore(c);
-            for(var learner:ps.learners(ps.defaultPopulation().id()))
-                if(learner.currentVersion()==head)ps.setHead(learner.id(),trial);
-            Sql.update(c,"UPDATE dm_v2_rule_task_authors SET state='promoted',trial_version=? WHERE author_run=?",trial,authorRunId);
+            int reparented=0;
+            for(var learner:ps.learners(ps.defaultPopulation().id())){
+                if(learner.currentVersion()!=head)continue;
+                reparented+=Sql.update(c,"UPDATE learners SET current_version=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND current_version=?",
+                    trial,learner.id(),head);
+            }
+            if(reparented==0)throw new SQLException("Learner head changed during promotion (CAS) — no promotion applied");
+            Sql.update(c,"UPDATE dm_v2_rule_task_authors SET state='promoted',trial_version=? WHERE author_run=? AND state='scored'",
+                trial,authorRunId);
             return trial;
-        }
-        throw new IllegalStateException("Task not open for promotion");
+        });
     }
 
     public void reject(long authorRunId)throws SQLException{
@@ -184,20 +219,20 @@ public final class RuleTaskService {
         var cost=Sql.number(c,"SELECT COALESCE(cost_micros,0) FROM author_runs WHERE id=?",authorRunId);
         return cost;
     }
-    private record Split(List<RuleTestFactory.Sample> train,List<RuleTestFactory.Sample> holdout){}
-    private Split split(List<RuleTestFactory.Sample> samples,long seed){
-        var train=new ArrayList<RuleTestFactory.Sample>();
-        var holdout=new ArrayList<RuleTestFactory.Sample>();
-        var seenFragments=new HashMap<Long,Boolean>();
-        for(var s:samples){
-            boolean inHoldout=seenFragments.computeIfAbsent(s.fragmentId(),f->(f*31+seed)%4==0);
-            (inHoldout?holdout:train).add(s);
-        }
-        return new Split(List.copyOf(train),List.copyOf(holdout));
-    }
     private String componentsJson(Score s){
         return String.format(Locale.ROOT,"{\"balanced_accuracy\":%.4f,\"coverage\":%.4f,\"uncertainty\":%.4f,"
-            +"\"discrimination\":%.4f,\"usefulness\":%.4f,\"complexity\":%d,\"cost_micros\":%d}",
-            s.balancedAccuracy(),s.coverage(),s.uncertainty(),s.discrimination(),s.usefulness(),s.complexity(),s.costMicros());
+            +"\"discrimination\":%.4f,\"usefulness\":%.4f,\"complexity\":%d,\"cost_micros\":%d,\"holdout_accuracy\":%s}",
+            s.balancedAccuracy(),s.coverage(),s.uncertainty(),s.discrimination(),s.usefulness(),s.complexity(),s.costMicros(),
+            Double.isNaN(s.holdoutAccuracy())?"null":String.format(Locale.ROOT,"%.4f",s.holdoutAccuracy()));
+    }
+    private double storedUsefulness(long authorRunId)throws SQLException{
+        String j=Sql.string(c,"SELECT score_components FROM dm_v2_rule_task_authors WHERE author_run=?",authorRunId);
+        return j==null||j.isBlank()?Double.NaN:Json.number(Json.object(Json.parse(j)).get("usefulness")).doubleValue();
+    }
+    private double storedHoldout(long authorRunId)throws SQLException{
+        String j=Sql.string(c,"SELECT score_components FROM dm_v2_rule_task_authors WHERE author_run=?",authorRunId);
+        if(j==null||j.isBlank())return Double.NaN;
+        var v=Json.object(Json.parse(j)).get("holdout_accuracy");
+        return v==null?Double.NaN:Json.number(v).doubleValue();
     }
 }

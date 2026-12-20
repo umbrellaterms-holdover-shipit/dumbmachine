@@ -62,9 +62,14 @@ public final class RuleTaskTest {
                 String rendered=brief.render();
                 check(rendered.contains("target color id: "+brief.targetColor()),"brief lacks target color");
                 check(rendered.contains("capability surface")&&rendered.contains("canonical form"),"brief lacks capability surface");
-                check(brief.evidence().size()==3,"brief evidence count wrong");
-                for(var s:brief.evidence())
+                // Defect-4 fix: the train/holdout split is persisted at open time and the holdout is
+                // hidden from the author brief — the brief carries only the train samples.
+                var persistedSplit=new RuleTestFactory(c).holdoutFragments(brief.testId());
+                check(brief.evidence().size()==3-persistedSplit.size(),"brief evidence count wrong: brief must exclude the persisted holdout");
+                for(var s:brief.evidence()){
+                    check(!persistedSplit.contains(s.fragmentId()),"brief leaks a holdout fragment");
                     check(Set.of("ORACLE","PROVENANCE","HOLDOUT").contains(s.source()),"brief leaks non-evidence label");
+                }
                 check(!rendered.contains("objective")&&!rendered.contains("expected label")&&!rendered.contains("score"),
                     "brief leaks objective/expected labels/scores");
 

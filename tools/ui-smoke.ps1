@@ -9,9 +9,10 @@ $source = Join-Path $Root 'src\testfx\java\dumbmachine\GateEUiSmoke.java'
 $sourceF = Join-Path $Root 'src\testfx\java\dumbmachine\GateFUiSmoke.java'
 $sourceG = Join-Path $Root 'src\testfx\java\dumbmachine\GateGenerateUiSmoke.java'
 $sourceL = Join-Path $Root 'src\testfx\java\dumbmachine\GateLearnUiSmoke.java'
+$sourceS = Join-Path $Root 'src\testfx\java\dumbmachine\GateSweepUiSmoke.java'
 $classpath = "$Root\out\classes;$($d.Classpath)"
 # Compile with the same module path as the real app; run the views on a real FX toolkit.
-& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none --module-path `"$($d.Fx)`" --add-modules javafx.controls -classpath `"$classpath`" -d `"$out`" `"$source`" `"$sourceF`" `"$sourceG`" `"$sourceL`" 2>&1"
+& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none --module-path `"$($d.Fx)`" --add-modules javafx.controls -classpath `"$classpath`" -d `"$out`" `"$source`" `"$sourceF`" `"$sourceG`" `"$sourceL`" `"$sourceS`" 2>&1"
 Assert-Exit 'UI smoke compilation'
 & $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateEUiSmoke
 Assert-Exit 'UI smoke (Gate E generate/export)'
@@ -21,4 +22,6 @@ Assert-Exit 'UI smoke (Gate F chat)'
 Assert-Exit 'UI smoke (Generate screen)'
 & $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateLearnUiSmoke
 Assert-Exit 'UI smoke (Learn / invalidation)'
-Write-Output "PASS: real JavaFX generate/export, chat, Generate, and Learn invalidation exercises"
+& $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateSweepUiSmoke
+Assert-Exit 'UI smoke (Sweep / coordinator cycle)'
+Write-Output "PASS: real JavaFX generate/export, chat, Generate, Learn invalidation, and Sweep coordinator-cycle exercises"
