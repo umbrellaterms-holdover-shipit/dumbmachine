@@ -1,5 +1,7 @@
 # Integration completion — call-path audit & implementation checklist
 
+**Historical component/plumbing audit, not standalone acceptance.** Subsequent source inspection and owner GUI testing reopened acceptance; see the controlling [STANDALONE_COMPLETION.md](STANDALONE_COMPLETION.md) and current STATUS. Despite reported offline gates, key requirements remain unverified or incorrect (including fixture grammar in coordinator tests, bounded acquisition, exact rule identity, continuous primary Learn workflow, and learned generation). Preserve the original report below for traceability; its completion assertions are superseded.
+
 Controlling follow-up: [INTEGRATION_COMPLETION.md](INTEGRATION_COMPLETION.md) (2026-12-19), which supersedes
 component "Complete" status. This audit ties each confirmed defect and each required production behavior to the
 actual production symbols that must be connected/corrected. It is the evidence-linked working checklist; the
