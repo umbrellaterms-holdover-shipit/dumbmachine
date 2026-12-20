@@ -91,7 +91,13 @@ public final class GateLearnLifecycleUiSmoke {
             long head1;
             try(var c=Database.open(db1)){head1=Sql.number(c,"SELECT current_version FROM learners WHERE id=?",Sql.number(c,"SELECT id FROM learners LIMIT 1"));}
             check(head1>=baseline1,"lifecycle head regressed");
-            System.out.println("PASS scenario 1: Start->Pause->Resume->Stop with correct control states, head #"+head1);
+            // Restart after interrupted learning: Stop is terminal for THAT run, but a fresh Start is
+            // always allowed again from the durable head (no inaccessible background state).
+            onFx(() -> {button(stage.get(),"Start learning").fire();return true;});
+            check(waitUntil(() -> fxBool(() -> button(stage.get(),"Pause (resume-safe)").isDisable()==false),20),"Pause did not enable on restart");
+            onFx(() -> {button(stage.get(),"Stop").fire();return true;});
+            check(waitUntil(() -> fxBool(() -> !button(stage.get(),"Start learning").isDisable()),60),"Start not re-enabled after restart+Stop");
+            System.out.println("PASS scenario 1: Start->Pause->Resume->Stop + restart-after-interrupt, correct control states, head #"+head1);
 
             // ---- Scenario 2: session budget exhaustion under CONCURRENT workers, no replenish on resume ----
             Path db2=dir.resolve("budget.db");
@@ -178,7 +184,51 @@ public final class GateLearnLifecycleUiSmoke {
                 "navigate-away did not pause/end the run; process lock still held (background paid session running)");
             System.out.println("PASS scenario 4: navigating away pauses the learning run (no inaccessible background session; lock released)");
 
-            System.out.println("PASS: real JavaFX Learn lifecycle regression — Start->Pause->Resume->Stop, budget exhaustion w/ concurrent workers + no-replenish, second-coordinator lock, navigate-away pause");
+            // ---- Scenario 5: Pause during AUTHORING settles safely; no new paid stage while paused ----
+            // A SLOW scripted author keeps the run inside the authoring stage, so pausing there must
+            // drain to a safe boundary and MUST NOT dispatch any further external inference (durable
+            // session budget stays flat while paused — "Pause must not enter another paid stage").
+            LearningCoordinator.Author slowAuthor=brief->{
+                try{Thread.sleep(250);}catch(InterruptedException ie){Thread.currentThread().interrupt();throw new RuntimeException(ie);}
+                return CompositionRule.parse(9000,"animals"+brief.testId(),
+                    CompositionRule.classifySource("animals"+brief.testId(),
+                        new CompositionRule.Or(List.of(new CompositionRule.HasToken("dogs"),
+                            new CompositionRule.HasToken("cats"),new CompositionRule.HasToken("birds"))),
+                        brief.targetColor()));
+            };
+            LearnView.injectScriptedProviders(oracle,slowAuthor,"fixture/test");
+            Path db5=dir.resolve("authorpause.db");
+            long baseline5=buildFixture(db5);
+            final AtomicReference<Stage> authorStage=new AtomicReference<>();
+            onFx(() -> {var box=LearnView.open(exec,db5,ignored->{});var s=new Stage();s.setX(-10000);s.setY(-10000);
+                s.setScene(new Scene(box,1160,820));s.show();s.getScene().getRoot().layout();authorStage.set(s);return true;});
+            check(waitUntil(() -> fxBool(() -> hasButton(authorStage.get(),"Start learning")),30),"Start missing (scenario 5)");
+            onFx(() -> {var sp=spinners(authorStage.get());((Spinner<Integer>)sp.get(0)).getValueFactory().setValue(20000);
+                ((Spinner<Double>)sp.get(2)).getValueFactory().setValue(0.5);((Spinner<Integer>)sp.get(5)).getValueFactory().setValue(100000);return true;});
+            onFx(() -> {button(authorStage.get(),"Start learning").fire();return true;});
+            check(waitUntil(() -> fxBool(() -> button(authorStage.get(),"Pause (resume-safe)").isDisable()==false),20),"Learn run not active (authoring)");
+            onFx(() -> {button(authorStage.get(),"Pause (resume-safe)").fire();return true;});
+            check(waitUntil(() -> fxBool(() -> status(authorStage.get()).contains("PAUSED")),90),
+                "never reached PAUSED while authoring; status=["+onFx(()->status(authorStage.get()))+"]");
+            check(fxBool(() -> !button(authorStage.get(),"Resume").isDisable()),"Resume not enabled after pause-during-authoring");
+            // Durable consumed must stay FLAT while paused (no further paid dispatch) over a short window.
+            int consumedAtPause;
+            try(var c=Database.open(db5)){consumedAtPause=(int)Sql.number(c,"SELECT consumed FROM session_budget WHERE id=1");}
+            Thread.sleep(1200);
+            int consumedAfterPause;
+            try(var c=Database.open(db5)){consumedAfterPause=(int)Sql.number(c,"SELECT consumed FROM session_budget WHERE id=1");}
+            check(consumedAfterPause==consumedAtPause,
+                "paid dispatch continued while paused: consumed "+consumedAtPause+" -> "+consumedAfterPause);
+            System.out.println("PASS scenario 5: pause during authoring drains to PAUSED; durable budget flat while paused (no new paid stage) consumed="+consumedAtPause);
+            // Resume -> running again -> Stop.
+            onFx(() -> {button(authorStage.get(),"Resume").fire();return true;});
+            check(waitUntil(() -> fxBool(() -> button(authorStage.get(),"Pause (resume-safe)").isDisable()==false),20),"Pause did not re-enable after resume (authoring)");
+            onFx(() -> {button(authorStage.get(),"Stop").fire();return true;});
+            check(waitUntil(() -> fxBool(() -> !button(authorStage.get(),"Start learning").isDisable()),60),"Start not re-enabled after Stop (authoring)");
+            System.out.println("PASS scenario 5: resume-after-pause-during-authoring runs again; clean Stop");
+            LearnView.injectScriptedProviders(oracle,author,"fixture/test");
+
+            System.out.println("PASS: real JavaFX Learn lifecycle regression — Start->Pause->Resume->Stop + restart, budget exhaustion w/ concurrent workers + no-replenish, second-coordinator lock, navigate-away pause, pause-during-authoring (no paid stage while paused)");
         }finally{
             try{LearnView.clearScriptedProviders();}catch(Throwable ignored){}
             exec.shutdownNow();
