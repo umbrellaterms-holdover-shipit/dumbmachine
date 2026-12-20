@@ -6,6 +6,7 @@ import dumbmachine.persistence.Database;
 import dumbmachine.persistence.Sql;
 import dumbmachine.population.*;
 import dumbmachine.settings.ModelSettings;
+import dumbmachine.telemetry.LiveTelemetry;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -32,7 +33,7 @@ public final class LearnView {
     private LearnView(){}
     private record Row(long learner,String name,String state,long head,String contextKey,String detail,String spend){}
     private record Snapshot(String context,long epoch,List<Row> rows,String ledger,String evidence,String corpus,
-                            String models,String status,List<String> comparison,int archived){}
+                            String models,String status,List<String> comparison,int archived,int persistedSessionLimit){}
     private static String USD(long micros){return String.format(Locale.ROOT,"$%.4f",micros/1e6);}
 
     /** Offline acceptance seam: shared with the Sweep workflow via {@link CoordinatorRuntime}. The
@@ -83,7 +84,7 @@ public final class LearnView {
         // inference (oracle + authoring + retries), separate from the per-cycle budget above. It is
         // enforced centrally and durably; consumed is never silently replenished by resume/restart.
         var sessionLimit=new Spinner<Integer>(1,10000,SessionBudget.DEFAULT_LIMIT);sessionLimit.setEditable(true);
-        sessionLimit.setTooltip(new Tooltip("Cumulative session request budget across ALL external inference (oracle judgments, authoring, retries), separate from the per-cycle budget. Enforced before every dispatch; never replenished by resume or restart."));
+        sessionLimit.setTooltip(new Tooltip("Cumulative session request budget across ALL external inference (oracle judgments, authoring, retries), separate from the per-cycle budget. Enforced before every dispatch; never replenished by resume or restart. Changing it during Start is a deliberate renewal, confirmed and recorded in the renewal history."));
         var sessionBudgetLabel=new Label("Session budget: —");sessionBudgetLabel.setWrapText(true);
         var startLearning=new Button("Start learning");startLearning.getStyleClass().add("primary-button");
         var pauseLearning=new Button("Pause (resume-safe)");pauseLearning.setDisable(true);
@@ -218,27 +219,35 @@ public final class LearnView {
             String currentStage="—";
             int cycleCount=0, validCount=0, invalidCount=0, authoredCount=0, rejectedCount=0, promotedCount=0, composedCount=0;
             void applyProgress(String message){
+                // Progress LINES still stream into the raw log below; the structured labels are now
+                // driven by LiveTelemetry snapshots (refreshLiveTelemetry) — never string-parsed.
                 if(message==null||message.isBlank())return;
-                if(message.startsWith("[")){
-                    int close=message.indexOf(']');
-                    if(close>0){
-                        String name=message.substring(1,close).trim();
-                        String detail=message.substring(close+1).trim();
-                        if(!name.equals(currentStage)&&!name.isBlank()){currentStage=name;stageStartNanos=System.nanoTime();}
-                        // Counters carried by the coordinator's stage/detail progress lines.
-                        var matcher=java.util.regex.Pattern.compile("(\\d+)/(\\d+) judged \\((\\d+) valid, (\\d+) invalid\\)").matcher(detail);
-                        if(matcher.find()){
-                            try{cycleCount=Math.max(cycleCount,Integer.parseInt(matcher.group(1)));}catch(Exception ignored){}
-                            try{validCount=Math.max(validCount,Integer.parseInt(matcher.group(3)));}catch(Exception ignored){}
-                            try{invalidCount=Math.max(invalidCount,Integer.parseInt(matcher.group(4)));}catch(Exception ignored){}
-                        }
-                        if(name.equals("task.open"))authoredCount++;
-                        if(name.equals("task.reject"))rejectedCount++;
-                        if(name.equals("task.promote"))promotedCount++;
-                        if(name.equals("task.compose"))composedCount++;
+                updateTelemetry();
+            }
+            /** Pull the shared structured snapshot (thread-safe, in-memory) and refresh the
+             *  telemetry labels. Called from the 1 s FX timeline — in-memory reads only, so this
+             *  stays on the FX thread without touching the coordinator's worker executor. */
+            void refreshLiveTelemetry(){
+                var s=LiveTelemetry.snapshot();
+                if(s.runElapsedMs()>0||!"idle".equals(s.runState())){
+                    if(!s.stage().equals("—")){
+                        currentStage=s.stage();
+                        stageStartNanos=System.nanoTime()-s.stageAgeMs()*1_000_000;
+                    }
+                    var c=s.counters();
+                    validCount=(int)(long)c.getOrDefault("sweep.valid",0L);
+                    invalidCount=(int)(long)c.getOrDefault("sweep.invalid",0L);
+                    authoredCount=(int)(long)c.getOrDefault("author.opened",0L);
+                    rejectedCount=(int)(long)c.getOrDefault("author.rejected",0L);
+                    promotedCount=(int)(long)c.getOrDefault("author.promoted",0L);
+                    composedCount=(int)(long)c.getOrDefault("author.composed",0L);
+                    long head=c.getOrDefault("head",0L);
+                    if(head>0)headLabel.setText("#"+head);
+                    if(s.stallSuspected()&&s.stallDetail()!=null){
+                        stopReasonLabel.setText("stall suspected");
+                        learningLog.appendText("[stall] "+s.stallDetail()+"\n");
                     }
                 }
-                if(message.contains("cycle"))stageStartNanos=System.nanoTime();
                 updateTelemetry();
             }
             void updateTelemetry(){
@@ -275,6 +284,28 @@ public final class LearnView {
                     learningStatus.setText("A learning run is already in progress (on Learn or Sweep). Stop it before starting another.");
                     return;
                 }
+                // OPERATIONAL SAFETY (REAL_CORPUS_ACCEPTANCE P0): the spinner never silently
+                // overwrites the durable limit. A changed value is a deliberate RENEWAL: confirmed
+                // here, recorded in budget_renewals + telemetry, and only then applied. Declining
+                // keeps the persisted limit and starts with it.
+                int requested=sessionLimit.getValue();
+                int persisted;
+                try(var c=Database.open(db)){persisted=new SessionBudget(c).limit();}
+                catch(Exception x){persisted=requested;}
+                if(requested!=persisted){
+                    int consumed;
+                    try(var c=Database.open(db)){consumed=new SessionBudget(c).snapshot().consumed();}
+                    catch(Exception x){consumed=0;}
+                    var dlg=new Alert(Alert.AlertType.CONFIRMATION);
+                    dlg.setTitle("Renew session budget");
+                    dlg.setHeaderText("Change the durable session budget from "+persisted+" to "+requested+"?");
+                    dlg.setContentText("Consumed so far: "+consumed+". The new limit applies immediately and is recorded in the renewal history; declining keeps the persisted limit. Continue?");
+                    boolean confirmed=dlg.showAndWait().filter(ButtonType.OK::equals).isPresent();
+                    if(!confirmed){
+                        sessionLimit.getValueFactory().setValue(persisted);
+                        learningLog.appendText("Session-budget renewal declined; continuing with the persisted limit "+persisted+".\n");
+                    }
+                }
                 learningPaused=false;learningPauseRequested=false;learningStopped=false;
                 learningCancel.set(false);
                 learningStatus.setText(resume?"Resuming continuous learning…":"Starting continuous learning…");
@@ -286,13 +317,16 @@ public final class LearnView {
                 validLabel.setText("0");invalidLabel.setText("0");authoredLabel.setText("0");rejectedLabel.setText("0");
                 promotedLabel.setText("0");composedLabel.setText("0");
                 int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();
-                double ex=exploration.getValue();int mt=maxTasks.getValue();int sessionLimitValue=sessionLimit.getValue();
+                double ex=exploration.getValue();int mt=maxTasks.getValue();
+                int sessionLimitValue=sessionLimit.getValue(); // possibly reverted by a declined renewal
                 startBudgetTimeline();
                 var task=new Task<LearningCoordinator.Continuous>(){
                     @Override protected LearningCoordinator.Continuous call()throws Exception{
                         try(var c=Database.open(db)){
-                            // Operator-set SESSION budget limit; durable and never silently replenished.
-                            new SessionBudget(c).setLimit(sessionLimitValue);
+                            // The durable limit is only written here when the operator confirmed a
+                            // renewal above (spinner != persisted). Resume/restart never changes it.
+                            if(sessionLimitValue!=new SessionBudget(c).limit())
+                                new SessionBudget(c).renew(sessionLimitValue,"Learn start/restart confirmation");
                             var coordinator=new LearningCoordinator(c);
                             var spec=CoordinatorRuntime.spec(c,b,w,ex,p,mt,
                                 OpenRouterOracle.versionFor(ModelSettings.current().oracleModel()));
@@ -390,9 +424,19 @@ public final class LearnView {
                 }
             }
             // ---- Session-budget visibility (consumed / remaining / in-flight) ----
+            // The poller runs on a DEDICATED single-thread executor, never on the coordinator's
+            // worker: budget/heartbeat reads must stay responsive even while the coordinator task
+            // occupies the shared worker (REAL_CORPUS_ACCEPTANCE telemetry-starvation defect).
+            final java.util.concurrent.ExecutorService telemetryExecutor=
+                java.util.concurrent.Executors.newSingleThreadExecutor(r->{
+                    var t=new Thread(r,"learn-telemetry");t.setDaemon(true);return t;
+                });
             void startBudgetTimeline(){
                 stopBudgetTimeline();
-                budgetTimeline=new Timeline(new KeyFrame(Duration.seconds(1),e->refreshSessionBudget()));
+                budgetTimeline=new Timeline(new KeyFrame(Duration.seconds(1),e->{
+                    refreshSessionBudget();
+                    refreshLiveTelemetry(); // structured snapshot: in-memory, FX-thread safe
+                }));
                 budgetTimeline.setCycleCount(Animation.INDEFINITE);
                 budgetTimeline.play();
             }
@@ -406,7 +450,7 @@ public final class LearnView {
                     }catch(Exception x){return null;}
                 }};
                 t.setOnSucceeded(ev->{if(t.getValue()!=null)sessionBudgetLabel.setText(t.getValue());});
-                worker.execute(t);
+                telemetryExecutor.execute(t);
             }
             Snapshot load()throws Exception{
                 var s=ModelSettings.current();
@@ -434,6 +478,9 @@ public final class LearnView {
                             detail==null||detail.isBlank()?"—":detail,USD(attributed)));
                     }
                     long cacheHits=Math.max(0,completed-attempts);
+                    // Load the PERSISTED session limit into the spinner so a restart/resume shows
+                    // the durable value (never a silently-overwriting default).
+                    int persistedLimit=new SessionBudget(c).limit();
                     String statusText;
                     if(sentences==0)statusText="Import a training corpus to begin.";
                     else statusText="Ready. The machine-owned active sweep will drive experiments under this context.";
@@ -443,7 +490,8 @@ public final class LearnView {
                             +" · "+archived+" archived quarantine row(s)",
                         "Evidence: "+attempts+" attempts · "+completed+" judgments used · "+pending+" pending · ~"+cacheHits+" shared cache hits.",
                         String.format(Locale.ROOT,"%,d training sentences · %,d vocabulary entries",sentences,words),
-                        "Author: "+s.authorModel()+"\nOracle: "+s.oracleModel()+" · "+ModelSettings.keySource(),statusText,comparisonLines(c),archived);
+                        "Author: "+s.authorModel()+"\nOracle: "+s.oracleModel()+" · "+ModelSettings.keySource(),statusText,comparisonLines(c),archived,
+                        persistedLimit);
                 }
             }
             void reload(){
@@ -457,6 +505,10 @@ public final class LearnView {
             void display(Snapshot s){
                 corpus.setText(s.corpus());models.setText(s.models());status.setText(s.status());
                 contextLabel.setText("Learning context: "+s.context()+" (epoch "+s.epoch()+") · invalidate archives learned state and forks fresh heads without touching the corpus.");
+                // Spinner reflects the durable limit (operator edits still win while typing; only an
+                // active learning task suppresses the refresh so a mid-run edit is not clobbered).
+                if(learningTask==null&&sessionLimit.getValue()!=s.persistedSessionLimit())
+                    sessionLimit.getValueFactory().setValue(s.persistedSessionLimit());
                 ledger.setText(s.ledger());evidence.setText(s.evidence());
                 table.setItems(FXCollections.observableArrayList(s.rows()));
                 comparison.setText(String.join("\n",s.comparison()));

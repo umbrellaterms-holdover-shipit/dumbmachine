@@ -1,6 +1,7 @@
 package dumbmachine.learning;
 
 import dumbmachine.persistence.Sql;
+import dumbmachine.telemetry.SessionTelemetry;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -31,6 +32,17 @@ public final class SessionBudget {
     private static final AtomicInteger IN_FLIGHT = new AtomicInteger();
     private final Connection c;
 
+    /** Per-HTTP-attempt gate (REAL_CORPUS_ACCEPTANCE P0): learning-paid provider paths enforce the
+     *  durable attempt cap AT THE ACTUAL ATTEMPT BOUNDARY. The first attempt rides the caller's
+     *  existing logical reservation; every connect RETRY must acquire an additional durable slot
+     *  (pure consumption — never released) and is refused fail-closed when the budget is spent.
+     *  Non-learning callers leave the gate unset and keep the legacy allow-all behavior. */
+    @FunctionalInterface
+    public interface AttemptGate {
+        /** Reserve one additional physical attempt; false = budget exhausted, attempt refused. */
+        boolean tryAcquire(String actor, String reason) throws SQLException;
+    }
+
     public SessionBudget(Connection c){this.c=c;}
 
     /** Snapshot of the durable budget plus the process-local in-flight request count. */
@@ -45,6 +57,30 @@ public final class SessionBudget {
             +" ON CONFLICT(id) DO UPDATE SET budget_limit=excluded.budget_limit",limit);
     }
 
+    /** Explicit, deliberate budget RENEWAL (REAL_CORPUS_ACCEPTANCE P0): the only supported way to
+     *  change a budget that already has consumed requests. Records the previous consumed/limit
+     *  figures in the {@code budget_renewals} history table so the ledger stays reconstructable,
+     *  and emits a telemetry event. Never called implicitly by resume/restart — a resume keeps the
+     *  durable limit exactly as it was. */
+    public int renew(int newLimit,String reason)throws SQLException{
+        if(newLimit<1)throw new IllegalArgumentException("Session budget limit must be >= 1");
+        if(reason==null||reason.isBlank())throw new IllegalArgumentException("Renewal reason required");
+        int previousConsumed,previousLimit;
+        try(var p=Sql.prepare(c,"SELECT consumed,budget_limit FROM session_budget WHERE id=1");var r=p.executeQuery()){
+            if(!r.next()){previousConsumed=0;previousLimit=DEFAULT_LIMIT;}
+            else{previousConsumed=(int)r.getLong(1);previousLimit=(int)r.getLong(2);}
+        }
+        Sql.transaction(c,()->{
+            setLimit(newLimit);
+            Sql.update(c,"INSERT INTO budget_renewals(previous_consumed,previous_limit,new_limit,reason) VALUES(?,?,?,?)",
+                previousConsumed,previousLimit,newLimit,reason);
+            return null;
+        });
+        SessionTelemetry.event("budget.renew",java.util.Map.of("previousConsumed",previousConsumed,
+            "previousLimit",previousLimit,"newLimit",newLimit,"reason",reason));
+        return previousLimit;
+    }
+
     /** Read the configured session limit. */
     public int limit()throws SQLException{
         return (int)Sql.number(c,"SELECT budget_limit FROM session_budget WHERE id=1");
@@ -57,6 +93,19 @@ public final class SessionBudget {
         try(var p=Sql.prepare(c,"UPDATE session_budget SET consumed=consumed+1 WHERE id=1 AND consumed<budget_limit RETURNING consumed");var r=p.executeQuery()){
             if(r.next()){IN_FLIGHT.incrementAndGet();return true;}
         }
+        return false;
+    }
+
+    /** Reserve one additional PHYSICAL HTTP attempt slot (a connect RETRY of an already-reserved
+     *  logical request): durable consumption only. The in-flight gauge stays carried by the
+     *  logical reservation — a retry never inflates it. This is the {@link AttemptGate} the
+     *  provider adapters consult at the actual attempt boundary (REAL_CORPUS_ACCEPTANCE P0). */
+    public boolean tryAcquireAttempt(String actor,String reason)throws SQLException{
+        try(var p=Sql.prepare(c,"UPDATE session_budget SET consumed=consumed+1 WHERE id=1 AND consumed<budget_limit RETURNING consumed");var r=p.executeQuery()){
+            if(r.next())return true;
+        }
+        SessionTelemetry.event("budget.attemptRefused",java.util.Map.of("actor",actor==null?"?":actor,
+            "reason",reason==null?"?":reason));
         return false;
     }
 

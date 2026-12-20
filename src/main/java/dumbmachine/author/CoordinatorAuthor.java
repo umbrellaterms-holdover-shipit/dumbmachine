@@ -20,6 +20,10 @@ public final class CoordinatorAuthor implements LearningCoordinator.Author {
         var s=ModelSettings.current();
         var author=new OpenRouterAuthor(s.authorModel(),ModelSettings.credential(),
             s.authorTokens(),s.authorEffort(),s.authorTimeoutSeconds());
+        // Per-attempt budget enforcement: the first HTTP attempt rides this author call's existing
+        // session reservation (held by the coordinator); every connect retry acquires an additional
+        // durable slot from the SAME budget row — refused fail-closed when exhausted.
+        author.setAttemptGate(new dumbmachine.learning.SessionBudget(c)::tryAcquireAttempt);
         var reply=author.propose(brief.render());
         // Record the provider response durably (the attempt identity was allocated at open time).
         new AuthorStore(c).complete(brief.authorRunId(),reply.content(),reply.input(),reply.output(),

@@ -8,6 +8,8 @@ import dumbmachine.population.PopulationStore;
 import dumbmachine.production.GrammarStore;
 import dumbmachine.persistence.Sql;
 import dumbmachine.settings.ModelSettings;
+import dumbmachine.telemetry.LiveTelemetry;
+import dumbmachine.telemetry.SessionTelemetry;
 import java.sql.*;
 import java.time.Duration;
 import java.util.*;
@@ -60,24 +62,32 @@ public final class LearningCoordinator {
         if(s==null||s.contextKey()==null||s.oracleVersion()==null||s.oracle()==null||s.author()==null)
             throw new IllegalArgumentException("Coordinator spec incomplete");
         if(pause==null)throw new IllegalArgumentException("Coordinator pause hook required");
+        // Structured telemetry (REAL_CORPUS_ACCEPTANCE P1): every stage logs through a balanced
+        // span registry shared with the live UI; failures/cancellation close spans explicitly.
+        var log=LiveTelemetry.instrumented(progress);
         var context=new LearningContext(c);
-        progress.log("fence",s.contextKey());
+        log.log("fence",s.contextKey());
         context.fence(s.contextKey());
+        try{
         // 1) Cold start from ordinary imported TRAIN corpus material — bounded and incremental
         // (REAL_CORPUS_ACCEPTANCE P0): each cycle extends coverage by a bounded window resuming
         // from the durable checkpoint, never a repeated full-corpus traversal. Pause is honored
         // at window boundaries; progress streams per committed window.
-        progress.log("bootstrap",s.contextKey());
+        log.log("bootstrap",s.contextKey());
         var bootStats=new CorpusBootstrap(c).materialize(s.contextKey(),s.oracleVersion(),
             CorpusBootstrap.DEFAULT_WINDOW_SENTENCES,CorpusBootstrap.DEFAULT_WINDOW_MILLIS,
-            pause, st->progress.log("bootstrap.window",
+            pause, st->log.log("bootstrap.window",
                 "sentence "+st.lastSentenceId()+" scanned "+st.scanned()
                 +" new "+st.newQueries()+" existing "+st.existingQueries()
                 +" provenance "+st.provenance()+" skipped "+st.skipped()));
-        progress.log("bootstrap.window.done","scanned "+bootStats.scanned()
+        LiveTelemetry.countEvent("bootstrap.scanned",bootStats.scanned(),
+            Map.of("queriesNew",bootStats.newQueries(),"queriesExisting",bootStats.existingQueries(),
+                "provenance",bootStats.provenance(),"skipped",bootStats.skipped(),
+                "lastSentenceId",bootStats.lastSentenceId(),"complete",bootStats.complete()));
+        log.log("bootstrap.window.done","scanned "+bootStats.scanned()
             +" new "+bootStats.newQueries()+" complete "+bootStats.complete());
         // 2) Re-home eligible live Chat contributions as context-scoped CONVERSATION queries.
-        progress.log("materialize",s.learnerId()+" -> "+s.contextKey());
+        log.log("materialize",s.learnerId()+" -> "+s.contextKey());
         new OnlineMaterializer(c).materialize(s.learnerId(),s.contextKey(),s.oracleVersion(),
             s.oracleVersion(),64,1,8);
         var ps=new PopulationStore(c);
@@ -89,27 +99,37 @@ public final class LearningCoordinator {
         // before each author call below.
         var budget=new SessionBudget(c);
         // 3) Active sweep builds the empirical evidence the machine owns.
-        progress.log("model","head "+version);
+        log.log("model","head "+version);
         var model=buildModel(s.contextKey(),version);
         var sweep=new ActiveSweep(c,s.contextKey(),model,budget);
-        progress.log("sweep.create","budget "+s.budget()+", exploration "+s.exploration()
-            +", session "+budget.snapshot().consumed()+"/"+budget.snapshot().limit());
+        var sessionSnapshot=budget.snapshot();
+        log.log("sweep.create","budget "+s.budget()+", exploration "+s.exploration()
+            +", session "+sessionSnapshot.consumed()+"/"+sessionSnapshot.limit());
         // Reproducible experiment draw per (context, head): the same evidence replans the same
         // candidate order on resume/re-run (mandate: experiments reproducible), while a fresh
         // context or a newly sealed head still produces a distinct draw.
         long sweepSeed = 1000003L * version + 31L * s.contextKey().hashCode();
         long runId=sweep.create("coordinated",s.budget(),s.workers(),s.exploration(),
             sweepSeed,1,s.pool(),s.oracleVersion());
-        progress.log("sweep.run","run "+runId);
+        log.log("sweep.run","run "+runId);
         var report=sweep.run(runId,s.oracle(),pause,
-            counts->progress.log("sweep",counts.complete()+"/"+s.budget()+" judged ("+counts.valid()+" valid, "+counts.invalid()+" invalid)"));
-        boolean budgetExhausted=Boolean.TRUE.equals(report.payload().get("budget_exhausted"));
+            counts->log.log("sweep",counts.complete()+"/"+s.budget()+" judged ("+counts.valid()+" valid, "+counts.invalid()+" invalid)"));
+        var rc=report.counts();
+        LiveTelemetry.count("sweep.judged",rc.complete());
+        LiveTelemetry.count("sweep.valid",rc.valid());
+        LiveTelemetry.count("sweep.invalid",rc.invalid());
+        LiveTelemetry.count("sweep.uncertain",rc.uncertain());
+        LiveTelemetry.countEvent("sweep.judgments",rc.complete(),
+            Map.of("runId",runId,"fragments",rc.words(),"queries",rc.queries(),
+                "active",rc.active(),"explore",rc.explore()));        boolean budgetExhausted=Boolean.TRUE.equals(report.payload().get("budget_exhausted"));
         // 4) Mine supported open queries (observed-only constraints; zero oracle).
-        progress.log("mine","");
+        log.log("mine","");
         var miner=new GrammarMiner(c);
         var summary=miner.mine(s.contextKey());
         var opens=miner.openQueries(s.contextKey());
-        progress.log("mine.open",opens.size()+" open queries");
+        LiveTelemetry.countEvent("mine.openQueries",opens.size(),
+            Map.of("queriesExamined",summary.queriesExamined(),"queriesOpen",summary.queriesOpen()));
+        log.log("mine.open",opens.size()+" open queries");
         // 5-7) For each open query: task -> author -> score -> promote/reject -> machine COMPOSE.
         long head=version;
         int tasksOpened=0,promoted=0,rejected=0,composed=0;
@@ -125,36 +145,36 @@ public final class LearningCoordinator {
                 SELECT COUNT(*) FROM dm_v2_rule_tests t JOIN dm_v2_rule_task_authors a ON a.test_id=t.id
                 WHERE t.context_key=? AND t.query_id=? AND a.state IN ('promoted','rejected','skipped')
                 """,s.contextKey(),open.queryId());
-            if(resolved>0){progress.log("task.skip","query "+open.queryId()+" already resolved");continue;}
+            if(resolved>0){log.log("task.skip","query "+open.queryId()+" already resolved");continue;}
             // Session budget gate BEFORE the (paid) author call. Exhausted -> stop authoring.
             if(budget!=null){
                 boolean acquired;
                 try{acquired=budget.tryAcquire();}catch(SQLException e){acquired=false;}
-                if(!acquired){budgetExhausted=true;progress.log("task.stop","session budget exhausted before authoring");break;}
+                if(!acquired){budgetExhausted=true;log.log("task.stop","session budget exhausted before authoring");break;}
             }
             var service=new RuleTaskService(c);
-            progress.log("task.open","query "+open.queryId());
+            log.log("task.open","query "+open.queryId());
             var brief=service.open(open,s.contextKey(),head,"dm-v2-fragment",authorModel);
             tasksOpened++;
             CompositionRule rule;
-            progress.log("task.author","run "+brief.authorRunId());
+            log.log("task.author","run "+brief.authorRunId());
             try{rule=s.author().call(brief);}
             catch(Exception e){budget.release();service.reject(brief.authorRunId());rejected++;continue;}
             budget.release();
             if(rule==null){service.reject(brief.authorRunId());rejected++;continue;}
-            progress.log("task.score",rule.name());
+            log.log("task.score",rule.name());
             var score=service.score(brief.authorRunId(),rule,1L);
             long trial;
-            progress.log("task.promote",rule.name());
+            log.log("task.promote",rule.name());
             try{trial=service.promote(brief.authorRunId(),rule);promoted++;head=trial;}
             catch(Exception notImproving){
                 service.reject(brief.authorRunId());
                 rejected++;
-                progress.log("task.reject",rule.name()+" — "+notImproving.getMessage());
+                log.log("task.reject",rule.name()+" — "+notImproving.getMessage());
                 continue;
             }
             long queryId=MachineCompose.queryId(c,brief.testId());
-            progress.log("task.compose","query "+queryId);
+            log.log("task.compose","query "+queryId);
             var built=new MachineCompose(c).build(head,s.contextKey(),queryId,brief.targetColor());
             // The coordinated head must BE the learner head so the machine COMPOSE rule reaches
             // generation/recognition/Chat at follow-latest. Re-parent with the same atomic CAS as
@@ -168,10 +188,33 @@ public final class LearningCoordinator {
             if(reparented==0)throw new SQLException("Learner head changed during COMPOSE (CAS) — no compose applied");
             head=built.version();
             composed++;
-            progress.log("task.head","sealed head "+built.version()+" (compose "+built.name()+")");
+            log.log("task.head","sealed head "+built.version()+" (compose "+built.name()+")");
         }
-        return new Cycle(report.counts().complete(),summary.queriesExamined(),summary.queriesOpen(),
+        LiveTelemetry.count("author.opened",tasksOpened);
+        LiveTelemetry.count("author.promoted",promoted);
+        LiveTelemetry.count("author.rejected",rejected);
+        LiveTelemetry.count("author.composed",composed);
+        LiveTelemetry.setCounter("head",head);
+        LiveTelemetry.countEvent("author.tasks",tasksOpened,
+            Map.of("promoted",promoted,"rejected",rejected,"composed",composed,"head",head));
+        var cycle=new Cycle(report.counts().complete(),summary.queriesExamined(),summary.queriesOpen(),
             tasksOpened,promoted,rejected,composed,head,budgetExhausted);
+        LiveTelemetry.count("cycle.completed",1);
+        var cycleData=new LinkedHashMap<String,Object>();
+        cycleData.put("contextKey",s.contextKey());cycleData.put("head",head);
+        cycleData.put("sweepJudgments",cycle.sweepJudgments());
+        cycleData.put("queriesExamined",cycle.queriesExamined());
+        cycleData.put("queriesOpen",cycle.queriesOpen());
+        cycleData.put("tasksOpened",cycle.tasksOpened());
+        cycleData.put("promoted",cycle.promoted());cycleData.put("rejected",cycle.rejected());
+        cycleData.put("composed",cycle.composed());cycleData.put("budgetExhausted",cycle.budgetExhausted());
+        cycleData.put("sqlStatements",Sql.STATEMENTS.get());cycleData.put("sqlTransactions",Sql.TRANSACTIONS.get());
+        SessionTelemetry.event("cycle.summary",cycleData);
+        return cycle;
+        }catch(Exception failure){
+            LiveTelemetry.stageEnd(LiveTelemetry.FAILED,String.valueOf(failure.getMessage()));
+            throw failure;
+        }
     }
 
     public record Continuous(Cycle last,int cyclesRun,boolean paused,boolean stopped,
@@ -198,10 +241,16 @@ public final class LearningCoordinator {
                                     int maxCycles)throws Exception{
         if(maxCycles<1)throw new IllegalArgumentException("maxCycles must be >=1");
         SessionBudget.resetInflight(); // fresh continuous run has no outstanding requests
+        LiveTelemetry.start(); // independent heartbeat (daemon), idempotent
+        LiveTelemetry.runBegin(s.contextKey()+"@"+System.currentTimeMillis(),
+            Map.of("contextKey",s.contextKey(),"learnerId",s.learnerId(),"budget",s.budget(),
+                "workers",s.workers(),"exploration",s.exploration(),"pool",s.pool(),
+                "maxTasks",s.maxTasks(),"oracleVersion",s.oracleVersion()));
         Cycle last=null;
         int cycles=0;
         boolean stopped=false,noProgress=false,exhausted=false,budgetExhausted=false;
         long head=-1;
+        try{
         while(cycles<maxCycles){
             if(stop.getAsBoolean()){stopped=true;break;}
             if(pause.getAsBoolean())break;
@@ -234,8 +283,16 @@ public final class LearningCoordinator {
                 if(last.tasksOpened()==0){noProgress=true;break;}
             }
         }
+        }catch(Exception failure){
+            LiveTelemetry.runEnd(LiveTelemetry.FAILED,String.valueOf(failure.getMessage()));
+            throw failure;
+        }
         if(!stopped&&!noProgress&&!budgetExhausted&&cycles>=maxCycles)exhausted=true;
-        return new Continuous(last,cycles,pause.getAsBoolean(),stopped,noProgress,exhausted,budgetExhausted,head);
+        var continuous=new Continuous(last,cycles,pause.getAsBoolean(),stopped,noProgress,exhausted,budgetExhausted,head);
+        String outcome=stopped?"stopped":budgetExhausted?"budget-exhausted":noProgress?"no-progress"
+            :exhausted?"cycle-cap":continuous.paused()?"paused":"completed";
+        LiveTelemetry.runEnd(outcome,continuous.summary());
+        return continuous;
     }
 
     /** Rule-informed sweep model over the current head with lazy executable color classification.

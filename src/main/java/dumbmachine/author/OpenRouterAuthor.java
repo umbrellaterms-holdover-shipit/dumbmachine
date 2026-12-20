@@ -15,6 +15,10 @@ public final class OpenRouterAuthor {
     private final int maxTokens,timeoutSeconds;
     private final String effort;
     private final HttpClient client;
+    /** Nullable per-attempt budget gate (learning paths); null = allow-all (non-learning callers). */
+    private dumbmachine.learning.SessionBudget.AttemptGate attemptGate;
+    /** Enforce the durable session attempt cap at the HTTP attempt boundary (connect retries). */
+    public void setAttemptGate(dumbmachine.learning.SessionBudget.AttemptGate gate){this.attemptGate=gate;}
     public OpenRouterAuthor(String model,String key,int maxTokens){this(model,key,maxTokens,dumbmachine.settings.ModelSettings.current().authorEffort());}
     public OpenRouterAuthor(String model,String key,int maxTokens,String effort){this(model,key,maxTokens,effort,dumbmachine.settings.ModelSettings.current().authorTimeoutSeconds());}
     public OpenRouterAuthor(String model,String key,int maxTokens,String effort,int timeoutSeconds){
@@ -37,6 +41,10 @@ public final class OpenRouterAuthor {
         try{
             HttpResponse<String> result=null;
             for(int retry=0;retry<=2;retry++){
+                if(retry>0&&attemptGate!=null&&!attemptGate.tryAcquire("Author","connect-retry-"+retry)){
+                    SessionTelemetry.event("provider.attemptRefused",Map.of("actor","Author","attempt",retry+1,"reason","Session attempt budget exhausted before connect retry"));
+                    throw new java.io.IOException("Session attempt budget exhausted before connect retry");
+                }
                 ticket=UUID.randomUUID().toString();start=System.nanoTime();
                 SessionTelemetry.event("provider.request",Map.of("actor","Author","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort",effort,"timeoutSeconds",timeoutSeconds,"requestChars",body.length(),"connectionRetry",retry));
                 SessionTelemetry.exchange("Author","request",ticket,body,key);

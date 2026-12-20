@@ -29,6 +29,29 @@ import java.util.function.Supplier;
  *  ONLY at the external inference boundary; real coordinator, real controls, no paid inference. */
 public final class GateLearnLifecycleUiSmoke {
     private static void check(boolean b,String s){if(!b)throw new AssertionError(s);}
+    /** Any modal confirmation (DialogPane stage) currently showing? */
+    private static boolean anyDialogShowing(){
+        for(var w:javafx.stage.Window.getWindows())
+            if(w instanceof javafx.stage.Stage st&&st.isShowing()&&st.getScene()!=null
+                &&st.getScene().getRoot() instanceof javafx.scene.control.DialogPane)return true;
+        return false;
+    }
+    /** Fire Start and answer the deliberate budget-renewal confirmation when the spinner differs
+     *  from the persisted limit (operator behavior: confirm the dialog). When {@code expectRenewal}
+     *  is false the dialog must not appear; either way the wait continues until no dialog has been
+     *  visible for ~3 s, so the post-fire assertions observe a started run, not a modal pump. */
+    private static void fireStartAndConfirm(AtomicReference<Stage> stageRef,String buttonText,
+                                            boolean expectRenewal)throws Exception{
+        Platform.runLater(()->{try{button(stageRef.get(),buttonText).fire();}catch(Throwable ignored){}});
+        int confirmed=0,noDialogStreak=0;
+        for(int i=0;i<40;i++){
+            if(fxBool(Ui::confirmRenewalIfShowing))confirmed++;
+            if(fxBool(GateLearnLifecycleUiSmoke::anyDialogShowing)){noDialogStreak=0;Thread.sleep(250);continue;}
+            if(++noDialogStreak>=12&&(confirmed>0||!expectRenewal))break;
+            Thread.sleep(250);
+        }
+        if(expectRenewal)check(confirmed>0,"budget renewal confirmation never appeared ("+buttonText+")");
+    }
     private static final Set<String> animals=Set.of("dogs","cats","birds");
 
     public static void main(String[] args)throws Exception{
@@ -67,8 +90,10 @@ public final class GateLearnLifecycleUiSmoke {
             check(fxBool(() -> !button(stage.get(),"Start learning").isDisable()),"Start disabled at idle");
             check(fxBool(() -> button(stage.get(),"Pause (resume-safe)").isDisable()),"Pause enabled at idle");
             check(fxBool(() -> button(stage.get(),"Stop").isDisable()),"Stop enabled at idle");
-            // Running state: Start disabled, Pause+Stop enabled.
-            onFx(() -> {button(stage.get(),"Start learning").fire();return true;});
+            // Running state: Start disabled, Pause+Stop enabled. The session limit changed
+            // (persisted 100 -> spinner 100000): the deliberate renewal confirmation appears and
+            // this smoke confirms it like an operator.
+            fireStartAndConfirm(stage,"Start learning",true);
             check(waitUntil(() -> fxBool(() -> button(stage.get(),"Pause (resume-safe)").isDisable()==false),20),
                 "Pause did not enable after Start");
             check(fxBool(() -> button(stage.get(),"Start learning").isDisable()),"Start not disabled while running");
@@ -93,7 +118,8 @@ public final class GateLearnLifecycleUiSmoke {
             check(head1>=baseline1,"lifecycle head regressed");
             // Restart after interrupted learning: Stop is terminal for THAT run, but a fresh Start is
             // always allowed again from the durable head (no inaccessible background state).
-            onFx(() -> {button(stage.get(),"Start learning").fire();return true;});
+            // Restart with the now-persisted limit (100000): no renewal, no dialog.
+            fireStartAndConfirm(stage,"Start learning",false);
             check(waitUntil(() -> fxBool(() -> button(stage.get(),"Pause (resume-safe)").isDisable()==false),20),"Pause did not enable on restart");
             onFx(() -> {button(stage.get(),"Stop").fire();return true;});
             check(waitUntil(() -> fxBool(() -> !button(stage.get(),"Start learning").isDisable()),60),"Start not re-enabled after restart+Stop");
@@ -112,7 +138,7 @@ public final class GateLearnLifecycleUiSmoke {
                 ((Spinner<Double>)sp.get(2)).getValueFactory().setValue(0.5);
                 ((Spinner<Integer>)sp.get(5)).getValueFactory().setValue(5);   // session limit (tiny)
                 return true;});
-            onFx(() -> {button(stage2.get(),"Start learning").fire();return true;});
+            fireStartAndConfirm(stage2,"Start learning",true);
             // Must stop on session budget exhaustion (not complete the cycle, not spin forever).
             check(waitUntil(() -> fxBool(() -> status(stage2.get()).contains("SESSION BUDGET EXHAUSTED")
                 || status(stage2.get()).contains("session budget exhausted")),60),
@@ -144,7 +170,8 @@ public final class GateLearnLifecycleUiSmoke {
             onFx(() -> {var sp=spinners(learnStage.get());((Spinner<Integer>)sp.get(0)).getValueFactory().setValue(20000); // long-running
                 ((Spinner<Double>)sp.get(2)).getValueFactory().setValue(0.5);((Spinner<Integer>)sp.get(5)).getValueFactory().setValue(100000);return true;});
             // Start the Learn coordinator (long-running: many cycles, slow oracle keeps it dispatching).
-            onFx(() -> {button(learnStage.get(),"Start learning").fire();return true;});
+            // Session limit changed (persisted 100 -> spinner 100000): confirm the renewal like an operator.
+            fireStartAndConfirm(learnStage,"Start learning",true);
             check(waitUntil(() -> fxBool(() -> button(learnStage.get(),"Pause (resume-safe)").isDisable()==false),20),"Learn run not active");
             check(fxBool(() -> dumbmachine.learning.LearningLock.isHeld()),"Learn run did not hold the process lock");
             // A Sweep coordinator on the SAME process must be rejected by the process lock.
@@ -172,7 +199,7 @@ public final class GateLearnLifecycleUiSmoke {
             onFx(() -> {var sp=spinners(navStage.get());((Spinner<Integer>)sp.get(0)).getValueFactory().setValue(96);
                 ((Spinner<Integer>)sp.get(1)).getValueFactory().setValue(6);((Spinner<Double>)sp.get(2)).getValueFactory().setValue(0.5);
                 ((Spinner<Integer>)sp.get(5)).getValueFactory().setValue(100000);return true;});
-            onFx(() -> {button(navStage.get(),"Start learning").fire();return true;});
+            fireStartAndConfirm(navStage,"Start learning",true);
             check(waitUntil(() -> fxBool(() -> button(navStage.get(),"Pause (resume-safe)").isDisable()==false),20),"Learn run not active (nav)");
             check(fxBool(() -> dumbmachine.learning.LearningLock.isHeld()),"Learn run did not hold the process lock (nav)");
             // Simulate navigating away by removing the box from the scene (parent -> null). The
@@ -205,7 +232,7 @@ public final class GateLearnLifecycleUiSmoke {
             check(waitUntil(() -> fxBool(() -> hasButton(authorStage.get(),"Start learning")),30),"Start missing (scenario 5)");
             onFx(() -> {var sp=spinners(authorStage.get());((Spinner<Integer>)sp.get(0)).getValueFactory().setValue(20000);
                 ((Spinner<Double>)sp.get(2)).getValueFactory().setValue(0.5);((Spinner<Integer>)sp.get(5)).getValueFactory().setValue(100000);return true;});
-            onFx(() -> {button(authorStage.get(),"Start learning").fire();return true;});
+            fireStartAndConfirm(authorStage,"Start learning",true);
             check(waitUntil(() -> fxBool(() -> button(authorStage.get(),"Pause (resume-safe)").isDisable()==false),20),"Learn run not active (authoring)");
             onFx(() -> {button(authorStage.get(),"Pause (resume-safe)").fire();return true;});
             check(waitUntil(() -> fxBool(() -> status(authorStage.get()).contains("PAUSED")),90),

@@ -62,11 +62,14 @@ public final class CoordinatorRuntime {
         String effOracleVersion=scriptedOracleVersion!=null?scriptedOracleVersion:settingsVersion;
         var model=model(c,contextKey,version,effOracleVersion);
         var classifier=model; // RuleInformedSweepModel implements lazy color classification via classifier()
+        var sessionBudget=new SessionBudget(c); // durable attempt cap shared by oracle/author retries
         ActiveSweep.Oracle oracle=scriptedOracle!=null
             ?scriptedOracle
             :surface->{
                 String key=ModelSettings.credential();
                 var judge=OpenRouterOracle.forVersion(effOracleVersion,key);
+                // Per-attempt enforcement: retries acquire additional durable slots (fail-closed).
+                judge.setAttemptGate(sessionBudget::tryAcquireAttempt);
                 var q=new EvidenceStore.Query("CANDIDATE",surface,contextKey,
                     OpenRouterOracle.criterionFor(effOracleVersion),effOracleVersion);
                 return switch(judge.judge(q).judgment()){

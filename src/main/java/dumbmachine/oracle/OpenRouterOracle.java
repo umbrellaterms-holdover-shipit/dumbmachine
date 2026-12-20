@@ -15,6 +15,10 @@ public final class OpenRouterOracle implements Oracle {
     private final String model,key,effort,identity;
     private final int maxTokens,timeoutSeconds;
     private final HttpClient client;
+    /** Nullable per-attempt budget gate (learning paths); null = allow-all (non-learning callers). */
+    private dumbmachine.learning.SessionBudget.AttemptGate attemptGate;
+    /** Enforce the durable session attempt cap at the HTTP attempt boundary (connect retries). */
+    public void setAttemptGate(dumbmachine.learning.SessionBudget.AttemptGate gate){this.attemptGate=gate;}
     public OpenRouterOracle(String model,String key){this(model,key,dumbmachine.settings.ModelSettings.current());}
     private OpenRouterOracle(String model,String key,dumbmachine.settings.ModelSettings settings){this(model,key,settings.oracleTokens(),settings.oracleEffort(),settings.oracleTimeoutSeconds(),versionFor(model));}
     public OpenRouterOracle(String model,String key,int maxTokens,String effort){this(model,key,maxTokens,effort,dumbmachine.settings.ModelSettings.current().oracleTimeoutSeconds(),versionFor(model));}
@@ -62,6 +66,10 @@ public final class OpenRouterOracle implements Oracle {
         try{
             HttpResponse<String> response=null;
             for(int retry=0;retry<=2;retry++){
+                if(retry>0&&attemptGate!=null&&!attemptGate.tryAcquire("Oracle","connect-retry-"+retry)){
+                    SessionTelemetry.event("provider.attemptRefused",Map.of("actor","Oracle","attempt",retry+1,"reason","Session attempt budget exhausted before connect retry"));
+                    throw new java.io.IOException("Session attempt budget exhausted before connect retry");
+                }
                 ticket=UUID.randomUUID().toString();start=System.nanoTime();
                 SessionTelemetry.event("provider.request",Map.of("actor","Oracle","ticket",ticket,"model",model,"maxTokens",maxTokens,"reasoningEffort",effort,"timeoutSeconds",timeoutSeconds,"requestChars",body.length(),"connectionRetry",retry));
                 SessionTelemetry.exchange("Oracle","request",ticket,body,key);

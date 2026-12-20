@@ -28,6 +28,13 @@ import java.util.function.Supplier;
  *  mocks of the coordinator; no provider call, no payment; offline database only. */
 public final class GateLearnContinuousUiSmoke {
     private static void check(boolean b,String s){if(!b)throw new AssertionError(s);}
+    /** Any modal confirmation still open? (renewal dialog health check) */
+    private static boolean dialogShowing(){
+        for(var w:javafx.stage.Window.getWindows())
+            if(w instanceof javafx.stage.Stage st&&st.isShowing()&&st.getScene()!=null
+                &&st.getScene().getRoot() instanceof javafx.scene.control.DialogPane)return true;
+        return false;
+    }
     private static final Set<String> animals=Set.of("dogs","cats","birds");
 
     public static void main(String[] args)throws Exception{
@@ -77,10 +84,21 @@ public final class GateLearnContinuousUiSmoke {
                 ((Spinner<Integer>)sp.get(5)).getValueFactory().setValue(100000); // session limit (durable)
                 return true;
             });
-            onFx(() -> {button(stage.get(),"Start learning").fire();return true;});
+            // Fire Start WITHOUT awaiting completion: a changed session limit opens the deliberate
+            // renewal confirmation, whose nested event loop must be answered from here (like an
+            // operator clicking Confirm). The persisted fixture limit is 100, spinner sets 100000.
+            Platform.runLater(() -> {try{button(stage.get(),"Start learning").fire();}catch(Throwable ignored){}});
+            boolean renewalConfirmed=false;
+            for(int i=0;i<60;i++){
+                if(fxBool(Ui::confirmRenewalIfShowing)){renewalConfirmed=true;break;}
+                // Fallback exit: if Start proceeded with NO dialog (unexpected here), the run is live.
+                if(fxBool(()->!button(stage.get(),"Pause (resume-safe)").isDisable()))break;
+                Thread.sleep(500);
+            }
+            check(renewalConfirmed,"deliberate budget-renewal confirmation never appeared (limit changed 100 -> 100000)");
             // The continuous run completes automatically (bounded cycles) without repeated clicks.
             check(waitUntil(() -> fxBool(() -> status(stage.get()).contains("cycles=")),300),
-                "continuous learning never completed; status=["+onFx(()->status(stage.get()))+"]");
+                "continuous learning never completed; labels="+onFx(()->labels(stage.get())));
             // Earned evidence: the learner head advanced past the baseline and carries a machine COMPOSE rule.
             long finalHead;
             long promoted;
@@ -150,6 +168,13 @@ public final class GateLearnContinuousUiSmoke {
     private static String status(Stage stage){
         for(Node n:nodes(stage))if(n instanceof Label l&&l.getText()!=null&&l.getText().contains("cycles="))return l.getText();
         return "";
+    }
+    /** All label texts — failure diagnostics (the informative status may not contain "cycles="). */
+    private static String labels(Stage stage){
+        var out=new StringBuilder();
+        for(Node n:nodes(stage))if(n instanceof Label l&&l.getText()!=null&&!l.getText().isBlank())
+            out.append("[").append(l.getText().length()>160?l.getText().substring(0,160)+"…":l.getText()).append("] ");
+        return out.toString();
     }
     private static void deleteBestEffort(Path dir){
         for(int attempt=0;attempt<5;attempt++){

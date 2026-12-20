@@ -12,9 +12,10 @@ $sourceL = Join-Path $Root 'src\testfx\java\dumbmachine\GateLearnUiSmoke.java'
 $sourceLC = Join-Path $Root 'src\testfx\java\dumbmachine\GateLearnContinuousUiSmoke.java'
 $sourceS = Join-Path $Root 'src\testfx\java\dumbmachine\GateSweepUiSmoke.java'
 $sourceLL = Join-Path $Root 'src\testfx\java\dumbmachine\GateLearnLifecycleUiSmoke.java'
+$sourceU = Join-Path $Root 'src\testfx\java\dumbmachine\Ui.java'
 $classpath = "$Root\out\classes;$($d.Classpath)"
 # Compile with the same module path as the real app; run the views on a real FX toolkit.
-& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none --module-path `"$($d.Fx)`" --add-modules javafx.controls -classpath `"$classpath`" -d `"$out`" `"$source`" `"$sourceF`" `"$sourceG`" `"$sourceL`" `"$sourceLC`" `"$sourceS`" `"$sourceLL`" 2>&1"
+& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none --module-path `"$($d.Fx)`" --add-modules javafx.controls -classpath `"$classpath`" -d `"$out`" `"$source`" `"$sourceF`" `"$sourceG`" `"$sourceL`" `"$sourceLC`" `"$sourceS`" `"$sourceLL`" `"$sourceU`" 2>&1"
 Assert-Exit 'UI smoke compilation'
 & $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateEUiSmoke
 Assert-Exit 'UI smoke (Gate E generate/export)'

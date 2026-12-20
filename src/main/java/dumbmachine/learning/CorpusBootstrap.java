@@ -174,6 +174,7 @@ public final class CorpusBootstrap {
                     if (tokenFrags == null || positions == null || tokenFrags.size() != spans.size()
                             || positions.size() != spans.size()) { t[3]++; continue; } // incomplete tokens; skip honestly
                     byte[] origin = surface.getBytes(StandardCharsets.UTF_8);
+                    Sql.countStatement(spans.size() * 2); // aggregate bulk insert/select attempts
                     for (int i = 0; i < spans.size(); i++) {
                         int holeStart = spans.get(i)[0], holeEnd = spans.get(i)[1];
                         insQ.setObject(1, contextKey); insQ.setObject(2, sid);
