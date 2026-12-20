@@ -1,6 +1,10 @@
 # Implementation status
 
-## ACTIVE — integration completion correction (2026-12-19) — integrated acceptance VERIFIED offline
+## ACTIVE — standalone operational repair (2026-12-19)
+
+**Standalone acceptance remains outstanding.** Current controlling assignment: [STANDALONE_COMPLETION.md](STANDALONE_COMPLETION.md), reviewing `fdf6683`. Offline integrated coordinator timing and native/FX results below are reported historical achievements, not verified standalone competence. Source review found that the coordinator and Sweep UI gates install DemoGrammar, contrary to the clean-corpus claim, and assert promoted/composed rule existence rather than successful novel output from learned rules. Sweep pair exclusions use reference-identity arrays; zero scores can remain selectable; the no-progress guard can label duplicates as exhaustion. Pool is ignored and scoring uses the entire materialized cross-product, workers are serial, fractional exploration is truncated, coordinator is single-cycle and not pauseable. Scoring validates rule names rather than exact code. Owner manual observation: Learn has no Start button, Sweep requires laboratory mode, which removes primary paragraph Generate. These are open scale, correctness and UX regressions; preserve previous test results below as component/fixture evidence only. No Ganglion or AnaCat integration until standalone acceptance. Owner is testing on existing corpus; agent must not perform paid verification.
+
+## Historical — integration completion plumbing (2026-12-19) — reported offline fixture gates
 
 **Integrated acceptance now executed end-to-end and green (real local JDK 27, native CLIPSJNI, real Windows JavaFX; scripted providers injected only at the external inference boundary; zero paid inference).** See [INTEGRATION_COMPLETION.md](INTEGRATION_COMPLETION.md) and the controlling owner mandate [BIDIRECTIONAL_RULE_LEARNING.md](BIDIRECTIONAL_RULE_LEARNING.md). The previous "Outstanding" audit was against `b81eb572`; the records below are the current, actually-run acceptance (commit after this table).
 
