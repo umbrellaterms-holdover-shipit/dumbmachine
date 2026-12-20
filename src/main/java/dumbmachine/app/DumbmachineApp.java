@@ -101,8 +101,13 @@ public final class DumbmachineApp extends Application {
                 placeholder.setText(selected + " is planned in BUILD_PLAN.md; not implemented yet.");
                 view = placeholder;
             }
-            content.getChildren().setAll(view);
-            VBox.setVgrow(view, Priority.ALWAYS);
+            // RESPONSIVE PAGE SHELL (REAL_CORPUS_ACCEPTANCE P4): every screen renders inside the
+            // shared fit-to-width, vertically-scrollable shell. The Learn view manages its own
+            // shell (its lifecycle Start/Pause/Resume/Stop bar stays sticky above the scrolled
+            // page), so it is not wrapped again here.
+            if(view instanceof javafx.scene.layout.BorderPane) content.getChildren().setAll(view);
+            else content.getChildren().setAll(dumbmachine.ui.PageShell.wrap(view));
+            VBox.setVgrow(content, Priority.ALWAYS);
         });
         nav.getSelectionModel().selectFirst();
         var sidebar=new VBox(8,nav,laboratory,dumbmachine.ui.TelemetryControls.create(stage,Path.of("data","dumbmachine.db")));VBox.setVgrow(nav,Priority.ALWAYS);sidebar.setPadding(new Insets(8));

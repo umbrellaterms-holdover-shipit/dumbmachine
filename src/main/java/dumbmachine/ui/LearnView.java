@@ -47,7 +47,7 @@ public final class LearnView {
         CoordinatorRuntime.clearScriptedProviders();
     }
 
-    public static VBox open(Executor worker,Path db,Consumer<String> navigate){
+    public static javafx.scene.Parent open(Executor worker,Path db,Consumer<String> navigate){
         var heading=new Label("Learn from your corpus");heading.getStyleClass().add("heading");
         var intro=new Label("One production machine learns bidirectional substitution evidence from your corpus: machine-run active sweeps select the experiments, executable CLIPS colors carry the derived knowledge, and rule tasks give the theory author fixed briefs. Learning state lives under a durable context; invalidating it archives learned state and forks fresh heads without touching the corpus.");intro.setWrapText(true);
         var corpus=new Label("Checking corpus…");corpus.setWrapText(true);
@@ -106,21 +106,33 @@ public final class LearnView {
         telemetry.addRow(3,new Label("Authored"),authoredLabel,new Label("Rejected"),rejectedLabel);
         telemetry.addRow(4,new Label("Promoted"),promotedLabel,new Label("Composed"),composedLabel);
         telemetry.addRow(5,new Label("Stop reason"),stopReasonLabel,new Label(""),new Label(""));
-        var learningBox=new VBox(10,learnControls,learnIntro,
-            new HBox(8,new Label("Budget/cycle"),budget,new Label("Workers"),workers,new Label("Exploration"),exploration,
-                new Label("Pool"),poolSize,new Label("Max tasks"),maxTasks,
-                new Label("Session limit"),sessionLimit),
-            sessionBudgetLabel,
-            new HBox(8,startLearning,pauseLearning,resumeLearning,stopLearning),
-            learningStatus,new Label("Live telemetry"),telemetry,new Label("Live progress"),learningLog);
-        VBox.setVgrow(learningLog,Priority.ALWAYS);
-
-        var box=new VBox(10,heading,intro,corpus,models,contextLabel,
+        // RESPONSIVE (P4): the tuning controls WRAP as a flow instead of overflowing a fixed row,
+        // so narrow windows never squeeze or hide a control.
+        var settingsRow=new FlowPane(8,6,
+            new Label("Budget/cycle"),budget,new Label("Workers"),workers,new Label("Exploration"),exploration,
+            new Label("Pool"),poolSize,new Label("Max tasks"),maxTasks,
+            new Label("Session limit"),sessionLimit);
+        settingsRow.setStyle("-fx-padding: 2 0 2 0;");
+        // STICKY LIFECYCLE BAR (P4): Start/Pause/Resume/Stop + run status + durable session budget
+        // live OUTSIDE the scrolled page region — the primary safety controls stay reachable
+        // wherever the operator has scrolled to.
+        var lifecycleBar=new HBox(8,startLearning,pauseLearning,resumeLearning,stopLearning);
+        var sticky=new VBox(8,lifecycleBar,learningStatus,sessionBudgetLabel);
+        var page=new VBox(10,heading,intro,corpus,models,contextLabel,
             new HBox(8,importButton,settings,invalidate,refresh),
-            status,ledger,evidence,learningBox,
+            status,ledger,evidence,
+            learnControls,learnIntro,
+            settingsRow,
+            new Label("Live telemetry"),telemetry,new Label("Live progress"),learningLog,
             new Label("Learners (current context)"),table,
             new Label("Head comparisons (historical)"),comparison);
-        VBox.setVgrow(table,Priority.ALWAYS);
+        // Minimum sizes (P4): every interactive/log region keeps a usable footprint inside the
+        // scrolled page instead of collapsing to a sliver on short windows.
+        learningLog.setMinHeight(220);learningLog.setPrefRowCount(10);
+        table.setMinHeight(200);table.setPrefHeight(260);
+        comparison.setMinHeight(120);
+        VBox.setVgrow(page,Priority.ALWAYS);
+        var box=PageShell.stickyTop(sticky,page);
         class Controller{
             boolean busy,loading;
             Row current;

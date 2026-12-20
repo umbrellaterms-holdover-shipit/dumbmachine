@@ -13,9 +13,10 @@ $sourceLC = Join-Path $Root 'src\testfx\java\dumbmachine\GateLearnContinuousUiSm
 $sourceS = Join-Path $Root 'src\testfx\java\dumbmachine\GateSweepUiSmoke.java'
 $sourceLL = Join-Path $Root 'src\testfx\java\dumbmachine\GateLearnLifecycleUiSmoke.java'
 $sourceU = Join-Path $Root 'src\testfx\java\dumbmachine\Ui.java'
+$sourceR = Join-Path $Root 'src\testfx\java\dumbmachine\GateResponsiveUiSmoke.java'
 $classpath = "$Root\out\classes;$($d.Classpath)"
 # Compile with the same module path as the real app; run the views on a real FX toolkit.
-& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none --module-path `"$($d.Fx)`" --add-modules javafx.controls -classpath `"$classpath`" -d `"$out`" `"$source`" `"$sourceF`" `"$sourceG`" `"$sourceL`" `"$sourceLC`" `"$sourceS`" `"$sourceLL`" `"$sourceU`" 2>&1"
+& cmd /c "`"$javac`" --release 17 -encoding UTF-8 -Xlint:none --module-path `"$($d.Fx)`" --add-modules javafx.controls,javafx.swing -classpath `"$classpath`" -d `"$out`" `"$source`" `"$sourceF`" `"$sourceG`" `"$sourceL`" `"$sourceLC`" `"$sourceS`" `"$sourceLL`" `"$sourceU`" `"$sourceR`" 2>&1"
 Assert-Exit 'UI smoke compilation'
 & $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateEUiSmoke
 Assert-Exit 'UI smoke (Gate E generate/export)'
@@ -31,4 +32,6 @@ Assert-Exit 'UI smoke (Learn continuous learning)'
 Assert-Exit 'UI smoke (Sweep / coordinator cycle)'
 & $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateLearnLifecycleUiSmoke
 Assert-Exit 'UI smoke (Learn lifecycle / operational safety)'
-Write-Output "PASS: real JavaFX generate/export, chat, Generate, Learn invalidation, Learn continuous learning, Sweep coordinator-cycle, and Learn lifecycle/operational-safety exercises"
+& $java --enable-native-access=javafx.graphics,ALL-UNNAMED "--module-path=$($d.Fx)" --add-modules javafx.controls,javafx.swing "-Djava.library.path=$($d.NativePath)" -classpath "$out;$classpath" dumbmachine.GateResponsiveUiSmoke
+Assert-Exit 'UI smoke (Responsive layouts / screenshots)'
+Write-Output "PASS: real JavaFX generate/export, chat, Generate, Learn invalidation, Learn continuous learning, Sweep coordinator-cycle, Learn lifecycle/operational-safety, and responsive-layout screenshot exercises"
