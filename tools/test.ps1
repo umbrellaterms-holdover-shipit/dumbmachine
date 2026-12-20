@@ -48,6 +48,7 @@ $tests = @(
     'dumbmachine.LearningContextTest',
     'dumbmachine.QuerySubstrateTest',
     'dumbmachine.ActiveSweepTest',
+    'dumbmachine.ActiveSweepScaleTest',
     'dumbmachine.CorpusBootstrapTest',
     'dumbmachine.CoordinatorTest',
     'dumbmachine.ModelSettingsTest',
