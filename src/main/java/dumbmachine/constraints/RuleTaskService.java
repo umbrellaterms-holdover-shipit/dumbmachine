@@ -67,9 +67,11 @@ public final class RuleTaskService {
     }
 
     /** Score an author-submitted CLASSIFY rule against the measured evidence, using the persisted
-     *  train/holdout split (INTEGRATION_COMPLETION §2.B defect 4). Balanced accuracy and the other
-     *  metrics are measured over the observed evidence; the hidden holdout is used only for a
-     *  post-score generalization check. Runs locally (Section 3 worker), zero oracle calls. */
+     *  train/holdout split (INTEGRATION_COMPLETION §2.B defect 4, STANDALONE P2). Balanced accuracy
+     *  and the other metrics are measured over the TRAIN evidence only (the holdout never leaks into
+     *  training/dev metrics); the hidden holdout is used solely for a post-score generalization check.
+     *  The exact canonical rule bytes are hashed and bound to this score so promotion can refuse a
+     *  same-name different-content rule. Runs locally (Section 3 worker), zero oracle calls. */
     public Score score(long authorRunId,CompositionRule rule,long seed)throws Exception{
         var t=taskByAuthorRun(authorRunId);
         if(t==null)throw new IllegalArgumentException("Unknown author run for task");
@@ -79,21 +81,26 @@ public final class RuleTaskService {
         var factory=new RuleTestFactory(c);
         var holdoutFragments=factory.holdoutFragments(t.testId());
         var holdout=new ArrayList<RuleTestFactory.Sample>();
-        for(var s:all)if(holdoutFragments.contains(s.fragmentId()))holdout.add(s);
+        var train=new ArrayList<RuleTestFactory.Sample>();
+        for(var s:all)(holdoutFragments.contains(s.fragmentId())?holdout:train).add(s);
+        if(train.isEmpty())throw new IllegalArgumentException("Rule test has no training evidence (all held out)");
         // Predict target color per sample fragment under the author's rule.
         var predictions=predict(t.testId(),t.targetColor(),rule,all);
-        double balanced=accuracy(all,predictions);
-        double coverage=coverage(all,predictions);
-        double uncertainty=uncertainty(all,predictions);
-        double discrimination=discrimination(all,predictions);
-        double usefulness=usefulness(all,predictions);
+        // Training/dev metrics measured on TRAIN only; holdout kept for generalization alone.
+        double balanced=accuracy(train,predictions);
+        double coverage=coverage(train,predictions);
+        double uncertainty=uncertainty(train,predictions);
+        double discrimination=discrimination(train,predictions);
+        double usefulness=usefulness(train,predictions);
         double holdoutAcc=holdout.isEmpty()?Double.NaN:accuracy(holdout,predictions);
         int complexity=ruleComplexity(rule);
         long cost=authorCost(authorRunId);
         Score score=new Score(balanced,coverage,uncertainty,discrimination,usefulness,complexity,cost,holdoutAcc);
-        // Retain competing/refined rule with measured support + components.
+        // Bind the score to the EXACT canonical rule bytes/hash (STANDALONE P2): a same-name
+        // different-content rule must fail promotion, not sneak through on a name match.
+        String ruleHash=ruleHash(rule);
         Sql.update(c,"UPDATE dm_v2_rule_task_authors SET state='scored',result=?,score=?,score_components=? WHERE author_run=?",
-            rule.name(),Double.toString(score.balancedAccuracy()),componentsJson(score),authorRunId);
+            rule.name(),Double.toString(score.balancedAccuracy()),componentsJson(score,ruleHash),authorRunId);
         return score;
     }
 
@@ -106,10 +113,12 @@ public final class RuleTaskService {
         var t=taskByAuthorRun(authorRunId);
         if(t==null)throw new IllegalArgumentException("Unknown author run for task");
         if(!t.state().equals("scored"))throw new IllegalStateException("Task must be scored before promotion");
-        // Scored-rule identity: the promoted rule must be exactly the one that was scored.
+        // Scored-rule identity bound to the EXACT canonical rule bytes/hash (STANDALONE P2): a
+        // same-name but different-content rule fails, as does any mismatch of task/context/head.
         String recorded=Sql.string(c,"SELECT result FROM dm_v2_rule_task_authors WHERE author_run=?",authorRunId);
-        if(recorded==null||!recorded.equals(rule.name()))
-            throw new IllegalStateException("Promoted rule does not match the scored submission");
+        String scoredHash=storedRuleHash(authorRunId);
+        if(recorded==null||!recorded.equals(rule.name())||scoredHash==null||!scoredHash.equals(ruleHash(rule)))
+            throw new IllegalStateException("Promoted rule does not match the exact scored submission (bytes/hash)");
         // Target ownership: the rule's output color must be the task's machine-allocated target.
         if(rule.output()!=t.targetColor())
             throw new IllegalStateException("Promoted rule output color does not own the task target");
@@ -219,11 +228,31 @@ public final class RuleTaskService {
         var cost=Sql.number(c,"SELECT COALESCE(cost_micros,0) FROM author_runs WHERE id=?",authorRunId);
         return cost;
     }
-    private String componentsJson(Score s){
+    private String componentsJson(Score s,String ruleHash){
         return String.format(Locale.ROOT,"{\"balanced_accuracy\":%.4f,\"coverage\":%.4f,\"uncertainty\":%.4f,"
-            +"\"discrimination\":%.4f,\"usefulness\":%.4f,\"complexity\":%d,\"cost_micros\":%d,\"holdout_accuracy\":%s}",
+            +"\"discrimination\":%.4f,\"usefulness\":%.4f,\"complexity\":%d,\"cost_micros\":%d,\"holdout_accuracy\":%s,"
+            +"\"rule_hash\":%s}",
             s.balancedAccuracy(),s.coverage(),s.uncertainty(),s.discrimination(),s.usefulness(),s.complexity(),s.costMicros(),
-            Double.isNaN(s.holdoutAccuracy())?"null":String.format(Locale.ROOT,"%.4f",s.holdoutAccuracy()));
+            Double.isNaN(s.holdoutAccuracy())?"null":String.format(Locale.ROOT,"%.4f",s.holdoutAccuracy()),
+            Json.quote(ruleHash));
+    }
+    private String storedRuleHash(long authorRunId)throws SQLException{
+        String j=Sql.string(c,"SELECT score_components FROM dm_v2_rule_task_authors WHERE author_run=?",authorRunId);
+        if(j==null||j.isBlank())return null;
+        var v=Json.object(Json.parse(j)).get("rule_hash");
+        return v==null?null:Json.text(v);
+    }
+    /** Canonical SHA-256 over the exact production rule bytes; the durable score identity that
+     *  promotion re-checks so same-name different-content rules are rejected. */
+    private String ruleHash(CompositionRule rule){
+        byte[] encoded=rule.encode().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        try{
+            var md=java.security.MessageDigest.getInstance("SHA-256");
+            byte[] h=md.digest(encoded);
+            var sb=new StringBuilder();
+            for(byte b:h)sb.append(String.format(Locale.ROOT,"%02x",b));
+            return sb.toString();
+        }catch(java.security.NoSuchAlgorithmException e){throw new IllegalStateException(e);}
     }
     private double storedUsefulness(long authorRunId)throws SQLException{
         String j=Sql.string(c,"SELECT score_components FROM dm_v2_rule_task_authors WHERE author_run=?",authorRunId);

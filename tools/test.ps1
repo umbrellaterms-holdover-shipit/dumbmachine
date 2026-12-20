@@ -51,6 +51,8 @@ $tests = @(
     'dumbmachine.ActiveSweepScaleTest',
     'dumbmachine.CorpusBootstrapTest',
     'dumbmachine.CoordinatorTest',
+    'dumbmachine.CoordinatorContinuousTest',
+    'dumbmachine.RuleTaskCorrectnessTest',
     'dumbmachine.ModelSettingsTest',
     'dumbmachine.GenerateProseTest',
     'dumbmachine.PopulationCompareTest',

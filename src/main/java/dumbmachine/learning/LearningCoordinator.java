@@ -121,7 +121,12 @@ public final class LearningCoordinator {
             long trial;
             progress.log("task.promote",rule.name());
             try{trial=service.promote(brief.authorRunId(),rule);promoted++;head=trial;}
-            catch(Exception notImproving){service.reject(brief.authorRunId());rejected++;continue;}
+            catch(Exception notImproving){
+                service.reject(brief.authorRunId());
+                rejected++;
+                progress.log("task.reject",rule.name()+" — "+notImproving.getMessage());
+                continue;
+            }
             long queryId=MachineCompose.queryId(c,brief.testId());
             progress.log("task.compose","query "+queryId);
             var built=new MachineCompose(c).build(head,s.contextKey(),queryId,brief.targetColor());
@@ -180,6 +185,7 @@ public final class LearningCoordinator {
             progress.log("cycle",(cycles+1)+"/"+maxCycles+" head #"+head);
             last=runCycle(s,progress,pause);
             cycles++;
+            head=last.head(); // the learner head after this cycle (post promotion/COMPOSE)
             if(stop.getAsBoolean()){stopped=true;break;}
             if(pause.getAsBoolean())break;
             // No-progress guard: a cycle that added no judgments, opened no task and promoted nothing
