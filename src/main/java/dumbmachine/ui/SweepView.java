@@ -155,10 +155,10 @@ public final class SweepView {
             task.setOnSucceeded(ev->{
                 var con=task.getValue();
                 var cy=con.last();
-                status.setText("Coordinator "+con.summary());
+                status.setText("Cycle complete: Coordinator "+con.summary());
                 cycleReport.setText(String.format(Locale.ROOT,
                     "Continuous run:%n%s%nLast cycle:%nSweep judgments: %d%nQueries examined: %d  open: %d%n"
-                    +"Rule tasks opened: %d%nPromoted: %d  rejected: %d%nMachine COMPOSE rules: %d%nHead: #%d",
+                    +"Rule tasks opened: %d%nPromoted: %d  rejected: %d%nMachine COMPOSE rules: %d%nNew sealed head: #%d",
                     con.summary(),
                     cy==null?0:cy.sweepJudgments(),cy==null?0:cy.queriesExamined(),cy==null?0:cy.queriesOpen(),
                     cy==null?0:cy.tasksOpened(),cy==null?0:cy.promoted(),cy==null?0:cy.rejected(),cy==null?0:cy.composed(),con.head()));

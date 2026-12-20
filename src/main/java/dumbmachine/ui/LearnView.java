@@ -30,6 +30,17 @@ public final class LearnView {
                             String models,String status,List<String> comparison,int archived){}
     private static String USD(long micros){return String.format(Locale.ROOT,"$%.4f",micros/1e6);}
 
+    /** Offline acceptance seam: shared with the Sweep workflow via {@link CoordinatorRuntime}. The
+     *  primary Learn workflow runs the same production coordinator/spec path; injected scripted
+     *  providers replace ONLY the external inference boundary and are consumed (cleared) by the next
+     *  continuous run. Never a metric/mock on the live path. */
+    public static void injectScriptedProviders(ActiveSweep.Oracle oracle,LearningCoordinator.Author author,String oracleVersion){
+        CoordinatorRuntime.injectScriptedProviders(oracle,author,oracleVersion);
+    }
+    public static void clearScriptedProviders(){
+        CoordinatorRuntime.clearScriptedProviders();
+    }
+
     public static VBox open(Executor worker,Path db,Consumer<String> navigate){
         var heading=new Label("Learn from your corpus");heading.getStyleClass().add("heading");
         var intro=new Label("One production machine learns bidirectional substitution evidence from your corpus: machine-run active sweeps select the experiments, executable CLIPS colors carry the derived knowledge, and rule tasks give the theory author fixed briefs. Learning state lives under a durable context; invalidating it archives learned state and forks fresh heads without touching the corpus.");intro.setWrapText(true);
