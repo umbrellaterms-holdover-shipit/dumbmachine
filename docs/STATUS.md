@@ -1,6 +1,10 @@
 # Implementation status
 
-## ACTIVE — standalone operational repair (2026-12-19)
+## ACTIVE — real-corpus operational acceptance reopened (2026-12-20)
+
+Current assignment: [REAL_CORPUS_ACCEPTANCE.md](REAL_CORPUS_ACCEPTANCE.md), baseline `c99fa83`. Owner trial (~613k training sentences, ~74k vocabulary) did not demonstrate operational standalone acceptance. Archive Jade Moth: 48 events over 22m31s, no recorded provider requests, completed learning cycles or bootstrap progress, mostly runtime samples; screenshot shows bootstrap and unusable clipped/squeezed controls. Source review confirms repeated full-corpus per-token bootstrap with no progress/cancellation/checkpoint, same-worker telemetry starvation, queued requests outliving Pause, logical vs physical retry budgeting and missing explicit budget renewal. Actual bottleneck timing is not measured. **Open:** incremental bounded real-corpus workflow, all-stage cancellation and exact request-attempt safety, shared structured telemetry with independent live snapshots and useful archive, responsive scrollable UI across primary/lab screens, representative large-corpus and real FX acceptance. Prior offline passes below are historical scoped evidence (not a successful real-corpus run); no paid verification. Preserve owner DB/history and freeze AnaCat/Ganglion integration.
+
+## Historical — standalone operational repair (2026-12-19/20)
 
 **Standalone operational acceptance is now executed end-to-end on real local JDK 27 + native CLIPSJNI + real Windows JavaFX, offline (scripted providers at the external inference boundary only; zero paid inference).** Controlling assignment: [STANDALONE_COMPLETION.md](STANDALONE_COMPLETION.md). The scale/correctness (P0), primary-Learn continuous workflow (P1), scoring/promotion/COMPOSE correctness (P2), genuinely cold-start acceptance, and the new P0/P1 **operational-safety brief** (durable session budget, Learn lifecycle, telemetry, cold-start acceptance gate, real-JavaFX regressions) are committed (`ccd469d` → `6104953`); see the standalone ledger below for the per-item record. Historical results in the lower sections remain component/fixture evidence, not standalone acceptance. No Ganglion or AnaCat integration; owner continues live testing on the existing corpus (agent performed no paid verification).
 
