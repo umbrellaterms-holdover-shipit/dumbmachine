@@ -39,7 +39,9 @@ public final class DumbmachineApp extends Application {
         Thread.setDefaultUncaughtExceptionHandler((thread,error)->{dumbmachine.telemetry.SessionTelemetry.error("uncaught",error);error.printStackTrace();});
         var nav = new ListView<String>();
         var basic = java.util.List.of("Learn","Corpus","Chat","Generate","Performance","Settings");
-        var advanced = java.util.List.of("Learn","Sweep","Corpus","Chat","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments");
+        // STANDALONE P1: the primary paragraph Generate screen stays present in BOTH laboratory
+        // states. Enabling Laboratory tools only ADDS diagnostic pages; it never removes Generate.
+        var advanced = java.util.List.of("Learn","Sweep","Corpus","Chat","Generate","Performance","Settings","Overview","Vocabulary / Colors","Fragments","Productions / Versions","Generator","Active Learning","Experiments");
         nav.getItems().setAll(basic);
         var laboratory = new CheckBox("Laboratory tools");
         laboratory.setOnAction(e -> {

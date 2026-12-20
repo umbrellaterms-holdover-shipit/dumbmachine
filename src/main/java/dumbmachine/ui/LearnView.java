@@ -1,6 +1,6 @@
 package dumbmachine.ui;
 
-import dumbmachine.learning.LearningContext;
+import dumbmachine.learning.*;
 import dumbmachine.oracle.*;
 import dumbmachine.persistence.Database;
 import dumbmachine.persistence.Sql;
@@ -15,6 +15,7 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.util.*;
 import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
 /** Primary workflow: one machine, durable learning contexts, fresh heads on invalidation.
@@ -46,9 +47,39 @@ public final class LearnView {
         var table=new TableView<Row>();table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         var comparison=new TextArea();comparison.setEditable(false);comparison.setWrapText(true);comparison.setPrefRowCount(4);
         comparison.setPromptText("Historical head comparisons (matched settings only) appear here.");
+
+        // ---- STANDALONE P1: primary continuous learning workflow (the one the owner uses) ----
+        // One obvious Start / Pause (resume-safe) / Resume workflow backed by the shared production
+        // coordinator. It runs repeated bounded cycles automatically until explicit pause/stop, a
+        // resource or budget limit, a genuine lack of eligible work, or an unrecoverable error.
+        var learnControls=new Label("Continuous learning");learnControls.getStyleClass().add("heading");
+        var learnIntro=new Label("Start the machine learning continuously: the coordinator cold-starts from the "
+            +"corpus, runs bounded active sweeps, mines open queries, sends narrow code-only tasks to the theory author, "
+            +"scores/promotes/rejects locally, emits machine COMPOSE grammar, and reuses the adopted head for the next "
+            +"cycle — until you pause/stop, a budget/resource limit, or genuine exhaustion. No automatic paid run after launch.");
+        learnIntro.setWrapText(true);
+        var budget=new Spinner<Integer>(1,10000,64);budget.setEditable(true);
+        var workers=new Spinner<Integer>(1,16,4);workers.setEditable(true);
+        var exploration=new Spinner<Double>(0.0,1.0,0.15,0.05);exploration.setEditable(true);
+        var poolSize=new Spinner<Integer>(16,512,96);poolSize.setEditable(true);
+        var maxTasks=new Spinner<Integer>(1,16,2);maxTasks.setEditable(true);
+        var startLearning=new Button("Start learning");startLearning.getStyleClass().add("primary-button");
+        var pauseLearning=new Button("Pause (resume-safe)");pauseLearning.setDisable(true);
+        var resumeLearning=new Button("Resume");resumeLearning.setDisable(true);
+        var learningStatus=new Label("Idle.");learningStatus.setWrapText(true);
+        var learningLog=new TextArea();learningLog.setEditable(false);learningLog.setWrapText(true);
+        learningLog.setPrefRowCount(8);learningLog.setPromptText("Live learning progress appears here.");
+        var learningBox=new VBox(10,learnControls,learnIntro,
+            new HBox(8,new Label("Budget/cycle"),budget,new Label("Workers"),workers,new Label("Exploration"),exploration,
+                new Label("Pool"),poolSize,new Label("Max tasks"),maxTasks),
+            new HBox(8,startLearning,pauseLearning,resumeLearning),
+            learningStatus,new Label("Live progress"),learningLog);
+        VBox.setVgrow(learningLog,Priority.ALWAYS);
+
         var box=new VBox(10,heading,intro,corpus,models,contextLabel,
             new HBox(8,importButton,settings,invalidate,refresh),
-            status,ledger,evidence,new Label("Learners (current context)"),table,
+            status,ledger,evidence,learningBox,
+            new Label("Learners (current context)"),table,
             new Label("Head comparisons (historical)"),comparison);
         VBox.setVgrow(table,Priority.ALWAYS);
         class Controller{
@@ -132,6 +163,75 @@ public final class LearnView {
                 invalidate.setDisable(busy||loading);
                 refresh.setDisable(loading||busy);
             }
+            // ---- STANDALONE P1: continuous learning lifecycle (shared production coordinator) ----
+            final AtomicBoolean learningCancel=new AtomicBoolean(false);
+            void learningControls(){
+                boolean running=learningTask!=null;
+                startLearning.setDisable(running||loading);
+                pauseLearning.setDisable(!running);
+                resumeLearning.setDisable(!running||!learningPaused);
+            }
+            boolean learningPaused=false;
+            Task<LearningCoordinator.Continuous> learningTask;
+            void startLearning(boolean resume){
+                if(learningTask!=null)return; // already running (or resuming)
+                learningPaused=false;
+                learningCancel.set(false);
+                learningStatus.setText(resume?"Resuming continuous learning…":"Starting continuous learning…");
+                learningLog.clear();
+                startLearning.setDisable(true);pauseLearning.setDisable(true);resumeLearning.setDisable(true);
+                int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();
+                double ex=exploration.getValue();int mt=maxTasks.getValue();
+                var task=new Task<LearningCoordinator.Continuous>(){
+                    @Override protected LearningCoordinator.Continuous call()throws Exception{
+                        try(var c=Database.open(db)){
+                            var coordinator=new LearningCoordinator(c);
+                            var spec=CoordinatorRuntime.spec(c,b,w,ex,p,mt,
+                                OpenRouterOracle.versionFor(ModelSettings.current().oracleModel()));
+                            if(spec==null)throw new IllegalStateException("No active learner/context. Import a corpus and set a learner first.");
+                            updateMessage("Continuous learning starting under context "+spec.contextKey()+"…");
+                            CoordinatorRuntime.clearScriptedProviders();
+                            // Run up to a generous per-launch cycle cap; the loop keeps going until
+                            // pause/stop, no-progress, or the cap (owner re-runs for more).
+                            return coordinator.runContinuous(spec,
+                                (name,detail)->updateMessage("["+name+"] "+(detail==null?"":detail)),
+                                learningCancel::get,()->false,4096);
+                        }
+                    }
+                };
+                task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())learningLog.appendText(n+"\n");});
+                task.setOnSucceeded(e->{
+                    var con=task.getValue();
+                    learningTask=null;learningPaused=false;
+                    learningStatus.setText("Continuous learning "+con.summary());
+                    learningLog.appendText("RUN ENDED: "+con.summary()+"\n");
+                    startLearning.setDisable(false);pauseLearning.setDisable(true);resumeLearning.setDisable(true);
+                    reload();
+                });
+                task.setOnFailed(e->{
+                    learningTask=null;learningPaused=false;
+                    learningStatus.setText("Continuous learning failed: "+task.getException().getMessage());
+                    learningLog.appendText("FAILED: "+task.getException().getMessage()+"\n");
+                    startLearning.setDisable(false);pauseLearning.setDisable(true);resumeLearning.setDisable(true);
+                });
+                learningTask=task;
+                worker.execute(task);
+            }
+            void pauseLearning(){
+                if(learningTask==null)return;
+                learningCancel.set(true);
+                learningPaused=true;
+                learningStatus.setText("Pausing continuous learning at the next safe cycle boundary (state saved; resumable)…");
+                pauseLearning.setDisable(true);resumeLearning.setDisable(true);
+            }
+            void resumeLearning(){
+                if(learningTask!=null)return;
+                // A paused run terminated its task at a safe boundary; starting a fresh continuous
+                // run resumes from the durable head/context (bootstrap idempotent, sweep resumable,
+                // open queries already-resolved are never re-authored).
+                learningPaused=false;
+                startLearning(true);
+            }
             Snapshot load()throws Exception{
                 var s=ModelSettings.current();
                 try(var c=Database.open(db)){
@@ -190,6 +290,9 @@ public final class LearnView {
         final var controller=new Controller();
         refresh.setOnAction(e->controller.reload());
         invalidate.setOnAction(e->controller.invalidate());
+        startLearning.setOnAction(e->controller.startLearning(false));
+        pauseLearning.setOnAction(e->controller.pauseLearning());
+        resumeLearning.setOnAction(e->controller.resumeLearning());
         controller.columns();
         box.parentProperty().addListener((o,a,n)->{if(n!=null&&!controller.busy)controller.reload();});
         controller.reload();

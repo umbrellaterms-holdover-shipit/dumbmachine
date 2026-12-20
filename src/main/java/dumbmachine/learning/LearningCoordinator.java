@@ -11,6 +11,7 @@ import dumbmachine.settings.ModelSettings;
 import java.sql.*;
 import java.time.Duration;
 import java.util.*;
+import java.util.function.BooleanSupplier;
 
 /**
  * One machine-owned integration cycle (INTEGRATION_COMPLETION §2.B critical path): the machine owns
@@ -52,11 +53,13 @@ public final class LearningCoordinator {
     private final Connection c;
     public LearningCoordinator(Connection c){this.c=c;}
 
-    public Cycle runCycle(Spec s)throws Exception{return runCycle(s,NOOP);}
+    public Cycle runCycle(Spec s)throws Exception{return runCycle(s,NOOP,()->false);}
+    public Cycle runCycle(Spec s,StageLog progress)throws Exception{return runCycle(s,progress,()->false);}
 
-    public Cycle runCycle(Spec s,StageLog progress)throws Exception{
+    public Cycle runCycle(Spec s,StageLog progress,BooleanSupplier pause)throws Exception{
         if(s==null||s.contextKey()==null||s.oracleVersion()==null||s.oracle()==null||s.author()==null)
             throw new IllegalArgumentException("Coordinator spec incomplete");
+        if(pause==null)throw new IllegalArgumentException("Coordinator pause hook required");
         var context=new LearningContext(c);
         progress.log("fence",s.contextKey());
         context.fence(s.contextKey());
@@ -82,7 +85,7 @@ public final class LearningCoordinator {
         long runId=sweep.create("coordinated",s.budget(),s.workers(),s.exploration(),
             sweepSeed,1,s.pool(),s.oracleVersion());
         progress.log("sweep.run","run "+runId);
-        var report=sweep.run(runId,s.oracle(),()->false,
+        var report=sweep.run(runId,s.oracle(),pause,
             counts->progress.log("sweep",counts.complete()+"/"+s.budget()+" judged ("+counts.valid()+" valid, "+counts.invalid()+" invalid)"));
         // 4) Mine supported open queries (observed-only constraints; zero oracle).
         progress.log("mine","");
@@ -96,6 +99,14 @@ public final class LearningCoordinator {
         String authorModel=ModelSettings.current().authorModel();
         for(var open:opens){
             if(tasksOpened>=s.maxTasks())break;
+            // Deduplicate: never re-open a task for a query that already reached a terminal state
+            // (promoted/rejected/skipped) under this context. Prevents re-authoring the same open
+            // query on every continuous cycle.
+            long resolved=Sql.number(c,"""
+                SELECT COUNT(*) FROM dm_v2_rule_tests t JOIN dm_v2_rule_task_authors a ON a.test_id=t.id
+                WHERE t.context_key=? AND t.query_id=? AND a.state IN ('promoted','rejected','skipped')
+                """,s.contextKey(),open.queryId());
+            if(resolved>0){progress.log("task.skip","query "+open.queryId()+" already resolved");continue;}
             var service=new RuleTaskService(c);
             progress.log("task.open","query "+open.queryId());
             var brief=service.open(open,s.contextKey(),head,"dm-v2-fragment",authorModel);
@@ -130,6 +141,61 @@ public final class LearningCoordinator {
         }
         return new Cycle(report.counts().complete(),summary.queriesExamined(),summary.queriesOpen(),
             tasksOpened,promoted,rejected,composed,head);
+    }
+
+    public record Continuous(Cycle last,int cyclesRun,boolean paused,boolean stopped,
+                             boolean noProgress,boolean exhausted,long head){
+        public String summary(){
+            return "cycles="+cyclesRun+" head=#"+head+(last==null?"":" last sweep="+last.sweepJudgments()
+                +" tasks="+last.tasksOpened()+" promoted="+last.promoted()+" composed="+last.composed())
+                +(paused?" · PAUSED":"")+(stopped?" · STOPPED":"")+(noProgress?" · no-progress (exhausted)":"")
+                +(exhausted?" · budget/candidate-space exhausted":"");
+        }
+    }
+
+    /** Run repeated bounded cycles automatically (continuous autonomous learning, STANDALONE P1):
+     *  bootstrap/materialize → sweep → mine open queries → task author → score → promote/reject →
+     *  machine COMPOSE → refresh adopted head → acquire again. Each cycle is bounded by the Spec's
+     *  per-cycle budget; the loop keeps going until the caller pauses/stops, a genuine no-progress
+     *  state is reached (a cycle produced no new judgments, no new tasks and no promotions), or an
+     *  explicit unrecoverable error. The sweep inside each cycle honors the pause hook at safe
+     *  boundaries; open queries already resolved are never re-authored (dedupe), and the adopted head
+     *  is reused on the next cycle. Persists nothing beyond the coordinator's own durable rows; the
+     *  caller's worker owns the connection for the whole loop (no shared CLIPS/SQLite races). */
+    public Continuous runContinuous(Spec s,StageLog progress,BooleanSupplier pause,BooleanSupplier stop,
+                                    int maxCycles)throws Exception{
+        if(maxCycles<1)throw new IllegalArgumentException("maxCycles must be >=1");
+        Cycle last=null;
+        int cycles=0;
+        boolean stopped=false,noProgress=false,exhausted=false;
+        long head=-1;
+        while(cycles<maxCycles){
+            if(stop.getAsBoolean()){stopped=true;break;}
+            if(pause.getAsBoolean())break;
+            // Re-read the learner head each cycle so the adopted head is reused as the base for the
+            // next cycle's acquisition (the model, rules and sweep all follow the current head).
+            var ps=new PopulationStore(c);
+            var learner=ps.getLearner(s.learnerId());
+            head=learner.currentVersion();
+            progress.log("cycle",(cycles+1)+"/"+maxCycles+" head #"+head);
+            last=runCycle(s,progress,pause);
+            cycles++;
+            if(stop.getAsBoolean()){stopped=true;break;}
+            if(pause.getAsBoolean())break;
+            // No-progress guard: a cycle that added no judgments, opened no task and promoted nothing
+            // cannot make further supported progress — stop instead of spinning.
+            if(last.sweepJudgments()==0&&last.tasksOpened()==0&&last.promoted()==0){
+                noProgress=true;
+                progress.log("cycle.stop","no new judgments/tasks/promotions this cycle — exhausted");
+                break;
+            }
+            if(last.sweepJudgments()==0&&last.promoted()==0){
+                // Still mining/authoring but no new evidence — continue until maxTasks/promotions stop.
+                if(last.tasksOpened()==0){noProgress=true;break;}
+            }
+        }
+        if(!stopped&&!noProgress&&cycles>=maxCycles)exhausted=true;
+        return new Continuous(last,cycles,pause.getAsBoolean(),stopped,noProgress,exhausted,head);
     }
 
     /** Rule-informed sweep model over the current head with lazy executable color classification. */

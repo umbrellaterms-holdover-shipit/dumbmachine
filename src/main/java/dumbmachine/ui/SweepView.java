@@ -31,19 +31,13 @@ import java.util.function.Consumer;
 public final class SweepView {
     private SweepView(){}
 
-    /** Offline acceptance seam (INTEGRATION_COMPLETION §3.6): inject scripted providers at the
-     *  EXTERNAL INFERENCE BOUNDARY so the production coordinator can be driven through the real
-     *  JavaFX controls without any provider call or payment. Never a metric/mock on the live path:
-     *  when nothing is injected the cycle uses the configured models exactly as before, and the
-     *  override is consumed (wrapped, then cleared) by the next cycle invocation. */
-    private static volatile ActiveSweep.Oracle scriptedOracle;
-    private static volatile LearningCoordinator.Author scriptedAuthor;
-    private static volatile String scriptedOracleVersion;
+    /** Offline acceptance seam: shared with the primary Learn workflow via
+     *  {@link CoordinatorRuntime}. Never a metric/mock on the live path. */
     public static void injectScriptedProviders(ActiveSweep.Oracle oracle,LearningCoordinator.Author author,String oracleVersion){
-        scriptedOracle=oracle;scriptedAuthor=author;scriptedOracleVersion=oracleVersion;
+        CoordinatorRuntime.injectScriptedProviders(oracle,author,oracleVersion);
     }
     public static void clearScriptedProviders(){
-        scriptedOracle=null;scriptedAuthor=null;scriptedOracleVersion=null;
+        CoordinatorRuntime.clearScriptedProviders();
     }
 
     public static VBox open(Executor worker, Path db){
@@ -137,49 +131,43 @@ public final class SweepView {
             int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();double ex=exploration.getValue();int mt=maxTasks.getValue();
             status.setText("Running learning cycle (budget "+b+", workers "+w+", exploration "+String.format(Locale.ROOT,"%.2f",ex)+", max tasks "+mt+")…");
             cycleReport.clear();
-            var task=new Task<LearningCoordinator.Cycle>(){
-                @Override protected LearningCoordinator.Cycle call()throws Exception{
-                    // Worker-owned connection for the WHOLE cycle (defect 3): classifier, oracle, author
-                    // run and every promotion/composition share one connection that stays open.
+            cancel.set(false);pause.setDisable(false);cycle.setDisable(true);
+            var task=new Task<LearningCoordinator.Continuous>(){
+                @Override protected LearningCoordinator.Continuous call()throws Exception{
+                    // Worker-owned connection for the WHOLE continuous run (defect 3): classifier,
+                    // oracle, author and every promotion/composition share one open connection.
                     try(var c=Database.open(db)){
-                        var cfg=contextConfig(c);
-                        if(cfg==null)throw new IllegalStateException("No active learner/context. Import a corpus and set a learner first.");
-                        var settings=ModelSettings.current();
-                        String oracleVersion=OpenRouterOracle.versionFor(settings.oracleModel());
-                        // Production hooks: configured oracle + CoordinatorAuthor (theory author writes
-                        // production rule code only, driven by the machine-defined task brief). When an
-                        // offline-acceptance override is present, the scripted providers replace ONLY the
-                        // external inference boundary; everything else is the production coordinator.
-                        var injectedOracle=scriptedOracle;
-                        var injectedAuthor=scriptedAuthor;
-                        var injectedVersion=scriptedOracleVersion;
-                        if(injectedVersion!=null)oracleVersion=injectedVersion;
-                        var authorHook=injectedAuthor!=null?injectedAuthor:new dumbmachine.author.CoordinatorAuthor(c);
                         var coordinator=new LearningCoordinator(c);
-                        var spec=new LearningCoordinator.Spec(cfg.contextKey(),cfg.learnerId(),b,w,ex,p,mt,
-                            oracleVersion,injectedOracle!=null?injectedOracle:cfg.oracle(),authorHook);
-                        updateMessage("Coordinator cycle starting under context "+cfg.contextKey()+"…");
-                        clearScriptedProviders();
-                        return coordinator.runCycle(spec);
+                        // Shared production path (CoordinatorRuntime.spec): same hooks as the primary
+                        // Learn workflow. Scripted providers replace ONLY the external inference
+                        // boundary; everything else is the production coordinator.
+                        var spec=CoordinatorRuntime.spec(c,b,w,ex,p,mt,OpenRouterOracle.versionFor(ModelSettings.current().oracleModel()));
+                        if(spec==null)throw new IllegalStateException("No active learner/context. Import a corpus and set a learner first.");
+                        updateMessage("Coordinator continuous run starting under context "+spec.contextKey()+"…");
+                        CoordinatorRuntime.clearScriptedProviders();
+                        return coordinator.runContinuous(spec,
+                            (name,detail)->updateMessage("["+name+"] "+(detail==null?"":detail)),
+                            cancel::get,()->false,mt);
                     }
                 }
             };
             task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())batchLog.appendText("[cycle] "+n+"\n");});
             task.setOnSucceeded(ev->{
-                var cy=task.getValue();
-                status.setText("Cycle complete: head #"+cy.head()+" · "+cy.sweepJudgments()+" sweep judgments · "
-                    +cy.queriesExamined()+" queries examined, "+cy.queriesOpen()+" open · "+cy.tasksOpened()+" tasks · "
-                    +cy.promoted()+" promoted, "+cy.rejected()+" rejected · "+cy.composed()+" machine COMPOSE rules.");
+                var con=task.getValue();
+                var cy=con.last();
+                status.setText("Coordinator "+con.summary());
                 cycleReport.setText(String.format(Locale.ROOT,
-                    "Sweep judgments: %d%nQueries examined: %d  open: %d%nRule tasks opened: %d%nPromoted: %d  rejected: %d%n"
-                    +"Machine COMPOSE rules: %d%nNew sealed head: #%d",
-                    cy.sweepJudgments(),cy.queriesExamined(),cy.queriesOpen(),cy.tasksOpened(),cy.promoted(),cy.rejected(),cy.composed(),cy.head()));
-                cycle.setDisable(false);run.setDisable(false);
+                    "Continuous run:%n%s%nLast cycle:%nSweep judgments: %d%nQueries examined: %d  open: %d%n"
+                    +"Rule tasks opened: %d%nPromoted: %d  rejected: %d%nMachine COMPOSE rules: %d%nHead: #%d",
+                    con.summary(),
+                    cy==null?0:cy.sweepJudgments(),cy==null?0:cy.queriesExamined(),cy==null?0:cy.queriesOpen(),
+                    cy==null?0:cy.tasksOpened(),cy==null?0:cy.promoted(),cy==null?0:cy.rejected(),cy==null?0:cy.composed(),con.head()));
+                cycle.setDisable(false);run.setDisable(false);pause.setDisable(true);
             });
             task.setOnFailed(ev->{
                 status.setText("Cycle failed: "+task.getException().getMessage());
                 cycleReport.setText("Cycle failed: "+task.getException().getMessage());
-                cycle.setDisable(false);run.setDisable(false);
+                cycle.setDisable(false);run.setDisable(false);pause.setDisable(true);
             });
             worker.execute(task);
         });
