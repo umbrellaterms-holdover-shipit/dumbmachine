@@ -1,5 +1,19 @@
 # Implementation status
 
+## ACTIVE — integration completion correction (2026-12-19)
+
+**Integrated learner not accepted; implementation outstanding.** The reviewed P0–P8 delivery at `b81eb572c3009fd945a9ee0f198ef07fc76869d4` reports successful component/native/UI smoke verification, but source audit found missing production orchestration, cold-start and lazy generation wiring, a closed database connection captured by the sweep classifier, holdout exposure and unenforced promotion policy. Read [INTEGRATION_COMPLETION.md](INTEGRATION_COMPLETION.md) alongside the controlling original mandate. The previous ledger below is component-verification history, not end-to-end acceptance.
+
+| Integration checkpoint | Status |
+|---|---|
+| Normal imported corpus → fresh context bootstrap and real bidirectional acquisition | Outstanding |
+| Shared production coordinator → evidence mining → real author adapter → validated, isolated scoring and policy-gated promotion | Outstanding |
+| Machine-derived COMPOSE + lazy learned color reuse in acquisition/generation/recognition/completion | Outstanding |
+| Durable budget, pause/resume, stale-context and online learning on the integrated path | Outstanding |
+| Normal Learn/Generate/Chat workflow, end-to-end offline acceptance and final verification | Outstanding |
+
+No new live or local execution verification by reviewer; source audit only. Paid inference remains owner-gated. Update this ledger with actual commits and evidence, not phase-count claims.
+
 ## Active architecture correction — 2026-12-19
 
 **Implementation outstanding.** [BIDIRECTIONAL_RULE_LEARNING.md](BIDIRECTIONAL_RULE_LEARNING.md) is the controlling mandate. Baseline `362a6304d0b8453403569f2db6b934292f75f8f4`. The previous author-driven pipeline and its learned state are rejected; prior checkpoints, demonstrations and tests do not establish acceptance of the restored learner. The assignment includes safe invalidation, V2 bidirectional acquisition, executable colors, code-only author tasks, sparse rule-informed prediction, and real corpus-backed generation. Begin at V2 reference `9e5f41c6aa6773a47eeaa0da1d9ed5fd7ab79d69`; keep prior status below as historical evidence and update this section with actual implementation/verification.
