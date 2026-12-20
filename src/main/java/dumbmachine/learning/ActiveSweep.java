@@ -112,6 +112,7 @@ public final class ActiveSweep {
         Set<Long> frontierFragments = new LinkedHashSet<>(), frontierQueries = new LinkedHashSet<>();
         int batch = (int) Sql.number(c, "SELECT COALESCE(MAX(batch),0) FROM dm_v2_pairs WHERE run_id=?", runId);
         var rng = new Random(seed(runId));
+        model.observationsSettled(); // fold evidence settled outside this run before first selection
         boolean exhausted = false; // candidate space fully owned/observed — nothing left to buy
 
         ExecutorService executor = Executors.newFixedThreadPool(workers, r -> {
@@ -220,6 +221,7 @@ public final class ActiveSweep {
                     failPair(runId, d.key(), "observation appeared during dispatch");
                 } else {
                     completePair(runId, d.key(), judgment, (System.nanoTime() - started) / 1_000_000_000.0);
+                    model.observationsSettled(); // refresh cross-population aggregates from the delta
                     Double predicted = predicted(runId, d.key());
                     if (judgment == EvidenceStoreV2.Judgment.VALID) {
                         ff.add(d.key().fragmentId()); fq.add(d.key().queryId());

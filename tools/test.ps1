@@ -59,7 +59,9 @@ $tests = @(
     'dumbmachine.PopulationCompareTest',
     'dumbmachine.RecombinationTest',
     'dumbmachine.TelemetryTest',
-    'dumbmachine.DiscoveryTest'
+    'dumbmachine.DiscoveryTest',
+    'dumbmachine.AttemptGateTest',
+    'dumbmachine.RealCorpusScaleAcceptanceTest'
 )
 $logDir = Join-Path $Root 'out\test-logs'
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null

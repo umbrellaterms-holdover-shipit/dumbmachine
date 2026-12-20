@@ -13,6 +13,12 @@ import java.sql.SQLException;
 public interface SweepModel {
     Prediction predict(String contextKey, long fragmentId, long queryId) throws SQLException;
 
+    /** Called by the sweep AFTER new observation rows are durably settled, so models maintaining
+     *  cross-population aggregates can refresh from the delta ONCE per settlement instead of
+     *  polling per predict (REAL_CORPUS_ACCEPTANCE P0: no hidden all-population work in the
+     *  per-predict path). Default no-op for stateless models. Same-thread as selection. */
+    default void observationsSettled() {}
+
     /** Predicted probability (0..1) plus the acquisition score used for greedy selection.
      *  {@code ruleInformed} is true when the prediction leaned on a rule-derived color. */
     record Prediction(double probability, double score, boolean ruleInformed) {

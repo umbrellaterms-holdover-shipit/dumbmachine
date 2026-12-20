@@ -50,7 +50,8 @@ public final class RuleInformedSweepModel implements SweepModel {
     /** Fragment binary counts GROUP BY over the context's observations (sparse: one row per
      *  fragment with any binary evidence). Refreshed when the observation row count changes. */
     private Map<Long, long[]> fragmentBinary;
-    private long fragmentBinaryObsRows = -1;
+    /** Max dm_v2_observations.rowid merged into {@link #fragmentBinary} (delta watermark). */
+    private long fragmentBinaryWatermark;
     /** query -> colors seen among its observed fragments (for bounded reach). Built only from
      *  already-known colors (persisted predictions + runtime classifications) — never a mass
      *  classification of the population. */
@@ -224,11 +225,13 @@ public final class RuleInformedSweepModel implements SweepModel {
             catch (SQLException e) { throw new UncheckedSQL(e); }
         });
     }
-    /** Sparse fragment binary counts (GROUP BY, one row per fragment with binary evidence); the
-     *  observation row count detects new evidence so aggregates stay current between batches. */
+    /** Sparse fragment binary counts (GROUP BY, one row per fragment with binary evidence). Built
+     *  ONCE, then kept current ONLY by {@link #observationsSettled()} delta merges — the per-predict
+     *  path never re-scans the observation table (REAL_CORPUS_ACCEPTANCE P0: no hidden all-population
+     *  work per acquisition decision; polling a row COUNT per predict forced a full GROUP BY rebuild
+     *  after every settled judgment, which is the real-corpus pathology this replaces). */
     private void refreshFragmentBinary() throws SQLException {
-        long obsRows = Sql.number(c, "SELECT COUNT(*) FROM dm_v2_observations WHERE context_key=?", contextKey);
-        if (fragmentBinary != null && obsRows == fragmentBinaryObsRows) return;
+        if (fragmentBinary != null) return;
         var map = new HashMap<Long, long[]>();
         try (var p = Sql.prepare(c, """
                 SELECT fragment_id, SUM(judgment='VALID'), SUM(judgment='INVALID')
@@ -237,8 +240,39 @@ public final class RuleInformedSweepModel implements SweepModel {
                 """, contextKey); var r = p.executeQuery()) {
             while (r.next()) map.put(r.getLong(1), new long[]{r.getLong(2), r.getLong(3)});
         }
+        try (var p = Sql.prepare(c, "SELECT COALESCE(MAX(rowid),0) FROM dm_v2_observations WHERE context_key=?",
+                contextKey); var r = p.executeQuery()) {
+            fragmentBinaryWatermark = r.next() ? r.getLong(1) : 0L;
+        }
         fragmentBinary = map;
-        fragmentBinaryObsRows = obsRows;
+    }
+
+    @Override public void observationsSettled() {
+        try { mergeFragmentBinaryDelta(); } catch (SQLException e) { throw new UncheckedSQL(e); }
+    }
+
+    /** Merge only observation rows newer than the watermark into the cached aggregates. */
+    private void mergeFragmentBinaryDelta() throws SQLException {
+        if (fragmentBinary == null) return; // never built; first predict does the full pass
+        long next = fragmentBinaryWatermark;
+        var delta = new HashMap<Long, long[]>();
+        try (var p = Sql.prepare(c, """
+                SELECT rowid, fragment_id, judgment FROM dm_v2_observations
+                WHERE context_key=? AND rowid>? AND judgment IN ('VALID','INVALID')
+                """, contextKey, fragmentBinaryWatermark); var r = p.executeQuery()) {
+            while (r.next()) {
+                next = Math.max(next, r.getLong(1));
+                long[] counts = delta.computeIfAbsent(r.getLong(2), k -> new long[]{0, 0});
+                if ("VALID".equals(r.getString(3))) counts[0]++; else counts[1]++;
+            }
+        }
+        if (delta.isEmpty()) return;
+        for (var e : delta.entrySet()) {
+            long[] merged = fragmentBinary.computeIfAbsent(e.getKey(), k -> new long[]{0, 0});
+            merged[0] += e.getValue()[0];
+            merged[1] += e.getValue()[1];
+        }
+        fragmentBinaryWatermark = next;
     }
 
     /** Compatibility of a color within a query's observed population: [valid classified C, observed classified C]. */
