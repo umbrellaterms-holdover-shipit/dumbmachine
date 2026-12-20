@@ -12,7 +12,7 @@ import java.util.*;
  *  score is the expected binary information spread over the query's UNKNOWN mass multiplied by
  *  the {@code color-reach} factor (correction 8): resolving color {@code C}'s compatibility in
  *  {@code q} propagates to every other query bound to {@code C} and every other fragment the
- *  classifier derives {@code C} for. A pair with zero reach is never bought on individual
+ *  classifier derives it for. A pair with zero color-reach is never bought on individual
  *  uncertainty alone. Color derivation is lazy and prediction-cache-backed (mandate §2: a new
  *  fragment inherits predictive properties immediately when a new rule's predicate applies). */
 public final class RuleInformedSweepModel implements SweepModel {
@@ -26,54 +26,104 @@ public final class RuleInformedSweepModel implements SweepModel {
     private final Connection c;
     private final String contextKey;
     private final BayesianMembershipEstimator estimator;
-    private final CandidatePopulation population;
-    private final List<Long> queryPool;
     private final ColorClassifier classifier;
-    /** Lazy per-query observed partition (by queryId): fragment -> judgment. */
+
+    /** Population size of the learner's candidate fragments (TRAIN token leaves ∪ context-observed
+     *  fragments). Never materialized as a list at owner scale — counts and sparse evidence only. */
+    private final long populationSize;
+    /** Optional prediction-cache identity for seeding the color-reach index from persisted
+     *  INFERRED facts (nullable in component tests). */
+    private final Long predictionVersion;
+    private final String predictionHash;
+
+    /** Per-query observed partition (by queryId): fragment -> judgment. Bounded: only the query's
+     *  own observed rows, never the population. */
     private final Map<Long, Map<Long, EvidenceStoreV2.Judgment>> partitionCache = new HashMap<>();
+    /** Cached per-query VALID/INVALID counts (estimator query-side term). */
+    private final Map<Long, long[]> queryCountsCache = new HashMap<>();
     /** Lazy per-fragment derived colors (cached so repeated queries cost one classification). */
     private final Map<Long, Set<Long>> colorCache = new HashMap<>();
     /** Lazy per-(query,color) compatibility [valid, observed]. */
     private final Map<Long, Map<Long, long[]>> compatibilityCache = new HashMap<>();
 
+    // ---- bounded aggregate view of the sparse evidence (REAL_CORPUS_ACCEPTANCE P0) ----
+    /** Fragment binary counts GROUP BY over the context's observations (sparse: one row per
+     *  fragment with any binary evidence). Refreshed when the observation row count changes. */
+    private Map<Long, long[]> fragmentBinary;
+    private long fragmentBinaryObsRows = -1;
+    /** query -> colors seen among its observed fragments (for bounded reach). Built only from
+     *  already-known colors (persisted predictions + runtime classifications) — never a mass
+     *  classification of the population. */
+    private Map<Long, Set<Long>> queryColors;
+    /** fragment -> queries whose observed population contains it (reverse index for runtime merges). */
+    private Map<Long, List<Long>> queriesObserving;
+    /** color -> number of fragments KNOWN (persisted or runtime-classified) to carry it. */
+    private Map<Long, Integer> colorFragmentCount;
+    /** fragments already reflected in {@code colorFragmentCount}. */
+    private Set<Long> colorCountedFragments;
+
     public RuleInformedSweepModel(Connection c, String contextKey, List<Long> fragmentPool,
                                   List<Long> queryPool, ColorClassifier classifier) {
+        this(c, contextKey, fragmentPool.size(), classifier, null, null);
+    }
+
+    /** Scale-safe constructor: population SIZE + sparse evidence, no materialized id lists. */
+    public RuleInformedSweepModel(Connection c, String contextKey, long populationSize,
+                                  ColorClassifier classifier, Long predictionVersion, String predictionHash) {
         this.c = c;
         this.contextKey = contextKey;
         this.estimator = new BayesianMembershipEstimator(c);
-        this.population = new CandidatePopulation(c, contextKey, fragmentPool);
-        this.queryPool = List.copyOf(queryPool);
+        this.populationSize = Math.max(0, populationSize);
         this.classifier = classifier;
+        this.predictionVersion = predictionVersion;
+        this.predictionHash = predictionHash;
     }
 
     @Override
     public Prediction predict(String contextKey, long fragmentId, long queryId) throws SQLException {
         if (!this.contextKey.equals(contextKey)) throw new IllegalArgumentException("Model bound to a different context");
-        var partition = population.partition(queryId);
-        if (partition.valid().contains(fragmentId) || partition.invalid().contains(fragmentId))
+        var obs = partitionOf(queryId);
+        if (obs.containsKey(fragmentId))
             return new Prediction(1.0, 0.0, false); // already observed; never re-bought
 
         double empirical = estimator.probabilityValid(fragmentId, queryId, contextKey);
         Set<Long> colors = derivedColors(fragmentId);
-        double reach = colors.isEmpty() ? 0.0 : reach(fragmentId, queryId, colors);
-        double probability = blend(empirical, fragmentId, queryId, colors);
+        double reach = colors.isEmpty() ? 0.0 : reach(queryId, colors);
+        double probability = blend(empirical, queryId, colors);
         boolean ruleInformed = !colors.isEmpty();
 
-        // score_query: spread probabilities over the UNKNOWN mass -> EBI(valid, invalid, uncertain)
-        double validMass = partition.valid().size();
-        double invalidMass = partition.invalid().size();
-        for (long unknown : partition.unknown()) {
-            double p = estimator.probabilityValid(unknown, queryId, contextKey);
-            validMass += p;
-            invalidMass += 1.0 - p;
+        // score_query: spread probabilities over the UNKNOWN mass -> EBI(valid, invalid, uncertain).
+        // Computed EXACTLY as the reference loop but from cached aggregates + the sparse evidence,
+        // so an owner-sized population costs arithmetic, not one SQL pair per unknown fragment.
+        long[] qc = queryCounts(queryId);
+        int obsValid = 0, obsInvalid = 0, obsUncertain = 0;
+        for (var j : obs.values()) switch (j) {
+            case VALID -> obsValid++;
+            case INVALID -> obsInvalid++;
+            case UNCERTAIN -> obsUncertain++;
         }
-        double utility = Information.expectedBinaryInformation(validMass, invalidMass, partition.uncertain().size());
+        refreshFragmentBinary();
+        int observedSparse = 0;
+        for (long f : obs.keySet()) if (fragmentBinary.containsKey(f)) observedSparse++;
+        long sparseUnknown = fragmentBinary.size() - observedSparse;
+        long zeroUnknown = Math.max(0, populationSize - fragmentBinary.size() - (obs.size() - observedSparse));
+        double p0 = (1.0 + qc[0]) / (2.0 + qc[0] + qc[1]); // alpha=beta=1, zero-evidence fragments
+        double sumP = 0.0;
+        for (var e : fragmentBinary.entrySet()) {
+            if (obs.containsKey(e.getKey())) continue;
+            double yes = 1.0 + qc[0] + e.getValue()[0];
+            double no = 1.0 + qc[1] + e.getValue()[1];
+            sumP += yes / (yes + no);
+        }
+        double validMass = obsValid + zeroUnknown * p0 + sumP;
+        double invalidMass = obsInvalid + zeroUnknown * (1.0 - p0) + (sparseUnknown - sumP);
+        double utility = Information.expectedBinaryInformation(validMass, invalidMass, obsUncertain);
         double score = utility * reach;
         return new Prediction(probability, score, ruleInformed);
     }
 
     /** Support-weighted blend of the empirical estimate and the rule-informed compatibility. */
-    private double blend(double empirical, long fragmentId, long queryId, Set<Long> colors) throws SQLException {
+    private double blend(double empirical, long queryId, Set<Long> colors) throws SQLException {
         if (colors.isEmpty()) return empirical;
         double weighted = 0.0, total = 0.0;
         for (long color : colors) {
@@ -85,30 +135,75 @@ public final class RuleInformedSweepModel implements SweepModel {
         return total > 0 ? 0.5 * empirical + 0.5 * ruleP : empirical;
     }
 
-    /** Color-reach of (fragment,query): this query + other queries bound to a shared color +
-     *  other fragments classified to a shared color (correction 8). */
-    private double reach(long fragmentId, long queryId, Set<Long> colors) throws SQLException {
+    /** Color-reach of (fragment,query) over BOUNDED indexes: 1 + the number of OTHER queries whose
+     *  observed population carries a shared color + the number of OTHER fragments KNOWN to carry a
+     *  shared color. "Known" = persisted prediction-cache rows plus colors derived during this
+     *  model's lifetime — the machine never mass-classifies the population to score one pair
+     *  (REAL_CORPUS_ACCEPTANCE P0: hidden all-population work removed; semantics preserved in the
+     *  sparse-evidence limit the reference operated on). The fragment's own colors were just
+     *  classified (non-empty), so its own contribution per shared color is subtracted. */
+    private double reach(long queryId, Set<Long> colors) throws SQLException {
+        refreshReachIndexes();
         double count = 1.0; // the pair itself propagates value to its own query/fragment
-        for (long other : queryPool) {
-            if (other == queryId) continue;
-            for (long color : colors) {
-                if (compatibility(other, color)[1] > 0) { count += 1.0; break; }
-            }
+        for (var e : queryColors.entrySet()) {
+            if (e.getKey() == queryId) continue;
+            for (long color : colors) if (e.getValue().contains(color)) { count += 1.0; break; }
         }
-        for (long frag : population.fragmentIds()) {
-            if (frag == fragmentId) continue;
-            for (long color : colors) {
-                if (derivedColors(frag).contains(color)) { count += 1.0; break; }
-            }
+        for (long color : colors) {
+            Integer n = colorFragmentCount.get(color);
+            if (n != null) count += Math.max(0, n - 1); // minus the fragment itself
         }
         return count;
     }
 
+    /** Build the bounded reach indexes once: persisted INFERRED color facts (one bounded query)
+     *  plus the context's observed (query, fragment) edges; no classification is triggered. */
+    private void refreshReachIndexes() throws SQLException {
+        if (colorFragmentCount != null) return;
+        colorFragmentCount = new HashMap<>();
+        colorCountedFragments = new HashSet<>();
+        queryColors = new HashMap<>();
+        queriesObserving = new HashMap<>();
+        var persisted = new HashMap<Long, Set<Long>>();
+        if (predictionVersion != null && predictionHash != null) {
+            try (var p = Sql.prepare(c, """
+                    SELECT fragment_id, color_id FROM dm_v2_predictions
+                    WHERE context_key=? AND version_id=? AND rules_hash=?
+                    """, contextKey, predictionVersion, predictionHash); var r = p.executeQuery()) {
+                while (r.next()) persisted.computeIfAbsent(r.getLong(1), k -> new HashSet<>()).add(r.getLong(2));
+            }
+        }
+        for (var e : persisted.entrySet()) {
+            colorCountedFragments.add(e.getKey());
+            for (long color : e.getValue()) colorFragmentCount.merge(color, 1, Integer::sum);
+        }
+        try (var p = Sql.prepare(c, "SELECT query_id, fragment_id FROM dm_v2_observations WHERE context_key=?", contextKey);
+             var r = p.executeQuery()) {
+            while (r.next()) {
+                long q = r.getLong(1), f = r.getLong(2);
+                queriesObserving.computeIfAbsent(f, k -> new ArrayList<>()).add(q);
+                var colors = persisted.get(f);
+                if (colors != null) queryColors.computeIfAbsent(q, k -> new HashSet<>()).addAll(colors);
+            }
+        }
+    }
     private Set<Long> derivedColors(long fragmentId) throws SQLException {
-        return colorCache.computeIfAbsent(fragmentId, id -> {
-            try { return classifier.colorsOf(id); }
-            catch (SQLException e) { throw new UncheckedSQL(e); }
-        });
+        Set<Long> cached = colorCache.get(fragmentId);
+        if (cached != null) return cached;
+        Set<Long> colors;
+        try { colors = classifier.colorsOf(fragmentId); }
+        catch (SQLException e) { colors = Set.of(); }
+        colorCache.put(fragmentId, colors);
+        if (!colors.isEmpty()) {
+            refreshReachIndexes();
+            if (colorCountedFragments.add(fragmentId)) {
+                for (long color : colors) colorFragmentCount.merge(color, 1, Integer::sum);
+                var observing = queriesObserving.get(fragmentId);
+                if (observing != null)
+                    for (long q : observing) queryColors.computeIfAbsent(q, k -> new HashSet<>()).addAll(colors);
+            }
+        }
+        return colors;
     }
 
     private Map<Long, EvidenceStoreV2.Judgment> partitionOf(long queryId) throws SQLException {
@@ -122,6 +217,28 @@ public final class RuleInformedSweepModel implements SweepModel {
                 return map;
             } catch (SQLException e) { throw new UncheckedSQL(e); }
         });
+    }
+    private long[] queryCounts(long queryId) throws SQLException {
+        return queryCountsCache.computeIfAbsent(queryId, id -> {
+            try { return new EvidenceStoreV2(c).binaryCounts(contextKey, id); }
+            catch (SQLException e) { throw new UncheckedSQL(e); }
+        });
+    }
+    /** Sparse fragment binary counts (GROUP BY, one row per fragment with binary evidence); the
+     *  observation row count detects new evidence so aggregates stay current between batches. */
+    private void refreshFragmentBinary() throws SQLException {
+        long obsRows = Sql.number(c, "SELECT COUNT(*) FROM dm_v2_observations WHERE context_key=?", contextKey);
+        if (fragmentBinary != null && obsRows == fragmentBinaryObsRows) return;
+        var map = new HashMap<Long, long[]>();
+        try (var p = Sql.prepare(c, """
+                SELECT fragment_id, SUM(judgment='VALID'), SUM(judgment='INVALID')
+                FROM dm_v2_observations WHERE context_key=? AND judgment IN ('VALID','INVALID')
+                GROUP BY fragment_id
+                """, contextKey); var r = p.executeQuery()) {
+            while (r.next()) map.put(r.getLong(1), new long[]{r.getLong(2), r.getLong(3)});
+        }
+        fragmentBinary = map;
+        fragmentBinaryObsRows = obsRows;
     }
 
     /** Compatibility of a color within a query's observed population: [valid classified C, observed classified C]. */

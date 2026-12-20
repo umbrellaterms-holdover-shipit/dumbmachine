@@ -70,7 +70,7 @@ public final class ActiveSweep {
     public static final double FRONTIER_DELTA = 0.7;
     public static final int DEFAULT_POOL_SIZE = 96;
     private static final int SUPPORT_THRESHOLD = 2;
-    /** Cap on the number of oracle calls in flight at once (per-run worker pool hard limit). */
+    /** Hard ceiling on the per-run worker pool (and therefore on oracle calls in flight). */
     private static final int MAX_OUTSTANDING_CAP = 64;
 
     private final Connection c;
@@ -153,97 +153,88 @@ public final class ActiveSweep {
         return new Report((int) runId, counts, payload);
     }
 
-    /** Dispatch up to one planned batch under bounded concurrency. Each pair is (re)checked against
-     *  observations before dispatch; already-observed or concurrent-appeared pairs are settled as
-     *  failed (never re-bought). Durable state (observation insert + pair update) is applied by this
-     *  owning worker in arrival order, one pair at a time.
-     *  <p>The SESSION budget is enforced centrally here, on the owning worker thread, BEFORE each
-     *  oracle call is submitted to the concurrent pool. Once the session budget is spent no further
-     *  request is dispatched; already-dispatched requests settle safely (each {@link #settle} slot
-     *  releases its reservation). Returns true iff the run should stop because the session budget
-     *  was exhausted (not merely paused or interrupted). */
+    /** Dispatch the planned batch under a bounded sliding window: at most {@code workers} oracle
+     *  calls are in flight at any moment (the executor queue never outgrows the pool). Every
+     *  submit is gated by the SESSION budget BEFORE dispatch, and pause/cancellation is checked at
+     *  the actual dispatch boundary — after an acknowledged pause no NEW request is submitted;
+     *  already-running requests drain and settle. Undispatched pairs stay 'planned' (never marked
+     *  paid or completed) so a resumed run picks them up. Completed results are taken as they
+     *  finish (CompletionService) so a slow call never blocks settling faster ones.
+     *  Returns true iff the run should stop because the session budget was exhausted. */
     private boolean dispatchBatch(long runId, int budget, List<PairKey> pending, Oracle oracle,
                                   ExecutorService executor, int workers, BooleanSupplier pause,
                                   Consumer<Counts> updates, Set<Long> ff, Set<Long> fq) throws Exception {
-        // Materialize surfaces and check observations serially (all DB access stays on this thread),
-        // then submit independent oracle calls to the bounded pool.
+        // Materialize surfaces and check observations serially (all DB access stays on this thread).
         var qs = new QueryStore(c);
-        List<Dispatch> dispatch = new ArrayList<>();
+        var completion = new ExecutorCompletionService<OutcomeWithDispatch>(executor);
+        int inFlight = 0;
+        boolean budgetExhausted = false;
         for (int i = 0; i < pending.size(); i++) {
             PairKey key = pending.get(i);
-            if (alreadyObserved(key)) {
-                failPair(runId, key, "pair already observed within context");
-                continue;
-            }
+            if (pause.getAsBoolean() || Thread.currentThread().isInterrupted()) break; // dispatch boundary
+            if (alreadyObserved(key)) { failPair(runId, key, "pair already observed within context"); continue; }
             String material = Sql.string(c, "SELECT surface FROM fragments WHERE id=?", key.fragmentId());
             if (material == null) { failPair(runId, key, "missing fragment material"); continue; }
             String surface = qs.substitute(key.queryId(), material);
-            dispatch.add(new Dispatch(key, surface, i));
-        }
-        // Submit eligible calls concurrently, bounded by the worker pool's own queue. Every submit is
-        // gated by the session budget first; a budgeted slot is released when the result settles.
-        int outstanding = 0;
-        boolean budgetExhausted=false;
-        var futures = new ArrayList<Future<Outcome>>();
-        var dispatched = new ArrayList<Dispatch>();
-        for (var d : dispatch) {
-            if (pause.getAsBoolean() || Thread.currentThread().isInterrupted()) break;
             if (sessionBudget != null) {
                 boolean acquired;
                 try { acquired = sessionBudget.tryAcquire(); }
                 catch (SQLException e) { acquired = false; }
-                if (!acquired) { budgetExhausted = true; break; }
+                if (!acquired) { budgetExhausted = true; break; } // stop BEFORE dispatching anything new
             }
-            futures.add(executor.submit(() -> judge(oracle, d.surface())));
-            dispatched.add(d);
-            outstanding++;
-            if (outstanding >= MAX_OUTSTANDING_CAP) {
-                settle(futures, dispatched, runId, budget, sessionBudget, updates, ff, fq);
-                futures.clear(); dispatched.clear(); outstanding = 0;
+            Dispatch d = new Dispatch(key, surface, i);
+            completion.submit(() -> new OutcomeWithDispatch(d, judge(oracle, surface)));
+            inFlight++;
+            // Sliding window: when the pool is full, settle whatever finishes next, then keep
+            // filling — outstanding work is bounded by the worker count, never a 64-deep queue.
+            if (inFlight >= workers) {
+                settleNext(completion, runId, budget, updates, ff, fq);
+                inFlight--;
             }
         }
-        settle(futures, dispatched, runId, budget, sessionBudget, updates, ff, fq);
+        // Drain whatever is still in flight (already-running requests settle; nothing new dispatches).
+        while (inFlight > 0) { settleNext(completion, runId, budget, updates, ff, fq); inFlight--; }
         return budgetExhausted;
     }
 
-    private void settle(List<Future<Outcome>> futures, List<Dispatch> dispatch, long runId, int budget,
-                        SessionBudget sessionBudget, Consumer<Counts> updates, Set<Long> ff, Set<Long> fq) throws Exception {
-        for (int i = 0; i < futures.size(); i++) {
-            if (Thread.currentThread().isInterrupted()) return;
-            var d = dispatch.get(i);
+    private record OutcomeWithDispatch(Dispatch dispatch, Outcome outcome) {}
+
+    /** Take one completed oracle call in completion order and settle it durably on this owning
+     *  worker thread. Never re-buys: an observation that appeared during dispatch settles failed. */
+    private void settleNext(ExecutorCompletionService<OutcomeWithDispatch> completion,
+                            long runId, int budget, Consumer<Counts> updates, Set<Long> ff, Set<Long> fq) throws Exception {
+        Future<OutcomeWithDispatch> done = completion.take();
+        OutcomeWithDispatch finished = done.get();
+        Dispatch d = finished.dispatch();
+        Outcome out = finished.outcome();
+        long started = System.nanoTime();
+        if (out.error() != null) {
+            failPair(runId, d.key(), out.error());
+        } else {
+            var judgment = out.judgment();
             try {
-                Outcome out;
-                try { out = futures.get(i).get(); }
-                catch (ExecutionException e) { out = new Outcome(null, String.valueOf(e.getCause() == null ? e : e.getCause().getMessage())); }
-                if (out.error() != null) { failPair(runId, d.key(), out.error()); continue; }
-                long started = System.nanoTime();
-                var judgment = out.judgment();
-                try {
-                    boolean inserted = new EvidenceStoreV2(c).record(contextKey, d.key().queryId(), d.key().fragmentId(),
-                            new EvidenceStoreV2.Observation(judgment, EvidenceStoreV2.Source.ORACLE,
-                                    oracleVersion(runId), oracleVersion(runId), d.surface(), false));
-                    if (!inserted) {
-                        failPair(runId, d.key(), "observation appeared during dispatch");
-                    } else {
-                        completePair(runId, d.key(), judgment, (System.nanoTime() - started) / 1_000_000_000.0);
-                        Double predicted = predicted(runId, d.key());
-                        if (judgment == EvidenceStoreV2.Judgment.VALID) {
-                            ff.add(d.key().fragmentId()); fq.add(d.key().queryId());
-                        } else if (judgment == EvidenceStoreV2.Judgment.INVALID && predicted != null
-                                && Math.abs(predicted - 0.0) >= FRONTIER_DELTA) {
-                            ff.add(d.key().fragmentId()); fq.add(d.key().queryId());
-                        }
-                        trim(ff); trim(fq);
+                boolean inserted = new EvidenceStoreV2(c).record(contextKey, d.key().queryId(), d.key().fragmentId(),
+                        new EvidenceStoreV2.Observation(judgment, EvidenceStoreV2.Source.ORACLE,
+                                oracleVersion(runId), oracleVersion(runId), d.surface(), false));
+                if (!inserted) {
+                    failPair(runId, d.key(), "observation appeared during dispatch");
+                } else {
+                    completePair(runId, d.key(), judgment, (System.nanoTime() - started) / 1_000_000_000.0);
+                    Double predicted = predicted(runId, d.key());
+                    if (judgment == EvidenceStoreV2.Judgment.VALID) {
+                        ff.add(d.key().fragmentId()); fq.add(d.key().queryId());
+                    } else if (judgment == EvidenceStoreV2.Judgment.INVALID && predicted != null
+                            && Math.abs(predicted - 0.0) >= FRONTIER_DELTA) {
+                        ff.add(d.key().fragmentId()); fq.add(d.key().queryId());
                     }
-                } catch (SQLException failure) {
-                    failPair(runId, d.key(), String.valueOf(failure.getMessage()));
+                    trim(ff); trim(fq);
                 }
-                if (updates != null) updates.accept(counts(runId));
-                if (counts(runId).complete() >= budget) break;
-            } finally {
-                if (sessionBudget != null) sessionBudget.release(); // release the reserved session slot
+            } catch (SQLException failure) {
+                failPair(runId, d.key(), String.valueOf(failure.getMessage()));
             }
         }
+        if (sessionBudget != null) sessionBudget.release(); // the reserved session slot settles
+        if (updates != null) updates.accept(counts(runId));
     }
 
     private record Outcome(EvidenceStoreV2.Judgment judgment, String error) {}

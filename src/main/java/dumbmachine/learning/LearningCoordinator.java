@@ -63,9 +63,19 @@ public final class LearningCoordinator {
         var context=new LearningContext(c);
         progress.log("fence",s.contextKey());
         context.fence(s.contextKey());
-        // 1) Cold start from ordinary imported TRAIN corpus material (idempotent).
+        // 1) Cold start from ordinary imported TRAIN corpus material — bounded and incremental
+        // (REAL_CORPUS_ACCEPTANCE P0): each cycle extends coverage by a bounded window resuming
+        // from the durable checkpoint, never a repeated full-corpus traversal. Pause is honored
+        // at window boundaries; progress streams per committed window.
         progress.log("bootstrap",s.contextKey());
-        new CorpusBootstrap(c).bootstrap(s.contextKey(),s.oracleVersion());
+        var bootStats=new CorpusBootstrap(c).materialize(s.contextKey(),s.oracleVersion(),
+            CorpusBootstrap.DEFAULT_WINDOW_SENTENCES,CorpusBootstrap.DEFAULT_WINDOW_MILLIS,
+            pause, st->progress.log("bootstrap.window",
+                "sentence "+st.lastSentenceId()+" scanned "+st.scanned()
+                +" new "+st.newQueries()+" existing "+st.existingQueries()
+                +" provenance "+st.provenance()+" skipped "+st.skipped()));
+        progress.log("bootstrap.window.done","scanned "+bootStats.scanned()
+            +" new "+bootStats.newQueries()+" complete "+bootStats.complete());
         // 2) Re-home eligible live Chat contributions as context-scoped CONVERSATION queries.
         progress.log("materialize",s.learnerId()+" -> "+s.contextKey());
         new OnlineMaterializer(c).materialize(s.learnerId(),s.contextKey(),s.oracleVersion(),
@@ -228,13 +238,15 @@ public final class LearningCoordinator {
         return new Continuous(last,cycles,pause.getAsBoolean(),stopped,noProgress,exhausted,budgetExhausted,head);
     }
 
-    /** Rule-informed sweep model over the current head with lazy executable color classification. */
+    /** Rule-informed sweep model over the current head with lazy executable color classification.
+     *  Scale-safe (REAL_CORPUS_ACCEPTANCE P0): the population enters as a SIZE over one aggregate
+     *  query — never materialized fragment/query id lists (owner scale: ~74k fragments, millions of
+     *  queries). All per-predict work is bounded by sparse evidence aggregates and lazily-built
+     *  color indexes; classification stays lazy and prediction-cache-backed. */
     private RuleInformedSweepModel buildModel(String contextKey,long version)throws SQLException{
         var ruleBank=RuleBank.load(c,version,Set.of());
         String rulesHash=PredictionCache.rulesHash(ruleBank.rules());
         var predCache=new PredictionCache(c);
-        List<Long> fragments=fragmentPool(contextKey);
-        List<Long> queries=queryPool(contextKey);
         RuleInformedSweepModel.ColorClassifier classifier=fid->{
             List<PredictionCache.Prediction> preds;
             try{preds=predCache.predictions(contextKey,version,rulesHash,fid);}
@@ -253,25 +265,19 @@ public final class LearningCoordinator {
             for(var p:preds)colors.add(p.colorId());
             return colors;
         };
-        return new RuleInformedSweepModel(c,contextKey,fragments,queries,classifier);
+        long population=Sql.number(c,"""
+            SELECT COUNT(DISTINCT id) FROM (
+              SELECT f.id FROM sentence_tokens st
+                JOIN fragments f ON f.structural_key='t:'||st.token_id
+                JOIN sentences s ON s.id=st.sentence_id WHERE s.split='TRAIN'
+              UNION
+              SELECT fragment_id FROM dm_v2_observations WHERE context_key=?
+            )""",contextKey);
+        return new RuleInformedSweepModel(c,contextKey,population,classifier,version,rulesHash);
     }
     private static Map<Long,Double> confidences(RuleBank.Bank bank){
         var m=new HashMap<Long,Double>();
         for(var r:bank.rules())m.put(r.id(),1.0);
         return m;
-    }
-    private List<Long> fragmentPool(String contextKey)throws SQLException{
-        var out=new ArrayList<Long>();
-        try(var p=Sql.prepare(c,"""
-            SELECT DISTINCT fragment_id FROM dm_v2_observations WHERE context_key=?
-            UNION
-            SELECT DISTINCT st.token_id FROM sentence_tokens st JOIN sentences s ON s.id=st.sentence_id WHERE s.split='TRAIN'
-            ORDER BY 1""",contextKey);var r=p.executeQuery()){while(r.next())out.add(r.getLong(1));}
-        return out;
-    }
-    private List<Long> queryPool(String contextKey)throws SQLException{
-        var out=new ArrayList<Long>();
-        try(var p=Sql.prepare(c,"SELECT id FROM dm_v2_queries WHERE context_key=?",contextKey);var r=p.executeQuery()){while(r.next())out.add(r.getLong(1));}
-        return out;
     }
 }

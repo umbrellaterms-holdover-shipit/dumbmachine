@@ -81,10 +81,13 @@ function Start-One([string]$t) {
     $errFile = $log + '.err'
     $codeFile = $log + '.code'
     Remove-Item -LiteralPath $outFile, $errFile, $codeFile -ErrorAction SilentlyContinue
+    # Write the exit code sidecar with the redirection BEFORE the echo text: cmd parses
+    # 'echo 0>file' as a handle-0 redirection (empty file) and 'echo 1>file' as stdout-into-file
+    # ('ECHO is on.'), which either fake-passed every test ([int]$null == 0) or crashed the cast.
     $inner = '"' + $java + '" --enable-native-access=ALL-UNNAMED "-Djava.library.path=' + $d.Clips +
         '" -classpath "' + $out + ';' + $cp + '" ' + $t +
         ' > "' + $outFile + '" 2> "' + $errFile + '"' +
-        ' && (echo 0> "' + $codeFile + '") || (echo 1> "' + $codeFile + '")'
+        ' && (((echo 0) > "' + $codeFile + '")) || (((echo 1) > "' + $codeFile + '"))'
     $cmdline = '/c "' + $inner + '"'
     try {
         $p = Start-Process -FilePath 'cmd.exe' -ArgumentList $cmdline -NoNewWindow -PassThru

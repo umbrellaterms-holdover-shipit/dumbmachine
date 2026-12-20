@@ -105,27 +105,19 @@ public final class CoordinatorRuntime {
             for(var p:preds)colors.add(p.colorId());
             return colors;
         };
-        List<Long> fragments=fragmentIds(c,contextKey);
-        List<Long> queries=queryIds(c,contextKey);
-        return new RuleInformedSweepModel(c,contextKey,fragments,queries,classifier);
+        long population=Sql.number(c,"""
+            SELECT COUNT(DISTINCT id) FROM (
+              SELECT f.id FROM sentence_tokens st
+                JOIN fragments f ON f.structural_key='t:'||st.token_id
+                JOIN sentences s ON s.id=st.sentence_id WHERE s.split='TRAIN'
+              UNION
+              SELECT fragment_id FROM dm_v2_observations WHERE context_key=?
+            )""",contextKey);
+        return new RuleInformedSweepModel(c,contextKey,population,classifier,version,rulesHash);
     }
     private static Map<Long,Double> confidences(RuleBank.Bank bank){
         var m=new HashMap<Long,Double>();
         for(var r:bank.rules())m.put(r.id(),1.0);
         return m;
-    }
-    private static List<Long> fragmentIds(Connection c,String contextKey)throws java.sql.SQLException{
-        var out=new ArrayList<Long>();
-        try(var p=Sql.prepare(c,"""
-            SELECT DISTINCT fragment_id FROM dm_v2_observations WHERE context_key=?
-            UNION
-            SELECT DISTINCT st.token_id FROM sentence_tokens st JOIN sentences s ON s.id=st.sentence_id WHERE s.split='TRAIN'
-            ORDER BY 1""",contextKey);var r=p.executeQuery()){while(r.next())out.add(r.getLong(1));}
-        return out;
-    }
-    private static List<Long> queryIds(Connection c,String contextKey)throws java.sql.SQLException{
-        var out=new ArrayList<Long>();
-        try(var p=Sql.prepare(c,"SELECT id FROM dm_v2_queries WHERE context_key=?",contextKey);var r=p.executeQuery()){while(r.next())out.add(r.getLong(1));}
-        return out;
     }
 }
