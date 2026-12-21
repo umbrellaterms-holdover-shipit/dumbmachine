@@ -61,6 +61,7 @@ $tests = @(
     'dumbmachine.TelemetryTest',
     'dumbmachine.DiscoveryTest',
     'dumbmachine.AttemptGateTest',
+    'dumbmachine.StartupReliabilityTest',
     'dumbmachine.RealCorpusScaleAcceptanceTest'
 )
 $logDir = Join-Path $Root 'out\test-logs'
@@ -93,7 +94,7 @@ function Start-One([string]$t) {
     $cmdline = '/c "' + $inner + '"'
     try {
         $p = Start-Process -FilePath 'cmd.exe' -ArgumentList $cmdline -NoNewWindow -PassThru
-        $results[$t] = [pscustomobject]@{ Process = $p; Exit = -1; Log = $log }
+        $results[$t] = [pscustomobject]@{ Process = $p; Exit = -1; Log = $log; Sw = [System.Diagnostics.Stopwatch]::StartNew() }
         [void]$running.Add($t)
     } catch {
         $results[$t] = [pscustomobject]@{ Process = $null; Exit = 1; Log = $log }
@@ -111,12 +112,13 @@ while ($queue.Count -gt 0 -or $running.Count -gt 0) {
             [void]$running.Remove($t)
             $codeFile = $results[$t].Log + '.code'
             $code = if (Test-Path -LiteralPath $codeFile) { [int](Get-Content -LiteralPath $codeFile -Raw) } else { -1 }
+            $elapsed = if ($results[$t].Sw) { [int]$results[$t].Sw.Elapsed.TotalSeconds } else { -1 }
             $results[$t] = [pscustomobject]@{ Process = $proc; Exit = $code; Log = $results[$t].Log }
             if ($code -eq 0) {
-                Write-Host "PASS: $t"
+                Write-Host "PASS: $t (elapsed ${elapsed}s)"
             } else {
                 $log = $results[$t].Log
-                Write-Host "FAIL ($code): $t - last lines:"
+                Write-Host "FAIL ($code): $t (elapsed ${elapsed}s) - last lines:"
                 foreach ($lf in @($log + '.out', $log + '.err')) {
                     if (Test-Path -LiteralPath $lf) {
                         Get-Content -LiteralPath $lf -Tail 8 | ForEach-Object { Write-Host "  $_" }

@@ -40,7 +40,18 @@ public final class SweepView {
         CoordinatorRuntime.clearScriptedProviders();
     }
 
+    public static VBox open(dumbmachine.app.AppRuntime runtime){
+        return openView(runtime);
+    }
+    /** Compatibility seam for offline smokes/tests (single shared worker fixture databases). */
     public static VBox open(Executor worker, Path db){
+        return openView(dumbmachine.app.AppRuntime.single(worker,db));
+    }
+
+    private static VBox openView(dumbmachine.app.AppRuntime runtime){
+        var db=runtime.database.dbPath();
+        Executor worker=runtime.learning;          // coordinator runs: the learning domain only
+        Executor reads=runtime.reads;              // ordinary reads never queue behind a run
         var heading=new Label("Active sweep");heading.getStyleClass().add("heading");
         var intro=new Label("The machine owns the experiments: it grows the frontier toward surprising endpoints, bridges sparse endpoints to established ones, and carries rule-informed color-reach into the acquisition score. You set the budget and exploration lane; the sweep is resumable and deduplicated. Oracle judgments use your configured model (live runs are owner-authorized and budgeted).");intro.setWrapText(true);
         var contextLabel=new Label("Context: …");contextLabel.setWrapText(true);
@@ -73,24 +84,38 @@ public final class SweepView {
 
         var cancel=new AtomicBoolean(false);
         run.setOnAction(e->{
-            var meta=metadata(db);
-            if(meta==null){status.setText("Could not resolve the active learning context. Import a corpus and set a learner first.");return;}
-            contextLabel.setText("Context: "+meta.contextKey()+" (epoch "+meta.epoch()+")");
-            String oracleVersion=meta.oracleVersion();
-            boolean keyed=!ModelSettings.credential().isBlank();
-            oracleInfo.setText("Oracle: "+oracleVersion+(keyed?" · key configured":" · NO KEY — judgment calls will fail honestly"));
-            run.setDisable(true);pause.setDisable(false);cancel.set(false);
-            int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();double ex=exploration.getValue();
-            status.setText("Starting active sweep (budget "+b+", workers "+w+", exploration "+String.format(Locale.ROOT,"%.2f",ex)+")…");
-            batchLog.clear();
-            var task=new Task<ActiveSweep.Report>(){
-                @Override protected ActiveSweep.Report call()throws Exception{
-                    // Prevent a second simultaneous coordinator (across Sweep AND Learn).
-                    if(!LearningLock.tryAcquire())throw new IllegalStateException("A learning run is already in progress (on Learn or Sweep). Stop it first.");
-                    try{
-                    // Worker-owned connection: stays open for the entire run so the classifier,
-                    // oracle and model never touch a closed Connection.
-                    try(var c=Database.open(db)){
+            // Second-coordinator rejection happens HERE, on the FX thread: coordinator tasks run
+            // on the single-thread learning domain, so a task queued behind an active run could
+            // never execute (and therefore never report) its own in-task lock rejection.
+            if(LearningLock.isHeld()){
+                status.setText("A learning run is already in progress (on Learn or Sweep). Stop it first.");
+                return;
+            }
+            run.setDisable(true);
+            status.setText("Resolving the active learning context…");
+            // STARTUP_RELIABILITY: metadata resolution moves OFF the FX thread into a bounded
+            // read; the run task itself is queued on the learning domain only after the read.
+            var metaTask=new Task<Metadata>(){@Override protected Metadata call(){return metadata(db);}};
+            metaTask.setOnSucceeded(ev->{
+                var meta=metaTask.getValue();
+                if(meta==null){status.setText("Could not resolve the active learning context. Import a corpus and set a learner first.");run.setDisable(false);return;}
+                contextLabel.setText("Context: "+meta.contextKey()+" (epoch "+meta.epoch()+")");
+                String oracleVersion=meta.oracleVersion();
+                boolean keyed=!ModelSettings.credential().isBlank();
+                oracleInfo.setText("Oracle: "+oracleVersion+(keyed?" · key configured":" · NO KEY — judgment calls will fail honestly"));
+                pause.setDisable(false);cancel.set(false);
+                int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();double ex=exploration.getValue();
+                status.setText("Starting active sweep (budget "+b+", workers "+w+", exploration "+String.format(Locale.ROOT,"%.2f",ex)+")…");
+                batchLog.clear();
+                var task=new Task<ActiveSweep.Report>(){
+                    @Override protected ActiveSweep.Report call()throws Exception{
+                        // Prevent a second simultaneous coordinator (across Sweep AND Learn).
+                        if(!LearningLock.tryAcquire())throw new IllegalStateException("A learning run is already in progress (on Learn or Sweep). Stop it first.");
+                        try{
+                        // Worker-owned connection: stays open for the entire run so the classifier,
+                        // oracle and model never touch a closed Connection. Lightweight client
+                        // connection: readiness already guaranteed the schema.
+                        try(var c=Database.client(db)){
                         var cfg=contextConfig(c);
                         if(cfg==null)throw new IllegalStateException("No active learner/context. Import a corpus and set a learner first.");
                         // Cold start: derive fragment/query substrate + PROVENANCE evidence from TRAIN
@@ -115,38 +140,59 @@ public final class SweepView {
                     }finally{LearningLock.release();}
                 }
             };
-            task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())batchLog.appendText(n+"\n");});
-            task.setOnSucceeded(ev->{
-                var r=task.getValue();
-                status.setText("Sweep complete: "+r.counts().complete()+" judgments ("+r.counts().valid()+" valid, "+r.counts().invalid()+" invalid, "+r.counts().uncertain()+" uncertain).");
-                report.setText(r.render());pause.setDisable(true);run.setDisable(false);
+                task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())batchLog.appendText(n+"\n");});
+                task.setOnSucceeded(ev2->{
+                    var r=task.getValue();
+                    status.setText("Sweep complete: "+r.counts().complete()+" judgments ("+r.counts().valid()+" valid, "+r.counts().invalid()+" invalid, "+r.counts().uncertain()+" uncertain).");
+                    report.setText(r.render());pause.setDisable(true);run.setDisable(false);
+                });
+                task.setOnFailed(ev2->{
+                    status.setText("Sweep failed: "+task.getException().getMessage());pause.setDisable(true);run.setDisable(false);
+                });
+                // Re-check after the metadata read: a coordinator may have started while it ran.
+                if(LearningLock.isHeld()){
+                    status.setText("A learning run is already in progress (on Learn or Sweep). Stop it first.");
+                    run.setDisable(false);pause.setDisable(true);return;
+                }
+                worker.execute(task);
             });
-            task.setOnFailed(ev->{
-                status.setText("Sweep failed: "+task.getException().getMessage());pause.setDisable(true);run.setDisable(false);
+            metaTask.setOnFailed(ev->{
+                status.setText("Could not resolve the active learning context: "+metaTask.getException().getMessage());
+                run.setDisable(false);
             });
-            worker.execute(task);
+            reads.execute(metaTask);
         });
         pause.setOnAction(e->{cancel.set(true);status.setText("Pausing at the next safe boundary (state saved; resumable).");pause.setDisable(true);});
 
         cycle.setOnAction(e->{
-            var meta=metadata(db);
-            if(meta==null){status.setText("Could not resolve the active learning context. Import a corpus and set a learner first.");return;}
-            contextLabel.setText("Context: "+meta.contextKey()+" (epoch "+meta.epoch()+")");
-            boolean keyed=!ModelSettings.credential().isBlank();
-            oracleInfo.setText("Cycling with oracle "+meta.oracleVersion()+(keyed?" · key configured":" · NO KEY — provider calls will fail honestly"));
-            run.setDisable(true);pause.setDisable(true);cycle.setDisable(true);
-            int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();double ex=exploration.getValue();int mt=maxTasks.getValue();
-            status.setText("Running learning cycle (budget "+b+", workers "+w+", exploration "+String.format(Locale.ROOT,"%.2f",ex)+", max tasks "+mt+")…");
-            cycleReport.clear();
-            cancel.set(false);pause.setDisable(false);cycle.setDisable(true);
-            var task=new Task<LearningCoordinator.Continuous>(){
-                @Override protected LearningCoordinator.Continuous call()throws Exception{
-                    // Prevent a second simultaneous coordinator (across Sweep AND Learn).
-                    if(!LearningLock.tryAcquire())throw new IllegalStateException("A learning run is already in progress (on Learn or Sweep). Stop it first.");
-                    try{
-                    // Worker-owned connection for the WHOLE continuous run (defect 3): classifier,
-                    // oracle, author and every promotion/composition share one open connection.
-                    try(var c=Database.open(db)){
+            // Second-coordinator rejection happens HERE, on the FX thread (see run handler):
+            // a queued cycle behind an active run could never report its own rejection.
+            if(LearningLock.isHeld()){
+                status.setText("A learning run is already in progress (on Learn or Sweep). Stop it first.");
+                return;
+            }
+            cycle.setDisable(true);
+            status.setText("Resolving the active learning context…");
+            var metaTask=new Task<Metadata>(){@Override protected Metadata call(){return metadata(db);}};
+            metaTask.setOnSucceeded(ev->{
+                var meta=metaTask.getValue();
+                if(meta==null){status.setText("Could not resolve the active learning context. Import a corpus and set a learner first.");cycle.setDisable(false);return;}
+                contextLabel.setText("Context: "+meta.contextKey()+" (epoch "+meta.epoch()+")");
+                boolean keyed=!ModelSettings.credential().isBlank();
+                oracleInfo.setText("Cycling with oracle "+meta.oracleVersion()+(keyed?" · key configured":" · NO KEY — provider calls will fail honestly"));
+                run.setDisable(true);pause.setDisable(true);
+                int b=budget.getValue(),w=workers.getValue(),p=poolSize.getValue();double ex=exploration.getValue();int mt=maxTasks.getValue();
+                status.setText("Running learning cycle (budget "+b+", workers "+w+", exploration "+String.format(Locale.ROOT,"%.2f",ex)+", max tasks "+mt+")…");
+                cycleReport.clear();
+                cancel.set(false);pause.setDisable(false);
+                var task=new Task<LearningCoordinator.Continuous>(){
+                    @Override protected LearningCoordinator.Continuous call()throws Exception{
+                        // Prevent a second simultaneous coordinator (across Sweep AND Learn).
+                        if(!LearningLock.tryAcquire())throw new IllegalStateException("A learning run is already in progress (on Learn or Sweep). Stop it first.");
+                        try{
+                        // Worker-owned connection for the WHOLE continuous run (defect 3): classifier,
+                        // oracle, author and every promotion/composition share one open connection.
+                        try(var c=Database.client(db)){
                         var coordinator=new LearningCoordinator(c);
                         // Shared production path (CoordinatorRuntime.spec): same hooks as the primary
                         // Learn workflow. Scripted providers replace ONLY the external inference
@@ -162,32 +208,48 @@ public final class SweepView {
                     }finally{LearningLock.release();}
                 }
             };
-            task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())batchLog.appendText("[cycle] "+n+"\n");});
-            task.setOnSucceeded(ev->{
-                var con=task.getValue();
-                var cy=con.last();
-                status.setText("Cycle complete: Coordinator "+con.summary());
-                cycleReport.setText(String.format(Locale.ROOT,
-                    "Continuous run:%n%s%nLast cycle:%nSweep judgments: %d%nQueries examined: %d  open: %d%n"
-                    +"Rule tasks opened: %d%nPromoted: %d  rejected: %d%nMachine COMPOSE rules: %d%nNew sealed head: #%d",
-                    con.summary(),
-                    cy==null?0:cy.sweepJudgments(),cy==null?0:cy.queriesExamined(),cy==null?0:cy.queriesOpen(),
-                    cy==null?0:cy.tasksOpened(),cy==null?0:cy.promoted(),cy==null?0:cy.rejected(),cy==null?0:cy.composed(),con.head()));
-                cycle.setDisable(false);run.setDisable(false);pause.setDisable(true);
+                task.messageProperty().addListener((o,a,n)->{if(n!=null&&!n.isBlank())batchLog.appendText("[cycle] "+n+"\n");});
+                task.setOnSucceeded(ev2->{
+                    var con=task.getValue();
+                    var cy=con.last();
+                    status.setText("Cycle complete: Coordinator "+con.summary());
+                    cycleReport.setText(String.format(Locale.ROOT,
+                        "Continuous run:%n%s%nLast cycle:%nSweep judgments: %d%nQueries examined: %d  open: %d%n"
+                        +"Rule tasks opened: %d%nPromoted: %d  rejected: %d%nMachine COMPOSE rules: %d%nNew sealed head: #%d",
+                        con.summary(),
+                        cy==null?0:cy.sweepJudgments(),cy==null?0:cy.queriesExamined(),cy==null?0:cy.queriesOpen(),
+                        cy==null?0:cy.tasksOpened(),cy==null?0:cy.promoted(),cy==null?0:cy.rejected(),cy==null?0:cy.composed(),con.head()));
+                    cycle.setDisable(false);run.setDisable(false);pause.setDisable(true);
+                });
+                task.setOnFailed(ev2->{
+                    status.setText("Cycle failed: "+task.getException().getMessage());
+                    cycleReport.setText("Cycle failed: "+task.getException().getMessage());
+                    cycle.setDisable(false);run.setDisable(false);pause.setDisable(true);
+                });
+                // Re-check after the metadata read: a coordinator may have started while it ran.
+                if(LearningLock.isHeld()){
+                    status.setText("A learning run is already in progress (on Learn or Sweep). Stop it first.");
+                    cycle.setDisable(false);run.setDisable(true);pause.setDisable(true);return;
+                }
+                worker.execute(task);
             });
-            task.setOnFailed(ev->{
-                status.setText("Cycle failed: "+task.getException().getMessage());
-                cycleReport.setText("Cycle failed: "+task.getException().getMessage());
-                cycle.setDisable(false);run.setDisable(false);pause.setDisable(true);
+            metaTask.setOnFailed(ev->{
+                status.setText("Could not resolve the active learning context: "+metaTask.getException().getMessage());
+                cycle.setDisable(false);
             });
-            worker.execute(task);
+            reads.execute(metaTask);
         });
 
         box.parentProperty().addListener((o,a,n)->{
             if(n!=null){
-                var meta=metadata(db);
-                if(meta!=null)contextLabel.setText("Context: "+meta.contextKey()+" (epoch "+meta.epoch()+")");
-                refreshSessionBudgetLabel(db,sessionBudgetLabel,worker);
+                // STARTUP_RELIABILITY: navigation metadata refresh runs off the FX thread.
+                var metaTask=new Task<Metadata>(){@Override protected Metadata call(){return metadata(db);}};
+                metaTask.setOnSucceeded(ev->{
+                    var meta=metaTask.getValue();
+                    if(meta!=null)contextLabel.setText("Context: "+meta.contextKey()+" (epoch "+meta.epoch()+")");
+                });
+                reads.execute(metaTask);
+                refreshSessionBudgetLabel(db,sessionBudgetLabel,reads);
             }else{
                 // Leaving the Sweep view pauses any active run at the next safe boundary (resumable).
                 cancel.set(true);
@@ -195,15 +257,15 @@ public final class SweepView {
         });
         return box;
     }
-    private static void refreshSessionBudgetLabel(Path db,Label label,Executor worker){
+    private static void refreshSessionBudgetLabel(Path db,Label label,Executor reads){
         var task=new Task<String>(){@Override protected String call(){
-            try(var c=Database.open(db)){var s=new SessionBudget(c).snapshot();
+            try(var c=Database.client(db)){var s=new SessionBudget(c).snapshot();
                 return String.format(Locale.ROOT,"Session budget: %d / %d used · %d remaining · %d in-flight",
                     s.consumed(),s.limit(),s.remaining(),s.inFlight());
             }catch(Exception x){return null;}
         }};
         task.setOnSucceeded(ev->{if(task.getValue()!=null)label.setText(task.getValue());});
-        worker.execute(task);
+        reads.execute(task);
     }
 
     private static String renderCounts(ActiveSweep.Counts c){

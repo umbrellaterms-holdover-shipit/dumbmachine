@@ -68,7 +68,7 @@ public final class SettingsView {
             invalidate.setDisable(true);invalidateStatus.setText("Invalidating learning…");
             var task=new javafx.concurrent.Task<dumbmachine.learning.LearningContext.Reset>(){
                 @Override protected dumbmachine.learning.LearningContext.Reset call()throws Exception{
-                    try(var c=dumbmachine.persistence.Database.open(db)){return new dumbmachine.learning.LearningContext(c).reset("user initiated from Settings");}
+                    try(var c=dumbmachine.persistence.Database.client(db)){return new dumbmachine.learning.LearningContext(c).reset("user initiated from Settings");}
                 }};
             task.setOnSucceeded(done->{invalidate.setDisable(false);var r=task.getValue();
                 invalidateStatus.setText("Learning invalidated: context "+r.contextKey()+", fresh heads for "+r.freshHeads().size()+" learner(s), "+r.archivedRows()+" archived row(s).");});

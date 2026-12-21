@@ -53,7 +53,7 @@ public final class GenerateView {
         final List<Long> learnerIds=new ArrayList<>();
         final List<Long> learnerVersions=new ArrayList<>();
         Runnable reloadLearners=()->{
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 var store=new PopulationStore(c);
                 var pop=store.defaultPopulation();
                 learnerIds.clear();learnerVersions.clear();learnerBox.getItems().clear();
@@ -83,7 +83,7 @@ public final class GenerateView {
             if(idx<0||idx>=learnerIds.size()){status.setText("Select a learner first.");return;}
             final long learner=learnerIds.get(idx);
             final long version;
-            try(var c=Database.open(db)){version=new PopulationStore(c).getLearner(learner).currentVersion();}
+            try(var c=Database.client(db)){version=new PopulationStore(c).getLearner(learner).currentVersion();}
             catch(Exception x){status.setText("Could not resolve the learner's head version: "+x.getMessage());return;}
             final int countF=n;
             final long seed=new Random().nextLong();
@@ -91,7 +91,7 @@ public final class GenerateView {
             status.setText("Generating up to "+countF+" complete sentences under version "+version+" (seed "+seed+")…");
             var task=new Task<SentenceGenerator.Result>(){@Override protected SentenceGenerator.Result call()throws Exception{
                 var request=new SentenceGenerator.Request(version,seed,64,countF,Duration.ofSeconds(30));
-                try(var c=Database.open(db)){return new SentenceGenerator(c).generate(request);}
+                try(var c=Database.client(db)){return new SentenceGenerator(c).generate(request);}
             }};
             task.setOnSucceeded(x->{
                 var r=task.getValue();

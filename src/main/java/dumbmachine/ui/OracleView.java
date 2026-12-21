@@ -32,7 +32,7 @@ public final class OracleView {
             var task=new Task<List<List<String>>>(){
                 @Override protected List<List<String>> call()throws Exception{
                     var ex=new ArrayList<String>();var rows=new ArrayList<String>();
-                    try(var c=Database.open(db)){
+                    try(var c=Database.client(db)){
                         try(var p=c.prepareStatement("SELECT e.id,e.state,o.oracle_version FROM experiments e JOIN oracle_configs o ON o.experiment_id=e.id ORDER BY e.id DESC LIMIT 250");var r=p.executeQuery()){
                             while(r.next())ex.add(r.getLong(1)+" | "+r.getString(2)+" | "+r.getString(3));
                         }
@@ -60,7 +60,7 @@ public final class OracleView {
             pauseRequested.set(false);run.setDisable(true);refresh.setDisable(true);pause.setDisable(false);status.setText("Starting…");
             var task=new Task<OracleQueue.Progress>(){
                 @Override protected OracleQueue.Progress call()throws Exception{
-                    try(var c=Database.open(db)){
+                    try(var c=Database.client(db)){
                         var queue=new OracleQueue(c);String version=queue.config(experiment).oracleVersion();
                         Oracle oracle;
                         if(version.equals(new FakeOracle().version()))oracle=new FakeOracle();

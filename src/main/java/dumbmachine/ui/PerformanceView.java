@@ -78,7 +78,7 @@ public final class PerformanceView {
                 worker.execute(task);
             }
             void reload(Long selected){
-                execute("Reading persisted measurements…",()->{try(var c=Database.open(db)){return new Benchmark(c).recent(100);}},rows->{
+                execute("Reading persisted measurements…",()->{try(var c=Database.client(db)){return new Benchmark(c).recent(100);}},rows->{
                     data=rows;table.getItems().setAll(rows);
                     if(selected!=null)rows.stream().filter(r->r.id()==selected).findFirst().ifPresent(r->table.getSelectionModel().select(r));
                     if(table.getSelectionModel().getSelectedItem()==null&&!rows.isEmpty())table.getSelectionModel().select(0);
@@ -143,7 +143,7 @@ public final class PerformanceView {
                 var oracle=new OracleQueue.Config(fake?m:OpenRouterOracle.versionFor(m),0,Long.parseLong(spend.getText().strip()),fake?0:Long.parseLong(reserve.getText().strip()),"RANDOM",4);
                 config=new Benchmark.Config(Long.parseLong(version.getText().strip()),excluded.getText().isBlank()?null:Long.parseLong(excluded.getText().strip()),Long.parseLong(seed.getText().strip()),Integer.parseInt(pool.getText().strip()),Integer.parseInt(depth.getText().strip()),Integer.parseInt(min.getText().strip()),Integer.parseInt(max.getText().strip()),Integer.parseInt(firings.getText().strip()),Integer.parseInt(outputs.getText().strip()),Integer.parseInt(sample.getText().strip()),Duration.ofSeconds(Long.parseLong(timeout.getText().strip())),oracle);
             }catch(RuntimeException failure){status.setText("Invalid settings: "+failure.getMessage());return;}
-            controller.execute("Generating fixed-budget benchmark locally…",()->{try(var c=Database.open(db)){return new Benchmark(c).prepare(config);}},controller::reload);
+            controller.execute("Generating fixed-budget benchmark locally…",()->{try(var c=Database.client(db)){return new Benchmark(c).prepare(config);}},controller::reload);
         });
         controller.reload(null);return box;
     }

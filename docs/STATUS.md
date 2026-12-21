@@ -517,3 +517,107 @@ Implements docs/MULTI_LEARNER_SPEC.md in the specified delivery sequence. Each w
 - Matched evaluation v2: `evaluateTyped` derives ONE input-leaf set from the trial's own typed rules and feeds the identical leaves to parent and trial (metrics expose the matched leaves); produced artifacts are persisted and judged by host structural checks (scene: distinct claims rendered; manifest: parses, schema, non-blank named files with self-consistent content hashes) with durable verdicts VERIFIED / FAILED / NO_OUTPUT. The conclusion now carries a recommendation - `promote` (verified + outperforms), `veto` (external evidence with a negative vote or veto flag), `neutral`, `no-promote` - and external evidence joins the conclusion but never rewrites structural comparison.
 - `improveTyped` = evaluate then CAS-promote only when recommended; evaluation and promotion are each journaled, so retries replay the original promotion exactly once. TypedEvaluationTest covers identical matched inputs, real evaluator verdicts on re-read artifacts, external veto, exactly-once promotion and replay; DomainProductionTest covers named `main.py` manifests with imports/components and scene prose through the same contract.
 - Full offline suite (25 groups plus the headless smoke) passes on JDK 27 with native CLIPS; no paid inference.
+
+## Startup reliability repair (docs/STARTUP_RELIABILITY.md, 2026-12-20)
+Diagnosis confirmed in source against implementation baseline `8c63667`: every `Database.open` ran WAL pragmas plus a migration-bookkeeping write transaction even on the current schema; nearly every UI view opened the database that way for ordinary reads; the v35 migration builds indexes over millions of token positions; `DumbmachineApp` funneled Learn, Library, startup foundation checks and the continuous-learning coordinator through ONE shared single-thread executor ("foundation-diagnostics"), so a coordinator run or foundation check starved every other screen; `LearnView` read the durable budget on the FX thread (start + every 1 s poll, uncoalesced); `LiveTelemetry.start()` was only called from inside the first coordinator run, was not idempotent, and had no `stop()`.
+- `Database` (src/main/java/dumbmachine/persistence/Database.java): current-schema fast path — recorded schema version is read with one SELECT before any transaction, and a current database now opens with ZERO write transactions (StartupReliabilityTest asserts the exact transaction-counter delta is 0 on reopen and on budget polls). Version re-read inside the write transaction closes the concurrent-migrator race; a newer-than-build schema fails closed. `migrateTo(Connection,int)` builds representative PRE-v35 databases for tests; `MigrationListener` reports per-step migration progress.
+- New `app.DbInit` (one-shot application database lifecycle on a dedicated executor): readiness state machine OPENING → MIGRATING (exact step/index/elapsed, never a fake percentage) → LOADING → READY | EMPTY | FAILED(actionable reason). Verified snapshot carries corpus sentence/token counts and a readable session budget (fail closed when unread); last verified metadata is retained and marked stale on refresh failure, never rendered as zero while unknown.
+- New `app.AppRuntime`: bounded named execution domains — init(1), reads(2), tasks(1, serialized imports/writes), learning(1, coordinator only) — each instrumented with task.submit/start/end/fail (queue age, duration, thread), live queue-depth/active gauges and fail-closed bounded queues (`task.rejected` telemetry). One long job can no longer hide a UI read; LearningLock still forbids two coordinators. Compatibility seam (`AppRuntime.single`) preserves every existing smoke signature.
+- Telemetry from process launch: `LiveTelemetry.start()` is now idempotent and restart-safe with a clean `stop()`; `DumbmachineApp` starts the session journal AND the independent heartbeat before any database/UI work, so startup stalls are visible from the first second. `LearningCoordinator.runContinuous` keeps calling `start()` — now a no-op when already running.
+- Startup lock/contention safety in `LearnView.startLearning`: the coordinator lock is acquired at actual task dispatch, queued-but-stopped runs terminate before coordinator entry, and lock release is flag-guarded (no leak on the failed-acquire path).
+- No FX-thread SQL remains in Learn/Sweep/library/chat/generate/settings paths: budget renewal decisions use the last verified snapshot (durable write still inside the learning task), budget polling is coalesced to one in-flight read per scope, sweep metadata resolution and per-navigation reads moved to the reads domain, and all post-readiness reads/writes use non-migrating `Database.client` connections. Imports and invalidate/reparent writes run on the serialized tasks domain.
+- Responsive P1: each tuning label/input is wrapped as ONE FlowPane unit (no orphan "Pool", no label/control split); Start/Resume gating shows honest per-state reasons (waiting/migrating/loading/empty/failed/budget-unverified).
+- StartupReliabilityTest (offline group, DM_STARTUP_SENTENCES scale override): populated PRE-v35 database (4 000 TRAIN sentences, learner, durable budget) migrates forward preserving every durable row with per-step progress; reopen on current schema runs 0 migration write transactions; EMPTY, newer-schema and corrupt databases land in honest terminal states with actionable reasons; heartbeat verified idempotent (≤3 beats in 2.5 s after triple start()) and stopped on stop(); readiness journey (db.init.begin/done/failed) and instrumented task events present in the exported JSONL.
+- StartupAcceptanceSmoke (new real-application FX acceptance, wired into tools/ui-smoke.ps1): launches the ACTUAL `DumbmachineApp` against a populated pre-v35 copy (12 000-sentence default scale, `-Ddumbmachine.db` / `-Ddumbmachine.telemetry` overrides), asserts Start is disabled until verified readiness, coordinator entry strictly after db.init.done (journal seq ordering), scripted-provider learning through the real Learn UI completing an earned promoted cycle, navigation to Corpus/Performance/Overview during sustained learning with bounded latency, an independent heartbeat during a deliberately blocked reads worker (foundation native CLIPS smoke), zero task rejections, and a restart-style reopen with 0 migration write transactions plus preserved corpus/provenance/head/budget invariants.
+- Offline gate: tools/test.ps1 — 35/35 groups PASS (35 exit-code sidecars 0, all group logs PASS, suite wall ≈ 11 min on JDK 27, out/test-logs/), including the new StartupReliabilityTest; verify-headless core-jar smoke PASS. No paid inference at any point.
+
+### Tests and measured runtimes (2026-12-21, JDK 27.0.1.1, Windows, no paid inference)
+
+Two gates own regression truth, both with explicit per-run timing now built into the scripts:
+`tools/test.ps1` (offline, 35 groups + headless contract smoke, up to 4 JVMs concurrent) and
+`tools/ui-smoke.ps1` (9 real-JavaFX smokes, sequential, each timed).
+
+- Offline gate 2026-12-20: 35/35 groups PASS (35 zero exit-code sidecars in out/test-logs/),
+  suite wall ≈ 11 min 18 s (test-log span 18:13:24–18:24:42). `test.ps1` now also prints each
+  group's own elapsed on PASS/FAIL; a timed per-group rerun on the final sources is recorded below.
+- Real-JavaFX smokes 2026-12-21 (timed, per smoke): generate+derivation-exact export 5 s; chat 7 s;
+  Generate screen 3 s; Learn/invalidation 4 s; Learn continuous learning 44 s (promoted=8, head #18);
+  SweepView coordinator cycle 11 s (promoted=1, head #4); Learn lifecycle (5 scenarios incl.
+  second-coordinator FX-thread rejection, budget exhaustion under 8 workers) 69 s; responsive
+  layouts at 1024/1366/1920 with screenshots 11 s.
+- STARTUP_RELIABILITY real-application acceptance (StartupAcceptanceSmoke): pre-v35 fixture at
+  48 000 sentences (~1 M token positions) built over raw JDBC; real `DumbmachineApp` launch with
+  `-Ddumbmachine.db` / `-Ddumbmachine.telemetry` / 4 s readiness-pacing overrides. First fully
+  instrumented run (2026-12-21): readiness gating observed (Start disabled through OPENING,
+  enabled only after db.init.done); navigation while learning worst 332 ms; FX round-trip worst
+  3 ms; heartbeat delivered 2 beats in a driver-controlled 2.5 s reads-worker block; navigate-away
+  pause drained to its safe boundary in 415 s (the in-flight real-scale stage runs ~7 min
+  uninterrupted — measured, UI shows live stage progress throughout); resumed run completed its
+  earned cycle in 511 s. Total wall ≈ 16 min including compile.
+- Operational findings recorded while bringing the acceptance up: (1) an ad-hoc smoke runner
+  without a compile step produced stale-class illusions — removed; smokes always recompile.
+  (2) Detached child processes and scheduled automations are killed when the OpenCode host closes
+  even though the machine stays on (canary-verified) — long gates now run inline in the session.
+
+### StartupAcceptanceSmoke navigation defect — root cause and fix (2026-12-21)
+
+The acceptance's return-to-Learn phase intermittently stalled ("drain did not reach its safe
+boundary"): runs 2/3/5/7/8 stalled past 900–1800 s while run 1 drained in 415 s. Instrumented
+reproduction (per-20 s atomic FX-thread snapshots, untruncated thread dumps, and the live session
+telemetry journal) resolved it. It was never a coordinator stall:
+
+- The coordinator honored the navigate-away pause at its FIRST safe boundary — run.begin→run.end
+  `outcome:"paused"` within 0.4 s of Start; `task.end outcome:"ok"`. Resume was enabled minutes
+  before every "stall" was reported. The driver simply could not render the Learn page again.
+- Mechanism (javap-verified against MultipleSelectionModelBase): the driver's phase-5 loop called
+  `select("Overview")` directly on the sidebar model, but "Overview" is only in the Laboratory
+  `advanced` item list, not `basic`. JavaFX's failed-scan tail runs
+  `setSelectedIndex(-1); setSelectedItem(obj)` — firing selectedItemProperty (so the listener
+  navigated and the phase passed) while leaving the selection BITSET untouched. "Learn" is index 0
+  and its bit was still set from the earlier select, so every later `select("Learn")` hit the
+  `select(T)` early-return `isSelected(i) → return` and silently did nothing. Live snapshot of the
+  corrupted state: `sel=Overview idx=-1 isSel0=true focus=0`, one ListView, healthy FX thread.
+- Fixes: (1) driver navigates with `clearSelection()` + `select(name)` (works in any mode and
+  survives a diverged model) — verified live: the journal then records `ui.navigation view=Learn`;
+  (2) the app pins the sidebar to `SelectionMode.SINGLE`, matching its single-selection semantics.
+  The app's own navigate consumer already guards `items.contains(name)`, so operator paths were
+  never exposed; the trap needed a caller selecting an absent item (driver-only).
+- Diagnostic value: the session telemetry journal (`ui.navigation`, `task.start/end` with executor,
+  queue age and duration, `run.begin/end` with outcome) decided every question the UI could not;
+  failed runs now PRESERVE the temp database + journal for post-mortem instead of deleting them.
+- Corrected acceptance invariants (from run 10, 2026-12-21): with the navigation fix live the
+  driver resumed the paused run and the coordinator completed THREE real cycles at 48k
+  (`cycles=3`, sweeps judging e.g. `38/40 judged (5 valid, 33 invalid)`), then stopped cleanly on
+  the persisted session budget (`session budget exhausted · STOPPED`, limit 100 = persisted value).
+  Zero promotions (`promoted=0 composed=0`, head stayed #2) is CORRECT for this fixture: 9 sentence
+  templates duplicated ~5 300× each deduplicate all substitution evidence to queries the preserved
+  pre-upgrade learned state already covers. Promotion-earning is fixture economics, not an
+  operational invariant; the acceptance now asserts the durable facts — cycles complete, budget
+  accounting exhausts and stops cleanly, and head/corpus/history are UNCHANGED across restart —
+  while promotion persistence stays covered by GateLearnLifecycleUiSmoke (promoted=8, head #18).
+- Run-11 refinement (2026-12-21): with promotions flowing, the session may still be cycling at
+  any fixed deadline (a richer trajectory spends budget and time faster than run 10's all-skip
+  one), and the STOP-time summary is the only place `cycles=` renders. The completion predicate
+  now accepts direct cycle-progress evidence from the learning log (`[sweep.run] run 2/3`,
+  `[task.promote]`, `[task.compose]`) as well as the summary marker, and the restart invariant is
+  monotonic durability: the learner head never regresses across restart (it may sit at the
+  preserved pre-upgrade baseline or have advanced). Run 11's log also shows the machine refusing
+  a composition with `FAILED: Invalid literal material` — colored-slot discipline enforced
+  (fail-closed) rather than composing literal material.
+- ACCEPTANCE GREEN (run 13, 2026-12-21, exit 0, ≈14 min wall including compile): populated
+  pre-v35 DB (48 009 unique sentences) migrated in place; Start gated until verified readiness;
+  coordinator entered only after db.init.done; navigation worst 285 ms and FX round-trip worst
+  131 ms during sustained scripted learning plus a blocked reads worker (heartbeat 2 beats);
+  resume immediate (resumeWaitS=0); earned cycle evidence within 120 s; restart reopened with
+  0 migration transactions; corpus/provenance/head/budget preserved. The learner's own verdict
+  this run: "refusing to promote" over baseline — measured rejection, recorded honestly.
+- Timed offline gate rerun on the final sources (2026-12-21, exit 0): 35/35 groups PASS +
+  headless contract smoke; suite elapsed 10:52.89. Heaviest groups: RealCorpusScaleAcceptanceTest
+  612 s, CoordinatorContinuousTest 30 s, ColdStartAcceptanceTest 16 s, GateFChatTest 14 s,
+  GateCMechanicsTest/DiscoveryTest 10 s each, StartupReliabilityTest 10 s; all other groups ≤7 s.
+- Final FX gate rerun on the committed sources (2026-12-21, exit 0): 9/9 smokes PASS, 296 s
+  total — Gate E generate/export 6 s, Gate F chat 9 s, Generate screen 4 s, Learn invalidation
+  5 s, Learn continuous 52 s (promoted=7, composed=7, head #16), Sweep coordinator cycle 10 s,
+  Learn lifecycle / operational safety 61 s (5 scenarios), responsive screenshots 7 s, and the
+  STARTUP_RELIABILITY real-application acceptance 143 s (fast trajectory: promotion inside the
+  120 s completion window).

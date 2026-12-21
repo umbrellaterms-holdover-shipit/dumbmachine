@@ -22,7 +22,8 @@ import java.util.concurrent.Executor;
 
 /** Bounded read-only inspectors and corpus import. All database work runs off the FX thread. */
 public final class LibraryViews {
-    private final Executor executor;
+    private final Executor executor;   // STARTUP_RELIABILITY: read-only UI reads (bounded reads pool)
+    private final Executor writes;     // STARTUP_RELIABILITY: imports/long user tasks (serialized)
     private final Window owner;
     private final Path db;
     private static final int PAGE_SIZE=250;
@@ -43,7 +44,7 @@ public final class LibraryViews {
     private static final View FILES=new View("SELECT sf.id,cs.name,sf.rel_path,sf.size,sf.encoding,substr(sf.digest,1,16) FROM source_files sf JOIN corpus_sources cs ON cs.id=sf.source_id ORDER BY sf.id DESC",List.of("File ID","Source","Path","Bytes","Encoding","Digest"));
     private static final View TRANSCRIPTS=new View("SELECT ao.message_id,ao.ordinal,am.role,am.text FROM archive_message_occurrences ao JOIN archive_messages am ON am.id=ao.message_id JOIN corpus_sources cs ON cs.id=ao.source_id WHERE cs.kind='TRANSCRIPT' ORDER BY ao.source_id,ao.ordinal",List.of("Message ID","Ordinal","Role","Exact text"));
 
-    public LibraryViews(Executor executor,Window owner,Path db){this.executor=executor;this.owner=owner;this.db=db;}
+    public LibraryViews(Executor reads,Executor writes,Window owner,Path db){this.executor=reads;this.writes=writes;this.owner=owner;this.db=db;}
     public boolean supports(String name){return VIEWS.containsKey(name);}
 
     public VBox open(String name){
@@ -80,7 +81,7 @@ public final class LibraryViews {
                 var task=new Task<List<List<String>>>(){
                     @Override protected List<List<String>> call() throws Exception{
                         List<List<String>> rows=new ArrayList<>();
-                        try(var c=Database.open(db);var p=Sql.prepare(c,selected.sql()+" LIMIT ? OFFSET ?",PAGE_SIZE+1,start);var r=p.executeQuery()){
+                        try(var c=Database.client(db);var p=Sql.prepare(c,selected.sql()+" LIMIT ? OFFSET ?",PAGE_SIZE+1,start);var r=p.executeQuery()){
                             while(r.next()){
                                 List<String> row=new ArrayList<>();
                                 for(int i=1;i<=selected.columns().size();i++)row.add(Objects.toString(r.getObject(i),""));
@@ -114,7 +115,7 @@ public final class LibraryViews {
                 area.setText("Loading…");
                 var task=new Task<String>(){
                     @Override protected String call()throws Exception{
-                        try(var c=Database.open(db)){
+                        try(var c=Database.client(db)){
                             var sourceFiles=new SourceFiles(c);
                             var file=sourceFiles.file(fileId);
                             byte[] all=sourceFiles.bytes(fileId);
@@ -177,7 +178,7 @@ public final class LibraryViews {
                 var task=new Task<String>(){
                     @Override protected String call()throws Exception{
                         var summary=new ArrayList<String>();int index=0;
-                        try(Connection c=Database.open(db)){
+                        try(Connection c=Database.client(db)){
                             for(var file:selected){
                                 index++;
                                 String prefix="["+index+"/"+selected.size()+"] "+file.getName();
@@ -211,7 +212,7 @@ public final class LibraryViews {
                 importStatus.textProperty().bind(task.messageProperty());
                 task.setOnSucceeded(done->{importStatus.setText(task.getValue());finish.run();});
                 task.setOnFailed(failed->{importStatus.setText("Import failed: "+task.getException());finish.run();});
-                executor.execute(task);
+                writes.execute(task);
             });
             folderButton.setOnAction(e->{
                 var chooser=new DirectoryChooser();chooser.setTitle("Import a source folder as a lossless snapshot");
@@ -220,7 +221,7 @@ public final class LibraryViews {
                 folderButton.setDisable(true);importButton.setDisable(true);split.setDisable(true);transcriptMode.setDisable(true);
                 var task=new Task<String>(){
                     @Override protected String call()throws Exception{
-                        try(Connection c=Database.open(db)){
+                        try(Connection c=Database.client(db)){
                             updateMessage("Walking folder and hashing files…");
                             var result=new FolderImporter(c).importFolder(dir.toPath(),p->updateMessage("Imported "+p.files()+" files ("+p.bytes()+" bytes); skipped "+p.secretsSkipped()+" secret, "+p.otherSkipped()+" other"));
                             var p=result.progress();
@@ -239,7 +240,7 @@ public final class LibraryViews {
                 importStatus.textProperty().bind(task.messageProperty());
                 task.setOnSucceeded(done->{importStatus.setText(task.getValue());finish.run();});
                 task.setOnFailed(failed->{importStatus.setText("Folder import failed: "+task.getException());finish.run();});
-                executor.execute(task);
+                writes.execute(task);
             });
             box.getChildren().add(0,new VBox(8,new HBox(8,new Label("Split"),split,importButton,folderButton),transcriptMode,importStatus));
         }else if(name.equals("Vocabulary / Colors")){

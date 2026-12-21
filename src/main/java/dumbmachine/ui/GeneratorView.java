@@ -52,7 +52,7 @@ public final class GeneratorView {
             new HBox(8,new Label("Export:"),exportName,exportDir,browse,export),status,split);VBox.setVgrow(split,Priority.ALWAYS);
         demo.setOnAction(e->{
             run.setDisable(true);demo.setDisable(true);
-            var task=new Task<DemoGrammar.Demo>(){@Override protected DemoGrammar.Demo call()throws Exception{try(var c=Database.open(db)){return DemoGrammar.install(c);}}};
+            var task=new Task<DemoGrammar.Demo>(){@Override protected DemoGrammar.Demo call()throws Exception{try(var c=Database.client(db)){return DemoGrammar.install(c);}}};
             task.setOnSucceeded(x->{version.setText(""+task.getValue().version());color.setText(""+task.getValue().sentenceColor());status.setText("Demo installed. Generate to compose adjectives, nouns and verbs.");run.setDisable(false);demo.setDisable(false);});
             task.setOnFailed(x->{status.setText("Demo failed: "+task.getException());run.setDisable(false);demo.setDisable(false);});
             executor.execute(task);
@@ -70,7 +70,7 @@ public final class GeneratorView {
             }catch(RuntimeException failure){status.setText("Invalid request: "+failure.getMessage());return;}
             final String prefixF=prefix.getText()==null?null:prefix.getText().strip();
             run.setDisable(true);demo.setDisable(true);status.setText("Running bounded CLIPS inference…");list.getItems().clear();trace.clear();queue.setDisable(true);
-            var task=new Task<Generator.Result>(){@Override protected Generator.Result call()throws Exception{try(var c=Database.open(db)){return new Generator(c).generate(request);}}};
+            var task=new Task<Generator.Result>(){@Override protected Generator.Result call()throws Exception{try(var c=Database.client(db)){return new Generator(c).generate(request);}}};
             task.setOnSucceeded(x->{var r=task.getValue();
                 // E2 prefix/material control: keep only results whose surface begins with the required literal prefix.
                 var shown=(prefixF==null||prefixF.isEmpty())?r.outputs():r.outputs().stream().filter(o->o.surface().startsWith(prefixF)).toList();
@@ -101,7 +101,7 @@ public final class GeneratorView {
             }
             export.setDisable(true);
             var task=new Task<Path>(){@Override protected Path call()throws Exception{
-                try(var c=Database.open(db)){return SourceExport.write(c,Path.of(target),name,selected.derivation(),selected.surface(),true);}
+                try(var c=Database.client(db)){return SourceExport.write(c,Path.of(target),name,selected.derivation(),selected.surface(),true);}
             }};
             task.setOnSucceeded(x->{
                 dumbmachine.telemetry.SessionTelemetry.event("generation.export",java.util.Map.of("version",lastVersion[0],"file",task.getValue().toString()));
@@ -141,7 +141,7 @@ public final class GeneratorView {
             long grammar=lastVersion[0];
             queue.setDisable(true);
             var task=new Task<Long>(){@Override protected Long call()throws Exception{
-                try(var c=Database.open(db)){return new OracleQueue(c).create(grammar,candidates,config.get(),42,includeMutations);}
+                try(var c=Database.client(db)){return new OracleQueue(c).create(grammar,candidates,config.get(),42,includeMutations);}
             }};
             task.setOnSucceeded(x->{status.setText("Experiment "+task.getValue()+" saved. Open Experiments to run it.");queue.setDisable(false);});
             task.setOnFailed(x->{status.setText("Queue failed: "+task.getException().getMessage());queue.setDisable(false);});

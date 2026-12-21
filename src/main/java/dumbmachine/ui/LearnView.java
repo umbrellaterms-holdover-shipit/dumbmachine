@@ -33,8 +33,15 @@ public final class LearnView {
     private LearnView(){}
     private record Row(long learner,String name,String state,long head,String contextKey,String detail,String spend){}
     private record Snapshot(String context,long epoch,List<Row> rows,String ledger,String evidence,String corpus,
-                            String models,String status,List<String> comparison,int archived,int persistedSessionLimit){}
+                            String models,String status,List<String> comparison,int archived,int persistedSessionLimit,
+                            long persistedConsumed){}
     private static String USD(long micros){return String.format(Locale.ROOT,"$%.4f",micros/1e6);}
+    /** A label and its input wrapped as one responsive unit: they wrap together or not at all. */
+    private static javafx.scene.Node pair(String text,javafx.scene.control.Control input){
+        var box=new javafx.scene.layout.HBox(4,new Label(text),input);
+        box.setAlignment(javafx.geometry.Pos.BASELINE_LEFT);
+        return box;
+    }
 
     /** Offline acceptance seam: shared with the Sweep workflow via {@link CoordinatorRuntime}. The
      *  primary Learn workflow runs the same production coordinator/spec path; injected scripted
@@ -47,7 +54,17 @@ public final class LearnView {
         CoordinatorRuntime.clearScriptedProviders();
     }
 
-    public static javafx.scene.Parent open(Executor worker,Path db,Consumer<String> navigate){
+    public static javafx.scene.Parent open(dumbmachine.app.AppRuntime runtime,java.util.function.Consumer<String> navigate){
+        return openView(runtime,navigate);
+    }
+    /** Compatibility seam for offline smokes/tests: single shared worker + synchronous database
+     *  readiness for the (already-migrated, tiny) fixture databases those tests build. */
+    public static javafx.scene.Parent open(java.util.concurrent.Executor worker,Path db,java.util.function.Consumer<String> navigate){
+        return openView(dumbmachine.app.AppRuntime.single(worker,db),ignored->{});
+    }
+
+    private static javafx.scene.Parent openView(dumbmachine.app.AppRuntime runtime,java.util.function.Consumer<String> navigate){
+        var db=runtime.database.dbPath();
         var heading=new Label("Learn from your corpus");heading.getStyleClass().add("heading");
         var intro=new Label("One production machine learns bidirectional substitution evidence from your corpus: machine-run active sweeps select the experiments, executable CLIPS colors carry the derived knowledge, and rule tasks give the theory author fixed briefs. Learning state lives under a durable context; invalidating it archives learned state and forks fresh heads without touching the corpus.");intro.setWrapText(true);
         var corpus=new Label("Checking corpus…");corpus.setWrapText(true);
@@ -106,12 +123,13 @@ public final class LearnView {
         telemetry.addRow(3,new Label("Authored"),authoredLabel,new Label("Rejected"),rejectedLabel);
         telemetry.addRow(4,new Label("Promoted"),promotedLabel,new Label("Composed"),composedLabel);
         telemetry.addRow(5,new Label("Stop reason"),stopReasonLabel,new Label(""),new Label(""));
-        // RESPONSIVE (P4): the tuning controls WRAP as a flow instead of overflowing a fixed row,
-        // so narrow windows never squeeze or hide a control.
+        // RESPONSIVE (P4 + STARTUP_RELIABILITY): each tuning label/input is ONE wrapping unit, so
+        // a narrow window can never orphan a label (the reported broken "Pool" line) or split a
+        // label from its numeric control across a wrap boundary.
         var settingsRow=new FlowPane(8,6,
-            new Label("Budget/cycle"),budget,new Label("Workers"),workers,new Label("Exploration"),exploration,
-            new Label("Pool"),poolSize,new Label("Max tasks"),maxTasks,
-            new Label("Session limit"),sessionLimit);
+            pair("Budget/cycle",budget),pair("Workers",workers),pair("Exploration",exploration),
+            pair("Pool",poolSize),pair("Max tasks",maxTasks),
+            pair("Session limit",sessionLimit));
         settingsRow.setStyle("-fx-padding: 2 0 2 0;");
         // STICKY LIFECYCLE BAR (P4): Start/Pause/Resume/Stop + run status + durable session budget
         // live OUTSIDE the scrolled page region — the primary safety controls stay reachable
@@ -136,6 +154,13 @@ public final class LearnView {
         class Controller{
             boolean busy,loading;
             Row current;
+            // ---- STARTUP_RELIABILITY readiness gating: corpus/database readiness is separate
+            // from learning state. Start/Resume stay disabled until DbInit verifies the schema,
+            // the corpus metadata AND a readable session budget (fail closed). ----
+            dumbmachine.app.DbInit.Snapshot readiness=runtime.database.snapshot();
+            boolean corpusReady;      // DbInit READY (verified nonempty corpus)
+            boolean budgetKnown;      // a verified budget read exists (from DbInit or a snapshot)
+            long lastVerifiedAtMs=0;  // staleness marker for displayed metadata
             void columns(){
                 table.getColumns().clear();
                 String[] names={"Learner","State","Head","Context","Detail","Attributed spend"};
@@ -183,12 +208,12 @@ public final class LearnView {
                 if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;
                 busy=true;controls();
                 var task=new Task<Boolean>(){@Override protected Boolean call()throws Exception{
-                    try(var c=Database.open(db)){new PopulationStore(c).forkLearnerFromVersion(row.learner(),version);}
+                    try(var c=Database.client(db)){new PopulationStore(c).forkLearnerFromVersion(row.learner(),version);}
                     return Boolean.TRUE;
                 }};
                 task.setOnSucceeded(e->{busy=false;reload();});
                 task.setOnFailed(e->{busy=false;controls();status.setText("Reparent refused: "+task.getException().getMessage());});
-                worker.execute(task);
+                runtime.tasks.execute(task);
             }
             void invalidate(){
                 if(busy||loading)return;
@@ -203,12 +228,12 @@ public final class LearnView {
                 if(confirm.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;
                 busy=true;controls();status.setText("Invalidating learning…");
                 var task=new Task<LearningContext.Reset>(){@Override protected LearningContext.Reset call()throws Exception{
-                    try(var c=Database.open(db)){return new LearningContext(c).reset("user initiated from Learn");}
+                    try(var c=Database.client(db)){return new LearningContext(c).reset("user initiated from Learn");}
                 }};
                 task.setOnSucceeded(e->{busy=false;var r=task.getValue();
                     status.setText("Learning invalidated: context "+r.contextKey()+", fresh heads for "+r.freshHeads().size()+" learner(s), "+r.archivedRows()+" archived row(s).");reload();});
                 task.setOnFailed(e->{busy=false;controls();status.setText("Invalidation failed: "+task.getException().getMessage());});
-                worker.execute(task);
+                runtime.tasks.execute(task);
             }
             void controls(){
                 invalidate.setDisable(busy||loading);
@@ -283,39 +308,58 @@ public final class LearnView {
                 boolean running=learningTask!=null;
                 boolean pausing=running&&learningPauseRequested;
                 boolean paused=!running&&learningPaused;
-                startLearning.setDisable(running||paused);   // Idle/Completed enable
+                boolean ready=corpusReady&&budgetKnown; // STARTUP_RELIABILITY: explicit preconditions
+                startLearning.setDisable(running||paused||!ready);
                 pauseLearning.setDisable(!(running&&!pausing)); // only in Running
-                resumeLearning.setDisable(!paused);          // only in Paused
+                resumeLearning.setDisable(!paused||!ready);
                 stopLearning.setDisable(!(running||paused)); // Running/Pausing/Paused
             }
+            /** Honest reason Start/Resume are unavailable, or null when they are permitted. */
+            String readinessBlockReason(){
+                if(busy||loading)return null;                 // transient; not a Start-block message
+                if(learningTask!=null||learningPaused)return null;
+                var s=readiness;
+                if(s.state()==dumbmachine.app.DbInit.State.OPENING)return "Waiting for the database to open…";
+                if(s.state()==dumbmachine.app.DbInit.State.MIGRATING)return "Waiting for schema migration: "+s.migrationDetail();
+                if(s.state()==dumbmachine.app.DbInit.State.LOADING)return "Reading corpus metadata…";
+                if(s.state()==dumbmachine.app.DbInit.State.FAILED)return "Database failed: "+s.error()+" — fix the database and restart the application; learning stays disabled.";
+                if(s.state()==dumbmachine.app.DbInit.State.EMPTY)return "Corpus is empty (verified): import material before learning.";
+                if(!budgetKnown)return "Session budget not yet verified — learning stays disabled until the durable budget is readable.";
+                return null;
+            }
             Task<LearningCoordinator.Continuous> learningTask;
+            boolean learningLockHeld=false; // STARTUP_RELIABILITY: acquired inside the task, never queued
             void startLearning(boolean resume){
                 if(learningTask!=null)return; // already running (or resuming)
-                // Prevent a second simultaneous coordinator (across Learn AND Sweep).
-                if(!LearningLock.tryAcquire()){
-                    learningStatus.setText("A learning run is already in progress (on Learn or Sweep). Stop it before starting another.");
+                // STARTUP_RELIABILITY: no database work on the FX thread. The durable budget is
+                // read from the last VERIFIED snapshot; a changed spinner is a deliberate renewal
+                // confirmed like an operator action, and the durable write happens inside the
+                // learning task (fail closed: unreachable while the budget is unread).
+                if(!budgetKnown){
+                    learningStatus.setText("Cannot start: session budget not verified yet ("+readiness.state()+" state).");
                     return;
                 }
-                // OPERATIONAL SAFETY (REAL_CORPUS_ACCEPTANCE P0): the spinner never silently
-                // overwrites the durable limit. A changed value is a deliberate RENEWAL: confirmed
-                // here, recorded in budget_renewals + telemetry, and only then applied. Declining
-                // keeps the persisted limit and starts with it.
                 int requested=sessionLimit.getValue();
-                int persisted;
-                try(var c=Database.open(db)){persisted=new SessionBudget(c).limit();}
-                catch(Exception x){persisted=requested;}
+                // The CURRENT durable limit view: last verified read (load()/budget poll), else the
+                // readiness snapshot, else the request. NEVER the stale snapshot once a renewal was
+                // confirmed this session — resume/restart must not re-prompt (defect caught by the
+                // lifecycle smoke: a confirmed 100→100000 renewal made Resume re-ask).
+                int persisted=lastSnapshotLimit>=0?lastSnapshotLimit
+                    :(readiness.budgetLimit()>0?readiness.budgetLimit():requested);
+                long consumed=lastSnapshotConsumed>=0?lastSnapshotConsumed:readiness.budgetConsumed();
                 if(requested!=persisted){
-                    int consumed;
-                    try(var c=Database.open(db)){consumed=new SessionBudget(c).snapshot().consumed();}
-                    catch(Exception x){consumed=0;}
                     var dlg=new Alert(Alert.AlertType.CONFIRMATION);
                     dlg.setTitle("Renew session budget");
                     dlg.setHeaderText("Change the durable session budget from "+persisted+" to "+requested+"?");
-                    dlg.setContentText("Consumed so far: "+consumed+". The new limit applies immediately and is recorded in the renewal history; declining keeps the persisted limit. Continue?");
+                    dlg.setContentText("Consumed at last verified read: "+consumed+". The new limit applies immediately and is recorded in the renewal history; declining keeps the persisted limit. Continue?");
                     boolean confirmed=dlg.showAndWait().filter(ButtonType.OK::equals).isPresent();
                     if(!confirmed){
                         sessionLimit.getValueFactory().setValue(persisted);
                         learningLog.appendText("Session-budget renewal declined; continuing with the persisted limit "+persisted+".\n");
+                    }else{
+                        // The durable write happens inside the learning task; reflect it NOW so a
+                        // resume/stop/start in this session compares against the renewed limit.
+                        lastSnapshotLimit=requested;
                     }
                 }
                 learningPaused=false;learningPauseRequested=false;learningStopped=false;
@@ -334,10 +378,21 @@ public final class LearnView {
                 startBudgetTimeline();
                 var task=new Task<LearningCoordinator.Continuous>(){
                     @Override protected LearningCoordinator.Continuous call()throws Exception{
-                        try(var c=Database.open(db)){
+                        // STARTUP_RELIABILITY: a queued run that was canceled/stoppped while waiting
+                        // must never dispatch later — it terminates before any coordinator entry.
+                        if(learningStopped||learningCancel.get())
+                            return new LearningCoordinator.Continuous(null,0,false,true,false,false,false,-1);
+                        // The coordinator lock is acquired HERE (actual dispatch), not at button
+                        // click, so a queued-but-never-run task can never hold or leak the lock.
+                        if(!LearningLock.tryAcquire())
+                            throw new IllegalStateException("A learning run is already in progress (on Learn or Sweep). Stop it before starting another.");
+                        learningLockHeld=true;
+                        try(var c=Database.client(db)){
+                            LiveTelemetry.stageBegin("learning.start","opening coordinator");
                             // The durable limit is only written here when the operator confirmed a
                             // renewal above (spinner != persisted). Resume/restart never changes it.
-                            if(sessionLimitValue!=new SessionBudget(c).limit())
+                            int persistedNow=new SessionBudget(c).limit();
+                            if(sessionLimitValue!=persistedNow)
                                 new SessionBudget(c).renew(sessionLimitValue,"Learn start/restart confirmation");
                             var coordinator=new LearningCoordinator(c);
                             var spec=CoordinatorRuntime.spec(c,b,w,ex,p,mt,
@@ -350,6 +405,8 @@ public final class LearnView {
                             return coordinator.runContinuous(spec,
                                 (name,detail)->updateMessage("["+name+"] "+(detail==null?"":detail)),
                                 learningCancel::get,()->false,4096);
+                        }finally{
+                            LiveTelemetry.stageEnd(LiveTelemetry.OK,"coordinator finished");
                         }
                     }
                 };
@@ -360,13 +417,17 @@ public final class LearnView {
                     stopBudgetTimeline();
                     learningStatus.setText("Continuous learning failed: "+task.getException().getMessage());
                     learningLog.appendText("FAILED: "+task.getException().getMessage()+"\n");
-                    LearningLock.release();
+                    releaseLearningLock();
                     learningControls();reload();
                 });
                 learningTask=task;
                 learningControls();
-                worker.execute(task);
+                runtime.learning.execute(task);
             }
+            void releaseLearningLock(){
+                if(learningLockHeld){learningLockHeld=false;LearningLock.release();}
+            }
+            int lastSnapshotLimit=-1,lastSnapshotConsumed=-1;
             void finishLearning(Task<LearningCoordinator.Continuous> task){
                 var con=task.getValue();
                 learningTask=null;learningPauseRequested=false;
@@ -391,7 +452,7 @@ public final class LearnView {
                     learningStatus.setText("Continuous learning "+con.summary());
                     learningLog.appendText("RUN ENDED: "+con.summary()+"\n");
                 }
-                LearningLock.release();
+                releaseLearningLock();
                 learningControls();
                 reload();
             }
@@ -454,19 +515,35 @@ public final class LearnView {
             }
             void stopBudgetTimeline(){if(budgetTimeline!=null){budgetTimeline.stop();budgetTimeline=null;}}
             void refreshSessionBudget(){
+                // STARTUP_RELIABILITY: coalesced — at most ONE budget read in flight; a new tick
+                // while one is running is skipped instead of queueing unboundedly behind slow
+                // reads. Reads use the lightweight non-migrating client connection.
+                if(budgetReadInFlight.getAndSet(true))return;
+                long[] out=new long[2];
                 var t=new Task<String>(){@Override protected String call(){
-                    try(var c=Database.open(db)){
+                    try(var c=Database.client(db)){
                         var s=new SessionBudget(c).snapshot();
+                        out[0]=s.limit();out[1]=s.consumed();
                         return String.format(Locale.ROOT,"Session budget: %d / %d used · %d remaining · %d in-flight",
                             s.consumed(),s.limit(),s.remaining(),s.inFlight());
                     }catch(Exception x){return null;}
                 }};
-                t.setOnSucceeded(ev->{if(t.getValue()!=null)sessionBudgetLabel.setText(t.getValue());});
-                telemetryExecutor.execute(t);
+                t.setOnSucceeded(ev->{
+                    budgetReadInFlight.set(false);
+                    if(t.getValue()!=null){
+                        budgetKnown=true;
+                        lastSnapshotLimit=(int)out[0];lastSnapshotConsumed=(int)out[1];
+                        sessionBudgetLabel.setText(t.getValue());
+                        learningControls();
+                    }
+                });
+                t.setOnFailed(ev->budgetReadInFlight.set(false));
+                runtime.reads.execute(t);
             }
+            final java.util.concurrent.atomic.AtomicBoolean budgetReadInFlight=new java.util.concurrent.atomic.AtomicBoolean(false);
             Snapshot load()throws Exception{
                 var s=ModelSettings.current();
-                try(var c=Database.open(db)){
+                try(var c=Database.client(db)){
                     var context=new LearningContext(c);
                     long epoch=context.epoch();String contextKey=context.current();
                     var ps=new PopulationStore(c);
@@ -493,6 +570,7 @@ public final class LearnView {
                     // Load the PERSISTED session limit into the spinner so a restart/resume shows
                     // the durable value (never a silently-overwriting default).
                     int persistedLimit=new SessionBudget(c).limit();
+                    long persistedConsumed=new SessionBudget(c).snapshot().consumed();
                     String statusText;
                     if(sentences==0)statusText="Import a training corpus to begin.";
                     else statusText="Ready. The machine-owned active sweep will drive experiments under this context.";
@@ -503,16 +581,24 @@ public final class LearnView {
                         "Evidence: "+attempts+" attempts · "+completed+" judgments used · "+pending+" pending · ~"+cacheHits+" shared cache hits.",
                         String.format(Locale.ROOT,"%,d training sentences · %,d vocabulary entries",sentences,words),
                         "Author: "+s.authorModel()+"\nOracle: "+s.oracleModel()+" · "+ModelSettings.keySource(),statusText,comparisonLines(c),archived,
-                        persistedLimit);
+                        persistedLimit,persistedConsumed);
                 }
             }
             void reload(){
                 if(loading||busy)return;
                 loading=true;controls();
                 var task=new Task<Snapshot>(){@Override protected Snapshot call()throws Exception{return load();}};
-                task.setOnSucceeded(e->{loading=false;display(task.getValue());});
-                task.setOnFailed(e->{loading=false;controls();status.setText("Could not read learning state: "+task.getException().getMessage());});
-                worker.execute(task);
+                task.setOnSucceeded(e->{loading=false;budgetKnown=true;lastSnapshotLimit=task.getValue().persistedSessionLimit();
+                    lastSnapshotConsumed=(int)Math.max(-1,task.getValue().persistedConsumed());
+                    lastVerifiedAtMs=System.currentTimeMillis();display(task.getValue());learningControls();});
+                task.setOnFailed(e->{loading=false;controls();
+                    // STARTUP_RELIABILITY: keep the last verified metadata visible, marked stale —
+                    // never silently blank it or render unknown as zero.
+                    String stale=lastVerifiedAtMs>0
+                        ?"Previous counts shown (last verified "+java.time.Instant.ofEpochMilli(lastVerifiedAtMs)+") — refresh failed: "+task.getException().getMessage()
+                        :"Could not read learning state: "+task.getException().getMessage();
+                    status.setText(stale);});
+                runtime.reads.execute(task);
             }
             void display(Snapshot s){
                 corpus.setText(s.corpus());models.setText(s.models());status.setText(s.status());
@@ -535,11 +621,43 @@ public final class LearnView {
         resumeLearning.setOnAction(e->controller.resumeLearning());
         stopLearning.setOnAction(e->controller.stopLearning());
         controller.columns();
+        controller.learningControls();
+        // ---- STARTUP_RELIABILITY: corpus readiness drives the corpus line and the reload ----
+        // Database readiness is separate from learning state: while unknown, the corpus line
+        // describes the exact operation; Start stays disabled until READY with a verified budget.
+        java.util.function.Consumer<dumbmachine.app.DbInit.Snapshot> onReadiness=snap->{
+            controller.readiness=snap;
+            switch(snap.state()){
+                case OPENING->corpus.setText("Preparing database (opening "+snap.dbPath()+")…");
+                case MIGRATING->corpus.setText("Preparing database: "+snap.migrationDetail());
+                case LOADING->corpus.setText("Reading corpus metadata…");
+                case READY->corpus.setText(String.format(Locale.ROOT,"%,d training sentences · %,d vocabulary entries (verified).",snap.sentences(),snap.tokens()));
+                case EMPTY->corpus.setText("Corpus is empty (verified at "+snap.dbPath()+"): import material to begin.");
+                case FAILED->corpus.setText("Database failed: "+snap.error());
+            }
+            boolean wasReady=controller.corpusReady;
+            controller.corpusReady=snap.ready();
+            controller.budgetKnown|=snap.budgetReadable();
+            if(controller.corpusReady&&!wasReady)controller.reload(); // first authoritative load
+            controller.learningControls();
+            if(controller.learningTask==null&&!controller.learningPaused){
+                String reason=controller.readinessBlockReason();
+                learningStatus.setText(reason!=null?reason:"Idle.");
+            }
+        };
+        runtime.database.addListener(snap->javafx.application.Platform.runLater(()->onReadiness.accept(snap)));
+        var latest=runtime.database.snapshot();
+        if(latest.finished()){
+            // Initialization already completed (compat seam runs it synchronously): apply the
+            // final snapshot through the same readiness path, then behave as usual.
+            onReadiness.accept(latest);
+        }else{
+            runtime.database.start(); // asynchronous path: the listener handles every transition
+        }
         box.parentProperty().addListener((o,a,n)->{
-            if(n!=null){if(!controller.busy)controller.reload();}
+            if(n!=null){if(!controller.busy&&controller.corpusReady)controller.reload();}
             else controller.pauseOnNavigateAway(); // never leave an inaccessible background paid run
         });
-        controller.reload();
         return box;
     }
     private static long[] queueStats(Connection c,long learner)throws java.sql.SQLException{

@@ -2,6 +2,7 @@ package dumbmachine.telemetry;
 
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -167,10 +168,23 @@ public final class LiveTelemetry {
     private static final ScheduledExecutorService HEARTBEAT=
         Executors.newSingleThreadScheduledExecutor(r->{var t=new Thread(r,"live-telemetry-heartbeat");t.setDaemon(true);return t;});
     private static final AtomicLong LAST_HEARTBEAT_MS=new AtomicLong();
+    private static final AtomicBoolean TICKING=new AtomicBoolean(false);
+    private static volatile ScheduledFuture<?> heartbeatFuture;
 
-    /** Start the 1 s heartbeat (idempotent). Emits only when a session journal exists. */
+    /** Start the 1 s heartbeat. IDEMPOTENT and restart-safe (STARTUP_RELIABILITY): repeated
+     *  start() calls (every coordinator run) schedule nothing new; stop() cancels the ticking
+     *  only, so a later start() resumes it on the same daemon executor. Emits only when a
+     *  session journal exists. */
     public static synchronized void start(){
-        HEARTBEAT.scheduleAtFixedRate(LiveTelemetry::beat,1,1,TimeUnit.SECONDS);
+        if(!TICKING.compareAndSet(false,true))return;
+        heartbeatFuture=HEARTBEAT.scheduleAtFixedRate(LiveTelemetry::beat,1,1,TimeUnit.SECONDS);
+    }
+    /** Cancel the heartbeat ticking (clean application shutdown); the daemon executor stays
+     *  reusable so tests/relaunches in one JVM can start() again. */
+    public static synchronized void stop(){
+        if(!TICKING.compareAndSet(true,false))return;
+        if(heartbeatFuture!=null)heartbeatFuture.cancel(false);
+        heartbeatFuture=null;
     }
     private static void beat(){
         if(SessionTelemetry.path()==null)return;

@@ -125,7 +125,7 @@ public final class ChatView {
         final boolean[] hasLearners={false};
 
         Runnable reloadConversations=()->{
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 String sel=convBox.getSelectionModel().getSelectedItem();
                 var convs=ChatStore.conversations(c);
                 String current=convId.get()<0?null:("Conv "+convId.get());
@@ -138,7 +138,7 @@ public final class ChatView {
             }catch(Exception x){status.setText("Error loading conversations: "+x.getMessage());}
         };
         Runnable reloadLearners=()->{
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 var store=new PopulationStore(c);
                 var pop=store.defaultPopulation();
                 learnerIds.clear();
@@ -152,7 +152,7 @@ public final class ChatView {
             }catch(Exception x){status.setText("Error loading learners: "+x.getMessage());}
         };
         Runnable reloadTranscript=()->{
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 transcript.setText(convId.get()<0?"":ChatStore.transcriptMaterial(c,convId.get()));
             }catch(Exception x){status.setText("Error loading conversation: "+x.getMessage());}
         };
@@ -161,7 +161,7 @@ public final class ChatView {
 
         // Resolve the sealed version to use: follow the selected learner's head, else the pinned version.
         java.util.function.Supplier<Long> resolveVersion=()->{
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 if(follow.isSelected()){
                     int idx=learnerBox.getSelectionModel().getSelectedIndex();
                     if(idx<0||idx>=learnerIds.size())return null;
@@ -190,7 +190,7 @@ public final class ChatView {
                 }
                 Long pinned=null;
                 if(!follow.isSelected()&&pin.getText()!=null&&!pin.getText().isBlank())pinned=Long.parseLong(pin.getText());
-                try(var c=Database.open(db)){
+                try(var c=Database.client(db)){
                     convId.set(ChatStore.createConversation(c,learner,pinned,follow.isSelected()));
                     reloadConversations.run();
                 }catch(Exception x){status.setText("Error creating conversation: "+x.getMessage());return;}
@@ -205,14 +205,14 @@ public final class ChatView {
             // bounded suffix of PRIOR complete turns (never the just-typed current message) plus the
             // new user text; always keeps the latest user contribution as the only gap to complete.
             final String prefix;
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 prefix=ChatStore.suffixPrefix(c,convId.get(),textF,MAX_SUFFIX_TURNS);
             }catch(Exception x){status.setText("Error preparing context: "+x.getMessage());return;}
             final String prefixF=prefix;
 
             // persist the user contribution immediately (even if the reply fails/cancels)
             final long[] userMsg={-1};
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 userMsg[0]=ChatStore.appendUser(c,convId.get(),textF,requestId);
             }catch(Exception x){status.setText("Error persisting message: "+x.getMessage());return;}
             final long userMsgF=userMsg[0];
@@ -220,7 +220,7 @@ public final class ChatView {
             send.setDisable(true);stop.setDisable(false);install.setDisable(true);
             status.setText("Completing locally under the common machine (version "+versionF+")…");
             var task=new Task<Reply>(){@Override protected Reply call()throws Exception{
-                try(var c=Database.open(db)){return completeOnce(c,versionF,prefixF);}
+                try(var c=Database.client(db)){return completeOnce(c,versionF,prefixF);}
             }};
             currentTask.set(task);
             task.setOnSucceeded(evt->{
@@ -231,7 +231,7 @@ public final class ChatView {
                 var reply=task.getValue();
                 stop.setDisable(true);
                 if(reply.status().equals(Mechanics.STATUS_SUPPORTED)){
-                    try(var c=Database.open(db)){
+                    try(var c=Database.client(db)){
                         ChatStore.appendAssistant(c,convId.get(),reply.replyText(),prefixF,Mechanics.STATUS_SUPPORTED,
                             versionF,requestId,reply.production(),reply.firings(),reply.elapsedMs(),reply.truncated(),"",BOUNDS.seed());
                         ChatStore.resolveUser(c,userMsgF,Mechanics.STATUS_SUPPORTED,null);
@@ -246,7 +246,7 @@ public final class ChatView {
                         +(reply.truncated()?" · bounded/truncated":""));
                     input.clear();
                 }else{
-                    try(var c=Database.open(db)){
+                    try(var c=Database.client(db)){
                         ChatStore.resolveUser(c,userMsgF,reply.status(),reply.diagnostic());
                     }catch(Exception ex){/* best-effort */reloadTranscript.run();}
                     derivation.setText("");
@@ -258,7 +258,7 @@ public final class ChatView {
                 // §7.1.4: the real JavaFX cancelled callback (not only failure handling). The in-flight
                 // query was interrupted and the user contribution is durably persisted as CANCELLED.
                 currentTask.compareAndSet(task,null);
-                try(var c=Database.open(db)){
+                try(var c=Database.client(db)){
                     ChatStore.resolveUser(c,userMsgF,Mechanics.STATUS_CANCELLED,"cancelled by user");
                 }catch(Exception ignored){}
                 status.setText("Cancelled — no reply produced; contribution persisted as CANCELLED.");
@@ -269,7 +269,7 @@ public final class ChatView {
             task.setOnFailed(x->{
                 currentTask.compareAndSet(task,null);
                 boolean stale=epoch!=requestEpoch.get();
-                try(var c=Database.open(db)){
+                try(var c=Database.client(db)){
                     ChatStore.resolveUser(c,userMsgF,stale?Mechanics.STATUS_CANCELLED:"FAILED",
                         stale?"stale result after switch/clear":String.valueOf(task.getException()));
                 }catch(Exception ignored){}
@@ -297,7 +297,7 @@ public final class ChatView {
         });
         newConv.setOnAction(e->{
             requestEpoch.incrementAndGet();
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 long id=ChatStore.createConversation(c,follow.isSelected()&&!learnerIds.isEmpty()?learnerIds.get(0):null,
                     null,follow.isSelected());
                 convId.set(id);
@@ -313,7 +313,7 @@ public final class ChatView {
             convId.set(id);
             requestEpoch.incrementAndGet();
             reloadTranscript.run();
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 var conv=ChatStore.conversation(c,id);
                 follow.setSelected(conv.followLatest());
                 pin.setText(conv.pinnedVersion()==null?"":(""+conv.pinnedVersion()));
@@ -329,7 +329,7 @@ public final class ChatView {
         clear.setOnAction(e->{
             requestEpoch.incrementAndGet();
             if(convId.get()>=0){
-                try(var c=Database.open(db)){
+                try(var c=Database.client(db)){
                     for(var m:ChatStore.messages(c,convId.get())){
                         Sql.update(c,"DELETE FROM chat_messages WHERE id=?",m.id());
                     }
@@ -346,7 +346,7 @@ public final class ChatView {
         java.util.function.Consumer<String> applyFeedback=vote->{
             if(convId.get()<0){feedbackStatus.setText("Open a conversation to record feedback.");return;}
             Long learner=(follow.isSelected()&&!learnerIds.isEmpty())?learnerIds.get(learnerBox.getSelectionModel().getSelectedIndex()):null;
-            try(var c=Database.open(db)){
+            try(var c=Database.client(db)){
                 long latest=Sql.number(c,"SELECT COALESCE((SELECT id FROM chat_messages WHERE conversation_id=? AND role='ASSISTANT' ORDER BY ord DESC LIMIT 1),0)",convId.get());
                 if(latest==0){feedbackStatus.setText("No assistant reply yet to judge.");return;}
                 ChatStore.recordFeedback(c,latest,learner==null?0:learner,vote,feedbackNote.getText()==null?null:feedbackNote.getText().strip());
@@ -363,7 +363,7 @@ public final class ChatView {
             send.setDisable(true);stop.setDisable(true);install.setDisable(true);
             status.setText("Installing the hand-authored chat fixture grammar (laboratory demo)…");
             var task=new Task<ChatFixture.Chat>(){@Override protected ChatFixture.Chat call()throws Exception{
-                try(var c=Database.open(db)){return ChatFixture.install(c);}
+                try(var c=Database.client(db)){return ChatFixture.install(c);}
             }};
             task.setOnSucceeded(x->{
                 var chat=task.getValue();
