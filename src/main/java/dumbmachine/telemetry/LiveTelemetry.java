@@ -130,11 +130,6 @@ public final class LiveTelemetry {
         SessionTelemetry.event("counter",withRun(data));
     }
 
-    /** Wrap a coordinator StageLog so every stage line also drives the balanced live spans. */
-    public static dumbmachine.learning.LearningCoordinator.StageLog instrumented(
-            dumbmachine.learning.LearningCoordinator.StageLog delegate){
-        return (stage,detail)->{stageProgress(stage,detail);delegate.log(stage,detail);};
-    }
 
     // ---- snapshot for the live UI ----
     public static Snapshot snapshot(){

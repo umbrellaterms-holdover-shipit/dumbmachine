@@ -22,7 +22,7 @@ public final class Utterances {
             line=line.replaceFirst("^#{1,6}\\s+","").replaceFirst("^>\\s*","").replaceFirst("^(?:[-*+]\\s+|\\d+[.)]\\s+)","");
             breaker.setText(line);
             for(int start=breaker.first(),end=breaker.next();end!=BreakIterator.DONE;start=end,end=breaker.next()){
-                String surface=Tokenizer.normalize(line.substring(start,end));
+                String surface=line.substring(start,end).strip();
                 if(surface.isEmpty()||surface.length()>4096||surface.codePoints().noneMatch(Character::isLetter))continue;
                 result.add(surface);
             }

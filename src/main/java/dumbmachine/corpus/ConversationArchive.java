@@ -10,11 +10,11 @@ import java.util.zip.*;
 /** Read only visible chat text from supported exports, never extract entries onto disk. */
 public final class ConversationArchive {
     public record Message(String entry,String conversation,String id,String role,String text){}
-    @FunctionalInterface public interface Sink { void accept(Message message) throws IOException, java.sql.SQLException; }
+    @FunctionalInterface public interface Sink { void accept(Message message) throws IOException; }
     private static final int MAX_RECORD=16*1024*1024;
     private static final long MAX_ENTRY=256L*1024*1024, MAX_TOTAL=1024L*1024*1024;
     private ConversationArchive(){}
-    public static long read(Path archive,Sink sink)throws IOException,java.sql.SQLException{
+    public static long read(Path archive,Sink sink)throws IOException{
         long count=0,total=0;
         try(var zip=new ZipFile(archive.toFile(),StandardCharsets.UTF_8)){
             var entries=zip.stream().filter(e->!e.isDirectory()&&recognized(e.getName())).sorted(Comparator.comparing(ZipEntry::getName)).toList();

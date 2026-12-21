@@ -34,7 +34,7 @@ public record ModelSettings(String key,String authorModel,String oracleModel,int
     public static boolean compatibleModel(String model){
         return model!=null&&model.matches("~?[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?::[A-Za-z0-9._-]+)?");
     }
-    public static Path path(){return Path.of(System.getProperty("user.home"),"Documents","Dumbmachine","Settings","model.properties");}
+    public static Path path(){return Path.of(System.getProperty("user.home"),"Documents","DumbmachineV4","Settings","model.properties");}
     public static Path anaCatPath(){return Path.of(System.getProperty("user.home"),"Documents","AnaCat","Settings","model.properties");}
     public static ModelSettings defaults(){return new ModelSettings("",DEFAULT_MODEL,DEFAULT_MODEL);}
     private static Properties properties(Path file)throws IOException{

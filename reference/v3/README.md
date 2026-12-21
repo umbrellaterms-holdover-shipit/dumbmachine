@@ -1,0 +1,3 @@
+# Temporary port reference
+
+The proven V3 source import adapters, tokenizer call sites, oracle adapter and original ingestion/telemetry tests are retained here out of the Maven source roots. They depend on retired V3 types and SQL and are not expected to compile. Preserve source-format behavior and useful test cases by porting them to the new corpus API. Do not copy persistence code, restore the old tokenizer or compile this directory. The original revision on main remains the canonical complete historical reference. Remove this temporary reference once equivalent real importer tests pass. No database migration is implied.
