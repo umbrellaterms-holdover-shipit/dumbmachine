@@ -381,6 +381,19 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.author.OpenRouterAuthor</label>
+        <link refid="classdumbmachine_1_1author_1_1_open_router_author"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>attemptGate</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.SessionBudget</label>
+        <link refid="classdumbmachine_1_1learning_1_1_session_budget"/>
+      </node>
+    </collaborationgraph>
     <location file="src/main/java/dumbmachine/author/OpenRouterAuthor.java" line="12" column="13" bodyfile="src/main/java/dumbmachine/author/OpenRouterAuthor.java" bodystart="12" bodyend="81"/>
     <listofallmembers>
       <member refid="classdumbmachine_1_1author_1_1_open_router_author_1ab8420b5f8d65a7bdebc1cef0839f62e3" prot="private" virt="non-virtual"><scope>dumbmachine::author::OpenRouterAuthor</scope><name>attemptGate</name></member>

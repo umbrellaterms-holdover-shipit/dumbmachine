@@ -13,7 +13,7 @@ var searchData=
   ['secret_5ffields_10',['SECRET_FIELDS',['../classdumbmachine_1_1telemetry_1_1_session_telemetry.html#aece6aa9bc87d86562d6aec231cef0525',1,'dumbmachine::telemetry::SessionTelemetry']]],
   ['segment_11',['segment',['../classdumbmachine_1_1telemetry_1_1_session_telemetry.html#ae627ed9e8a3affd18e59bdbf39643c73',1,'dumbmachine::telemetry::SessionTelemetry']]],
   ['sentence_12',['SENTENCE',['../enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type.html#a9dcf7b3c31f04d2dcb6909518a1e12bc',1,'dumbmachine::learning::QueryStore::OriginType']]],
-  ['sentences_13',['SENTENCES',['../classdumbmachine_1_1ui_1_1_library_views.html#ae51b60ccd12080e19368a93e791043e1',1,'dumbmachine::ui::LibraryViews']]],
+  ['sentences_13',['SENTENCES',['../classdumbmachine_1_1ui_1_1_library_views.html#ae51b60ccd12080e19368a93e791043e1',1,'dumbmachine.ui.LibraryViews.SENTENCES'],['../classdumbmachine_1_1_real_corpus_scale_acceptance_test.html#afd03a720adeac7d97082e3a0a4ba1652',1,'dumbmachine.RealCorpusScaleAcceptanceTest.SENTENCES']]],
   ['sequence_14',['sequence',['../classdumbmachine_1_1telemetry_1_1_session_telemetry.html#a82d798f2f6d3df3af61be28215bdf8ca',1,'dumbmachine::telemetry::SessionTelemetry']]],
   ['session_15',['session',['../classdumbmachine_1_1telemetry_1_1_session_telemetry.html#a0f85e610424d9a2fea6269f62fe17fb3',1,'dumbmachine::telemetry::SessionTelemetry']]],
   ['sessionbudget_16',['sessionBudget',['../classdumbmachine_1_1learning_1_1_active_sweep.html#a55cfcb9d7b0394d40357af6da2794efd',1,'dumbmachine::learning::ActiveSweep']]],

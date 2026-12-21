@@ -44,7 +44,7 @@
         <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
         <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
         <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">

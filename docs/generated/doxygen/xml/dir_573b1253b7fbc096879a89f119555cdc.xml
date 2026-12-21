@@ -9,6 +9,7 @@
     <innerfile refid="_library_views_8java">LibraryViews.java</innerfile>
     <innerfile refid="_model_picker_8java">ModelPicker.java</innerfile>
     <innerfile refid="_oracle_view_8java">OracleView.java</innerfile>
+    <innerfile refid="_page_shell_8java">PageShell.java</innerfile>
     <innerfile refid="_performance_view_8java">PerformanceView.java</innerfile>
     <innerfile refid="_settings_view_8java">SettingsView.java</innerfile>
     <innerfile refid="_sweep_view_8java">SweepView.java</innerfile>

@@ -14,5 +14,6 @@ var searchData=
   ['versionfor_11',['versionFor',['../classdumbmachine_1_1oracle_1_1_open_router_oracle.html#a8fbc18dce039b783277873dc9197ffd6',1,'dumbmachine::oracle::OpenRouterOracle']]],
   ['view_12',['View',['../classdumbmachine_1_1ui_1_1_library_views.html#ab1541cff5fb137e9fe2f315a87a91594',1,'dumbmachine::ui::LibraryViews']]],
   ['views_13',['VIEWS',['../classdumbmachine_1_1ui_1_1_library_views.html#add78edb2edac84b799ce4384140ac82a',1,'dumbmachine::ui::LibraryViews']]],
-  ['visible_14',['visible',['../classdumbmachine_1_1corpus_1_1_conversation_archive.html#a151c967650b30bd760b47a3e98c60615',1,'dumbmachine::corpus::ConversationArchive']]]
+  ['visible_14',['visible',['../classdumbmachine_1_1corpus_1_1_conversation_archive.html#a151c967650b30bd760b47a3e98c60615',1,'dumbmachine::corpus::ConversationArchive']]],
+  ['vocab_15',['VOCAB',['../classdumbmachine_1_1_real_corpus_scale_acceptance_test.html#ad7b37f214f38dd2f09f2e855aa51fdfc',1,'dumbmachine::RealCorpusScaleAcceptanceTest']]]
 ];

@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classdumbmachi
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a4ae9217b982b5c4c1ca262911a56f85b" id="r_a4ae9217b982b5c4c1ca262911a56f85b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4ae9217b982b5c4c1ca262911a56f85b">injectScriptedProviders</a> (<a class="el" href="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle.html">ActiveSweep.Oracle</a> oracle, <a class="el" href="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author.html">LearningCoordinator.Author</a> author, String oracleVersion)</td></tr>
 <tr class="memitem:a466f15ae830924b594db04151f4b2de6" id="r_a466f15ae830924b594db04151f4b2de6"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a466f15ae830924b594db04151f4b2de6">clearScriptedProviders</a> ()</td></tr>
-<tr class="memitem:a45beca9d7370b86d3b906aa1790f2bf5" id="r_a45beca9d7370b86d3b906aa1790f2bf5"><td class="memItemLeft">static VBox&#160;</td><td class="memItemRight"><a class="el" href="#a45beca9d7370b86d3b906aa1790f2bf5">open</a> (Executor worker, Path db, Consumer&lt; String &gt; navigate)</td></tr>
+<tr class="memitem:a0b919d4eac547e80842d35bf60a0bd41" id="r_a0b919d4eac547e80842d35bf60a0bd41"><td class="memItemLeft">static javafx.scene.Parent&#160;</td><td class="memItemRight"><a class="el" href="#a0b919d4eac547e80842d35bf60a0bd41">open</a> (Executor worker, Path db, Consumer&lt; String &gt; navigate)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -192,7 +192,7 @@ Static Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_learn_view_8java_source.html#l00545">545</a> of file <a class="el" href="_learn_view_8java_source.html">LearnView.java</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_learn_view_8java_source.html#l00557">557</a> of file <a class="el" href="_learn_view_8java_source.html">LearnView.java</a>.</p>
 
 <p class="reference">References <a class="el" href="_sql_8java_source.html#l00044">dumbmachine.persistence.Sql.number()</a>.</p>
 
@@ -225,6 +225,8 @@ Static Private Member Functions</h2></td></tr>
 
 <p class="reference">References <a class="el" href="_coordinator_runtime_8java_source.html#l00035">dumbmachine.learning.CoordinatorRuntime.clearScriptedProviders()</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="_gate_responsive_ui_smoke_8java_source.html#l00045">dumbmachine.GateResponsiveUiSmoke.main()</a>.</p>
+
 </div>
 </div>
 <a id="ad4cc3631e33ef93183991bf5addba309" name="ad4cc3631e33ef93183991bf5addba309"></a>
@@ -250,7 +252,7 @@ Static Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_learn_view_8java_source.html#l00550">550</a> of file <a class="el" href="_learn_view_8java_source.html">LearnView.java</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_learn_view_8java_source.html#l00562">562</a> of file <a class="el" href="_learn_view_8java_source.html">LearnView.java</a>.</p>
 
 <p class="reference">References <a class="el" href="_population_compare_8java_source.html#l00033">dumbmachine.population.PopulationCompare.PopulationCompare()</a>.</p>
 
@@ -287,16 +289,18 @@ Static Private Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Offline acceptance seam: shared with the Sweep workflow via <code><a class="el" href="">CoordinatorRuntime</a></code>. The primary Learn workflow runs the same production coordinator/spec path; injected scripted providers replace ONLY the external inference boundary and are consumed (cleared) by the next continuous run. Never a metric/mock on the live path. </p>
+<p>Offline acceptance seam: shared with the Sweep workflow via <code><a class="el" href="classdumbmachine_1_1learning_1_1_coordinator_runtime.html">CoordinatorRuntime</a></code>. The primary Learn workflow runs the same production coordinator/spec path; injected scripted providers replace ONLY the external inference boundary and are consumed (cleared) by the next continuous run. Never a metric/mock on the live path. </p>
 
 <p class="definition">Definition at line <a class="el" href="_learn_view_8java_source.html#l00043">43</a> of file <a class="el" href="_learn_view_8java_source.html">LearnView.java</a>.</p>
 
 <p class="reference">References <a class="el" href="_coordinator_runtime_8java_source.html#l00032">dumbmachine.learning.CoordinatorRuntime.injectScriptedProviders()</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="_gate_responsive_ui_smoke_8java_source.html#l00045">dumbmachine.GateResponsiveUiSmoke.main()</a>.</p>
+
 </div>
 </div>
-<a id="a45beca9d7370b86d3b906aa1790f2bf5" name="a45beca9d7370b86d3b906aa1790f2bf5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a45beca9d7370b86d3b906aa1790f2bf5">&#9670;&#160;</a></span>open()</h2>
+<a id="a0b919d4eac547e80842d35bf60a0bd41" name="a0b919d4eac547e80842d35bf60a0bd41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b919d4eac547e80842d35bf60a0bd41">&#9670;&#160;</a></span>open()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -305,7 +309,7 @@ Static Private Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">VBox dumbmachine.ui.LearnView.open </td>
+          <td class="memname">javafx.scene.Parent dumbmachine.ui.LearnView.open </td>
           <td>(</td>
           <td class="paramtype">Executor</td>          <td class="paramname"><span class="paramname"><em>worker</em></span>, </td>
         </tr>
@@ -330,9 +334,9 @@ Static Private Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_learn_view_8java_source.html#l00050">50</a> of file <a class="el" href="_learn_view_8java_source.html">LearnView.java</a>.</p>
 
-<p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00031">dumbmachine.learning.SessionBudget.DEFAULT_LIMIT</a>, <a class="el" href="_database_8java_source.html#l00013">dumbmachine.persistence.Database.open()</a>, <a class="el" href="_population_store_8java_source.html#l00020">dumbmachine.population.PopulationStore.PopulationStore()</a>, and <a class="el" href="_learn_view_8java_source.html#l00034">Row()</a>.</p>
+<p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00031">dumbmachine.learning.SessionBudget.DEFAULT_LIMIT</a>, <a class="el" href="_database_8java_source.html#l00013">dumbmachine.persistence.Database.open()</a>, <a class="el" href="_population_store_8java_source.html#l00020">dumbmachine.population.PopulationStore.PopulationStore()</a>, <a class="el" href="_learn_view_8java_source.html#l00034">Row()</a>, and <a class="el" href="_page_shell_8java_source.html#l00031">dumbmachine.ui.PageShell.stickyTop()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_dumbmachine_app_8java_source.html#l00036">dumbmachine.app.DumbmachineApp.start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_gate_responsive_ui_smoke_8java_source.html#l00045">dumbmachine.GateResponsiveUiSmoke.main()</a>, and <a class="el" href="_dumbmachine_app_8java_source.html#l00036">dumbmachine.app.DumbmachineApp.start()</a>.</p>
 
 </div>
 </div>
@@ -363,7 +367,7 @@ Static Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_learn_view_8java_source.html#l00533">533</a> of file <a class="el" href="_learn_view_8java_source.html">LearnView.java</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_learn_view_8java_source.html#l00545">545</a> of file <a class="el" href="_learn_view_8java_source.html">LearnView.java</a>.</p>
 
 <p class="reference">References <a class="el" href="_sql_8java_source.html#l00032">dumbmachine.persistence.Sql.prepare()</a>.</p>
 

@@ -41,7 +41,7 @@
         </inbodydescription>
         <location file="src/main/java/dumbmachine/ui/GeneratorView.java" line="21" column="24" bodyfile="src/main/java/dumbmachine/ui/GeneratorView.java" bodystart="21" bodyend="151"/>
         <references refid="classdumbmachine_1_1generation_1_1_generator_1ab1e4530a02005dfbefa15131298f3fbe" compoundref="_generator_8java" startline="28" endline="29">dumbmachine.generation.Generator.Output</references>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

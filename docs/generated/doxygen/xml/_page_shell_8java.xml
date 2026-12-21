@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_page_shell_8java" kind="file" language="Java">
+    <compoundname>PageShell.java</compoundname>
+    <includes local="no">javafx.geometry.Insets</includes>
+    <includes local="no">javafx.scene.Node</includes>
+    <includes local="no">javafx.scene.control.ScrollPane</includes>
+    <includes local="no">javafx.scene.layout.BorderPane</includes>
+    <includes local="no">javafx.scene.layout.Priority</includes>
+    <includes local="no">javafx.scene.layout.VBox</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/ui/PageShell.java</label>
+        <link refid="_page_shell_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>javafx.geometry.Insets</label>
+      </node>
+      <node id="3">
+        <label>javafx.scene.Node</label>
+      </node>
+      <node id="4">
+        <label>javafx.scene.control.ScrollPane</label>
+      </node>
+      <node id="5">
+        <label>javafx.scene.layout.BorderPane</label>
+      </node>
+      <node id="6">
+        <label>javafx.scene.layout.Priority</label>
+      </node>
+      <node id="7">
+        <label>javafx.scene.layout.VBox</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_page_shell" prot="public">dumbmachine::ui::PageShell</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1ui">dumbmachine::ui</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.ui;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.geometry.Insets;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.Node;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.control.ScrollPane;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.layout.BorderPane;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.layout.Priority;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.layout.VBox;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="classdumbmachine_1_1ui_1_1_page_shell" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1ui_1_1_page_shell_1ab43f526b3462e1da3e9fb058cc49486e" kindref="member">PageShell</ref><sp/>{</highlight></codeline>
+<codeline lineno="16" refid="classdumbmachine_1_1ui_1_1_page_shell_1ab43f526b3462e1da3e9fb058cc49486e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1ui_1_1_page_shell_1ab43f526b3462e1da3e9fb058cc49486e" kindref="member">PageShell</ref>(){}</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="classdumbmachine_1_1ui_1_1_page_shell_1a19c40e0c5dab6cb1389b37f325a4c405" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>ScrollPane<sp/><ref refid="classdumbmachine_1_1ui_1_1_page_shell_1a19c40e0c5dab6cb1389b37f325a4c405" kindref="member">wrap</ref>(Node<sp/>page){</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>scroll=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>ScrollPane(page);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scroll.setFitToWidth(</highlight><highlight class="keyword">true</highlight><highlight class="normal">);<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>page<sp/>width<sp/>follows<sp/>the<sp/>viewport<sp/>—<sp/>no<sp/>horizontal<sp/>squeeze</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scroll.setFitToHeight(</highlight><highlight class="keyword">false</highlight><highlight class="normal">);<sp/></highlight><highlight class="comment">//<sp/>vertical<sp/>scrolling<sp/>stays<sp/>independent<sp/>of<sp/>content<sp/>height</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>VBox.setVgrow(scroll,Priority.ALWAYS);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scroll;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31" refid="classdumbmachine_1_1ui_1_1_page_shell_1a353d4b1b32990fc2b273137a5fe815f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>BorderPane<sp/><ref refid="classdumbmachine_1_1ui_1_1_page_shell_1a353d4b1b32990fc2b273137a5fe815f3" kindref="member">stickyTop</ref>(Node<sp/>sticky,Node<sp/>page){</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>root=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>BorderPane();</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>root.setTop(sticky);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>root.setCenter(<ref refid="classdumbmachine_1_1ui_1_1_page_shell_1a19c40e0c5dab6cb1389b37f325a4c405" kindref="member">wrap</ref>(page));</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>BorderPane.setMargin(sticky,</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Insets(0,0,8,0));</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>root;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/ui/PageShell.java"/>
+  </compounddef>
+</doxygen>

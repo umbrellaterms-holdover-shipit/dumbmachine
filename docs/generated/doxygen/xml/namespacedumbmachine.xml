@@ -6,6 +6,7 @@
     <innerclass refid="classdumbmachine_1_1_active_sweep_scale_test" prot="public">dumbmachine::ActiveSweepScaleTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_active_sweep_test" prot="public">dumbmachine::ActiveSweepTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_archive_test" prot="public">dumbmachine::ArchiveTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_attempt_gate_test" prot="public">dumbmachine::AttemptGateTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_author_test" prot="public">dumbmachine::AuthorTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_benchmark_test" prot="public">dumbmachine::BenchmarkTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_classification_test" prot="public">dumbmachine::ClassificationTest</innerclass>
@@ -30,6 +31,7 @@
     <innerclass refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke" prot="public">dumbmachine::GateLearnContinuousUiSmoke</innerclass>
     <innerclass refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke" prot="public">dumbmachine::GateLearnLifecycleUiSmoke</innerclass>
     <innerclass refid="classdumbmachine_1_1_gate_learn_ui_smoke" prot="public">dumbmachine::GateLearnUiSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_responsive_ui_smoke" prot="public">dumbmachine::GateResponsiveUiSmoke</innerclass>
     <innerclass refid="classdumbmachine_1_1_gate_sweep_ui_smoke" prot="public">dumbmachine::GateSweepUiSmoke</innerclass>
     <innerclass refid="classdumbmachine_1_1_generate_prose_test" prot="public">dumbmachine::GenerateProseTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_generation_test" prot="public">dumbmachine::GenerationTest</innerclass>
@@ -46,8 +48,8 @@
     <innerclass refid="classdumbmachine_1_1_population_test" prot="public">dumbmachine::PopulationTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_query_substrate_test" prot="public">dumbmachine::QuerySubstrateTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_quick_learning_test" prot="public">dumbmachine::QuickLearningTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test" prot="public">dumbmachine::RealCorpusScaleAcceptanceTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_recombination_test" prot="public">dumbmachine::RecombinationTest</innerclass>
-    <innerclass refid="classdumbmachine_1_1_repro_continuous" prot="public">dumbmachine::ReproContinuous</innerclass>
     <innerclass refid="classdumbmachine_1_1_rule_task_correctness_test" prot="public">dumbmachine::RuleTaskCorrectnessTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_rule_task_test" prot="public">dumbmachine::RuleTaskTest</innerclass>
     <innerclass refid="classdumbmachine_1_1_sentence_generation_test" prot="public">dumbmachine::SentenceGenerationTest</innerclass>

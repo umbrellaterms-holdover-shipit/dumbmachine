@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_attempt_gate_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::AttemptGateTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.AttemptGateTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.AttemptGateTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/AttemptGateTest.java" line="13" column="25" bodyfile="src/test/java/dumbmachine/AttemptGateTest.java" bodystart="13" bodyend="13"/>
+        <referencedby refid="classdumbmachine_1_1_attempt_gate_test_1a6a09461d2f6296af991b5404d5c0963d" compoundref="_attempt_gate_test_8java" startline="15" endline="51">dumbmachine.AttemptGateTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_attempt_gate_test_1a6a09461d2f6296af991b5404d5c0963d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.AttemptGateTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.AttemptGateTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/AttemptGateTest.java" line="15" column="24" bodyfile="src/test/java/dumbmachine/AttemptGateTest.java" bodystart="15" bodyend="51"/>
+        <references refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" compoundref="_attempt_gate_test_8java" startline="13" endline="13">dumbmachine.AttemptGateTest.check</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a2e5cb2aa96933df11384d8b760c1a46a" compoundref="_session_budget_8java" startline="46" endline="46">dumbmachine.learning.SessionBudget.SessionBudget</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>REAL_CORPUS_ACCEPTANCE P0 — per-HTTP-attempt budget accounting at the attempt boundary: a RETRY of an already-reserved logical request consumes an additional DURABLE slot (survives reopen; never replenished implicitly), is refused fail-closed when the budget is spent, and never inflates the in-flight gauge (that stays carried by the logical reservation). Logical reservations remain acquire/release pairs. </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/AttemptGateTest.java" line="12" column="13" bodyfile="src/test/java/dumbmachine/AttemptGateTest.java" bodystart="12" bodyend="52"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" prot="private" virt="non-virtual"><scope>dumbmachine::AttemptGateTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_attempt_gate_test_1a6a09461d2f6296af991b5404d5c0963d" prot="public" virt="non-virtual"><scope>dumbmachine::AttemptGateTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

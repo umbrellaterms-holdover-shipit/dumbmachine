@@ -171,6 +171,7 @@
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a9290bd4a547ab0581ea2744f96434aac" compoundref="_session_telemetry_8java" startline="90" endline="103">dumbmachine.telemetry.SessionTelemetry.exchange</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" compoundref="_telemetry_export_8java" startline="12" endline="37">dumbmachine.telemetry.TelemetryExport.exportCurrent</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1ace51012e1e0b076976893d4c9427a48c" compoundref="_session_telemetry_8java" startline="52" endline="52">dumbmachine.telemetry.SessionTelemetry.folder</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_telemetry_test_1a79184e90b1f55894532cf206034e9652" compoundref="_telemetry_test_8java" startline="10" endline="44">dumbmachine.TelemetryTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a441ccdd41274aa59ffd0d0506707c72a" compoundref="_session_telemetry_8java" startline="51" endline="51">dumbmachine.telemetry.SessionTelemetry.path</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a788bd55a045cbf30fc44d1a8f6d81047" compoundref="_session_telemetry_8java" startline="164" endline="175">dumbmachine.telemetry.SessionTelemetry.sealForPacking</referencedby>
@@ -490,9 +491,10 @@
         <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a29f480bf7a57d0f4115c09613fef0677" compoundref="_session_telemetry_8java" startline="26">dumbmachine.telemetry.SessionTelemetry.stem</references>
         <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a06e6cfbe0e8d43d985e461a3807dc800" compoundref="_session_telemetry_8java" startline="204" endline="214">dumbmachine.telemetry.SessionTelemetry.stop</references>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a9290bd4a547ab0581ea2744f96434aac" compoundref="_session_telemetry_8java" startline="90" endline="103">dumbmachine.telemetry.SessionTelemetry.exchange</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_telemetry_test_1a79184e90b1f55894532cf206034e9652" compoundref="_telemetry_test_8java" startline="10" endline="44">dumbmachine.TelemetryTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_population_test_1a44b827b67c9eef138cf60112e454329b" compoundref="_population_test_8java" startline="135" endline="160">dumbmachine.PopulationTest.staleAdoptionComparesOwningLineage</referencedby>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a441ccdd41274aa59ffd0d0506707c72a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>synchronized Path</type>
@@ -641,7 +643,7 @@
         <referencedby refid="classdumbmachine_1_1population_1_1_population_store_1aa164f622a6016c68c785480de6e06faa" compoundref="_population_store_8java" startline="72" endline="101">dumbmachine.population.PopulationStore.adoptLegacyInTransaction</referencedby>
         <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a7e40e44a1a6adb1010ed9d6bf850e31b" compoundref="_oracle_queue_8java" startline="101" endline="112">dumbmachine.oracle.OracleQueue.authorizeRetriesInTransaction</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a7b1d1fc76c60509507ec564a1eb30d0c" compoundref="_live_telemetry_8java" startline="175" endline="194">dumbmachine.telemetry.LiveTelemetry.beat</referencedby>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="127" endline="160">dumbmachine.app.DumbmachineApp.check</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a8c01a6257d17db73d8c31c3a04a59140" compoundref="_live_telemetry_8java" startline="95" endline="105">dumbmachine.telemetry.LiveTelemetry.closeStage</referencedby>
         <referencedby refid="classdumbmachine_1_1generation_1_1_mechanics_1aa0d577e83dab4a5a2636be903f33e6d1" compoundref="_mechanics_8java" startline="114" endline="151">dumbmachine.generation.Mechanics.completeInternal</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1aeec5a2ec5bc282f126fb3f6dab4c8a97" compoundref="_live_telemetry_8java" startline="125" endline="131">dumbmachine.telemetry.LiveTelemetry.countEvent</referencedby>
@@ -667,7 +669,7 @@
         <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9f50aa9f3b60ea8c88595190aac745ba" compoundref="_resource_ledger_8java" startline="30" endline="52">dumbmachine.population.ResourceLedger.reserveInTransaction</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" compoundref="_learning_context_8java" startline="61" endline="99">dumbmachine.learning.LearningContext.resetInTransaction</referencedby>
         <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a1313971792ad513222dfdabfc2959b01" compoundref="_provider_diagnostics_8java" startline="34" endline="48">dumbmachine.oracle.ProviderDiagnostics.response</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a15d3d50df8909045506ca633894ba343" compoundref="_active_sweep_8java" startline="103" endline="154">dumbmachine.learning.ActiveSweep.run</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a15d3d50df8909045506ca633894ba343" compoundref="_active_sweep_8java" startline="103" endline="155">dumbmachine.learning.ActiveSweep.run</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1abbaf63b940bc05f98ab80e49b4ac4b17" compoundref="_live_telemetry_8java" startline="58" endline="62">dumbmachine.telemetry.LiveTelemetry.runBegin</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a5547d7d9950a5bef111b64cc6a374025" compoundref="_live_telemetry_8java" startline="67" endline="73">dumbmachine.telemetry.LiveTelemetry.runEnd</referencedby>
@@ -676,9 +678,10 @@
         <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a0e7966ce11effe9fe041e1e3a1df9d84" compoundref="_resource_ledger_8java" startline="54" endline="60">dumbmachine.population.ResourceLedger.settleInTransaction</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1ad5e486604ffb381180dd36a0323c9d73" compoundref="_live_telemetry_8java" startline="76" endline="83">dumbmachine.telemetry.LiveTelemetry.stageBegin</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a23400c20e7e3336f1e12b57f32a80418" compoundref="_live_telemetry_8java" startline="84" endline="91">dumbmachine.telemetry.LiveTelemetry.stageProgress</referencedby>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1aa483d3078cf748817fc892c9065359bf" compoundref="_session_telemetry_8java" startline="34" endline="50">dumbmachine.telemetry.SessionTelemetry.start</referencedby>
         <referencedby refid="classdumbmachine_1_1population_1_1_population_store_1ae857b38c9a8c32dec3b86342e5fc432c" compoundref="_population_store_8java" startline="184" endline="192">dumbmachine.population.PopulationStore.state</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a47a4ab5a436bb4bd2a9c4f065a1a250a" compoundref="_session_budget_8java" startline="103" endline="110">dumbmachine.learning.SessionBudget.tryAcquireAttempt</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a9290bd4a547ab0581ea2744f96434aac" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>synchronized void</type>
@@ -755,7 +758,7 @@
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1aaab8258d9774b44b50c7a39f30f81656" compoundref="_session_telemetry_8java" startline="104" endline="109">dumbmachine.telemetry.SessionTelemetry.error</referencedby>
         <referencedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a0d65e7c73eb06be102d546fa3e00b756" compoundref="_open_router_oracle_8java" startline="52" endline="89">dumbmachine.oracle.OpenRouterOracle.judge</referencedby>
         <referencedby refid="classdumbmachine_1_1author_1_1_open_router_author_1a323cf053807c542e9a79a3cfcd27e3fa" compoundref="_open_router_author_8java" startline="35" endline="64">dumbmachine.author.OpenRouterAuthor.propose</referencedby>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a788bd55a045cbf30fc44d1a8f6d81047" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>synchronized Path</type>
@@ -851,7 +854,7 @@
         <referencedby refid="classdumbmachine_1_1_telemetry_test_1a79184e90b1f55894532cf206034e9652" compoundref="_telemetry_test_8java" startline="10" endline="44">dumbmachine.TelemetryTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_population_test_1a44b827b67c9eef138cf60112e454329b" compoundref="_population_test_8java" startline="135" endline="160">dumbmachine.PopulationTest.staleAdoptionComparesOwningLineage</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1aa483d3078cf748817fc892c9065359bf" compoundref="_session_telemetry_8java" startline="34" endline="50">dumbmachine.telemetry.SessionTelemetry.start</referencedby>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a16c55d92fa7cb13938d359c120065675" compoundref="_dumbmachine_app_8java" startline="157" endline="157">dumbmachine.app.DumbmachineApp.stop</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a16c55d92fa7cb13938d359c120065675" compoundref="_dumbmachine_app_8java" startline="162" endline="162">dumbmachine.app.DumbmachineApp.stop</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">

@@ -45,7 +45,7 @@
         <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" compoundref="_benchmark_8java" startline="22" endline="34">dumbmachine.evaluation.Benchmark.Measurement</references>
         <references refid="classdumbmachine_1_1ui_1_1_model_picker_1a7b8b410c0830a56b0af69a912d2e3cb2" compoundref="_model_picker_8java" startline="15" endline="26">dumbmachine.ui.ModelPicker.ModelPicker</references>
         <references refid="interfacedumbmachine_1_1ui_1_1_performance_view_1_1_work_1ad5f3e42af0199a6bc33464fb39965218">dumbmachine.ui.PerformanceView.Work&lt; T &gt;.run</references>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">

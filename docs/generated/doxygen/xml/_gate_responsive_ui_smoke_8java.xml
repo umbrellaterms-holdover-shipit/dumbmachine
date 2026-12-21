@@ -1,0 +1,361 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_gate_responsive_ui_smoke_8java" kind="file" language="Java">
+    <compoundname>GateResponsiveUiSmoke.java</compoundname>
+    <includes local="no">dumbmachine.clips.CompositionRule</includes>
+    <includes local="no">dumbmachine.corpus.CorpusImporter</includes>
+    <includes local="no">dumbmachine.generation.DemoGrammar</includes>
+    <includes local="no">dumbmachine.learning.ActiveSweep</includes>
+    <includes local="no">dumbmachine.learning.CoordinatorRuntime</includes>
+    <includes local="no">dumbmachine.learning.EvidenceStoreV2</includes>
+    <includes local="no">dumbmachine.learning.LearningCoordinator</includes>
+    <includes local="no">dumbmachine.persistence.Database</includes>
+    <includes local="no">dumbmachine.population.PopulationStore</includes>
+    <includes local="no">dumbmachine.ui.GenerateView</includes>
+    <includes local="no">dumbmachine.ui.LearnView</includes>
+    <includes local="no">javafx.application.Platform</includes>
+    <includes local="no">javafx.embed.swing.JFXPanel</includes>
+    <includes local="no">javafx.scene.Node</includes>
+    <includes local="no">javafx.scene.Parent</includes>
+    <includes local="no">javafx.scene.Scene</includes>
+    <includes local="no">javafx.scene.control.Button</includes>
+    <includes local="no">javafx.scene.control.ScrollPane</includes>
+    <includes local="no">javafx.scene.control.Spinner</includes>
+    <includes local="no">javafx.scene.control.Label</includes>
+    <includes local="no">javafx.scene.image.WritableImage</includes>
+    <includes local="no">javafx.scene.layout.BorderPane</includes>
+    <includes local="no">javafx.stage.Stage</includes>
+    <includes local="no">javax.imageio.ImageIO</includes>
+    <includes local="no">java.nio.file.Files</includes>
+    <includes local="no">java.nio.file.Path</includes>
+    <includes local="no">java.util.concurrent.Callable</includes>
+    <includes local="no">java.util.concurrent.atomic.AtomicReference</includes>
+    <includes local="no">java.util.function.Supplier</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/testfx/java/dumbmachine/GateResponsiveUiSmoke.java</label>
+        <link refid="_gate_responsive_ui_smoke_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.clips.CompositionRule</label>
+      </node>
+      <node id="3">
+        <label>dumbmachine.corpus.CorpusImporter</label>
+      </node>
+      <node id="4">
+        <label>dumbmachine.generation.DemoGrammar</label>
+      </node>
+      <node id="5">
+        <label>dumbmachine.learning.ActiveSweep</label>
+      </node>
+      <node id="6">
+        <label>dumbmachine.learning.CoordinatorRuntime</label>
+      </node>
+      <node id="7">
+        <label>dumbmachine.learning.EvidenceStoreV2</label>
+      </node>
+      <node id="8">
+        <label>dumbmachine.learning.LearningCoordinator</label>
+      </node>
+      <node id="9">
+        <label>dumbmachine.persistence.Database</label>
+      </node>
+      <node id="10">
+        <label>dumbmachine.population.PopulationStore</label>
+      </node>
+      <node id="11">
+        <label>dumbmachine.ui.GenerateView</label>
+      </node>
+      <node id="12">
+        <label>dumbmachine.ui.LearnView</label>
+      </node>
+      <node id="26">
+        <label>java.nio.file.Files</label>
+      </node>
+      <node id="27">
+        <label>java.nio.file.Path</label>
+      </node>
+      <node id="28">
+        <label>java.util.concurrent.Callable</label>
+      </node>
+      <node id="29">
+        <label>java.util.concurrent.atomic.AtomicReference</label>
+      </node>
+      <node id="30">
+        <label>java.util.function.Supplier</label>
+      </node>
+      <node id="13">
+        <label>javafx.application.Platform</label>
+      </node>
+      <node id="14">
+        <label>javafx.embed.swing.JFXPanel</label>
+      </node>
+      <node id="15">
+        <label>javafx.scene.Node</label>
+      </node>
+      <node id="16">
+        <label>javafx.scene.Parent</label>
+      </node>
+      <node id="17">
+        <label>javafx.scene.Scene</label>
+      </node>
+      <node id="18">
+        <label>javafx.scene.control.Button</label>
+      </node>
+      <node id="21">
+        <label>javafx.scene.control.Label</label>
+      </node>
+      <node id="19">
+        <label>javafx.scene.control.ScrollPane</label>
+      </node>
+      <node id="20">
+        <label>javafx.scene.control.Spinner</label>
+      </node>
+      <node id="22">
+        <label>javafx.scene.image.WritableImage</label>
+      </node>
+      <node id="23">
+        <label>javafx.scene.layout.BorderPane</label>
+      </node>
+      <node id="24">
+        <label>javafx.stage.Stage</label>
+      </node>
+      <node id="25">
+        <label>javax.imageio.ImageIO</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1_gate_responsive_ui_smoke" prot="public">dumbmachine::GateResponsiveUiSmoke</innerclass>
+    <innernamespace refid="namespacedumbmachine">dumbmachine</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.clips.CompositionRule;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.corpus.CorpusImporter;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.generation.DemoGrammar;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.ActiveSweep;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.CoordinatorRuntime;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.EvidenceStoreV2;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.LearningCoordinator;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.persistence.Database;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.population.PopulationStore;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.ui.GenerateView;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.ui.LearnView;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.application.Platform;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.embed.swing.JFXPanel;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.Node;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.Parent;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.Scene;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.control.Button;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.control.ScrollPane;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.control.Spinner;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.control.Label;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.image.WritableImage;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.scene.layout.BorderPane;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javafx.stage.Stage;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>javax.imageio.ImageIO;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.file.Files;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.file.Path;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.concurrent.Callable;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.concurrent.atomic.AtomicReference;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.function.Supplier;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="classdumbmachine_1_1_gate_responsive_ui_smoke" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke" kindref="compound">GateResponsiveUiSmoke</ref><sp/>{</highlight></codeline>
+<codeline lineno="41" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kindref="member">check</ref>(</highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/>b,String<sp/>s){</highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(!b)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AssertionError(s);}</highlight></codeline>
+<codeline lineno="42" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a2a11f423efed6ede2c5931f2506e737e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">[]<sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a2a11f423efed6ede2c5931f2506e737e" kindref="member">WIDTHS</ref>={1024,1366,1920};</highlight></codeline>
+<codeline lineno="43" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a3ecda9a0972d7e7c8b99910a0f511557" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">[]<sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a3ecda9a0972d7e7c8b99910a0f511557" kindref="member">HEIGHTS</ref>={768,768,1080};</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1af3801b5c37a27c2187567f0450303982" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1af3801b5c37a27c2187567f0450303982" kindref="member">main</ref>(String[]<sp/>args)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>dir=Files.createTempDirectory(</highlight><highlight class="stringliteral">&quot;dm-gate-responsive-&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Path<sp/>db=dir.resolve(</highlight><highlight class="stringliteral">&quot;responsive.db&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab26d0230aa8e8a2a2422b0344e4d47c3" kindref="member">buildFixture</ref>(db);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>AWT/JFX<sp/>interop<sp/>for<sp/>ImageIO<sp/>snapshots<sp/>on<sp/>the<sp/>FX<sp/>thread<sp/>(JFXPanel<sp/>starts<sp/>the<sp/>toolkit).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>JFXPanel();</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Path<sp/>shots=Path.of(</highlight><highlight class="stringliteral">&quot;out&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;ui-shots&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.createDirectories(shots);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle" kindref="compound">ActiveSweep.Oracle</ref><sp/><ref refid="namespacedumbmachine_1_1oracle" kindref="compound">oracle</ref>=surface-&gt;EvidenceStoreV2.Judgment.INVALID;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" kindref="compound">LearningCoordinator.Author</ref><sp/><ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>=brief-&gt;null;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1ui_1_1_learn_view" kindref="compound">LearnView</ref>.<ref refid="classdumbmachine_1_1ui_1_1_learn_view_1a4ae9217b982b5c4c1ca262911a56f85b" kindref="member">injectScriptedProviders</ref>(<ref refid="namespacedumbmachine_1_1oracle" kindref="compound">oracle</ref>,<ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>,</highlight><highlight class="stringliteral">&quot;fixture/test&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i=0;i&lt;<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a2a11f423efed6ede2c5931f2506e737e" kindref="member">WIDTHS</ref>.length;i++){</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>w=<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a2a11f423efed6ede2c5931f2506e737e" kindref="member">WIDTHS</ref>[i],h=<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a3ecda9a0972d7e7c8b99910a0f511557" kindref="member">HEIGHTS</ref>[i];</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>----<sp/>Learn<sp/>page:<sp/>shell<sp/>geometry<sp/>+<sp/>sticky<sp/>lifecycle<sp/>bar<sp/>at<sp/>this<sp/>size<sp/>----</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AtomicReference&lt;Scene&gt;<sp/>scene=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AtomicReference&lt;&gt;();</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kindref="member">onFx</ref>(()-&gt;{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>root=<ref refid="classdumbmachine_1_1ui_1_1_learn_view" kindref="compound">LearnView</ref>.<ref refid="classdumbmachine_1_1ui_1_1_learn_view_1a0b919d4eac547e80842d35bf60a0bd41" kindref="member">open</ref>(Runnable::run,db,ignored-&gt;{});</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>s=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Scene(root,w,h);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scene.set(s);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>st=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Stage();st.setX(-10000);st.setY(-10000);st.setScene(s);st.show();</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.getRoot().layout();</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kindref="member">onFx</ref>(()-&gt;{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>scroll=<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a39a922873010876120dc81ecdc6df905" kindref="member">findShell</ref>(scene.get().getRoot());</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kindref="member">check</ref>(scroll!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;Learn<sp/>page<sp/>shell<sp/>(ScrollPane)<sp/>missing<sp/>at<sp/>&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kindref="member">check</ref>(scroll.isFitToWidth(),</highlight><highlight class="stringliteral">&quot;Learn<sp/>shell<sp/>not<sp/>fit-to-width<sp/>at<sp/>&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>viewport=scroll.getViewportBounds().getWidth();</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>content=scroll.getContent().getBoundsInParent().getWidth();</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kindref="member">check</ref>(content&lt;=viewport+0.5,</highlight><highlight class="stringliteral">&quot;Learn<sp/>page<sp/>wider<sp/>than<sp/>viewport<sp/>at<sp/>&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+</highlight><highlight class="stringliteral">&quot;:<sp/>content<sp/>&quot;</highlight><highlight class="normal">+content+</highlight><highlight class="stringliteral">&quot;<sp/>&gt;<sp/>viewport<sp/>&quot;</highlight><highlight class="normal">+viewport+</highlight><highlight class="stringliteral">&quot;<sp/>(horizontal<sp/>squeeze)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Sticky<sp/>proof:<sp/>scroll<sp/>the<sp/>page<sp/>body<sp/>to<sp/>the<sp/>BOTTOM;<sp/>the<sp/>lifecycle<sp/>bar<sp/>lives</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>outside<sp/>the<sp/>scrolled<sp/>region,<sp/>so<sp/>Start<sp/>stays<sp/>on<sp/>screen<sp/>unchanged.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scroll.setVvalue(1.0);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Thread.sleep(250);<sp/></highlight><highlight class="comment">//<sp/>layout<sp/>pulse<sp/>after<sp/>vvalue<sp/>change</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kindref="member">check</ref>(<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kindref="member">onFx</ref>(()-&gt;{</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>scroll=<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a39a922873010876120dc81ecdc6df905" kindref="member">findShell</ref>(scene.get().getRoot());</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kindref="member">check</ref>(scroll.getVvalue()&gt;0.9,</highlight><highlight class="stringliteral">&quot;Learn<sp/>page<sp/>did<sp/>not<sp/>scroll<sp/>to<sp/>bottom<sp/>at<sp/>&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+</highlight><highlight class="stringliteral">&quot;<sp/>(vvalue<sp/>&quot;</highlight><highlight class="normal">+scroll.getVvalue()+</highlight><highlight class="stringliteral">&quot;)<sp/>—<sp/>nothing<sp/>to<sp/>scroll<sp/>or<sp/>shell<sp/>broken&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Button<sp/>start=<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a59b0c4a209fbea35eb55f06fe918ffd8" kindref="member">button</ref>(scene.get().getRoot(),</highlight><highlight class="stringliteral">&quot;Start<sp/>learning&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>maxY=start.localToScene(start.getBoundsInLocal()).getMaxY();</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>maxY&gt;0<sp/>&amp;&amp;<sp/>maxY&lt;=scene.get().getHeight();</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}),</highlight><highlight class="stringliteral">&quot;Start<sp/>learning<sp/>control<sp/>not<sp/>visible<sp/>(sticky)<sp/>with<sp/>page<sp/>scrolled<sp/>at<sp/>&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kindref="member">onFx</ref>(()-&gt;{<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab8bc9bb726325dcaff5f0f210a2a19d0" kindref="member">snap</ref>(scene.get(),shots.resolve(</highlight><highlight class="stringliteral">&quot;learn-&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h+</highlight><highlight class="stringliteral">&quot;.png&quot;</highlight><highlight class="normal">));</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;});</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>----<sp/>Generate<sp/>page<sp/>renders<sp/>inside<sp/>the<sp/>same<sp/>shell<sp/>discipline<sp/>----</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AtomicReference&lt;Scene&gt;<sp/>gscene=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AtomicReference&lt;&gt;();</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kindref="member">onFx</ref>(()-&gt;{</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>root=<ref refid="classdumbmachine_1_1ui_1_1_generate_view" kindref="compound">GenerateView</ref>.<ref refid="classdumbmachine_1_1ui_1_1_generate_view_1a8b40ae9f00db7519247f60f1548d1d1a" kindref="member">open</ref>(Runnable::run,db);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>s=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Scene(root,w,h);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>gscene.set(s);</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>st=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Stage();st.setX(-10000);st.setY(-10000);st.setScene(s);st.show();</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.getRoot().layout();</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kindref="member">onFx</ref>(()-&gt;{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>scroll=<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a39a922873010876120dc81ecdc6df905" kindref="member">findShell</ref>(gscene.get().getRoot());</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(scroll==</highlight><highlight class="keyword">null</highlight><highlight class="normal">)</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;<sp/></highlight><highlight class="comment">//<sp/>Generate<sp/>may<sp/>host<sp/>its<sp/>own<sp/>composition;<sp/>shell<sp/>optional<sp/>there</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>viewport=scroll.getViewportBounds().getWidth();</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>content=scroll.getContent().getBoundsInParent().getWidth();</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kindref="member">check</ref>(content&lt;=viewport+0.5,</highlight><highlight class="stringliteral">&quot;Generate<sp/>page<sp/>wider<sp/>than<sp/>viewport<sp/>at<sp/>&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kindref="member">onFx</ref>(()-&gt;{<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab8bc9bb726325dcaff5f0f210a2a19d0" kindref="member">snap</ref>(gscene.get(),shots.resolve(</highlight><highlight class="stringliteral">&quot;generate-&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h+</highlight><highlight class="stringliteral">&quot;.png&quot;</highlight><highlight class="normal">));</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;});</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;PASS<sp/>responsive<sp/>&quot;</highlight><highlight class="normal">+w+</highlight><highlight class="stringliteral">&quot;x&quot;</highlight><highlight class="normal">+h+</highlight><highlight class="stringliteral">&quot;:<sp/>fit-to-width<sp/>shell,<sp/>sticky<sp/>lifecycle<sp/>bar,<sp/>screenshots<sp/>written&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1ui_1_1_learn_view" kindref="compound">LearnView</ref>.<ref refid="classdumbmachine_1_1ui_1_1_learn_view_1a466f15ae830924b594db04151f4b2de6" kindref="member">clearScriptedProviders</ref>();</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;PASS:<sp/>real<sp/>JavaFX<sp/>responsive<sp/>layouts<sp/>at<sp/>1024x768<sp/>/<sp/>1366x768<sp/>/<sp/>1920x1080<sp/>—<sp/>no<sp/>horizontal<sp/>squeeze,<sp/>sticky<sp/>lifecycle<sp/>controls,<sp/>screenshots<sp/>in<sp/>out/ui-shots/&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">finally</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{<ref refid="classdumbmachine_1_1ui_1_1_learn_view" kindref="compound">LearnView</ref>.<ref refid="classdumbmachine_1_1ui_1_1_learn_view_1a466f15ae830924b594db04151f4b2de6" kindref="member">clearScriptedProviders</ref>();}</highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(Throwable<sp/>ignored){}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{Platform.exit();}</highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(Throwable<sp/>ignored){}</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a5de440af17edf775128ce749a6c6210e" kindref="member">deleteBestEffort</ref>(dir);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab26d0230aa8e8a2a2422b0344e4d47c3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab26d0230aa8e8a2a2422b0344e4d47c3" kindref="member">buildFixture</ref>(Path<sp/>db)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>c=<ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" kindref="member">open</ref>(db)){</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>version=<ref refid="classdumbmachine_1_1generation_1_1_demo_grammar" kindref="compound">DemoGrammar</ref>.<ref refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" kindref="member">install</ref>(c).version();</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>ps=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" kindref="member">PopulationStore</ref>(c);</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ps.setHead(ps.defaultLearner().id(),version);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>p=Files.createTempFile(</highlight><highlight class="stringliteral">&quot;dm-responsive-corpus-&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;.txt&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.writeString(p,</highlight><highlight class="stringliteral">&quot;red<sp/>dogs<sp/>run\nred<sp/>cats<sp/>sleep\ngreen<sp/>birds<sp/>fly\ngreen<sp/>cats<sp/>sing\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" kindref="member">CorpusImporter</ref>(c).importFile(p,<ref refid="classdumbmachine_1_1corpus_1_1_corpus_importer" kindref="compound">CorpusImporter</ref>.<ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split" kindref="compound">Split</ref>.<ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" kindref="member">TRAIN</ref>);</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">finally</highlight><highlight class="normal">{Files.deleteIfExists(p);}</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a39a922873010876120dc81ecdc6df905" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>ScrollPane<sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a39a922873010876120dc81ecdc6df905" kindref="member">findShell</ref>(Parent<sp/>root){</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(root<sp/>instanceof<sp/>ScrollPane<sp/>sp)</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>sp;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(Node<sp/>n:root.getChildrenUnmodifiable()){</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>found=<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a39a922873010876120dc81ecdc6df905" kindref="member">findShell</ref>(n);</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(found!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">)</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>found;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="144" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a8aef2b182db74041df192afdbd2e3d0b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>ScrollPane<sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a8aef2b182db74041df192afdbd2e3d0b" kindref="member">findShell</ref>(Node<sp/>n){</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(n<sp/>instanceof<sp/>Parent<sp/>p)</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a39a922873010876120dc81ecdc6df905" kindref="member">findShell</ref>(p);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="148" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a59b0c4a209fbea35eb55f06fe918ffd8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>Button<sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a59b0c4a209fbea35eb55f06fe918ffd8" kindref="member">button</ref>(Parent<sp/>root,String<sp/>text){</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(root<sp/>instanceof<sp/>Button<sp/>b&amp;&amp;text.equals(b.getText()))</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>b;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(Node<sp/>n:root.getChildrenUnmodifiable()){</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(n<sp/>instanceof<sp/>Parent<sp/>p){var<sp/>found=<ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a59b0c4a209fbea35eb55f06fe918ffd8" kindref="member">button</ref>(p,text);</highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(found!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">)</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>found;}</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AssertionError(</highlight><highlight class="stringliteral">&quot;No<sp/>Button<sp/>labeled<sp/>&quot;</highlight><highlight class="normal">+text);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="155" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab8bc9bb726325dcaff5f0f210a2a19d0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab8bc9bb726325dcaff5f0f210a2a19d0" kindref="member">snap</ref>(Scene<sp/>scene,Path<sp/>out){</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>img=scene.snapshot(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>WritableImage((</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">)scene.getWidth(),(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">)scene.getHeight()));</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ImageIO.write(javafx.embed.swing.SwingFXUtils.fromFXImage(img,</highlight><highlight class="keyword">null</highlight><highlight class="normal">),</highlight><highlight class="stringliteral">&quot;png&quot;</highlight><highlight class="normal">,out.toFile());</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(Exception<sp/>e){</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>RuntimeException(e);}</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="161" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/>static<sp/>&lt;T&gt;<sp/>T<sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kindref="member">onFx</ref>(Callable&lt;T&gt;<sp/>work)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception{</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AtomicReference&lt;T&gt;<sp/>out=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AtomicReference&lt;&gt;();AtomicReference&lt;Throwable&gt;<sp/>fail=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AtomicReference&lt;&gt;();</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>java.util.concurrent.CountDownLatch<sp/>latch=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>java.util.concurrent.CountDownLatch(1);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Platform.runLater(()-&gt;{</highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{out.set(work.call());}</highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(Throwable<sp/>t){fail.set(t);}</highlight><highlight class="keywordflow">finally</highlight><highlight class="normal">{latch.countDown();}});</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kindref="member">check</ref>(latch.await(20,java.util.concurrent.TimeUnit.SECONDS),</highlight><highlight class="stringliteral">&quot;JavaFX<sp/>event<sp/>thread<sp/>did<sp/>not<sp/>respond&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(fail.get()!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>RuntimeException(</highlight><highlight class="stringliteral">&quot;FX<sp/>work<sp/>failed&quot;</highlight><highlight class="normal">,fail.get());</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>out.get();</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="169" refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a5de440af17edf775128ce749a6c6210e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a5de440af17edf775128ce749a6c6210e" kindref="member">deleteBestEffort</ref>(Path<sp/>dir){</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{</highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>paths=Files.walk(dir)){</highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(var<sp/>path:paths.sorted(java.util.Comparator.reverseOrder()).toList())Files.deleteIfExists(path);}}</highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(Exception<sp/>ignored){}</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="172"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/testfx/java/dumbmachine/GateResponsiveUiSmoke.java"/>
+  </compounddef>
+</doxygen>

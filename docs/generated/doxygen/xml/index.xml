@@ -100,6 +100,10 @@
   <compound refid="interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate" kind="interface"><name>dumbmachine::learning::SessionBudget::AttemptGate</name>
     <member refid="interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate_1ae777c437ccd9b9274cbe07e983a3b0b9" kind="function"><name>tryAcquire</name></member>
   </compound>
+  <compound refid="classdumbmachine_1_1_attempt_gate_test" kind="class"><name>dumbmachine::AttemptGateTest</name>
+    <member refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kind="function"><name>check</name></member>
+    <member refid="classdumbmachine_1_1_attempt_gate_test_1a6a09461d2f6296af991b5404d5c0963d" kind="function"><name>main</name></member>
+  </compound>
   <compound refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" kind="interface"><name>dumbmachine::learning::LearningCoordinator::Author</name>
     <member refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author_1a1f0b684d34cb24e9ddb07d61b66a979d" kind="function"><name>call</name></member>
   </compound>
@@ -894,6 +898,19 @@
     <member refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a7b15c2f840eb2b5e734b6ce626c14550" kind="function"><name>version</name></member>
     <member refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a0da0e76e9d7a4c9075c5b1aa98db7ff1" kind="function"><name>judge</name></member>
   </compound>
+  <compound refid="classdumbmachine_1_1_gate_responsive_ui_smoke" kind="class"><name>dumbmachine::GateResponsiveUiSmoke</name>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a2a11f423efed6ede2c5931f2506e737e" kind="variable"><name>WIDTHS</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a3ecda9a0972d7e7c8b99910a0f511557" kind="variable"><name>HEIGHTS</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a0c959d12d6ebf33ce6ce2040954c217a" kind="function"><name>check</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab26d0230aa8e8a2a2422b0344e4d47c3" kind="function"><name>buildFixture</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a39a922873010876120dc81ecdc6df905" kind="function"><name>findShell</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a8aef2b182db74041df192afdbd2e3d0b" kind="function"><name>findShell</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a59b0c4a209fbea35eb55f06fe918ffd8" kind="function"><name>button</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab8bc9bb726325dcaff5f0f210a2a19d0" kind="function"><name>snap</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a9b1981a9a6e76fbc3c0d17f2d919ff89" kind="function"><name>onFx</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1a5de440af17edf775128ce749a6c6210e" kind="function"><name>deleteBestEffort</name></member>
+    <member refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1af3801b5c37a27c2187567f0450303982" kind="function"><name>main</name></member>
+  </compound>
   <compound refid="classdumbmachine_1_1_gate_sweep_ui_smoke" kind="class"><name>dumbmachine::GateSweepUiSmoke</name>
     <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a89916ca3e21d5fa07d5745afae49b096" kind="variable"><name>animals</name></member>
     <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a164d46a46aedc68d183d09a20dea4243" kind="function"><name>check</name></member>
@@ -1078,7 +1095,7 @@
     <member refid="classdumbmachine_1_1ui_1_1_learn_view_1ad4cc3631e33ef93183991bf5addba309" kind="function"><name>comparisonLines</name></member>
     <member refid="classdumbmachine_1_1ui_1_1_learn_view_1a4ae9217b982b5c4c1ca262911a56f85b" kind="function"><name>injectScriptedProviders</name></member>
     <member refid="classdumbmachine_1_1ui_1_1_learn_view_1a466f15ae830924b594db04151f4b2de6" kind="function"><name>clearScriptedProviders</name></member>
-    <member refid="classdumbmachine_1_1ui_1_1_learn_view_1a45beca9d7370b86d3b906aa1790f2bf5" kind="function"><name>open</name></member>
+    <member refid="classdumbmachine_1_1ui_1_1_learn_view_1a0b919d4eac547e80842d35bf60a0bd41" kind="function"><name>open</name></member>
   </compound>
   <compound refid="classdumbmachine_1_1ui_1_1_library_views" kind="class"><name>dumbmachine::ui::LibraryViews</name>
     <member refid="classdumbmachine_1_1ui_1_1_library_views_1a67472c901783fd5433b7401d89ee0719" kind="variable"><name>executor</name></member>
@@ -1354,6 +1371,11 @@
     <member refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a54266c9b1544fe119711dc783507ea63" kind="variable"><name>CONVERSATION</name></member>
     <member refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1ae27b2a2b61f0422c57a56f0c4ed629ae" kind="variable"><name>COMPOSITION</name></member>
   </compound>
+  <compound refid="classdumbmachine_1_1ui_1_1_page_shell" kind="class"><name>dumbmachine::ui::PageShell</name>
+    <member refid="classdumbmachine_1_1ui_1_1_page_shell_1ab43f526b3462e1da3e9fb058cc49486e" kind="function"><name>PageShell</name></member>
+    <member refid="classdumbmachine_1_1ui_1_1_page_shell_1a19c40e0c5dab6cb1389b37f325a4c405" kind="function"><name>wrap</name></member>
+    <member refid="classdumbmachine_1_1ui_1_1_page_shell_1a353d4b1b32990fc2b273137a5fe815f3" kind="function"><name>stickyTop</name></member>
+  </compound>
   <compound refid="classdumbmachine_1_1ui_1_1_performance_view" kind="class"><name>dumbmachine::ui::PerformanceView</name>
     <member refid="classdumbmachine_1_1ui_1_1_performance_view_1afeb78e93301c9a3f943bc2eb200dc412" kind="function"><name>PerformanceView</name></member>
     <member refid="classdumbmachine_1_1ui_1_1_performance_view_1a7ae468d985b529b00fbcdf518d3504fd" kind="function"><name>open</name></member>
@@ -1536,12 +1558,19 @@
     <member refid="classdumbmachine_1_1_quick_learning_test_1af74a51c58fd0500c3fa7da8d948f5b0b" kind="function"><name>check</name></member>
     <member refid="classdumbmachine_1_1_quick_learning_test_1abcc0d62ccdcfbd3177580423b434be80" kind="function"><name>main</name></member>
   </compound>
+  <compound refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test" kind="class"><name>dumbmachine::RealCorpusScaleAcceptanceTest</name>
+    <member refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1afd03a720adeac7d97082e3a0a4ba1652" kind="variable"><name>SENTENCES</name></member>
+    <member refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1ad7b37f214f38dd2f09f2e855aa51fdfc" kind="variable"><name>VOCAB</name></member>
+    <member refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1aad0c28eb58cf6891ffd786642f5b9c49" kind="variable"><name>TOKENS_PER_SENTENCE</name></member>
+    <member refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a6c22957fd3c2cf33393d8fb512d51960" kind="variable"><name>WINDOW</name></member>
+    <member refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1ad4a1a7030937d0806a0fe9e34691aa81" kind="function"><name>check</name></member>
+    <member refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1ad074851ce017b970328a76efff3ed942" kind="function"><name>progressCounter</name></member>
+    <member refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a71f4274bca1118c3b036b89bd287ee77" kind="function"><name>generateCorpus</name></member>
+    <member refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" kind="function"><name>main</name></member>
+  </compound>
   <compound refid="classdumbmachine_1_1_recombination_test" kind="class"><name>dumbmachine::RecombinationTest</name>
     <member refid="classdumbmachine_1_1_recombination_test_1abff83ca1dcaa900e4909e91a00e07180" kind="function"><name>check</name></member>
     <member refid="classdumbmachine_1_1_recombination_test_1a97b1e547a96358e09ffaf4afdf0e73eb" kind="function"><name>main</name></member>
-  </compound>
-  <compound refid="classdumbmachine_1_1_repro_continuous" kind="class"><name>dumbmachine::ReproContinuous</name>
-    <member refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" kind="function"><name>main</name></member>
   </compound>
   <compound refid="classdumbmachine_1_1population_1_1_resource_ledger" kind="class"><name>dumbmachine::population::ResourceLedger</name>
     <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a42fcdc5119ecc951befea362b01a043d" kind="variable"><name>AUTHOR</name></member>
@@ -1580,7 +1609,7 @@
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1aed242d4932358e3b5e7a777e8610118c" kind="variable"><name>colorCache</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a2d3549009a219bda16567050cfa60346" kind="variable"><name>compatibilityCache</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae70eb73acf1c1612046ea801590b18bb" kind="variable"><name>fragmentBinary</name></member>
-    <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ab6f6946628b1f9e4656b089265e2ffee" kind="variable"><name>fragmentBinaryObsRows</name></member>
+    <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a6cdae89df712e203e5579bcea13cb897" kind="variable"><name>fragmentBinaryWatermark</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a169bb87d05ab3342ff9744608276dcdf" kind="variable"><name>queryColors</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a0b4c177d3f34b1846cc5b8c444460839" kind="variable"><name>queriesObserving</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abde7b4551f47e4dd44d5c31ccf1c8840" kind="variable"><name>colorFragmentCount</name></member>
@@ -1588,6 +1617,7 @@
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" kind="function"><name>RuleInformedSweepModel</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" kind="function"><name>RuleInformedSweepModel</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" kind="function"><name>predict</name></member>
+    <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1af55484d5d9353f5d8ce35b3212cf824d" kind="function"><name>observationsSettled</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a23c0bab0c985c6de75d51b1fb72027c4" kind="function"><name>blend</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a978efa5d7d8e42bbb83541c52ec06a1b" kind="function"><name>reach</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" kind="function"><name>refreshReachIndexes</name></member>
@@ -1595,6 +1625,7 @@
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" kind="function"><name>partitionOf</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" kind="function"><name>queryCounts</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ac0f0863506bc5bfc77491b14db1bbb4b" kind="function"><name>refreshFragmentBinary</name></member>
+    <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a2a4a86abde2f10456951e6a5b9e0ed07" kind="function"><name>mergeFragmentBinaryDelta</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" kind="function"><name>compatibility</name></member>
   </compound>
   <compound refid="classdumbmachine_1_1_rule_task_correctness_test" kind="class"><name>dumbmachine::RuleTaskCorrectnessTest</name>
@@ -1693,6 +1724,7 @@
     <member refid="classdumbmachine_1_1learning_1_1_session_budget_1afad16e699568b7598668c3051ea33cb3" kind="function"><name>renew</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_session_budget_1aacc5f9e7db7b0dc8fa2a7f1ca0b746cf" kind="function"><name>limit</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a57b7dac1420171b8ba8cbcd503308c4a" kind="function"><name>tryAcquire</name></member>
+    <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a47a4ab5a436bb4bd2a9c4f065a1a250a" kind="function"><name>tryAcquireAttempt</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a893bf64e19ea2f228d633b948d0cd8a5" kind="function"><name>release</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" kind="function"><name>snapshot</name></member>
     <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a01cebdf5f2b6f59180239e23e48700c7" kind="function"><name>resetInflight</name></member>
@@ -1883,6 +1915,7 @@
   </compound>
   <compound refid="interfacedumbmachine_1_1learning_1_1_sweep_model" kind="interface"><name>dumbmachine::learning::SweepModel</name>
     <member refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1ae78ebdb646ccb246608c8dc6294ed3b7" kind="function"><name>predict</name></member>
+    <member refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1af076fc19e03d6888302a43481210c858" kind="function"><name>observationsSettled</name></member>
     <member refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1a2c1e3aa0f6ecabcd2300bd269347e6c6" kind="function"><name>Prediction</name></member>
   </compound>
   <compound refid="classdumbmachine_1_1ui_1_1_sweep_view" kind="class"><name>dumbmachine::ui::SweepView</name>
@@ -2272,6 +2305,8 @@
   </compound>
   <compound refid="_oracle_view_8java" kind="file"><name>OracleView.java</name>
   </compound>
+  <compound refid="_page_shell_8java" kind="file"><name>PageShell.java</name>
+  </compound>
   <compound refid="_performance_view_8java" kind="file"><name>PerformanceView.java</name>
   </compound>
   <compound refid="_settings_view_8java" kind="file"><name>SettingsView.java</name>
@@ -2307,6 +2342,8 @@
   <compound refid="_active_sweep_test_8java" kind="file"><name>ActiveSweepTest.java</name>
   </compound>
   <compound refid="_archive_test_8java" kind="file"><name>ArchiveTest.java</name>
+  </compound>
+  <compound refid="_attempt_gate_test_8java" kind="file"><name>AttemptGateTest.java</name>
   </compound>
   <compound refid="_benchmark_test_8java" kind="file"><name>BenchmarkTest.java</name>
   </compound>
@@ -2352,6 +2389,8 @@
   </compound>
   <compound refid="_query_substrate_test_8java" kind="file"><name>QuerySubstrateTest.java</name>
   </compound>
+  <compound refid="_real_corpus_scale_acceptance_test_8java" kind="file"><name>RealCorpusScaleAcceptanceTest.java</name>
+  </compound>
   <compound refid="_recombination_test_8java" kind="file"><name>RecombinationTest.java</name>
   </compound>
   <compound refid="_rule_task_correctness_test_8java" kind="file"><name>RuleTaskCorrectnessTest.java</name>
@@ -2378,9 +2417,9 @@
   </compound>
   <compound refid="_gate_learn_ui_smoke_8java" kind="file"><name>GateLearnUiSmoke.java</name>
   </compound>
-  <compound refid="_gate_sweep_ui_smoke_8java" kind="file"><name>GateSweepUiSmoke.java</name>
+  <compound refid="_gate_responsive_ui_smoke_8java" kind="file"><name>GateResponsiveUiSmoke.java</name>
   </compound>
-  <compound refid="_repro_continuous_8java" kind="file"><name>ReproContinuous.java</name>
+  <compound refid="_gate_sweep_ui_smoke_8java" kind="file"><name>GateSweepUiSmoke.java</name>
   </compound>
   <compound refid="_ui_8java" kind="file"><name>Ui.java</name>
   </compound>

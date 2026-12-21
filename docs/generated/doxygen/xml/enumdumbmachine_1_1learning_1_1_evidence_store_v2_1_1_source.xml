@@ -19,7 +19,7 @@
         <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="204" endline="238">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="205" endline="240">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
       </memberdef>
       <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_source_1ac7e344437c0175b6c37028e017d21c09" prot="public" static="no" mutable="no">
         <type></type>

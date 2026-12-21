@@ -66,7 +66,8 @@
         <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a1e4f54fddef7ce9de4c0d239747c8c15" compoundref="_sentence_generator_8java" startline="70" endline="75">dumbmachine.generation.SentenceGenerator.Request</references>
         <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a15af128baf7b81f2ac44986a18761852" compoundref="_sentence_generator_8java" startline="77" endline="79">dumbmachine.generation.SentenceGenerator.Result</references>
         <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a91843f2b3b49a9a62fd4eff4e40b1620" compoundref="_sentence_generator_8java" startline="23" endline="23">dumbmachine.generation.SentenceGenerator.SentenceGenerator</references>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1af3801b5c37a27c2187567f0450303982" compoundref="_gate_responsive_ui_smoke_8java" startline="45" endline="120">dumbmachine.GateResponsiveUiSmoke.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

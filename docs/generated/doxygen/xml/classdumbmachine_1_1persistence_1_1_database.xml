@@ -73,8 +73,9 @@
         <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aaaf875cc30bb13581e49cdad8ef38812" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="123" endline="138">dumbmachine.GateLearnContinuousUiSmoke.buildFixture</referencedby>
         <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a203bc6fa5a358b5d873d527f9b41bfe0" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="266" endline="281">dumbmachine.GateLearnLifecycleUiSmoke.buildFixture</referencedby>
         <referencedby refid="classdumbmachine_1_1_gate_learn_ui_smoke_1a33a00df64f3ac2656fa3e665acd7bfd8" compoundref="_gate_learn_ui_smoke_8java" startline="93" endline="108">dumbmachine.GateLearnUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab26d0230aa8e8a2a2422b0344e4d47c3" compoundref="_gate_responsive_ui_smoke_8java" startline="122" endline="133">dumbmachine.GateResponsiveUiSmoke.buildFixture</referencedby>
         <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a4e5b2e0cd89cfd7d219f753f3a862560" compoundref="_gate_sweep_ui_smoke_8java" startline="107" endline="122">dumbmachine.GateSweepUiSmoke.buildFixture</referencedby>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="127" endline="160">dumbmachine.app.DumbmachineApp.check</referencedby>
         <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</referencedby>
         <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a152b729c04ec65b275f761596aa99c3a" compoundref="_population_ledger_test_8java" startline="92" endline="105">dumbmachine.PopulationLedgerTest.distinctIdentitiesDispatchedSeparately</referencedby>
         <referencedby refid="classdumbmachine_1_1_population_ledger_test_1addfe90b913811778e2c6744383d0cf86" compoundref="_population_ledger_test_8java" startline="267" endline="305">dumbmachine.PopulationLedgerTest.exhaustedAuthorSettlesLedger</referencedby>
@@ -94,13 +95,13 @@
         <referencedby refid="classdumbmachine_1_1_online_learning_test_1aba942e0fa1ab38d90573ebde6c692c6a" compoundref="_online_learning_test_8java" startline="36" endline="124">dumbmachine.OnlineLearningTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" compoundref="_population_compare_test_8java" startline="17" endline="72">dumbmachine.PopulationCompareTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_recombination_test_1a97b1e547a96358e09ffaf4afdf0e73eb" compoundref="_recombination_test_8java" startline="15" endline="119">dumbmachine.RecombinationTest.main</referencedby>
-        <referencedby refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" compoundref="_repro_continuous_8java" startline="18" endline="70">dumbmachine.ReproContinuous.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_coordinator_walk_1aad1a8ac3caba11ae60f4c20070f1e8c1" compoundref="_coordinator_walk_8java" startline="39" endline="106">dumbmachine.CoordinatorWalk.main2</referencedby>
         <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
         <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1ae6915a77d542f8b6a07a61d4d86867a2" compoundref="_sweep_view_8java" startline="226" endline="238">dumbmachine.ui.SweepView.metadata</referencedby>
         <referencedby refid="classdumbmachine_1_1ui_1_1_generate_view_1a8b40ae9f00db7519247f60f1548d1d1a" compoundref="_generate_view_8java" startline="38" endline="120">dumbmachine.ui.GenerateView.open</referencedby>
-        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1a45beca9d7370b86d3b906aa1790f2bf5" compoundref="_learn_view_8java" startline="50" endline="532">dumbmachine.ui.LearnView.open</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1a0b919d4eac547e80842d35bf60a0bd41" compoundref="_learn_view_8java" startline="50" endline="544">dumbmachine.ui.LearnView.open</referencedby>
         <referencedby refid="classdumbmachine_1_1ui_1_1_library_views_1afff91e041065c8ca7235a451c0afe38c" compoundref="_library_views_8java" startline="49" endline="256">dumbmachine.ui.LibraryViews.open</referencedby>
         <referencedby refid="classdumbmachine_1_1ui_1_1_oracle_view_1a2e37b5a602d8dffdc0bb9f9ab1bf5175" compoundref="_oracle_view_8java" startline="19" endline="79">dumbmachine.ui.OracleView.open</referencedby>
         <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a121fa7f2a8eb05d2b77e054510a30de3" compoundref="_multi_learner_test_8java" startline="254" endline="289">dumbmachine.MultiLearnerTest.pauseOneWhileOthersProgress</referencedby>
@@ -157,6 +158,7 @@
         <referencedby refid="classdumbmachine_1_1_active_sweep_scale_test_1a53725210fe0cb39a4978a91df4e75e8b" compoundref="_active_sweep_scale_test_8java" startline="27" endline="117">dumbmachine.ActiveSweepScaleTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_active_sweep_test_1aac18b7c107ff729e7ebb7cdc7a368378" compoundref="_active_sweep_test_8java" startline="19" endline="107">dumbmachine.ActiveSweepTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_archive_test_1a17d6b23388cd03a8097aa5be9c300644" compoundref="_archive_test_8java" startline="21" endline="73">dumbmachine.ArchiveTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_attempt_gate_test_1a6a09461d2f6296af991b5404d5c0963d" compoundref="_attempt_gate_test_8java" startline="15" endline="51">dumbmachine.AttemptGateTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_author_test_1a556f1d533ed7966451c9d2b911ce8074" compoundref="_author_test_8java" startline="13" endline="74">dumbmachine.AuthorTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_benchmark_test_1a353e62df2916cd623a8267d86dcc8e68" compoundref="_benchmark_test_8java" startline="14" endline="79">dumbmachine.BenchmarkTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_classification_test_1aa31aa2d095df4928565c54c654a2f8ff" compoundref="_classification_test_8java" startline="25" endline="164">dumbmachine.ClassificationTest.main</referencedby>
@@ -200,7 +202,7 @@
         </inbodydescription>
         <location file="src/main/java/dumbmachine/persistence/Database.java" line="86" column="26" bodyfile="src/main/java/dumbmachine/persistence/Database.java" bodystart="86" bodyend="92"/>
         <references refid="classdumbmachine_1_1persistence_1_1_database_1aefdcf9a49772f1ce21535da55fb99c38" compoundref="_database_8java" startline="10">dumbmachine.persistence.Database.SCHEMA_VERSION</references>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="127" endline="160">dumbmachine.app.DumbmachineApp.check</referencedby>
         <referencedby refid="classdumbmachine_1_1_foundation_test_1aca5642bc313553248097bfbc28b68e0c" compoundref="_foundation_test_8java" startline="9" endline="40">dumbmachine.FoundationTest.main</referencedby>
       </memberdef>
     </sectiondef>

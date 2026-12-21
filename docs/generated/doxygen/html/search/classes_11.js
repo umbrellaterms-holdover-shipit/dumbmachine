@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['recombinationtest_0',['RecombinationTest',['../classdumbmachine_1_1_recombination_test.html',1,'dumbmachine']]],
-  ['reprocontinuous_1',['ReproContinuous',['../classdumbmachine_1_1_repro_continuous.html',1,'dumbmachine']]],
+  ['realcorpusscaleacceptancetest_0',['RealCorpusScaleAcceptanceTest',['../classdumbmachine_1_1_real_corpus_scale_acceptance_test.html',1,'dumbmachine']]],
+  ['recombinationtest_1',['RecombinationTest',['../classdumbmachine_1_1_recombination_test.html',1,'dumbmachine']]],
   ['resourceledger_2',['ResourceLedger',['../classdumbmachine_1_1population_1_1_resource_ledger.html',1,'dumbmachine::population']]],
   ['rulebank_3',['RuleBank',['../classdumbmachine_1_1generation_1_1_rule_bank.html',1,'dumbmachine::generation']]],
   ['ruleinformedsweepmodel_4',['RuleInformedSweepModel',['../classdumbmachine_1_1learning_1_1_rule_informed_sweep_model.html',1,'dumbmachine::learning']]],

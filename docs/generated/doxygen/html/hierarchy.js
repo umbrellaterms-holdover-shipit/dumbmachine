@@ -12,6 +12,7 @@ var hierarchy =
     [ "dumbmachine.corpus.ArchiveImporter", "classdumbmachine_1_1corpus_1_1_archive_importer.html", null ],
     [ "dumbmachine.ArchiveTest", "classdumbmachine_1_1_archive_test.html", null ],
     [ "dumbmachine.learning.SessionBudget.AttemptGate", "interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate.html", null ],
+    [ "dumbmachine.AttemptGateTest", "classdumbmachine_1_1_attempt_gate_test.html", null ],
     [ "dumbmachine.learning.LearningCoordinator.Author", "interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author.html", [
       [ "dumbmachine.author.CoordinatorAuthor", "classdumbmachine_1_1author_1_1_coordinator_author.html", null ]
     ] ],
@@ -82,6 +83,7 @@ var hierarchy =
     [ "dumbmachine.GateLearnContinuousUiSmoke", "classdumbmachine_1_1_gate_learn_continuous_ui_smoke.html", null ],
     [ "dumbmachine.GateLearnLifecycleUiSmoke", "classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke.html", null ],
     [ "dumbmachine.GateLearnUiSmoke", "classdumbmachine_1_1_gate_learn_ui_smoke.html", null ],
+    [ "dumbmachine.GateResponsiveUiSmoke", "classdumbmachine_1_1_gate_responsive_ui_smoke.html", null ],
     [ "dumbmachine.GateSweepUiSmoke", "classdumbmachine_1_1_gate_sweep_ui_smoke.html", null ],
     [ "dumbmachine.GenerateProseTest", "classdumbmachine_1_1_generate_prose_test.html", null ],
     [ "dumbmachine.ui.GenerateView", "classdumbmachine_1_1ui_1_1_generate_view.html", null ],
@@ -136,6 +138,7 @@ var hierarchy =
     [ "dumbmachine.OracleTest", "classdumbmachine_1_1_oracle_test.html", null ],
     [ "dumbmachine.ui.OracleView", "classdumbmachine_1_1ui_1_1_oracle_view.html", null ],
     [ "dumbmachine.learning.QueryStore.OriginType", "enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type.html", null ],
+    [ "dumbmachine.ui.PageShell", "classdumbmachine_1_1ui_1_1_page_shell.html", null ],
     [ "dumbmachine.ui.PerformanceView", "classdumbmachine_1_1ui_1_1_performance_view.html", null ],
     [ "dumbmachine.PersistenceTest", "classdumbmachine_1_1_persistence_test.html", null ],
     [ "dumbmachine.population.PopulationCompare", "classdumbmachine_1_1population_1_1_population_compare.html", null ],
@@ -153,8 +156,8 @@ var hierarchy =
     [ "dumbmachine.learning.QueryStore", "classdumbmachine_1_1learning_1_1_query_store.html", null ],
     [ "dumbmachine.QuerySubstrateTest", "classdumbmachine_1_1_query_substrate_test.html", null ],
     [ "dumbmachine.QuickLearningTest", "classdumbmachine_1_1_quick_learning_test.html", null ],
+    [ "dumbmachine.RealCorpusScaleAcceptanceTest", "classdumbmachine_1_1_real_corpus_scale_acceptance_test.html", null ],
     [ "dumbmachine.RecombinationTest", "classdumbmachine_1_1_recombination_test.html", null ],
-    [ "dumbmachine.ReproContinuous", "classdumbmachine_1_1_repro_continuous.html", null ],
     [ "dumbmachine.population.ResourceLedger", "classdumbmachine_1_1population_1_1_resource_ledger.html", null ],
     [ "dumbmachine.generation.RuleBank", "classdumbmachine_1_1generation_1_1_rule_bank.html", null ],
     [ "dumbmachine.RuleTaskCorrectnessTest", "classdumbmachine_1_1_rule_task_correctness_test.html", null ],

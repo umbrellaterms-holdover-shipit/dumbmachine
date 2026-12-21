@@ -18,7 +18,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="31" column="29" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="31" bodyend="-1"/>
-        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1a45beca9d7370b86d3b906aa1790f2bf5" compoundref="_learn_view_8java" startline="50" endline="532">dumbmachine.ui.LearnView.open</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1a0b919d4eac547e80842d35bf60a0bd41" compoundref="_learn_view_8java" startline="50" endline="544">dumbmachine.ui.LearnView.open</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1afad16e699568b7598668c3051ea33cb3" compoundref="_session_budget_8java" startline="65" endline="82">dumbmachine.learning.SessionBudget.renew</referencedby>
       </memberdef>
     </sectiondef>
@@ -37,9 +37,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="32" column="40" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="32" bodyend="-1"/>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a893bf64e19ea2f228d633b948d0cd8a5" compoundref="_session_budget_8java" startline="100" endline="100">dumbmachine.learning.SessionBudget.release</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a01cebdf5f2b6f59180239e23e48700c7" compoundref="_session_budget_8java" startline="111" endline="111">dumbmachine.learning.SessionBudget.resetInflight</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" compoundref="_session_budget_8java" startline="103" endline="107">dumbmachine.learning.SessionBudget.snapshot</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a893bf64e19ea2f228d633b948d0cd8a5" compoundref="_session_budget_8java" startline="113" endline="113">dumbmachine.learning.SessionBudget.release</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a01cebdf5f2b6f59180239e23e48700c7" compoundref="_session_budget_8java" startline="124" endline="124">dumbmachine.learning.SessionBudget.resetInflight</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" compoundref="_session_budget_8java" startline="116" endline="120">dumbmachine.learning.SessionBudget.snapshot</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a57b7dac1420171b8ba8cbcd503308c4a" compoundref="_session_budget_8java" startline="92" endline="97">dumbmachine.learning.SessionBudget.tryAcquire</referencedby>
       </memberdef>
     </sectiondef>
@@ -61,8 +61,9 @@
         <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1afad16e699568b7598668c3051ea33cb3" compoundref="_session_budget_8java" startline="65" endline="82">dumbmachine.learning.SessionBudget.renew</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a2e5cb2aa96933df11384d8b760c1a46a" compoundref="_session_budget_8java" startline="46" endline="46">dumbmachine.learning.SessionBudget.SessionBudget</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1aee3791dccf0fbda656d418b19e621c50" compoundref="_session_budget_8java" startline="54" endline="58">dumbmachine.learning.SessionBudget.setLimit</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" compoundref="_session_budget_8java" startline="103" endline="107">dumbmachine.learning.SessionBudget.snapshot</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" compoundref="_session_budget_8java" startline="116" endline="120">dumbmachine.learning.SessionBudget.snapshot</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a57b7dac1420171b8ba8cbcd503308c4a" compoundref="_session_budget_8java" startline="92" endline="97">dumbmachine.learning.SessionBudget.tryAcquire</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a47a4ab5a436bb4bd2a9c4f065a1a250a" compoundref="_session_budget_8java" startline="103" endline="110">dumbmachine.learning.SessionBudget.tryAcquireAttempt</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -84,6 +85,7 @@
         </inbodydescription>
         <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="46" column="12" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="46" bodyend="46"/>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1aaeb6df385225c7e90fb8aeca1aef3699" compoundref="_session_budget_8java" startline="33">dumbmachine.learning.SessionBudget.c</references>
+        <referencedby refid="classdumbmachine_1_1_attempt_gate_test_1a6a09461d2f6296af991b5404d5c0963d" compoundref="_attempt_gate_test_8java" startline="15" endline="51">dumbmachine.AttemptGateTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa7f00649e823371e6909cc4f352240b4" compoundref="_sweep_view_8java" startline="198" endline="207">dumbmachine.ui.SweepView.refreshSessionBudgetLabel</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
@@ -119,7 +121,7 @@
         </inbodydescription>
         <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="49" column="19" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="49" bodyend="51"/>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1aacc5f9e7db7b0dc8fa2a7f1ca0b746cf" compoundref="_session_budget_8java" startline="85" endline="87">dumbmachine.learning.SessionBudget.limit</references>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" compoundref="_session_budget_8java" startline="103" endline="107">dumbmachine.learning.SessionBudget.snapshot</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" compoundref="_session_budget_8java" startline="116" endline="120">dumbmachine.learning.SessionBudget.snapshot</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_session_budget_1aee3791dccf0fbda656d418b19e621c50" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -196,7 +198,7 @@
         <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
         <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1aee3791dccf0fbda656d418b19e621c50" compoundref="_session_budget_8java" startline="54" endline="58">dumbmachine.learning.SessionBudget.setLimit</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a82ac53e6700686f49309736b88e0bbfe" compoundref="_session_budget_8java" startline="49" endline="51">dumbmachine.learning.SessionBudget.Snapshot</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" compoundref="_session_budget_8java" startline="103" endline="107">dumbmachine.learning.SessionBudget.snapshot</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" compoundref="_session_budget_8java" startline="116" endline="120">dumbmachine.learning.SessionBudget.snapshot</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_session_budget_1a57b7dac1420171b8ba8cbcd503308c4a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>boolean</type>
@@ -216,8 +218,34 @@
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1aaeb6df385225c7e90fb8aeca1aef3699" compoundref="_session_budget_8java" startline="33">dumbmachine.learning.SessionBudget.c</references>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a4bd37a87260366519dda45fb1477923c" compoundref="_session_budget_8java" startline="32">dumbmachine.learning.SessionBudget.IN_FLIGHT</references>
         <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
-        <referencedby refid="classdumbmachine_1_1author_1_1_coordinator_author_1a530bcec4442c4f683b9ebf1ff25440c3" compoundref="_coordinator_author_8java" startline="19" endline="36">dumbmachine.author.CoordinatorAuthor.call</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a54f4b42b2de5e0dd09d54666bdc21b6d" compoundref="_active_sweep_8java" startline="164" endline="198">dumbmachine.learning.ActiveSweep.dispatchBatch</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a54f4b42b2de5e0dd09d54666bdc21b6d" compoundref="_active_sweep_8java" startline="165" endline="199">dumbmachine.learning.ActiveSweep.dispatchBatch</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_session_budget_1a47a4ab5a436bb4bd2a9c4f065a1a250a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>boolean dumbmachine.learning.SessionBudget.tryAcquireAttempt</definition>
+        <argsstring>(String actor, String reason)</argsstring>
+        <name>tryAcquireAttempt</name>
+        <qualifiedname>dumbmachine.learning.SessionBudget.tryAcquireAttempt</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>actor</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>reason</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Reserve one additional PHYSICAL HTTP attempt slot (a connect RETRY of an already-reserved logical request): durable consumption only. The in-flight gauge stays carried by the logical reservation — a retry never inflates it. This is the <computeroutput><ref refid="interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate" kindref="compound">AttemptGate</ref></computeroutput> the provider adapters consult at the actual attempt boundary (REAL_CORPUS_ACCEPTANCE P0). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="103" column="20" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="103" bodyend="110"/>
+        <references refid="classdumbmachine_1_1learning_1_1_session_budget_1aaeb6df385225c7e90fb8aeca1aef3699" compoundref="_session_budget_8java" startline="33">dumbmachine.learning.SessionBudget.c</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_session_budget_1a893bf64e19ea2f228d633b948d0cd8a5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -232,9 +260,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="100" column="17" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="100" bodyend="100"/>
+        <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="113" column="17" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="113" bodyend="113"/>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a4bd37a87260366519dda45fb1477923c" compoundref="_session_budget_8java" startline="32">dumbmachine.learning.SessionBudget.IN_FLIGHT</references>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="204" endline="238">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="205" endline="240">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classdumbmachine_1_1learning_1_1_session_budget_1a82ac53e6700686f49309736b88e0bbfe" kindref="member">Snapshot</ref></type>
@@ -250,13 +278,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="103" column="21" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="103" bodyend="107"/>
+        <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="116" column="21" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="116" bodyend="120"/>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1aaeb6df385225c7e90fb8aeca1aef3699" compoundref="_session_budget_8java" startline="33">dumbmachine.learning.SessionBudget.c</references>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a4bd37a87260366519dda45fb1477923c" compoundref="_session_budget_8java" startline="32">dumbmachine.learning.SessionBudget.IN_FLIGHT</references>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1aacc5f9e7db7b0dc8fa2a7f1ca0b746cf" compoundref="_session_budget_8java" startline="85" endline="87">dumbmachine.learning.SessionBudget.limit</references>
         <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a82ac53e6700686f49309736b88e0bbfe" compoundref="_session_budget_8java" startline="49" endline="51">dumbmachine.learning.SessionBudget.Snapshot</references>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a15d3d50df8909045506ca633894ba343" compoundref="_active_sweep_8java" startline="103" endline="154">dumbmachine.learning.ActiveSweep.run</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a15d3d50df8909045506ca633894ba343" compoundref="_active_sweep_8java" startline="103" endline="155">dumbmachine.learning.ActiveSweep.run</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -273,7 +301,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="111" column="24" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="111" bodyend="111"/>
+        <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="124" column="24" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="124" bodyend="124"/>
         <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a4bd37a87260366519dda45fb1477923c" compoundref="_session_budget_8java" startline="32">dumbmachine.learning.SessionBudget.IN_FLIGHT</references>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" compoundref="_learning_coordinator_8java" startline="240" endline="296">dumbmachine.learning.LearningCoordinator.runContinuous</referencedby>
       </memberdef>
@@ -286,7 +314,7 @@
 <para><bold>Durability / no silent replenishment.</bold> The consumed count and the operator-configured limit are persisted. A paused-then-resumed run and an application restart continue from the durable count — they never reset it. When <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_session_budget_1a57b7dac1420171b8ba8cbcd503308c4a" kindref="member">tryAcquire()</ref></computeroutput> returns false the session budget is exhausted; callers stop dispatching gracefully and preserve everything acquired.</para>
 <para>In-flight is process-local (a transient, never-durable figure used only for the live UI). A single machine run is active at a time (coordinator lock), so the static in-flight counter is unambiguous; it is reset when a fresh continuous run begins. </para>
     </detaileddescription>
-    <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="30" column="13" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="30" bodyend="112"/>
+    <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="30" column="13" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="30" bodyend="125"/>
     <listofallmembers>
       <member refid="classdumbmachine_1_1learning_1_1_session_budget_1aaeb6df385225c7e90fb8aeca1aef3699" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SessionBudget</scope><name>c</name></member>
       <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a9669356cd4e4a34c740d69b8a28e9af3" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SessionBudget</scope><name>DEFAULT_LIMIT</name></member>
@@ -300,6 +328,7 @@
       <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a82ac53e6700686f49309736b88e0bbfe" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SessionBudget</scope><name>Snapshot</name></member>
       <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a8125d0254d63482480c71abd1d32ecca" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SessionBudget</scope><name>snapshot</name></member>
       <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a57b7dac1420171b8ba8cbcd503308c4a" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SessionBudget</scope><name>tryAcquire</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_session_budget_1a47a4ab5a436bb4bd2a9c4f065a1a250a" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SessionBudget</scope><name>tryAcquireAttempt</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

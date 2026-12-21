@@ -10,6 +10,7 @@ var classdumbmachine_1_1learning_1_1_session_budget =
     [ "Snapshot", "classdumbmachine_1_1learning_1_1_session_budget.html#a82ac53e6700686f49309736b88e0bbfe", null ],
     [ "snapshot", "classdumbmachine_1_1learning_1_1_session_budget.html#a8125d0254d63482480c71abd1d32ecca", null ],
     [ "tryAcquire", "classdumbmachine_1_1learning_1_1_session_budget.html#a57b7dac1420171b8ba8cbcd503308c4a", null ],
+    [ "tryAcquireAttempt", "classdumbmachine_1_1learning_1_1_session_budget.html#a47a4ab5a436bb4bd2a9c4f065a1a250a", null ],
     [ "c", "classdumbmachine_1_1learning_1_1_session_budget.html#aaeb6df385225c7e90fb8aeca1aef3699", null ],
     [ "DEFAULT_LIMIT", "classdumbmachine_1_1learning_1_1_session_budget.html#a9669356cd4e4a34c740d69b8a28e9af3", null ],
     [ "IN_FLIGHT", "classdumbmachine_1_1learning_1_1_session_budget.html#a4bd37a87260366519dda45fb1477923c", null ]

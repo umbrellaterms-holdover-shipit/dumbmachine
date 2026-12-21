@@ -74,7 +74,7 @@
         <referencedby refid="classdumbmachine_1_1_active_sweep_test_1a11c0dd8b088ca2b9c045c0cd59de8a0d" compoundref="_active_sweep_test_8java" startline="109" endline="111">dumbmachine.ActiveSweepTest.obs</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1a3e2a6bb3bce743d64153357348196ee8" compoundref="_evidence_store_v2_8java" startline="16" endline="23">dumbmachine.learning.EvidenceStoreV2.Observation</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1adf3cf3cb77f4af3603104e9245365b33" compoundref="_evidence_store_v2_8java" startline="32" endline="45">dumbmachine.learning.EvidenceStoreV2.record</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="204" endline="238">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="205" endline="240">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_evidence_store_v2_1aca9eadf02115029a167e61a17527c11f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -94,7 +94,7 @@
         </inbodydescription>
         <location file="src/main/java/dumbmachine/learning/EvidenceStoreV2.java" line="26" column="12" bodyfile="src/main/java/dumbmachine/learning/EvidenceStoreV2.java" bodystart="26" bodyend="26"/>
         <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1a80fb1642189a890d7fa1033c98f98f4e" compoundref="_evidence_store_v2_8java" startline="25">dumbmachine.learning.EvidenceStoreV2.c</references>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a96068fbaf66061abdc25ea2b5baeebbe" compoundref="_active_sweep_8java" startline="390" endline="392">dumbmachine.learning.ActiveSweep.alreadyObserved</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a96068fbaf66061abdc25ea2b5baeebbe" compoundref="_active_sweep_8java" startline="392" endline="394">dumbmachine.learning.ActiveSweep.alreadyObserved</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a438332731e5c7a44a5762451945bf7e9" compoundref="_bayesian_membership_estimator_8java" startline="18" endline="18">dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_candidate_population_1a8b15ca6ea563624cbcf757c6b546273a" compoundref="_candidate_population_8java" startline="27" endline="31">dumbmachine.learning.CandidatePopulation.CandidatePopulation</referencedby>
         <referencedby refid="classdumbmachine_1_1_active_sweep_scale_test_1a53725210fe0cb39a4978a91df4e75e8b" compoundref="_active_sweep_scale_test_8java" startline="27" endline="117">dumbmachine.ActiveSweepScaleTest.main</referencedby>
@@ -102,8 +102,8 @@
         <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="221" endline="226">dumbmachine.learning.RuleInformedSweepModel.queryCounts</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="204" endline="238">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="222" endline="227">dumbmachine.learning.RuleInformedSweepModel.queryCounts</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="205" endline="240">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_evidence_store_v2_1adf3cf3cb77f4af3603104e9245365b33" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>boolean</type>

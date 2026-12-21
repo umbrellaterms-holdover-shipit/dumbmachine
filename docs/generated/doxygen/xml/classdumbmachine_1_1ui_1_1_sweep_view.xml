@@ -127,7 +127,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Offline acceptance seam: shared with the primary Learn workflow via <computeroutput><ref refid="" kindref="compound">CoordinatorRuntime</ref></computeroutput>. Never a metric/mock on the live path. </para>
+<para>Offline acceptance seam: shared with the primary Learn workflow via <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_coordinator_runtime" kindref="compound">CoordinatorRuntime</ref></computeroutput>. Never a metric/mock on the live path. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -171,7 +171,7 @@
         </inbodydescription>
         <location file="src/main/java/dumbmachine/ui/SweepView.java" line="43" column="24" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="43" bodyend="197"/>
         <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1ae6915a77d542f8b6a07a61d4d86867a2" compoundref="_sweep_view_8java" startline="226" endline="238">dumbmachine.ui.SweepView.metadata</references>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">

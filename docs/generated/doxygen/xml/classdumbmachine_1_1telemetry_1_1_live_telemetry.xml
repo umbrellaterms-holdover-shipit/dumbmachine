@@ -17,6 +17,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="src/main/java/dumbmachine/telemetry/LiveTelemetry.java" line="32" column="32" bodyfile="src/main/java/dumbmachine/telemetry/LiveTelemetry.java" bodystart="32" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1ad5e486604ffb381180dd36a0323c9d73" compoundref="_live_telemetry_8java" startline="76" endline="83">dumbmachine.telemetry.LiveTelemetry.stageBegin</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a4a0d85329421d486eaef29962f85a53a" prot="public" static="yes" mutable="no">
@@ -493,6 +494,7 @@ Executors.newSingleThreadScheduledExecutor(r-&gt;{var t=new Thread(r,&quot;live-
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1ab9960538e391830ecc35ebded7f65d8f" compoundref="_live_telemetry_8java" startline="49">dumbmachine.telemetry.LiveTelemetry.STAGE_START</references>
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a534e61f9654925465472105dd059ea8f" compoundref="_live_telemetry_8java" startline="52">dumbmachine.telemetry.LiveTelemetry.STAGE_STARTED_MS</references>
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1af72ef87d337e7ac844e314d4dc9e8f6e" compoundref="_live_telemetry_8java" startline="196" endline="201">dumbmachine.telemetry.LiveTelemetry.withRun</references>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a23400c20e7e3336f1e12b57f32a80418" compoundref="_live_telemetry_8java" startline="84" endline="91">dumbmachine.telemetry.LiveTelemetry.stageProgress</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a23400c20e7e3336f1e12b57f32a80418" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -547,6 +549,7 @@ Executors.newSingleThreadScheduledExecutor(r-&gt;{var t=new Thread(r,&quot;live-
         </inbodydescription>
         <location file="src/main/java/dumbmachine/telemetry/LiveTelemetry.java" line="92" column="24" bodyfile="src/main/java/dumbmachine/telemetry/LiveTelemetry.java" bodystart="92" bodyend="94"/>
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a8c01a6257d17db73d8c31c3a04a59140" compoundref="_live_telemetry_8java" startline="95" endline="105">dumbmachine.telemetry.LiveTelemetry.closeStage</references>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a273d8e557d0c5f2f7c5a0f68aa5fa0f8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -572,6 +575,8 @@ Executors.newSingleThreadScheduledExecutor(r-&gt;{var t=new Thread(r,&quot;live-
         <location file="src/main/java/dumbmachine/telemetry/LiveTelemetry.java" line="112" column="24" bodyfile="src/main/java/dumbmachine/telemetry/LiveTelemetry.java" bodystart="112" bodyend="115"/>
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a06bfecc82edc4a3aff0d25d480068bf8" compoundref="_live_telemetry_8java" startline="51">dumbmachine.telemetry.LiveTelemetry.COUNTERS</references>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1aeec5a2ec5bc282f126fb3f6dab4c8a97" compoundref="_live_telemetry_8java" startline="125" endline="131">dumbmachine.telemetry.LiveTelemetry.countEvent</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1ad074851ce017b970328a76efff3ed942" compoundref="_real_corpus_scale_acceptance_test_8java" startline="44" endline="47">dumbmachine.RealCorpusScaleAcceptanceTest.progressCounter</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_live_telemetry_1ad29e421b415900b54fb01fa17fda05c0" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -717,6 +722,7 @@ Executors.newSingleThreadScheduledExecutor(r-&gt;{var t=new Thread(r,&quot;live-
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1ab9960538e391830ecc35ebded7f65d8f" compoundref="_live_telemetry_8java" startline="49">dumbmachine.telemetry.LiveTelemetry.STAGE_START</references>
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a170d09a985e4179a81377f11a7a4e730" compoundref="_live_telemetry_8java" startline="55">dumbmachine.telemetry.LiveTelemetry.STALL_AFTER_MS</references>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a7b1d1fc76c60509507ec564a1eb30d0c" compoundref="_live_telemetry_8java" startline="175" endline="194">dumbmachine.telemetry.LiveTelemetry.beat</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a301c16042b8222bb6041c69c9283a48d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>synchronized void</type>
@@ -735,6 +741,7 @@ Executors.newSingleThreadScheduledExecutor(r-&gt;{var t=new Thread(r,&quot;live-
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a7b1d1fc76c60509507ec564a1eb30d0c" compoundref="_live_telemetry_8java" startline="175" endline="194">dumbmachine.telemetry.LiveTelemetry.beat</references>
         <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1ad6b2078862e8db05a1456915b48ae759" compoundref="_live_telemetry_8java" startline="167">dumbmachine.telemetry.LiveTelemetry.HEARTBEAT</references>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a8c01a6257d17db73d8c31c3a04a59140" compoundref="_live_telemetry_8java" startline="95" endline="105">dumbmachine.telemetry.LiveTelemetry.closeStage</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" compoundref="_learning_coordinator_8java" startline="240" endline="296">dumbmachine.learning.LearningCoordinator.runContinuous</referencedby>
         <referencedby refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a07f2852590ced063cc55eb04ce462a94" compoundref="_live_telemetry_8java" startline="106" endline="109">dumbmachine.telemetry.LiveTelemetry.stageAgeMs</referencedby>
       </memberdef>

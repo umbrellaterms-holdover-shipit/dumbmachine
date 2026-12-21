@@ -20,6 +20,7 @@
         <location file="src/main/java/dumbmachine/learning/CorpusBootstrap.java" line="45" column="32" bodyfile="src/main/java/dumbmachine/learning/CorpusBootstrap.java" bodystart="45" bodyend="-1"/>
         <referencedby refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1acdbd063601f0370ba6da921e124504de" compoundref="_corpus_bootstrap_8java" startline="104" endline="112">dumbmachine.learning.CorpusBootstrap.checkpoint</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1a8f6603cc996daab6b75e19110a1c11b5" compoundref="_corpus_bootstrap_8java" startline="152" endline="222">dumbmachine.learning.CorpusBootstrap.commitWindow</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1aa438491f75c61b84cccb213bfb28e7f6" compoundref="_corpus_bootstrap_8java" startline="72" endline="100">dumbmachine.learning.CorpusBootstrap.materialize</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1aaf921cf938abe78e0c4753b512a2bad3" prot="public" static="yes" mutable="no">
@@ -54,6 +55,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="src/main/java/dumbmachine/learning/CorpusBootstrap.java" line="50" column="30" bodyfile="src/main/java/dumbmachine/learning/CorpusBootstrap.java" bodystart="50" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
       </memberdef>
     </sectiondef>
@@ -193,6 +195,7 @@
         <location file="src/main/java/dumbmachine/learning/CorpusBootstrap.java" line="60" column="12" bodyfile="src/main/java/dumbmachine/learning/CorpusBootstrap.java" bodystart="60" bodyend="60"/>
         <references refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1a8869a9b87f95a1cc375308ddb745452e" compoundref="_corpus_bootstrap_8java" startline="59">dumbmachine.learning.CorpusBootstrap.c</references>
         <referencedby refid="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" compoundref="_corpus_bootstrap_test_8java" startline="18" endline="71">dumbmachine.CorpusBootstrapTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1a1233ee76dc720a31d4e01ac4c952047f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">

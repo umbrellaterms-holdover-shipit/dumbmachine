@@ -156,7 +156,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="src/test/java/dumbmachine/ActiveSweepTest.java" line="117" column="41" bodyfile="src/test/java/dumbmachine/ActiveSweepTest.java" bodystart="117" bodyend="120"/>
-        <references refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1a2c1e3aa0f6ecabcd2300bd269347e6c6" compoundref="_sweep_model_8java" startline="18" endline="24">dumbmachine.learning.SweepModel.Prediction</references>
+        <references refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1a2c1e3aa0f6ecabcd2300bd269347e6c6" compoundref="_sweep_model_8java" startline="24" endline="30">dumbmachine.learning.SweepModel.Prediction</references>
         <referencedby refid="classdumbmachine_1_1_active_sweep_test_1aac18b7c107ff729e7ebb7cdc7a368378" compoundref="_active_sweep_test_8java" startline="19" endline="107">dumbmachine.ActiveSweepTest.main</referencedby>
       </memberdef>
     </sectiondef>
@@ -192,7 +192,7 @@
         <references refid="classdumbmachine_1_1_active_sweep_test_1a11c0dd8b088ca2b9c045c0cd59de8a0d" compoundref="_active_sweep_test_8java" startline="109" endline="111">dumbmachine.ActiveSweepTest.obs</references>
         <references refid="classdumbmachine_1_1_active_sweep_test_1ac29d90ce8d9cf0f8f59206d252c4ae7c" compoundref="_active_sweep_test_8java" startline="123">dumbmachine.ActiveSweepTest.PROVENANCE</references>
         <references refid="classdumbmachine_1_1learning_1_1_query_store_1a0038bfd479c94d4b6b9f8de8ea2c95e6" compoundref="_query_store_8java" startline="24" endline="24">dumbmachine.learning.QueryStore.QueryStore</references>
-        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" compoundref="_rule_informed_sweep_model_8java" startline="65" endline="68">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" compoundref="_rule_informed_sweep_model_8java" startline="66" endline="69">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</references>
         <references refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a9dcf7b3c31f04d2dcb6909518a1e12bc" compoundref="_query_store_8java" startline="18">dumbmachine.learning.QueryStore.OriginType.SENTENCE</references>
         <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
         <references refid="classdumbmachine_1_1_active_sweep_test_1ae0a883e2ced88c5184cb2adf4eba28b7" compoundref="_active_sweep_test_8java" startline="117" endline="120">dumbmachine.ActiveSweepTest.sweepClassify</references>

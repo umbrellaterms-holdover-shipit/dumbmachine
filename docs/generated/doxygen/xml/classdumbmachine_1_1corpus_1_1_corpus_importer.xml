@@ -71,6 +71,7 @@
         </inbodydescription>
         <location file="src/main/java/dumbmachine/corpus/CorpusImporter.java" line="17" column="12" bodyfile="src/main/java/dumbmachine/corpus/CorpusImporter.java" bodystart="17" bodyend="17"/>
         <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1ad53956c2659d7a1d35759c16f4ca9a79" compoundref="_corpus_importer_8java" startline="16">dumbmachine.corpus.CorpusImporter.c</references>
+        <referencedby refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab26d0230aa8e8a2a2422b0344e4d47c3" compoundref="_gate_responsive_ui_smoke_8java" startline="122" endline="133">dumbmachine.GateResponsiveUiSmoke.buildFixture</referencedby>
         <referencedby refid="classdumbmachine_1_1_coordinator_walk_1a0386c9e4f446f04728654b5016427337" compoundref="_coordinator_walk_8java" startline="110" endline="119">dumbmachine.CoordinatorWalk.coldStart</referencedby>
         <referencedby refid="classdumbmachine_1_1_source_corpus_test_1a5e599953c1c02056fdc984f102f533cd" compoundref="_source_corpus_test_8java" startline="178" endline="196">dumbmachine.SourceCorpusTest.englishLinesAndSplits</referencedby>
         <referencedby refid="classdumbmachine_1_1_author_test_1a95a45053e346ea599cb42996e374160c" compoundref="_author_test_8java" startline="76" endline="102">dumbmachine.AuthorTest.independentSampling</referencedby>
@@ -91,8 +92,8 @@
         <referencedby refid="classdumbmachine_1_1_population_test_1a3989d42e55dab59aff3bdb769f723e7b" compoundref="_population_test_8java" startline="16" endline="85">dumbmachine.PopulationTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_quick_learning_test_1abcc0d62ccdcfbd3177580423b434be80" compoundref="_quick_learning_test_8java" startline="12" endline="83">dumbmachine.QuickLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_real_corpus_scale_acceptance_test_1a8c160c1877d552a2ff58e2a11adc97c5" compoundref="_real_corpus_scale_acceptance_test_8java" startline="57" endline="250">dumbmachine.RealCorpusScaleAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_recombination_test_1a97b1e547a96358e09ffaf4afdf0e73eb" compoundref="_recombination_test_8java" startline="15" endline="119">dumbmachine.RecombinationTest.main</referencedby>
-        <referencedby refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" compoundref="_repro_continuous_8java" startline="18" endline="70">dumbmachine.ReproContinuous.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_sentence_generation_test_1a4b430bca49b0ee270f6b4d1d3925d07e" compoundref="_sentence_generation_test_8java" startline="21" endline="84">dumbmachine.SentenceGenerationTest.main</referencedby>

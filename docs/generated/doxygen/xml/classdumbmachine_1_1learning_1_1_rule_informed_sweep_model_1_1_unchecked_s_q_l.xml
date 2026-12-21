@@ -20,10 +20,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="260" column="9" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="260" bodyend="260"/>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="245" endline="257">dumbmachine.learning.RuleInformedSweepModel.compatibility</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" compoundref="_rule_informed_sweep_model_8java" startline="209" endline="220">dumbmachine.learning.RuleInformedSweepModel.partitionOf</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="221" endline="226">dumbmachine.learning.RuleInformedSweepModel.queryCounts</referencedby>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="294" column="9" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="294" bodyend="294"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="279" endline="291">dumbmachine.learning.RuleInformedSweepModel.compatibility</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1af55484d5d9353f5d8ce35b3212cf824d" compoundref="_rule_informed_sweep_model_8java" startline="250" endline="252">dumbmachine.learning.RuleInformedSweepModel.observationsSettled</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" compoundref="_rule_informed_sweep_model_8java" startline="210" endline="221">dumbmachine.learning.RuleInformedSweepModel.partitionOf</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="222" endline="227">dumbmachine.learning.RuleInformedSweepModel.queryCounts</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -52,7 +53,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="259" column="25" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="259" bodyend="261"/>
+    <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="293" column="25" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="293" bodyend="295"/>
     <listofallmembers>
       <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l_1a10932e9b07a3fba4d5a7c7882bd9a108" prot="package" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel::UncheckedSQL</scope><name>UncheckedSQL</name></member>
     </listofallmembers>

@@ -24,5 +24,5 @@ gaps/
   01-real-corpus-p0-materialization.md   — Bounded incremental materialization verified at owner scale via RealCorpusScaleAcceptanceTest §1-6 — CLOSED
   02-safe-controls-lifecycle.md           — Per-session attempt cap and request lifecycle: budget persistence confirmed, explicit "resume with budget" and "budget reset" controls + dispatch-boundary cancellation required — RESOLVED
   03-telemetry-structured-stream.md       — Structured production event stream: schema defined and documented; production implementation (SessionTelemetry refactoring, LiveTelemetry UI integration, heartbeat, balanced spans, export consistency) — RESOLVED
-  04-responsive-ui-additional-sizes.md   — Responsive UI verification at additional viewport sizes/DPI: 3 sizes verified (1024x768, 1366x768, 1920x1080, all vvalue > 0.9); 2560x1440, 3840x2160, custom DPI, narrow/ultra-wide viewports documented as known gaps — VERIFIED_AT_SIZES
+  04-responsive-ui-additional-sizes.md   — Responsive UI verification at additional viewport sizes/DPI: 3 sizes verified (1024x768, 1366x768, 1920x1080, all vvalue > 0.9); 2560x1440, 3840x2160, custom DPI, narrow/ultra-wide viewports documented as known gaps
   05-historical-claims-vs-code.md        — Stale/contradictory claims from historical notes vs current code — RESOLVED: all entries verified, corrected, or documented as actionable gaps

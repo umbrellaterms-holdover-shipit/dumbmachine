@@ -237,7 +237,7 @@
         <references refid="classdumbmachine_1_1ui_1_1_library_views_1a0d8688372e61d55e0995a0c63ef34315" compoundref="_library_views_8java" startline="27">dumbmachine.ui.LibraryViews.db</references>
         <references refid="classdumbmachine_1_1ui_1_1_library_views_1a67472c901783fd5433b7401d89ee0719" compoundref="_library_views_8java" startline="25">dumbmachine.ui.LibraryViews.executor</references>
         <references refid="classdumbmachine_1_1ui_1_1_library_views_1abfa18b2c4e18b5250700c6a4bc966115" compoundref="_library_views_8java" startline="26">dumbmachine.ui.LibraryViews.owner</references>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_library_views_1aa01e562243e4d70c251e1de7c47caa11" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>boolean</type>

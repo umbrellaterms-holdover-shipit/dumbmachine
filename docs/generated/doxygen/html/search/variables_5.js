@@ -13,7 +13,7 @@ var searchData=
   ['fragment_5fcolor_10',['FRAGMENT_COLOR',['../enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game.html#a1803092f18a72d5435592096eb7f14c2',1,'dumbmachine::learning::ExperimentStore::Game']]],
   ['fragmentation_11',['FRAGMENTATION',['../enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game.html#a8ba20c06c05b94bd104a0688b761e5f3',1,'dumbmachine::learning::ExperimentStore::Game']]],
   ['fragmentbinary_12',['fragmentBinary',['../classdumbmachine_1_1learning_1_1_rule_informed_sweep_model.html#ae70eb73acf1c1612046ea801590b18bb',1,'dumbmachine::learning::RuleInformedSweepModel']]],
-  ['fragmentbinaryobsrows_13',['fragmentBinaryObsRows',['../classdumbmachine_1_1learning_1_1_rule_informed_sweep_model.html#ab6f6946628b1f9e4656b089265e2ffee',1,'dumbmachine::learning::RuleInformedSweepModel']]],
+  ['fragmentbinarywatermark_13',['fragmentBinaryWatermark',['../classdumbmachine_1_1learning_1_1_rule_informed_sweep_model.html#a6cdae89df712e203e5579bcea13cb897',1,'dumbmachine::learning::RuleInformedSweepModel']]],
   ['fragmentids_14',['fragmentIds',['../classdumbmachine_1_1learning_1_1_candidate_population.html#a47957a13cf02fd5e28fe14fbf493787b',1,'dumbmachine::learning::CandidatePopulation']]],
   ['frontier_5fdelta_15',['FRONTIER_DELTA',['../classdumbmachine_1_1learning_1_1_active_sweep.html#a265d4389a1fc784589c083fcc0fe044f',1,'dumbmachine::learning::ActiveSweep']]],
   ['frontier_5flimit_16',['FRONTIER_LIMIT',['../classdumbmachine_1_1learning_1_1_active_sweep.html#ac5835a82f4066c7463e43f1dbbb3e9e8',1,'dumbmachine::learning::ActiveSweep']]]

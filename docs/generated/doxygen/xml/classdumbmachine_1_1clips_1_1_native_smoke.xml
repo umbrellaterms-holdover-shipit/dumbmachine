@@ -37,7 +37,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="src/main/java/dumbmachine/clips/NativeSmoke.java" line="13" column="26" bodyfile="src/main/java/dumbmachine/clips/NativeSmoke.java" bodystart="13" bodyend="39"/>
-        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="127" endline="160">dumbmachine.app.DumbmachineApp.check</referencedby>
         <referencedby refid="classdumbmachine_1_1_foundation_test_1aca5642bc313553248097bfbc28b68e0c" compoundref="_foundation_test_8java" startline="9" endline="40">dumbmachine.FoundationTest.main</referencedby>
       </memberdef>
     </sectiondef>

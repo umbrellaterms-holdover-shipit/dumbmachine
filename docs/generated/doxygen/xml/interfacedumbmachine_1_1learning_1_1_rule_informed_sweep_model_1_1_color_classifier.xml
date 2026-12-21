@@ -21,7 +21,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="23" column="13"/>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="191" endline="208">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

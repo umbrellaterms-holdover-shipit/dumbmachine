@@ -9,7 +9,8 @@ var searchData=
   ['archiveimporter_6',['ArchiveImporter',['../classdumbmachine_1_1corpus_1_1_archive_importer.html',1,'dumbmachine::corpus']]],
   ['archivetest_7',['ArchiveTest',['../classdumbmachine_1_1_archive_test.html',1,'dumbmachine']]],
   ['attemptgate_8',['AttemptGate',['../interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate.html',1,'dumbmachine::learning::SessionBudget']]],
-  ['author_9',['Author',['../interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author.html',1,'dumbmachine::learning::LearningCoordinator']]],
-  ['authorstore_10',['AuthorStore',['../classdumbmachine_1_1author_1_1_author_store.html',1,'dumbmachine::author']]],
-  ['authortest_11',['AuthorTest',['../classdumbmachine_1_1_author_test.html',1,'dumbmachine']]]
+  ['attemptgatetest_9',['AttemptGateTest',['../classdumbmachine_1_1_attempt_gate_test.html',1,'dumbmachine']]],
+  ['author_10',['Author',['../interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author.html',1,'dumbmachine::learning::LearningCoordinator']]],
+  ['authorstore_11',['AuthorStore',['../classdumbmachine_1_1author_1_1_author_store.html',1,'dumbmachine::author']]],
+  ['authortest_12',['AuthorTest',['../classdumbmachine_1_1_author_test.html',1,'dumbmachine']]]
 ];

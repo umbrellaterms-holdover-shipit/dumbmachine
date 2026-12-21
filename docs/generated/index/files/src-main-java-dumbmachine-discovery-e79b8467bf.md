@@ -1,0 +1,6 @@
+<!-- Ratchet generated index; do not edit. -->
+# src/main/java/dumbmachine/discovery
+
+- [Discovery.java](../../../../src/main/java/dumbmachine/discovery/Discovery.java) (Doxygen catalog match) — [dumbmachine::discovery::Discovery](../symbols/dumbmachine-discovery-Discovery-classdumbmachine-1-1discovery-1-1-disc-376b6ae4ad.md), [dumbmachine::discovery::Discovery::Kind](../symbols/dumbmachine-discovery-Discovery-Kind-enumdumbmachine-1-1discovery-1-1--f9c8b9a26c.md), [dumbmachine::discovery::Discovery::ScoreProvider](../symbols/dumbmachine-discovery-Discovery-ScoreProvider-interfacedumbmachine-1-1-cade22c719.md), [dumbmachine::discovery](../symbols/dumbmachine-discovery-namespacedumbmachine-1-1discovery-79fdd7bf18.md)
+- [DiscoveryMain.java](../../../../src/main/java/dumbmachine/discovery/DiscoveryMain.java) (Doxygen catalog match) — [dumbmachine::discovery::DiscoveryMain](../symbols/dumbmachine-discovery-DiscoveryMain-classdumbmachine-1-1discovery-1-1--7ed07c556c.md)
+- [JsonOut.java](../../../../src/main/java/dumbmachine/discovery/JsonOut.java) (Doxygen catalog match) — [dumbmachine::discovery::JsonOut](../symbols/dumbmachine-discovery-JsonOut-classdumbmachine-1-1discovery-1-1-json-o-89b33af1ba.md)

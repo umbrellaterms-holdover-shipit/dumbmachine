@@ -34,5 +34,6 @@ var searchData=
   ['trim_31',['trim',['../classdumbmachine_1_1learning_1_1_active_sweep.html#a6230e8f1a328ea699de332b715dd64bb',1,'dumbmachine::learning::ActiveSweep']]],
   ['truncated_32',['truncated',['../classdumbmachine_1_1generation_1_1_mechanics_1_1_fills.html#a77f6bf13633af785ace6114e3401b11c',1,'dumbmachine::generation::Mechanics::Fills']]],
   ['tryacquire_33',['tryAcquire',['../classdumbmachine_1_1learning_1_1_learning_lock.html#ab3c45f8e01d2925a2cc0fdd2998c0750',1,'dumbmachine.learning.LearningLock.tryAcquire()'],['../interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate.html#ae777c437ccd9b9274cbe07e983a3b0b9',1,'dumbmachine.learning.SessionBudget.AttemptGate.tryAcquire()'],['../classdumbmachine_1_1learning_1_1_session_budget.html#a57b7dac1420171b8ba8cbcd503308c4a',1,'dumbmachine.learning.SessionBudget.tryAcquire()']]],
-  ['turn_34',['Turn',['../classdumbmachine_1_1corpus_1_1_transcripts.html#a29acc65eae713bd1a505bc3f3cc6c8a0',1,'dumbmachine::corpus::Transcripts']]]
+  ['tryacquireattempt_34',['tryAcquireAttempt',['../classdumbmachine_1_1learning_1_1_session_budget.html#a47a4ab5a436bb4bd2a9c4f065a1a250a',1,'dumbmachine::learning::SessionBudget']]],
+  ['turn_35',['Turn',['../classdumbmachine_1_1corpus_1_1_transcripts.html#a29acc65eae713bd1a505bc3f3cc6c8a0',1,'dumbmachine::corpus::Transcripts']]]
 ];

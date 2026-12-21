@@ -1,0 +1,10 @@
+<!-- Ratchet generated index; do not edit. -->
+# src/main/java/dumbmachine/oracle
+
+- [Criteria.java](../../../../src/main/java/dumbmachine/oracle/Criteria.java) (Doxygen catalog match) — [dumbmachine::oracle::Criteria](../symbols/dumbmachine-oracle-Criteria-classdumbmachine-1-1oracle-1-1-criteria-f833c46873.md), [dumbmachine::oracle](../symbols/dumbmachine-oracle-namespacedumbmachine-1-1oracle-6d3e752da4.md)
+- [FakeOracle.java](../../../../src/main/java/dumbmachine/oracle/FakeOracle.java) (Doxygen catalog match) — [dumbmachine::oracle::FakeOracle](../symbols/dumbmachine-oracle-FakeOracle-classdumbmachine-1-1oracle-1-1-fake-orac-6b90ab7bb0.md)
+- [Json.java](../../../../src/main/java/dumbmachine/oracle/Json.java) (Doxygen catalog match) — [dumbmachine::oracle::Json](../symbols/dumbmachine-oracle-Json-classdumbmachine-1-1oracle-1-1-json-814c68e2dd.md)
+- [OpenRouterOracle.java](../../../../src/main/java/dumbmachine/oracle/OpenRouterOracle.java) (Doxygen catalog match) — [dumbmachine::oracle::OpenRouterOracle](../symbols/dumbmachine-oracle-OpenRouterOracle-classdumbmachine-1-1oracle-1-1-ope-b7f3c8e77d.md)
+- [Oracle.java](../../../../src/main/java/dumbmachine/oracle/Oracle.java) (Doxygen catalog match) — [dumbmachine::oracle::Oracle](../symbols/dumbmachine-oracle-Oracle-interfacedumbmachine-1-1oracle-1-1-oracle-c41b086558.md)
+- [OracleQueue.java](../../../../src/main/java/dumbmachine/oracle/OracleQueue.java) (Doxygen catalog match) — [dumbmachine::oracle::OracleQueue](../symbols/dumbmachine-oracle-OracleQueue-classdumbmachine-1-1oracle-1-1-oracle-q-f5f3217897.md)
+- [ProviderDiagnostics.java](../../../../src/main/java/dumbmachine/oracle/ProviderDiagnostics.java) (Doxygen catalog match) — [dumbmachine::oracle::ProviderDiagnostics::Failure](../symbols/dumbmachine-oracle-ProviderDiagnostics-Failure-classdumbmachine-1-1ora-0c95c960f9.md), [dumbmachine::oracle::ProviderDiagnostics](../symbols/dumbmachine-oracle-ProviderDiagnostics-classdumbmachine-1-1oracle-1-1--83223bd922.md), [java::math](../symbols/java-math-namespacejava-1-1math-82da3d5e3c.md)

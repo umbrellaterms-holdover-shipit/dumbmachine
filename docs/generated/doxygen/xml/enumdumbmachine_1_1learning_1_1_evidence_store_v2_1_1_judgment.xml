@@ -16,18 +16,17 @@
         <inbodydescription>
         </inbodydescription>
         <location file="src/main/java/dumbmachine/learning/EvidenceStoreV2.java" line="14" column="25" bodyfile="src/main/java/dumbmachine/learning/EvidenceStoreV2.java" bodystart="14" bodyend="-1"/>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="245" endline="257">dumbmachine.learning.RuleInformedSweepModel.compatibility</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="279" endline="291">dumbmachine.learning.RuleInformedSweepModel.compatibility</referencedby>
         <referencedby refid="classdumbmachine_1_1_active_sweep_scale_test_1a53725210fe0cb39a4978a91df4e75e8b" compoundref="_active_sweep_scale_test_8java" startline="27" endline="117">dumbmachine.ActiveSweepScaleTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_active_sweep_test_1aac18b7c107ff729e7ebb7cdc7a368378" compoundref="_active_sweep_test_8java" startline="19" endline="107">dumbmachine.ActiveSweepTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" compoundref="_cold_start_acceptance_test_8java" startline="30" endline="149">dumbmachine.ColdStartAcceptanceTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" compoundref="_coordinator_continuous_test_8java" startline="27" endline="96">dumbmachine.CoordinatorContinuousTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_coordinator_test_1ab8eb528044a835eb2bd7a65373f73585" compoundref="_coordinator_test_8java" startline="26" endline="109">dumbmachine.CoordinatorTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
-        <referencedby refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" compoundref="_repro_continuous_8java" startline="18" endline="70">dumbmachine.ReproContinuous.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_coordinator_walk_1aad1a8ac3caba11ae60f4c20070f1e8c1" compoundref="_coordinator_walk_8java" startline="39" endline="106">dumbmachine.CoordinatorWalk.main2</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="204" endline="238">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="205" endline="240">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
       </memberdef>
       <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1aee7bdb062494feee76a0f453893cd703" prot="public" static="no" mutable="no">
@@ -49,11 +48,10 @@
         <referencedby refid="classdumbmachine_1_1_coordinator_test_1ab8eb528044a835eb2bd7a65373f73585" compoundref="_coordinator_test_8java" startline="26" endline="109">dumbmachine.CoordinatorTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" compoundref="_corpus_bootstrap_test_8java" startline="18" endline="71">dumbmachine.CorpusBootstrapTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
-        <referencedby refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" compoundref="_repro_continuous_8java" startline="18" endline="70">dumbmachine.ReproContinuous.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_coordinator_walk_1aad1a8ac3caba11ae60f4c20070f1e8c1" compoundref="_coordinator_walk_8java" startline="39" endline="106">dumbmachine.CoordinatorWalk.main2</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="204" endline="238">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a9ca1eeae3aa2f6d71322d816dbc1f404" compoundref="_active_sweep_8java" startline="205" endline="240">dumbmachine.learning.ActiveSweep.settleNext</referencedby>
         <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
       </memberdef>
       <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1a44628b83bc6d27de1894639f9ab1ca9a" prot="public" static="no" mutable="no">

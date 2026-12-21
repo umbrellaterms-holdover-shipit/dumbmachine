@@ -9,6 +9,7 @@ var searchData=
   ['archiveimporter_2ejava_6',['ArchiveImporter.java',['../_archive_importer_8java.html',1,'']]],
   ['archivetest_2ejava_7',['ArchiveTest.java',['../_archive_test_8java.html',1,'']]],
   ['artifact_2ejava_8',['Artifact.java',['../_artifact_8java.html',1,'']]],
-  ['authorstore_2ejava_9',['AuthorStore.java',['../_author_store_8java.html',1,'']]],
-  ['authortest_2ejava_10',['AuthorTest.java',['../_author_test_8java.html',1,'']]]
+  ['attemptgatetest_2ejava_9',['AttemptGateTest.java',['../_attempt_gate_test_8java.html',1,'']]],
+  ['authorstore_2ejava_10',['AuthorStore.java',['../_author_store_8java.html',1,'']]],
+  ['authortest_2ejava_11',['AuthorTest.java',['../_author_test_8java.html',1,'']]]
 ];

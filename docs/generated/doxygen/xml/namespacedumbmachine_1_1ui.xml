@@ -9,6 +9,7 @@
     <innerclass refid="classdumbmachine_1_1ui_1_1_library_views" prot="public">dumbmachine::ui::LibraryViews</innerclass>
     <innerclass refid="classdumbmachine_1_1ui_1_1_model_picker" prot="public">dumbmachine::ui::ModelPicker</innerclass>
     <innerclass refid="classdumbmachine_1_1ui_1_1_oracle_view" prot="public">dumbmachine::ui::OracleView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_page_shell" prot="public">dumbmachine::ui::PageShell</innerclass>
     <innerclass refid="classdumbmachine_1_1ui_1_1_performance_view" prot="public">dumbmachine::ui::PerformanceView</innerclass>
     <innerclass refid="classdumbmachine_1_1ui_1_1_settings_view" prot="public">dumbmachine::ui::SettingsView</innerclass>
     <innerclass refid="classdumbmachine_1_1ui_1_1_sweep_view" prot="public">dumbmachine::ui::SweepView</innerclass>

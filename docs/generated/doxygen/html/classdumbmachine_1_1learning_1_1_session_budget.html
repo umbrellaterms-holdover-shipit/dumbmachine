@@ -125,6 +125,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:afad16e699568b7598668c3051ea33cb3" id="r_afad16e699568b7598668c3051ea33cb3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#afad16e699568b7598668c3051ea33cb3">renew</a> (int newLimit, String reason)  throws SQLException</td></tr>
 <tr class="memitem:aacc5f9e7db7b0dc8fa2a7f1ca0b746cf" id="r_aacc5f9e7db7b0dc8fa2a7f1ca0b746cf"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aacc5f9e7db7b0dc8fa2a7f1ca0b746cf">limit</a> ()  throws SQLException</td></tr>
 <tr class="memitem:a57b7dac1420171b8ba8cbcd503308c4a" id="r_a57b7dac1420171b8ba8cbcd503308c4a"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a57b7dac1420171b8ba8cbcd503308c4a">tryAcquire</a> ()  throws SQLException</td></tr>
+<tr class="memitem:a47a4ab5a436bb4bd2a9c4f065a1a250a" id="r_a47a4ab5a436bb4bd2a9c4f065a1a250a"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a47a4ab5a436bb4bd2a9c4f065a1a250a">tryAcquireAttempt</a> (String actor, String reason)  throws SQLException</td></tr>
 <tr class="memitem:a893bf64e19ea2f228d633b948d0cd8a5" id="r_a893bf64e19ea2f228d633b948d0cd8a5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a893bf64e19ea2f228d633b948d0cd8a5">release</a> ()</td></tr>
 <tr class="memitem:a8125d0254d63482480c71abd1d32ecca" id="r_a8125d0254d63482480c71abd1d32ecca"><td class="memItemLeft"><a class="el" href="#a82ac53e6700686f49309736b88e0bbfe">Snapshot</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8125d0254d63482480c71abd1d32ecca">snapshot</a> ()  throws SQLException</td></tr>
 </table><table class="memberdecls">
@@ -179,7 +180,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00033">c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sweep_view_8java_source.html#l00198">dumbmachine.ui.SweepView.refreshSessionBudgetLabel()</a>, <a class="el" href="_learning_coordinator_8java_source.html#l00061">dumbmachine.learning.LearningCoordinator.runCycle()</a>, and <a class="el" href="_coordinator_runtime_8java_source.html#l00054">dumbmachine.learning.CoordinatorRuntime.spec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_attempt_gate_test_8java_source.html#l00015">dumbmachine.AttemptGateTest.main()</a>, <a class="el" href="_sweep_view_8java_source.html#l00198">dumbmachine.ui.SweepView.refreshSessionBudgetLabel()</a>, <a class="el" href="_learning_coordinator_8java_source.html#l00061">dumbmachine.learning.LearningCoordinator.runCycle()</a>, and <a class="el" href="_coordinator_runtime_8java_source.html#l00054">dumbmachine.learning.CoordinatorRuntime.spec()</a>.</p>
 
 </div>
 </div>
@@ -212,7 +213,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00033">c</a>, and <a class="el" href="_sql_8java_source.html#l00044">dumbmachine.persistence.Sql.number()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_session_budget_8java_source.html#l00054">setLimit()</a>, <a class="el" href="_session_budget_8java_source.html#l00049">Snapshot()</a>, and <a class="el" href="_session_budget_8java_source.html#l00103">snapshot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_session_budget_8java_source.html#l00054">setLimit()</a>, <a class="el" href="_session_budget_8java_source.html#l00049">Snapshot()</a>, and <a class="el" href="_session_budget_8java_source.html#l00116">snapshot()</a>.</p>
 
 </div>
 </div>
@@ -240,11 +241,11 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Release the in-flight slot for a request that was previously acquired. </p>
 
-<p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00100">100</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00113">113</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
 
 <p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00032">IN_FLIGHT</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_active_sweep_8java_source.html#l00204">dumbmachine.learning.ActiveSweep.settleNext()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_active_sweep_8java_source.html#l00205">dumbmachine.learning.ActiveSweep.settleNext()</a>.</p>
 
 </div>
 </div>
@@ -306,7 +307,7 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Reset the process-local in-flight counter (a fresh continuous run starts with no outstanding requests; any prior run's releases have already completed). Never touches the durable count. </p>
 
-<p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00111">111</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00124">124</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
 
 <p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00032">IN_FLIGHT</a>.</p>
 
@@ -388,7 +389,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00085">limit()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_session_budget_8java_source.html#l00103">snapshot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_session_budget_8java_source.html#l00116">snapshot()</a>.</p>
 
 </div>
 </div>
@@ -416,7 +417,7 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Durable + in-flight figures for the live UI. </p>
 
-<p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00103">103</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00116">116</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
 
 <p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00033">c</a>, <a class="el" href="_session_budget_8java_source.html#l00032">IN_FLIGHT</a>, <a class="el" href="_session_budget_8java_source.html#l00085">limit()</a>, <a class="el" href="_sql_8java_source.html#l00044">dumbmachine.persistence.Sql.number()</a>, and <a class="el" href="_session_budget_8java_source.html#l00049">Snapshot()</a>.</p>
 
@@ -452,7 +453,41 @@ Static Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00033">c</a>, <a class="el" href="_session_budget_8java_source.html#l00032">IN_FLIGHT</a>, and <a class="el" href="_sql_8java_source.html#l00032">dumbmachine.persistence.Sql.prepare()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_coordinator_author_8java_source.html#l00019">dumbmachine.author.CoordinatorAuthor.call()</a>, and <a class="el" href="_active_sweep_8java_source.html#l00164">dumbmachine.learning.ActiveSweep.dispatchBatch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_active_sweep_8java_source.html#l00165">dumbmachine.learning.ActiveSweep.dispatchBatch()</a>.</p>
+
+</div>
+</div>
+<a id="a47a4ab5a436bb4bd2a9c4f065a1a250a" name="a47a4ab5a436bb4bd2a9c4f065a1a250a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47a4ab5a436bb4bd2a9c4f065a1a250a">&#9670;&#160;</a></span>tryAcquireAttempt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean dumbmachine.learning.SessionBudget.tryAcquireAttempt </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>actor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>reason</em></span>&#160;) throws SQLException</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Reserve one additional PHYSICAL HTTP attempt slot (a connect RETRY of an already-reserved logical request): durable consumption only. The in-flight gauge stays carried by the logical reservation — a retry never inflates it. This is the <code><a class="el" href="interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate.html">AttemptGate</a></code> the provider adapters consult at the actual attempt boundary (REAL_CORPUS_ACCEPTANCE P0). </p>
+
+<p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00103">103</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
+
+<p class="reference">References <a class="el" href="_session_budget_8java_source.html#l00033">c</a>, <a class="el" href="_session_telemetry_8java_source.html#l00086">dumbmachine.telemetry.SessionTelemetry.event()</a>, and <a class="el" href="_sql_8java_source.html#l00032">dumbmachine.persistence.Sql.prepare()</a>.</p>
 
 </div>
 </div>
@@ -479,7 +514,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00033">33</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_session_budget_8java_source.html#l00085">limit()</a>, <a class="el" href="_session_budget_8java_source.html#l00065">renew()</a>, <a class="el" href="_session_budget_8java_source.html#l00046">SessionBudget()</a>, <a class="el" href="_session_budget_8java_source.html#l00054">setLimit()</a>, <a class="el" href="_session_budget_8java_source.html#l00103">snapshot()</a>, and <a class="el" href="_session_budget_8java_source.html#l00092">tryAcquire()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_session_budget_8java_source.html#l00085">limit()</a>, <a class="el" href="_session_budget_8java_source.html#l00065">renew()</a>, <a class="el" href="_session_budget_8java_source.html#l00046">SessionBudget()</a>, <a class="el" href="_session_budget_8java_source.html#l00054">setLimit()</a>, <a class="el" href="_session_budget_8java_source.html#l00116">snapshot()</a>, <a class="el" href="_session_budget_8java_source.html#l00092">tryAcquire()</a>, and <a class="el" href="_session_budget_8java_source.html#l00103">tryAcquireAttempt()</a>.</p>
 
 </div>
 </div>
@@ -531,7 +566,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_session_budget_8java_source.html#l00032">32</a> of file <a class="el" href="_session_budget_8java_source.html">SessionBudget.java</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_session_budget_8java_source.html#l00100">release()</a>, <a class="el" href="_session_budget_8java_source.html#l00111">resetInflight()</a>, <a class="el" href="_session_budget_8java_source.html#l00103">snapshot()</a>, and <a class="el" href="_session_budget_8java_source.html#l00092">tryAcquire()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_session_budget_8java_source.html#l00113">release()</a>, <a class="el" href="_session_budget_8java_source.html#l00124">resetInflight()</a>, <a class="el" href="_session_budget_8java_source.html#l00116">snapshot()</a>, and <a class="el" href="_session_budget_8java_source.html#l00092">tryAcquire()</a>.</p>
 
 </div>
 </div>

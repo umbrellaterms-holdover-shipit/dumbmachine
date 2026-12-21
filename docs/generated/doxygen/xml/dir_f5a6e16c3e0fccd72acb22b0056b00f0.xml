@@ -6,6 +6,7 @@
     <innerfile refid="_active_sweep_scale_test_8java">ActiveSweepScaleTest.java</innerfile>
     <innerfile refid="_active_sweep_test_8java">ActiveSweepTest.java</innerfile>
     <innerfile refid="_archive_test_8java">ArchiveTest.java</innerfile>
+    <innerfile refid="_attempt_gate_test_8java">AttemptGateTest.java</innerfile>
     <innerfile refid="_benchmark_test_8java">BenchmarkTest.java</innerfile>
     <innerfile refid="_classification_test_8java">ClassificationTest.java</innerfile>
     <innerfile refid="_cold_start_acceptance_test_8java">ColdStartAcceptanceTest.java</innerfile>
@@ -28,6 +29,7 @@
     <innerfile refid="_persistence_test_8java">PersistenceTest.java</innerfile>
     <innerfile refid="_population_compare_test_8java">PopulationCompareTest.java</innerfile>
     <innerfile refid="_query_substrate_test_8java">QuerySubstrateTest.java</innerfile>
+    <innerfile refid="_real_corpus_scale_acceptance_test_8java">RealCorpusScaleAcceptanceTest.java</innerfile>
     <innerfile refid="_recombination_test_8java">RecombinationTest.java</innerfile>
     <innerfile refid="_rule_task_correctness_test_8java">RuleTaskCorrectnessTest.java</innerfile>
     <innerfile refid="_rule_task_test_8java">RuleTaskTest.java</innerfile>

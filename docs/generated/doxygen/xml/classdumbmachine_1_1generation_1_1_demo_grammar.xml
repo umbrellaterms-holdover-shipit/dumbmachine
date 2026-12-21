@@ -75,6 +75,7 @@
         <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aaaf875cc30bb13581e49cdad8ef38812" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="123" endline="138">dumbmachine.GateLearnContinuousUiSmoke.buildFixture</referencedby>
         <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a203bc6fa5a358b5d873d527f9b41bfe0" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="266" endline="281">dumbmachine.GateLearnLifecycleUiSmoke.buildFixture</referencedby>
         <referencedby refid="classdumbmachine_1_1_gate_learn_ui_smoke_1a33a00df64f3ac2656fa3e665acd7bfd8" compoundref="_gate_learn_ui_smoke_8java" startline="93" endline="108">dumbmachine.GateLearnUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_responsive_ui_smoke_1ab26d0230aa8e8a2a2422b0344e4d47c3" compoundref="_gate_responsive_ui_smoke_8java" startline="122" endline="133">dumbmachine.GateResponsiveUiSmoke.buildFixture</referencedby>
         <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a4e5b2e0cd89cfd7d219f753f3a862560" compoundref="_gate_sweep_ui_smoke_8java" startline="107" endline="122">dumbmachine.GateSweepUiSmoke.buildFixture</referencedby>
         <referencedby refid="classdumbmachine_1_1_coordinator_walk_1a0386c9e4f446f04728654b5016427337" compoundref="_coordinator_walk_8java" startline="110" endline="119">dumbmachine.CoordinatorWalk.coldStart</referencedby>
         <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a38cd6307643598626437350ee90f56e9" compoundref="_unified_engine_test_8java" startline="86" endline="124">dumbmachine.UnifiedEngineTest.legacyIdentityAndReplay</referencedby>
@@ -84,7 +85,6 @@
         <referencedby refid="classdumbmachine_1_1_coordinator_test_1ab8eb528044a835eb2bd7a65373f73585" compoundref="_coordinator_test_8java" startline="26" endline="109">dumbmachine.CoordinatorTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_generation_test_1ac3f4d77ea9921433d24d82e0259e9314" compoundref="_generation_test_8java" startline="11" endline="30">dumbmachine.GenerationTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_headless_smoke_1a814d3bdf13d08deabcef77df0b773f35" compoundref="_headless_smoke_8java" startline="12" endline="38">dumbmachine.HeadlessSmoke.main</referencedby>
-        <referencedby refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" compoundref="_repro_continuous_8java" startline="18" endline="70">dumbmachine.ReproContinuous.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
         <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
       </memberdef>

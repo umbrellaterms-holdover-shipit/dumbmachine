@@ -89,7 +89,7 @@
         <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="18" column="12" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="18" bodyend="18"/>
         <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1aca9eadf02115029a167e61a17527c11f" compoundref="_evidence_store_v2_8java" startline="26" endline="26">dumbmachine.learning.EvidenceStoreV2.EvidenceStoreV2</references>
         <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="71" endline="80">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="72" endline="81">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1aa70ab16f74dee31de0ad8de3522c5a26" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -152,7 +152,7 @@
         <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1ae0ce30d1b5cb14416f859241e8f0696d" compoundref="_evidence_store_v2_8java" startline="62" endline="66">dumbmachine.learning.EvidenceStoreV2.binaryCounts</references>
         <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1a4cee3686baca73c5ab71624321f7e7f7" compoundref="_evidence_store_v2_8java" startline="69" endline="73">dumbmachine.learning.EvidenceStoreV2.fragmentBinaryCounts</references>
         <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1acda79e57b89ae9aa804b87831a767d14" compoundref="_bayesian_membership_estimator_8java" startline="15">dumbmachine.learning.BayesianMembershipEstimator.store</references>
-        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="84" endline="124">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

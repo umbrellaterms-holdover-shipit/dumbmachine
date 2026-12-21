@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1ui_1_1_page_shell" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ui::PageShell</compoundname>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_page_shell_1ab43f526b3462e1da3e9fb058cc49486e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.ui.PageShell.PageShell</definition>
+        <argsstring>()</argsstring>
+        <name>PageShell</name>
+        <qualifiedname>dumbmachine.ui.PageShell.PageShell</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/PageShell.java" line="16" column="13" bodyfile="src/main/java/dumbmachine/ui/PageShell.java" bodystart="16" bodyend="16"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_page_shell_1a19c40e0c5dab6cb1389b37f325a4c405" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>ScrollPane</type>
+        <definition>static ScrollPane dumbmachine.ui.PageShell.wrap</definition>
+        <argsstring>(Node page)</argsstring>
+        <name>wrap</name>
+        <qualifiedname>dumbmachine.ui.PageShell.wrap</qualifiedname>
+        <param>
+          <type>Node</type>
+          <declname>page</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Wrap a page in the responsive shell: fit-to-width, independent vertical scroll. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/PageShell.java" line="19" column="30" bodyfile="src/main/java/dumbmachine/ui/PageShell.java" bodystart="19" bodyend="27"/>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="125">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_page_shell_1a353d4b1b32990fc2b273137a5fe815f3" compoundref="_page_shell_8java" startline="31" endline="37">dumbmachine.ui.PageShell.stickyTop</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_page_shell_1a353d4b1b32990fc2b273137a5fe815f3" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>BorderPane</type>
+        <definition>static BorderPane dumbmachine.ui.PageShell.stickyTop</definition>
+        <argsstring>(Node sticky, Node page)</argsstring>
+        <name>stickyTop</name>
+        <qualifiedname>dumbmachine.ui.PageShell.stickyTop</qualifiedname>
+        <param>
+          <type>Node</type>
+          <declname>sticky</declname>
+        </param>
+        <param>
+          <type>Node</type>
+          <declname>page</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Page with a sticky (non-scrolling) top region: controls stay visible while the page body scrolls beneath them. Used by the primary Learn workflow. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/PageShell.java" line="31" column="30" bodyfile="src/main/java/dumbmachine/ui/PageShell.java" bodystart="31" bodyend="37"/>
+        <references refid="classdumbmachine_1_1ui_1_1_page_shell_1a19c40e0c5dab6cb1389b37f325a4c405" compoundref="_page_shell_8java" startline="19" endline="27">dumbmachine.ui.PageShell.wrap</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1a0b919d4eac547e80842d35bf60a0bd41" compoundref="_learn_view_8java" startline="50" endline="544">dumbmachine.ui.LearnView.open</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>REAL_CORPUS_ACCEPTANCE P4 (responsive GUI): one shared page shell for application screens. A page fills the window WIDTH (fit-to-width) and scrolls VERTICALLY as one document, so a small window never squeezes, clips or starves a GUI region — it just scrolls. Optional sticky top content (e.g. the Learn lifecycle Start/Pause/Resume/Stop bar) is hosted OUTSIDE the scrolled region so the primary controls stay reachable while the page scrolls. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/ui/PageShell.java" line="15" column="13" bodyfile="src/main/java/dumbmachine/ui/PageShell.java" bodystart="15" bodyend="38"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1ui_1_1_page_shell_1ab43f526b3462e1da3e9fb058cc49486e" prot="private" virt="non-virtual"><scope>dumbmachine::ui::PageShell</scope><name>PageShell</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_page_shell_1a353d4b1b32990fc2b273137a5fe815f3" prot="public" virt="non-virtual"><scope>dumbmachine::ui::PageShell</scope><name>stickyTop</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_page_shell_1a19c40e0c5dab6cb1389b37f325a4c405" prot="public" virt="non-virtual"><scope>dumbmachine::ui::PageShell</scope><name>wrap</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

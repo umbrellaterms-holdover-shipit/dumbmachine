@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_attempt_gate_test_8java" kind="file" language="Java">
+    <compoundname>AttemptGateTest.java</compoundname>
+    <includes local="no">dumbmachine.learning.SessionBudget</includes>
+    <includes local="no">dumbmachine.persistence.*</includes>
+    <includes local="no">java.util.*</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/test/java/dumbmachine/AttemptGateTest.java</label>
+        <link refid="_attempt_gate_test_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.SessionBudget</label>
+      </node>
+      <node id="3">
+        <label>dumbmachine.persistence.*</label>
+      </node>
+      <node id="4">
+        <label>java.util.*</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1_attempt_gate_test" prot="public">dumbmachine::AttemptGateTest</innerclass>
+    <innernamespace refid="namespacedumbmachine">dumbmachine</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.SessionBudget;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.persistence.*;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.*;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="classdumbmachine_1_1_attempt_gate_test" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1_attempt_gate_test" kindref="compound">AttemptGateTest</ref><sp/>{</highlight></codeline>
+<codeline lineno="13" refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(</highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/>ok,String<sp/>message){</highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(!ok)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AssertionError(message);}</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="classdumbmachine_1_1_attempt_gate_test_1a6a09461d2f6296af991b5404d5c0963d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a6a09461d2f6296af991b5404d5c0963d" kindref="member">main</ref>(String[]<sp/>args)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>c=<ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" kindref="member">memory</ref>()){</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>budget=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_session_budget_1a2e5cb2aa96933df11384d8b760c1a46a" kindref="member">SessionBudget</ref>(c);</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>budget.setLimit(3);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Logical<sp/>reservation<sp/>(in-flight)<sp/>+<sp/>two<sp/>retry<sp/>attempts:<sp/>durable<sp/>consumed<sp/>grows<sp/>to<sp/>3,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>in-flight<sp/>stays<sp/>1<sp/>(the<sp/>logical<sp/>reservation<sp/>carries<sp/>it;<sp/>retries<sp/>never<sp/>bump<sp/>it).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(budget.tryAcquire(),</highlight><highlight class="stringliteral">&quot;logical<sp/>reservation<sp/>refused&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(budget.tryAcquireAttempt(</highlight><highlight class="stringliteral">&quot;Oracle&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;connect-retry-1&quot;</highlight><highlight class="normal">),</highlight><highlight class="stringliteral">&quot;first<sp/>retry<sp/>refused<sp/>with<sp/>slots<sp/>left&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(budget.tryAcquireAttempt(</highlight><highlight class="stringliteral">&quot;Oracle&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;connect-retry-2&quot;</highlight><highlight class="normal">),</highlight><highlight class="stringliteral">&quot;second<sp/>retry<sp/>refused<sp/>with<sp/>slots<sp/>left&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>snap=budget.snapshot();</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(snap.consumed()==3,</highlight><highlight class="stringliteral">&quot;attempt<sp/>retries<sp/>not<sp/>durably<sp/>consumed:<sp/>&quot;</highlight><highlight class="normal">+snap.consumed());</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(snap.inFlight()==1,</highlight><highlight class="stringliteral">&quot;retry<sp/>attempt<sp/>inflated<sp/>the<sp/>in-flight<sp/>gauge:<sp/>&quot;</highlight><highlight class="normal">+snap.inFlight());</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Budget<sp/>spent:<sp/>further<sp/>attempts<sp/>refused<sp/>FAIL-CLOSED<sp/>(durable<sp/>consumed<sp/>stays<sp/>3).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(!budget.tryAcquireAttempt(</highlight><highlight class="stringliteral">&quot;Oracle&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;connect-retry-3&quot;</highlight><highlight class="normal">),</highlight><highlight class="stringliteral">&quot;attempt<sp/>granted<sp/>beyond<sp/>the<sp/>durable<sp/>cap&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(!budget.tryAcquire(),</highlight><highlight class="stringliteral">&quot;logical<sp/>slot<sp/>granted<sp/>beyond<sp/>the<sp/>durable<sp/>cap&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(budget.snapshot().consumed()==3,</highlight><highlight class="stringliteral">&quot;refused<sp/>attempt<sp/>changed<sp/>durable<sp/>consumed&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Durability:<sp/>the<sp/>consumption<sp/>survives<sp/>a<sp/>fresh<sp/>connection<sp/>over<sp/>the<sp/>same<sp/>database<sp/>file</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>semantics<sp/>(reopen)<sp/>—<sp/>here<sp/>the<sp/>same<sp/>connection&apos;s<sp/>durable<sp/>row;<sp/>resume/restart<sp/>must<sp/>not</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>replenish<sp/>it.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>p=<ref refid="classdumbmachine_1_1persistence_1_1_sql" kindref="compound">Sql</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" kindref="member">prepare</ref>(c,</highlight><highlight class="stringliteral">&quot;SELECT<sp/>consumed,budget_limit<sp/>FROM<sp/>session_budget<sp/>WHERE<sp/>id=1&quot;</highlight><highlight class="normal">);var<sp/>r=p.executeQuery()){</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(r.next()&amp;&amp;r.getLong(1)==3&amp;&amp;r.getLong(2)==3,</highlight><highlight class="stringliteral">&quot;durable<sp/>budget<sp/>row<sp/>wrong<sp/>after<sp/>attempts&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Released<sp/>logical<sp/>slot<sp/>frees<sp/>ONLY<sp/>the<sp/>in-flight<sp/>gauge,<sp/>never<sp/>durable<sp/>consumed.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>budget.release();</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(budget.snapshot().inFlight()==0,</highlight><highlight class="stringliteral">&quot;release<sp/>did<sp/>not<sp/>settle<sp/>the<sp/>in-flight<sp/>gauge&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(budget.snapshot().consumed()==3,</highlight><highlight class="stringliteral">&quot;release<sp/>erroneously<sp/>refunded<sp/>durable<sp/>consumption&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>A<sp/>refused<sp/>gate<sp/>must<sp/>also<sp/>work<sp/>through<sp/>the<sp/>functional<sp/>seam<sp/>the<sp/>provider<sp/>adapters<sp/>use.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate" kindref="compound">SessionBudget.AttemptGate</ref><sp/>gate=budget::tryAcquireAttempt;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1_attempt_gate_test_1a289e47f88a891a3383838bcaa6f2e610" kindref="member">check</ref>(!gate.tryAcquire(</highlight><highlight class="stringliteral">&quot;Author&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;connect-retry-4&quot;</highlight><highlight class="normal">),</highlight><highlight class="stringliteral">&quot;adapter<sp/>seam<sp/>granted<sp/>beyond<sp/>cap&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;PASS:<sp/>attempt-gate<sp/>accounting<sp/>—<sp/>retries<sp/>consume<sp/>durable<sp/>slots<sp/>at<sp/>the<sp/>attempt<sp/>boundary,<sp/>fail-closed<sp/>when<sp/>spent,<sp/>in-flight<sp/>distinct&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/test/java/dumbmachine/AttemptGateTest.java"/>
+  </compounddef>
+</doxygen>

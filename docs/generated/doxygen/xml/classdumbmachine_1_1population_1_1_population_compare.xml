@@ -220,7 +220,7 @@
         </inbodydescription>
         <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="33" column="12" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="33" bodyend="33"/>
         <references refid="classdumbmachine_1_1population_1_1_population_compare_1aca104e138ccf5a459628c279cb77ee06" compoundref="_population_compare_8java" startline="32">dumbmachine.population.PopulationCompare.c</references>
-        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1ad4cc3631e33ef93183991bf5addba309" compoundref="_learn_view_8java" startline="550" endline="564">dumbmachine.ui.LearnView.comparisonLines</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1ad4cc3631e33ef93183991bf5addba309" compoundref="_learn_view_8java" startline="562" endline="576">dumbmachine.ui.LearnView.comparisonLines</referencedby>
         <referencedby refid="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" compoundref="_population_compare_test_8java" startline="17" endline="72">dumbmachine.PopulationCompareTest.main</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1a154f8a73bc8b9257512730948c730707" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">

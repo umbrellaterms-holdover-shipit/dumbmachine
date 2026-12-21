@@ -15,12 +15,13 @@ var searchData=
   ['gatelearnlifecycleuismoke_12',['GateLearnLifecycleUiSmoke',['../classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke.html',1,'dumbmachine']]],
   ['gatelearnuismoke_13',['GateLearnUiSmoke',['../classdumbmachine_1_1_gate_learn_ui_smoke.html',1,'dumbmachine']]],
   ['gateoracle_14',['GateOracle',['../classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle.html',1,'dumbmachine::GateDLearningTest']]],
-  ['gatesweepuismoke_15',['GateSweepUiSmoke',['../classdumbmachine_1_1_gate_sweep_ui_smoke.html',1,'dumbmachine']]],
-  ['generateprosetest_16',['GenerateProseTest',['../classdumbmachine_1_1_generate_prose_test.html',1,'dumbmachine']]],
-  ['generateview_17',['GenerateView',['../classdumbmachine_1_1ui_1_1_generate_view.html',1,'dumbmachine::ui']]],
-  ['generationtest_18',['GenerationTest',['../classdumbmachine_1_1_generation_test.html',1,'dumbmachine']]],
-  ['generator_19',['Generator',['../classdumbmachine_1_1generation_1_1_generator.html',1,'dumbmachine::generation']]],
-  ['generatorview_20',['GeneratorView',['../classdumbmachine_1_1ui_1_1_generator_view.html',1,'dumbmachine::ui']]],
-  ['grammarminer_21',['GrammarMiner',['../classdumbmachine_1_1constraints_1_1_grammar_miner.html',1,'dumbmachine::constraints']]],
-  ['grammarstore_22',['GrammarStore',['../classdumbmachine_1_1production_1_1_grammar_store.html',1,'dumbmachine::production']]]
+  ['gateresponsiveuismoke_15',['GateResponsiveUiSmoke',['../classdumbmachine_1_1_gate_responsive_ui_smoke.html',1,'dumbmachine']]],
+  ['gatesweepuismoke_16',['GateSweepUiSmoke',['../classdumbmachine_1_1_gate_sweep_ui_smoke.html',1,'dumbmachine']]],
+  ['generateprosetest_17',['GenerateProseTest',['../classdumbmachine_1_1_generate_prose_test.html',1,'dumbmachine']]],
+  ['generateview_18',['GenerateView',['../classdumbmachine_1_1ui_1_1_generate_view.html',1,'dumbmachine::ui']]],
+  ['generationtest_19',['GenerationTest',['../classdumbmachine_1_1_generation_test.html',1,'dumbmachine']]],
+  ['generator_20',['Generator',['../classdumbmachine_1_1generation_1_1_generator.html',1,'dumbmachine::generation']]],
+  ['generatorview_21',['GeneratorView',['../classdumbmachine_1_1ui_1_1_generator_view.html',1,'dumbmachine::ui']]],
+  ['grammarminer_22',['GrammarMiner',['../classdumbmachine_1_1constraints_1_1_grammar_miner.html',1,'dumbmachine::constraints']]],
+  ['grammarstore_23',['GrammarStore',['../classdumbmachine_1_1production_1_1_grammar_store.html',1,'dumbmachine::production']]]
 ];
