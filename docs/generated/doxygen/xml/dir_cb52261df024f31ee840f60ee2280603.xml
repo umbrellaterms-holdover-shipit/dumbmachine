@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_cb52261df024f31ee840f60ee2280603" kind="dir">
+    <compoundname>src/main/java/dumbmachine/persistence</compoundname>
+    <innerfile refid="_database_8java">Database.java</innerfile>
+    <innerfile refid="_sql_8java">Sql.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/persistence/"/>
+  </compounddef>
+</doxygen>

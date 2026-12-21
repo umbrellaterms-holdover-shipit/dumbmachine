@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1ui_1_1_oracle_view" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ui::OracleView</compoundname>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_oracle_view_1ab0bd9a6f95f62d962ec2598b9c4fa491" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.ui.OracleView.OracleView</definition>
+        <argsstring>()</argsstring>
+        <name>OracleView</name>
+        <qualifiedname>dumbmachine.ui.OracleView.OracleView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/OracleView.java" line="18" column="13" bodyfile="src/main/java/dumbmachine/ui/OracleView.java" bodystart="18" bodyend="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_oracle_view_1a2e37b5a602d8dffdc0bb9f9ab1bf5175" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>VBox</type>
+        <definition>static VBox dumbmachine.ui.OracleView.open</definition>
+        <argsstring>(Executor executor, Path db)</argsstring>
+        <name>open</name>
+        <qualifiedname>dumbmachine.ui.OracleView.open</qualifiedname>
+        <param>
+          <type>Executor</type>
+          <declname>executor</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/OracleView.java" line="19" column="24" bodyfile="src/main/java/dumbmachine/ui/OracleView.java" bodystart="19" bodyend="79"/>
+        <references refid="classdumbmachine_1_1ui_1_1_oracle_view_1a975ba40b3d74b2a91d3b57be77a2598f" compoundref="_oracle_view_8java" startline="80" endline="82">dumbmachine.ui.OracleView.format</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_oracle_view_1a975ba40b3d74b2a91d3b57be77a2598f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.ui.OracleView.format</definition>
+        <argsstring>(OracleQueue.Progress p)</argsstring>
+        <name>format</name>
+        <qualifiedname>dumbmachine.ui.OracleView.format</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a0f1ddbbefd35b47f815be5f49a882e95" kindref="member">OracleQueue.Progress</ref></type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/OracleView.java" line="80" column="27" bodyfile="src/main/java/dumbmachine/ui/OracleView.java" bodystart="80" bodyend="82"/>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_oracle_view_1a2e37b5a602d8dffdc0bb9f9ab1bf5175" compoundref="_oracle_view_8java" startline="19" endline="79">dumbmachine.ui.OracleView.open</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Persistent experiment control; reads application-wide credentials at dispatch. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/ui/OracleView.java" line="17" column="13" bodyfile="src/main/java/dumbmachine/ui/OracleView.java" bodystart="17" bodyend="83"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1ui_1_1_oracle_view_1a975ba40b3d74b2a91d3b57be77a2598f" prot="private" virt="non-virtual"><scope>dumbmachine::ui::OracleView</scope><name>format</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_oracle_view_1a2e37b5a602d8dffdc0bb9f9ab1bf5175" prot="public" virt="non-virtual"><scope>dumbmachine::ui::OracleView</scope><name>open</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_oracle_view_1ab0bd9a6f95f62d962ec2598b9c4fa491" prot="private" virt="non-virtual"><scope>dumbmachine::ui::OracleView</scope><name>OracleView</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespacedumbmachine" kind="namespace" language="Java">
+    <compoundname>dumbmachine</compoundname>
+    <innerclass refid="classdumbmachine_1_1_active_learning_test" prot="public">dumbmachine::ActiveLearningTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_active_sweep_scale_test" prot="public">dumbmachine::ActiveSweepScaleTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_active_sweep_test" prot="public">dumbmachine::ActiveSweepTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_archive_test" prot="public">dumbmachine::ArchiveTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_author_test" prot="public">dumbmachine::AuthorTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_benchmark_test" prot="public">dumbmachine::BenchmarkTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_classification_test" prot="public">dumbmachine::ClassificationTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_cold_start_acceptance_test" prot="public">dumbmachine::ColdStartAcceptanceTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_contract_test" prot="public">dumbmachine::ContractTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_coordinator_continuous_test" prot="public">dumbmachine::CoordinatorContinuousTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_coordinator_test" prot="public">dumbmachine::CoordinatorTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_coordinator_walk" prot="public">dumbmachine::CoordinatorWalk</innerclass>
+    <innerclass refid="classdumbmachine_1_1_corpus_bootstrap_test" prot="public">dumbmachine::CorpusBootstrapTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_discovery_test" prot="public">dumbmachine::DiscoveryTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_foundation_test" prot="public">dumbmachine::FoundationTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_c_mechanics_test" prot="public">dumbmachine::GateCMechanicsTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_d2_scope_test" prot="public">dumbmachine::GateD2ScopeTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_d_learning_test" prot="public">dumbmachine::GateDLearningTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_e_source_test" prot="public">dumbmachine::GateESourceTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_e_ui_smoke" prot="public">dumbmachine::GateEUiSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_f2_chat_test" prot="public">dumbmachine::GateF2ChatTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_f_chat_test" prot="public">dumbmachine::GateFChatTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_f_ui_smoke" prot="public">dumbmachine::GateFUiSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_generate_ui_smoke" prot="public">dumbmachine::GateGenerateUiSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_h_online_learning_test" prot="public">dumbmachine::GateHOnlineLearningTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke" prot="public">dumbmachine::GateLearnContinuousUiSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke" prot="public">dumbmachine::GateLearnLifecycleUiSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_learn_ui_smoke" prot="public">dumbmachine::GateLearnUiSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_gate_sweep_ui_smoke" prot="public">dumbmachine::GateSweepUiSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_generate_prose_test" prot="public">dumbmachine::GenerateProseTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_generation_test" prot="public">dumbmachine::GenerationTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_headless_smoke" prot="public">dumbmachine::HeadlessSmoke</innerclass>
+    <innerclass refid="classdumbmachine_1_1_improvement_test" prot="public">dumbmachine::ImprovementTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_learning_context_test" prot="public">dumbmachine::LearningContextTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_model_settings_test" prot="public">dumbmachine::ModelSettingsTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_multi_learner_test" prot="public">dumbmachine::MultiLearnerTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_online_learning_test" prot="public">dumbmachine::OnlineLearningTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_oracle_test" prot="public">dumbmachine::OracleTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_persistence_test" prot="public">dumbmachine::PersistenceTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_population_compare_test" prot="public">dumbmachine::PopulationCompareTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_population_ledger_test" prot="public">dumbmachine::PopulationLedgerTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_population_test" prot="public">dumbmachine::PopulationTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_query_substrate_test" prot="public">dumbmachine::QuerySubstrateTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_quick_learning_test" prot="public">dumbmachine::QuickLearningTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_recombination_test" prot="public">dumbmachine::RecombinationTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_repro_continuous" prot="public">dumbmachine::ReproContinuous</innerclass>
+    <innerclass refid="classdumbmachine_1_1_rule_task_correctness_test" prot="public">dumbmachine::RuleTaskCorrectnessTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_rule_task_test" prot="public">dumbmachine::RuleTaskTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_sentence_generation_test" prot="public">dumbmachine::SentenceGenerationTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_source_corpus_test" prot="public">dumbmachine::SourceCorpusTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_telemetry_test" prot="public">dumbmachine::TelemetryTest</innerclass>
+    <innerclass refid="classdumbmachine_1_1_ui" prot="public">dumbmachine::Ui</innerclass>
+    <innerclass refid="classdumbmachine_1_1_unified_engine_test" prot="public">dumbmachine::UnifiedEngineTest</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1api">dumbmachine::api</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1app">dumbmachine::app</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1author">dumbmachine::author</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1clips">dumbmachine::clips</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1constraints">dumbmachine::constraints</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1corpus">dumbmachine::corpus</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1discovery">dumbmachine::discovery</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1evaluation">dumbmachine::evaluation</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1fragments">dumbmachine::fragments</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1generation">dumbmachine::generation</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1improvement">dumbmachine::improvement</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1learning">dumbmachine::learning</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1oracle">dumbmachine::oracle</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1persistence">dumbmachine::persistence</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1population">dumbmachine::population</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1production">dumbmachine::production</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1settings">dumbmachine::settings</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1telemetry">dumbmachine::telemetry</innernamespace>
+    <innernamespace refid="namespacedumbmachine_1_1ui">dumbmachine::ui</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/HeadlessSmoke.java" line="1" column="15"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespacedumbmachine_1_1oracle" kind="namespace" language="Java">
+    <compoundname>dumbmachine::oracle</compoundname>
+    <innerclass refid="classdumbmachine_1_1oracle_1_1_criteria" prot="public">dumbmachine::oracle::Criteria</innerclass>
+    <innerclass refid="classdumbmachine_1_1oracle_1_1_fake_oracle" prot="public">dumbmachine::oracle::FakeOracle</innerclass>
+    <innerclass refid="classdumbmachine_1_1oracle_1_1_json" prot="public">dumbmachine::oracle::Json</innerclass>
+    <innerclass refid="classdumbmachine_1_1oracle_1_1_open_router_oracle" prot="public">dumbmachine::oracle::OpenRouterOracle</innerclass>
+    <innerclass refid="interfacedumbmachine_1_1oracle_1_1_oracle" prot="public">dumbmachine::oracle::Oracle</innerclass>
+    <innerclass refid="classdumbmachine_1_1oracle_1_1_oracle_queue" prot="public">dumbmachine::oracle::OracleQueue</innerclass>
+    <innerclass refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics" prot="public">dumbmachine::oracle::ProviderDiagnostics</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/oracle/Criteria.java" line="1" column="15"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_tokenizer_8java" kind="file" language="Java">
+    <compoundname>Tokenizer.java</compoundname>
+    <includes local="no">java.nio.charset.StandardCharsets</includes>
+    <includes local="no">java.text.Normalizer</includes>
+    <includes local="no">java.util.ArrayList</includes>
+    <includes local="no">java.util.List</includes>
+    <includes local="no">java.util.regex.Pattern</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/corpus/Tokenizer.java</label>
+        <link refid="_tokenizer_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>java.nio.charset.StandardCharsets</label>
+      </node>
+      <node id="3">
+        <label>java.text.Normalizer</label>
+      </node>
+      <node id="4">
+        <label>java.util.ArrayList</label>
+      </node>
+      <node id="5">
+        <label>java.util.List</label>
+      </node>
+      <node id="6">
+        <label>java.util.regex.Pattern</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1corpus_1_1_tokenizer" prot="public">dumbmachine::corpus::Tokenizer</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1corpus">dumbmachine::corpus</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.corpus;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.charset.StandardCharsets;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.text.Normalizer;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.ArrayList;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.List;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.regex.Pattern;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="classdumbmachine_1_1corpus_1_1_tokenizer" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a24ce8a555ea3302396c440bba2e2c91f" kindref="member">Tokenizer</ref><sp/>{</highlight></codeline>
+<codeline lineno="10" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a1a46fb5519d143e87d8d7a374cf29d8a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/>Pattern<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a1a46fb5519d143e87d8d7a374cf29d8a" kindref="member">TOKEN</ref><sp/>=<sp/>Pattern.compile(</highlight><highlight class="stringliteral">&quot;[\\p{L}\\p{M}\\p{N}]+(?:[&apos;’][\\p{L}\\p{M}\\p{N}]+)*|[^\\s]&quot;</highlight><highlight class="normal">,<sp/>Pattern.UNICODE_CHARACTER_CLASS);</highlight></codeline>
+<codeline lineno="11" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1aa95a222d2b6f004c636a16c7b343957d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/>Pattern<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1aa95a222d2b6f004c636a16c7b343957d" kindref="member">SPACE</ref><sp/>=<sp/>Pattern.compile(</highlight><highlight class="stringliteral">&quot;\\s+&quot;</highlight><highlight class="normal">,Pattern.UNICODE_CHARACTER_CLASS);</highlight></codeline>
+<codeline lineno="12" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a2de29a5630f51e1e77d1332b0073deac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>record<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a2de29a5630f51e1e77d1332b0073deac" kindref="member">Token</ref>(String<sp/>surface,<sp/></highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/>word)<sp/>{}</highlight></codeline>
+<codeline lineno="13" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a24ce8a555ea3302396c440bba2e2c91f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a24ce8a555ea3302396c440bba2e2c91f" kindref="member">Tokenizer</ref>()<sp/>{}</highlight></codeline>
+<codeline lineno="14" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a962b9fe7e192c3b49e62d2407ec3a975" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>String<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a962b9fe7e192c3b49e62d2407ec3a975" kindref="member">normalize</ref>(String<sp/>text)<sp/>{</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1aa95a222d2b6f004c636a16c7b343957d" kindref="member">SPACE</ref>.matcher(Normalizer.normalize(text,Normalizer.Form.NFC)).replaceAll(</highlight><highlight class="stringliteral">&quot;<sp/>&quot;</highlight><highlight class="normal">).strip();</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="17" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ad5ca1c9024055cb5e11bc21a307e563b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>List&lt;Token&gt;<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ad5ca1c9024055cb5e11bc21a307e563b" kindref="member">tokenize</ref>(String<sp/>text)<sp/>{</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>result<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>ArrayList&lt;Token&gt;();</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>matcher<sp/>=<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a1a46fb5519d143e87d8d7a374cf29d8a" kindref="member">TOKEN</ref>.matcher(<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a962b9fe7e192c3b49e62d2407ec3a975" kindref="member">normalize</ref>(text));</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(matcher.find())<sp/>{</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>token<sp/>=<sp/>matcher.group();</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result.add(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a2de29a5630f51e1e77d1332b0073deac" kindref="member">Token</ref>(token,<sp/>Character.isLetterOrDigit(token.codePointAt(0))<sp/>||<sp/>Character.getType(token.codePointAt(0))==Character.NON_SPACING_MARK));</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>List.copyOf(result);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="26" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ae352d5488ad6ae291ad6d95bed13e603" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>String<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ae352d5488ad6ae291ad6d95bed13e603" kindref="member">render</ref>(List&lt;String&gt;<sp/>tokens)<sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>StringBuilder<sp/>out<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StringBuilder();</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>previous<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(String<sp/>token<sp/>:<sp/>tokens)<sp/>{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!out.isEmpty()<sp/>&amp;&amp;<sp/>!token.matches(</highlight><highlight class="stringliteral">&quot;[,.;:!?%)\\]}]&quot;</highlight><highlight class="normal">)<sp/>&amp;&amp;<sp/>!previous.matches(</highlight><highlight class="stringliteral">&quot;[(\\[{]&quot;</highlight><highlight class="normal">))<sp/>out.append(</highlight><highlight class="charliteral">&apos;<sp/>&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>out.append(token);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>previous=token;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>out.toString();</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="40" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ac3cc9dcf84d0cfde21a27f12c3dab142" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>List&lt;int[]&gt;<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ac3cc9dcf84d0cfde21a27f12c3dab142" kindref="member">tokenByteSpans</ref>(String<sp/>text)<sp/>{</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>result<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>ArrayList&lt;int[]&gt;();</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>matcher<sp/>=<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a1a46fb5519d143e87d8d7a374cf29d8a" kindref="member">TOKEN</ref>.matcher(text);</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(matcher.find())<sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result.add(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">[]{<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a9b454666e4c3e9caa1210af79c4d55c6" kindref="member">charToByte</ref>(text,<sp/>matcher.start()),<sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a9b454666e4c3e9caa1210af79c4d55c6" kindref="member">charToByte</ref>(text,<sp/>matcher.end())});</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>List.copyOf(result);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="48" refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a9b454666e4c3e9caa1210af79c4d55c6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a9b454666e4c3e9caa1210af79c4d55c6" kindref="member">charToByte</ref>(String<sp/>text,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>charOffset)<sp/>{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>text.substring(0,<sp/>charOffset).getBytes(StandardCharsets.UTF_8).length;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/corpus/Tokenizer.java"/>
+  </compounddef>
+</doxygen>

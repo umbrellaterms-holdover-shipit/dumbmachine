@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_corpus_bootstrap_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::CorpusBootstrapTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_corpus_bootstrap_test_1a5afa2c9648a48f95338b4d4b1fc1193f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.CorpusBootstrapTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.CorpusBootstrapTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/CorpusBootstrapTest.java" line="16" column="25" bodyfile="src/test/java/dumbmachine/CorpusBootstrapTest.java" bodystart="16" bodyend="16"/>
+        <referencedby refid="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" compoundref="_corpus_bootstrap_test_8java" startline="18" endline="71">dumbmachine.CorpusBootstrapTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_corpus_bootstrap_test_1ae9037f78e0bb3c2766d66c8d391c6b71" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Long &gt;</type>
+        <definition>static List&lt; Long &gt; dumbmachine.CorpusBootstrapTest.qsIds</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>qsIds</name>
+        <qualifiedname>dumbmachine.CorpusBootstrapTest.qsIds</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/CorpusBootstrapTest.java" line="72" column="25" bodyfile="src/test/java/dumbmachine/CorpusBootstrapTest.java" bodystart="72" bodyend="76"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" compoundref="_corpus_bootstrap_test_8java" startline="18" endline="71">dumbmachine.CorpusBootstrapTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.CorpusBootstrapTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.CorpusBootstrapTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/CorpusBootstrapTest.java" line="18" column="24" bodyfile="src/test/java/dumbmachine/CorpusBootstrapTest.java" bodystart="18" bodyend="71"/>
+        <references refid="classdumbmachine_1_1learning_1_1_active_sweep_1a75b341e81a6b05806d7e738179fbb562" compoundref="_active_sweep_8java" startline="81" endline="83">dumbmachine.learning.ActiveSweep.ActiveSweep</references>
+        <references refid="classdumbmachine_1_1_corpus_bootstrap_test_1a5afa2c9648a48f95338b4d4b1fc1193f" compoundref="_corpus_bootstrap_test_8java" startline="16" endline="16">dumbmachine.CorpusBootstrapTest.check</references>
+        <references refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1a70b65372a00f44d120fd0b70d1714c30" compoundref="_corpus_bootstrap_8java" startline="60" endline="60">dumbmachine.learning.CorpusBootstrap.CorpusBootstrap</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1aee7bdb062494feee76a0f453893cd703" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.INVALID</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1_corpus_bootstrap_test_1ae9037f78e0bb3c2766d66c8d391c6b71" compoundref="_corpus_bootstrap_test_8java" startline="72" endline="76">dumbmachine.CorpusBootstrapTest.qsIds</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a0038bfd479c94d4b6b9f8de8ea2c95e6" compoundref="_query_store_8java" startline="24" endline="24">dumbmachine.learning.QueryStore.QueryStore</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" compoundref="_rule_informed_sweep_model_8java" startline="65" endline="68">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>INTEGRATION_COMPLETION §2.A cold start (offline, in-memory, zero oracle): from ordinary imported TRAIN corpus material after invalidation — no installed grammar, no prepopulated evidence, no developer-only orchestration — the machine derives its fragment/query substrate and seeds original-hole PROVENANCE VALID evidence. Verifies the bootstrap is corpus-backed, correct and idempotent, and that the sweep then has non-empty pools from a fresh context. </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/CorpusBootstrapTest.java" line="15" column="13" bodyfile="src/test/java/dumbmachine/CorpusBootstrapTest.java" bodystart="15" bodyend="77"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_corpus_bootstrap_test_1a5afa2c9648a48f95338b4d4b1fc1193f" prot="private" virt="non-virtual"><scope>dumbmachine::CorpusBootstrapTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" prot="public" virt="non-virtual"><scope>dumbmachine::CorpusBootstrapTest</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_corpus_bootstrap_test_1ae9037f78e0bb3c2766d66c8d391c6b71" prot="private" virt="non-virtual"><scope>dumbmachine::CorpusBootstrapTest</scope><name>qsIds</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

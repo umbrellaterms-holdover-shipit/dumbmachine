@@ -1,0 +1,806 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1constraints_1_1_rule_task_service" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::constraints::RuleTaskService</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a27a7b754813205c8ee8745b317634883" prot="private" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.constraints.RuleTaskService.CAPABILITY_SURFACE</definition>
+        <argsstring></argsstring>
+        <name>CAPABILITY_SURFACE</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.CAPABILITY_SURFACE</qualifiedname>
+        <initializer>                                          =
+&quot;exact/prefix/suffix/substr \&quot;…\&quot;, len &lt;=/&gt;= n, words &lt;=/&gt;= n, token N \&quot;…\&quot;, has-token \&quot;…\&quot;, &quot;
++&quot;has-color C, derived-by P, and(...)/or(...) (depth&lt;=4, &lt;=16 atoms). No free text, no calls, &quot;
++&quot;no enumerated fragment ids.&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="39" column="33" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="39" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" compoundref="_rule_task_service_8java" startline="50" endline="63">dumbmachine.constraints.RuleTaskService.open</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a0304b1fcb1295c616682fc1ab9902650" prot="private" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.constraints.RuleTaskService.CANONICAL_FORM</definition>
+        <argsstring></argsstring>
+        <name>CANONICAL_FORM</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.CANONICAL_FORM</qualifiedname>
+        <initializer>=&quot;name :: &lt;predicate atoms&gt; =&gt; color&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="43" column="33" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="43" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" compoundref="_rule_task_service_8java" startline="50" endline="63">dumbmachine.constraints.RuleTaskService.open</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.constraints.RuleTaskService.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="45" column="30" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="45" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ad7de4603862766ebf79b6b11e98e6784" compoundref="_rule_task_service_8java" startline="227" endline="230">dumbmachine.constraints.RuleTaskService.authorCost</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" compoundref="_rule_task_service_8java" startline="50" endline="63">dumbmachine.constraints.RuleTaskService.open</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a9563c6ed8745c0929fbf965cd3ae838c" compoundref="_rule_task_service_8java" startline="169" endline="185">dumbmachine.constraints.RuleTaskService.predict</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" compoundref="_rule_task_service_8java" startline="112" endline="150">dumbmachine.constraints.RuleTaskService.promote</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a21f26bd561c474323f4c325751b78657" compoundref="_rule_task_service_8java" startline="152" endline="154">dumbmachine.constraints.RuleTaskService.reject</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aead94a105b89aacdd180693379a9eea8" compoundref="_rule_task_service_8java" startline="46" endline="46">dumbmachine.constraints.RuleTaskService.RuleTaskService</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a04b1d8fe33483b196322256adfbc568a" compoundref="_rule_task_service_8java" startline="261" endline="266">dumbmachine.constraints.RuleTaskService.storedHoldout</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aed22b01990fc62b3fb0ce8cc6d9fc11d" compoundref="_rule_task_service_8java" startline="239" endline="244">dumbmachine.constraints.RuleTaskService.storedRuleHash</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1afbc64f031f302cf51cfbd27042b477" compoundref="_rule_task_service_8java" startline="257" endline="260">dumbmachine.constraints.RuleTaskService.storedUsefulness</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1accaa30c459fb704822a83d687f34875e" compoundref="_rule_task_service_8java" startline="158" endline="166">dumbmachine.constraints.RuleTaskService.taskByAuthorRun</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1aa287ade0581681f157e20612da5b97b3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.constraints.RuleTaskService.Brief</definition>
+        <argsstring>(long testId, long authorRunId, long targetColor, String capabilitySurface, String canonicalForm, List&lt; RuleTestFactory.Sample &gt; evidence, String rubric, String contextKey)</argsstring>
+        <name>Brief</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.Brief</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>testId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>targetColor</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>capabilitySurface</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>canonicalForm</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" kindref="member">RuleTestFactory.Sample</ref> &gt;</type>
+          <declname>evidence</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>rubric</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="24" column="19" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="24" bodyend="36"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" compoundref="_rule_task_service_8java" startline="50" endline="63">dumbmachine.constraints.RuleTaskService.open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.constraints.RuleTaskService.Score</definition>
+        <argsstring>(double balancedAccuracy, double coverage, double uncertainty, double discrimination, double usefulness, int complexity, long costMicros, double holdoutAccuracy)</argsstring>
+        <name>Score</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.Score</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>balancedAccuracy</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>coverage</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>uncertainty</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>discrimination</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>usefulness</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>complexity</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>costMicros</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>holdoutAccuracy</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="37" column="19" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="37" bodyend="38"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2b80d37867ab890ec868099cfb964aaa" compoundref="_rule_task_service_8java" startline="199" endline="202">dumbmachine.constraints.RuleTaskService.coverage</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1050ab9ee94328cb163fa244fafd23ea" compoundref="_rule_task_service_8java" startline="207" endline="212">dumbmachine.constraints.RuleTaskService.discrimination</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ad4bdef6c342c8faf47bd83f725060d24" compoundref="_rule_task_service_8java" startline="203" endline="206">dumbmachine.constraints.RuleTaskService.uncertainty</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a05617112e73748ca72686362685659f4" compoundref="_rule_task_service_8java" startline="213" endline="218">dumbmachine.constraints.RuleTaskService.usefulness</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aaf96f8be743f6d9d4895174ed4d3dd97" compoundref="_rule_task_service_8java" startline="231" endline="238">dumbmachine.constraints.RuleTaskService.componentsJson</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1aead94a105b89aacdd180693379a9eea8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.constraints.RuleTaskService.RuleTaskService</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>RuleTaskService</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.RuleTaskService</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="46" column="12" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="46" bodyend="46"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aa287ade0581681f157e20612da5b97b3" kindref="member">Brief</ref></type>
+        <definition>Brief dumbmachine.constraints.RuleTaskService.open</definition>
+        <argsstring>(GrammarMiner.OpenQuery open, String contextKey, long versionId, String rubric, String authorModel)</argsstring>
+        <name>open</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.open</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1constraints_1_1_grammar_miner_1a81bdb2603eff1d5378590be1495f8afb" kindref="member">GrammarMiner.OpenQuery</ref></type>
+          <declname>open</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>rubric</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>authorModel</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Open a rule task from an open query: create the evidence test, allocate the author run and build the brief. One author call per task. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="50" column="18" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="50" bodyend="63"/>
+        <references refid="classdumbmachine_1_1author_1_1_author_store_1a3aa6cd10e2fb99824a4b94f41575a365" compoundref="_author_store_8java" startline="8" endline="8">dumbmachine.author.AuthorStore.AuthorStore</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aa287ade0581681f157e20612da5b97b3" compoundref="_rule_task_service_8java" startline="24" endline="36">dumbmachine.constraints.RuleTaskService.Brief</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a8f9a4f83d3fb01340a30398ce3ec7c75" compoundref="_rule_task_service_8java" startline="65" endline="67">dumbmachine.constraints.RuleTaskService.briefBody</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a0304b1fcb1295c616682fc1ab9902650" compoundref="_rule_task_service_8java" startline="43">dumbmachine.constraints.RuleTaskService.CANONICAL_FORM</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a27a7b754813205c8ee8745b317634883" compoundref="_rule_task_service_8java" startline="39">dumbmachine.constraints.RuleTaskService.CAPABILITY_SURFACE</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" compoundref="_rule_task_service_8java" startline="50" endline="63">dumbmachine.constraints.RuleTaskService.open</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1a866f3747a6e04c7a767f5bfb321a4b6f" compoundref="_rule_test_factory_8java" startline="18" endline="18">dumbmachine.constraints.RuleTestFactory.RuleTestFactory</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" compoundref="_rule_test_factory_8java" startline="67" endline="67">dumbmachine.constraints.RuleTestFactory.Sample</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" compoundref="_rule_task_service_8java" startline="50" endline="63">dumbmachine.constraints.RuleTaskService.open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" kindref="member">Score</ref></type>
+        <definition>Score dumbmachine.constraints.RuleTaskService.score</definition>
+        <argsstring>(long authorRunId, CompositionRule rule, long seed)</argsstring>
+        <name>score</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.score</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <param>
+          <type>CompositionRule</type>
+          <declname>rule</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>seed</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Score an author-submitted CLASSIFY rule against the measured evidence, using the persisted train/holdout split (INTEGRATION_COMPLETION §2.B defect 4, STANDALONE P2). Balanced accuracy and the other metrics are measured over the TRAIN evidence only (the holdout never leaks into training/dev metrics); the hidden holdout is used solely for a post-score generalization check. The exact canonical rule bytes are hashed and bound to this score so promotion can refuse a same-name different-content rule. Runs locally (Section 3 worker), zero oracle calls. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="75" column="18" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="75" bodyend="105"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a84bfec9967dc1d2a478e91a15c67e4d0" compoundref="_rule_task_service_8java" startline="188" endline="198">dumbmachine.constraints.RuleTaskService.accuracy</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ad7de4603862766ebf79b6b11e98e6784" compoundref="_rule_task_service_8java" startline="227" endline="230">dumbmachine.constraints.RuleTaskService.authorCost</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aaf96f8be743f6d9d4895174ed4d3dd97" compoundref="_rule_task_service_8java" startline="231" endline="238">dumbmachine.constraints.RuleTaskService.componentsJson</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2b80d37867ab890ec868099cfb964aaa" compoundref="_rule_task_service_8java" startline="199" endline="202">dumbmachine.constraints.RuleTaskService.coverage</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1050ab9ee94328cb163fa244fafd23ea" compoundref="_rule_task_service_8java" startline="207" endline="212">dumbmachine.constraints.RuleTaskService.discrimination</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a9563c6ed8745c0929fbf965cd3ae838c" compoundref="_rule_task_service_8java" startline="169" endline="185">dumbmachine.constraints.RuleTaskService.predict</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a15d3c2422378a21e5a84bb99906d2b64" compoundref="_rule_task_service_8java" startline="219" endline="221">dumbmachine.constraints.RuleTaskService.ruleComplexity</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2e0c00873f654a344273a6542d07d84c" compoundref="_rule_task_service_8java" startline="247" endline="256">dumbmachine.constraints.RuleTaskService.ruleHash</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1a866f3747a6e04c7a767f5bfb321a4b6f" compoundref="_rule_test_factory_8java" startline="18" endline="18">dumbmachine.constraints.RuleTestFactory.RuleTestFactory</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" compoundref="_rule_test_factory_8java" startline="67" endline="67">dumbmachine.constraints.RuleTestFactory.Sample</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" compoundref="_rule_task_service_8java" startline="37" endline="38">dumbmachine.constraints.RuleTaskService.Score</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1accaa30c459fb704822a83d687f34875e" compoundref="_rule_task_service_8java" startline="158" endline="166">dumbmachine.constraints.RuleTaskService.taskByAuthorRun</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ad4bdef6c342c8faf47bd83f725060d24" compoundref="_rule_task_service_8java" startline="203" endline="206">dumbmachine.constraints.RuleTaskService.uncertainty</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a05617112e73748ca72686362685659f4" compoundref="_rule_task_service_8java" startline="213" endline="218">dumbmachine.constraints.RuleTaskService.usefulness</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.constraints.RuleTaskService.promote</definition>
+        <argsstring>(long authorRunId, CompositionRule rule)</argsstring>
+        <name>promote</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.promote</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <param>
+          <type>CompositionRule</type>
+          <declname>rule</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Promote ONLY a successfully scored submission that measures improvement over the baseline, matches the scored rule identity, owns the task&apos;s target color, and survives an atomic head CAS (INTEGRATION_COMPLETION §2.B defect 5). Forks a sealed version from the task&apos;s head and reparents exactly the learners still pointing at that head. Never promotes an un-scored or non-improving rule, and never mutates a wrong/older head. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="112" column="17" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="112" bodyend="150"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3b7a219eec3d66456d00c7db58f7bb8c" compoundref="_grammar_store_8java" startline="12" endline="12">dumbmachine.production.GrammarStore.Rule</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2e0c00873f654a344273a6542d07d84c" compoundref="_rule_task_service_8java" startline="247" endline="256">dumbmachine.constraints.RuleTaskService.ruleHash</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a04b1d8fe33483b196322256adfbc568a" compoundref="_rule_task_service_8java" startline="261" endline="266">dumbmachine.constraints.RuleTaskService.storedHoldout</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aed22b01990fc62b3fb0ce8cc6d9fc11d" compoundref="_rule_task_service_8java" startline="239" endline="244">dumbmachine.constraints.RuleTaskService.storedRuleHash</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1afbc64f031f302cf51cfbd27042b477" compoundref="_rule_task_service_8java" startline="257" endline="260">dumbmachine.constraints.RuleTaskService.storedUsefulness</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1accaa30c459fb704822a83d687f34875e" compoundref="_rule_task_service_8java" startline="158" endline="166">dumbmachine.constraints.RuleTaskService.taskByAuthorRun</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a05617112e73748ca72686362685659f4" compoundref="_rule_task_service_8java" startline="213" endline="218">dumbmachine.constraints.RuleTaskService.usefulness</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a21f26bd561c474323f4c325751b78657" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.constraints.RuleTaskService.reject</definition>
+        <argsstring>(long authorRunId)</argsstring>
+        <name>reject</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.reject</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="152" column="17" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="152" bodyend="154"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a8f9a4f83d3fb01340a30398ce3ec7c75" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.constraints.RuleTaskService.briefBody</definition>
+        <argsstring>(long testId)</argsstring>
+        <name>briefBody</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.briefBody</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>testId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="65" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="65" bodyend="67"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" compoundref="_rule_task_service_8java" startline="50" endline="63">dumbmachine.constraints.RuleTaskService.open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1ab25511ad63d54e6d52ab458d95967f6d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.constraints.RuleTaskService.TaskRow</definition>
+        <argsstring>(long testId, long targetColor, long versionId, String contextKey, String state)</argsstring>
+        <name>TaskRow</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.TaskRow</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>testId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>targetColor</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="157" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="157" bodyend="157"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1accaa30c459fb704822a83d687f34875e" compoundref="_rule_task_service_8java" startline="158" endline="166">dumbmachine.constraints.RuleTaskService.taskByAuthorRun</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1accaa30c459fb704822a83d687f34875e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ab25511ad63d54e6d52ab458d95967f6d" kindref="member">TaskRow</ref></type>
+        <definition>TaskRow dumbmachine.constraints.RuleTaskService.taskByAuthorRun</definition>
+        <argsstring>(long authorRunId)</argsstring>
+        <name>taskByAuthorRun</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.taskByAuthorRun</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="158" column="21" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="158" bodyend="166"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ab25511ad63d54e6d52ab458d95967f6d" compoundref="_rule_task_service_8java" startline="157" endline="157">dumbmachine.constraints.RuleTaskService.TaskRow</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" compoundref="_rule_task_service_8java" startline="112" endline="150">dumbmachine.constraints.RuleTaskService.promote</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a9563c6ed8745c0929fbf965cd3ae838c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt; Long, Boolean &gt;</type>
+        <definition>Map&lt; Long, Boolean &gt; dumbmachine.constraints.RuleTaskService.predict</definition>
+        <argsstring>(long testId, long targetColor, CompositionRule rule, List&lt; RuleTestFactory.Sample &gt; samples)</argsstring>
+        <name>predict</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.predict</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>testId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>targetColor</declname>
+        </param>
+        <param>
+          <type>CompositionRule</type>
+          <declname>rule</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" kindref="member">RuleTestFactory.Sample</ref> &gt;</type>
+          <declname>samples</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Predict whether each sample&apos;s fragment is classified to the target color under the rule. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="169" column="17" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="169" bodyend="185"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1clips_1_1_composition_runner_1a87719558f33ce89ed7567bd73bd29965" compoundref="_composition_runner_8java" startline="42" endline="45">dumbmachine.clips.CompositionRunner.classify</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a84bfec9967dc1d2a478e91a15c67e4d0" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.constraints.RuleTaskService.accuracy</definition>
+        <argsstring>(List&lt; RuleTestFactory.Sample &gt; samples, Map&lt; Long, Boolean &gt; pred)</argsstring>
+        <name>accuracy</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.accuracy</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" kindref="member">RuleTestFactory.Sample</ref> &gt;</type>
+          <declname>samples</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, Boolean &gt;</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Balanced accuracy over binary samples (VALID-&gt;target, INVALID-&gt;not target). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="188" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="188" bodyend="198"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a05617112e73748ca72686362685659f4" compoundref="_rule_task_service_8java" startline="213" endline="218">dumbmachine.constraints.RuleTaskService.usefulness</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2b80d37867ab890ec868099cfb964aaa" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.constraints.RuleTaskService.coverage</definition>
+        <argsstring>(List&lt; RuleTestFactory.Sample &gt; samples, Map&lt; Long, Boolean &gt; pred)</argsstring>
+        <name>coverage</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.coverage</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" kindref="member">RuleTestFactory.Sample</ref> &gt;</type>
+          <declname>samples</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, Boolean &gt;</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="199" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="199" bodyend="202"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" compoundref="_rule_task_service_8java" startline="37" endline="38">dumbmachine.constraints.RuleTaskService.Score</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1ad4bdef6c342c8faf47bd83f725060d24" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.constraints.RuleTaskService.uncertainty</definition>
+        <argsstring>(List&lt; RuleTestFactory.Sample &gt; samples, Map&lt; Long, Boolean &gt; pred)</argsstring>
+        <name>uncertainty</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.uncertainty</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" kindref="member">RuleTestFactory.Sample</ref> &gt;</type>
+          <declname>samples</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, Boolean &gt;</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="203" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="203" bodyend="206"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" compoundref="_rule_task_service_8java" startline="37" endline="38">dumbmachine.constraints.RuleTaskService.Score</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1050ab9ee94328cb163fa244fafd23ea" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.constraints.RuleTaskService.discrimination</definition>
+        <argsstring>(List&lt; RuleTestFactory.Sample &gt; samples, Map&lt; Long, Boolean &gt; pred)</argsstring>
+        <name>discrimination</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.discrimination</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" kindref="member">RuleTestFactory.Sample</ref> &gt;</type>
+          <declname>samples</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, Boolean &gt;</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="207" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="207" bodyend="212"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" compoundref="_rule_task_service_8java" startline="37" endline="38">dumbmachine.constraints.RuleTaskService.Score</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a05617112e73748ca72686362685659f4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.constraints.RuleTaskService.usefulness</definition>
+        <argsstring>(List&lt; RuleTestFactory.Sample &gt; samples, Map&lt; Long, Boolean &gt; pred)</argsstring>
+        <name>usefulness</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.usefulness</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1constraints_1_1_rule_test_factory_1af807e29b514fd5e975a90d6a7350fdb3" kindref="member">RuleTestFactory.Sample</ref> &gt;</type>
+          <declname>samples</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, Boolean &gt;</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="213" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="213" bodyend="218"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a84bfec9967dc1d2a478e91a15c67e4d0" compoundref="_rule_task_service_8java" startline="188" endline="198">dumbmachine.constraints.RuleTaskService.accuracy</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" compoundref="_rule_task_service_8java" startline="112" endline="150">dumbmachine.constraints.RuleTaskService.promote</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" compoundref="_rule_task_service_8java" startline="37" endline="38">dumbmachine.constraints.RuleTaskService.Score</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a15d3c2422378a21e5a84bb99906d2b64" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int dumbmachine.constraints.RuleTaskService.ruleComplexity</definition>
+        <argsstring>(CompositionRule rule)</argsstring>
+        <name>ruleComplexity</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.ruleComplexity</qualifiedname>
+        <param>
+          <type>CompositionRule</type>
+          <declname>rule</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="219" column="17" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="219" bodyend="221"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a194dd0fbb2ff6c0ab26980d147547e5e" compoundref="_rule_task_service_8java" startline="222" endline="226">dumbmachine.constraints.RuleTaskService.countAtoms</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a194dd0fbb2ff6c0ab26980d147547e5e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int dumbmachine.constraints.RuleTaskService.countAtoms</definition>
+        <argsstring>(CompositionRule.Predicate p)</argsstring>
+        <name>countAtoms</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.countAtoms</qualifiedname>
+        <param>
+          <type>CompositionRule.Predicate</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="222" column="17" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="222" bodyend="226"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a194dd0fbb2ff6c0ab26980d147547e5e" compoundref="_rule_task_service_8java" startline="222" endline="226">dumbmachine.constraints.RuleTaskService.countAtoms</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a194dd0fbb2ff6c0ab26980d147547e5e" compoundref="_rule_task_service_8java" startline="222" endline="226">dumbmachine.constraints.RuleTaskService.countAtoms</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a15d3c2422378a21e5a84bb99906d2b64" compoundref="_rule_task_service_8java" startline="219" endline="221">dumbmachine.constraints.RuleTaskService.ruleComplexity</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1ad7de4603862766ebf79b6b11e98e6784" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.constraints.RuleTaskService.authorCost</definition>
+        <argsstring>(long authorRunId)</argsstring>
+        <name>authorCost</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.authorCost</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="227" column="18" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="227" bodyend="230"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1aaf96f8be743f6d9d4895174ed4d3dd97" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.constraints.RuleTaskService.componentsJson</definition>
+        <argsstring>(Score s, String ruleHash)</argsstring>
+        <name>componentsJson</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.componentsJson</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" kindref="member">Score</ref></type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>ruleHash</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="231" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="231" bodyend="238"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a699b894b03d373ea2305b486e4f559c1" compoundref="_json_8java" startline="9" endline="17">dumbmachine.oracle.Json.quote</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2e0c00873f654a344273a6542d07d84c" compoundref="_rule_task_service_8java" startline="247" endline="256">dumbmachine.constraints.RuleTaskService.ruleHash</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" compoundref="_rule_task_service_8java" startline="37" endline="38">dumbmachine.constraints.RuleTaskService.Score</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1aed22b01990fc62b3fb0ce8cc6d9fc11d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.constraints.RuleTaskService.storedRuleHash</definition>
+        <argsstring>(long authorRunId)</argsstring>
+        <name>storedRuleHash</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.storedRuleHash</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="239" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="239" bodyend="244"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a3cb86f23082a328cdaa2642961ca4acd" compoundref="_json_8java" startline="58" endline="58">dumbmachine.oracle.Json.object</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a3fd7d0349f718fa9657b38c502a96f7b" compoundref="_json_8java" startline="59" endline="59">dumbmachine.oracle.Json.text</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" compoundref="_rule_task_service_8java" startline="112" endline="150">dumbmachine.constraints.RuleTaskService.promote</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2e0c00873f654a344273a6542d07d84c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.constraints.RuleTaskService.ruleHash</definition>
+        <argsstring>(CompositionRule rule)</argsstring>
+        <name>ruleHash</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.ruleHash</qualifiedname>
+        <param>
+          <type>CompositionRule</type>
+          <declname>rule</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Canonical SHA-256 over the exact production rule bytes; the durable score identity that promotion re-checks so same-name different-content rules are rejected. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="247" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="247" bodyend="256"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aaf96f8be743f6d9d4895174ed4d3dd97" compoundref="_rule_task_service_8java" startline="231" endline="238">dumbmachine.constraints.RuleTaskService.componentsJson</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" compoundref="_rule_task_service_8java" startline="112" endline="150">dumbmachine.constraints.RuleTaskService.promote</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" compoundref="_rule_task_service_8java" startline="75" endline="105">dumbmachine.constraints.RuleTaskService.score</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1afbc64f031f302cf51cfbd27042b477" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.constraints.RuleTaskService.storedUsefulness</definition>
+        <argsstring>(long authorRunId)</argsstring>
+        <name>storedUsefulness</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.storedUsefulness</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="257" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="257" bodyend="260"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a87b29f4c299f6fd69b24453b17b63182" compoundref="_json_8java" startline="60" endline="60">dumbmachine.oracle.Json.number</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a3cb86f23082a328cdaa2642961ca4acd" compoundref="_json_8java" startline="58" endline="58">dumbmachine.oracle.Json.object</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" compoundref="_rule_task_service_8java" startline="112" endline="150">dumbmachine.constraints.RuleTaskService.promote</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_rule_task_service_1a04b1d8fe33483b196322256adfbc568a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.constraints.RuleTaskService.storedHoldout</definition>
+        <argsstring>(long authorRunId)</argsstring>
+        <name>storedHoldout</name>
+        <qualifiedname>dumbmachine.constraints.RuleTaskService.storedHoldout</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>authorRunId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="261" column="20" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="261" bodyend="266"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" compoundref="_rule_task_service_8java" startline="45">dumbmachine.constraints.RuleTaskService.c</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a87b29f4c299f6fd69b24453b17b63182" compoundref="_json_8java" startline="60" endline="60">dumbmachine.oracle.Json.number</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a3cb86f23082a328cdaa2642961ca4acd" compoundref="_json_8java" startline="58" endline="58">dumbmachine.oracle.Json.object</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" compoundref="_rule_task_service_8java" startline="112" endline="150">dumbmachine.constraints.RuleTaskService.promote</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Machine-owned rule-task service (plan §5.2/§5.3, correction 13): opens a task from an open query, hands the theory author a brief that contains ONLY the machine-allocated target color, evidence samples (labels + origin query context + source) and the documented capability surface — never spans, memberships, grammars, objectives, expected labels or scores — and scores the returned production rule code locally against the evidence plus a <bold>fresh holdout slice drawn once per task</bold> (never in the brief, retired after promotion). Scoring/refinement cost no oracle calls; competing and refined rules are retained with measured support; promotion forks a sealed version from the head under the current context on measured improvement, even if imperfect. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/constraints/RuleTaskService.java" line="23" column="13" bodyfile="src/main/java/dumbmachine/constraints/RuleTaskService.java" bodystart="23" bodyend="267"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a84bfec9967dc1d2a478e91a15c67e4d0" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>accuracy</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ad7de4603862766ebf79b6b11e98e6784" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>authorCost</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aa287ade0581681f157e20612da5b97b3" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>Brief</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a8f9a4f83d3fb01340a30398ce3ec7c75" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>briefBody</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1afd848b7b967889e671443f8a54eb9121" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a0304b1fcb1295c616682fc1ab9902650" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>CANONICAL_FORM</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a27a7b754813205c8ee8745b317634883" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>CAPABILITY_SURFACE</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aaf96f8be743f6d9d4895174ed4d3dd97" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>componentsJson</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a194dd0fbb2ff6c0ab26980d147547e5e" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>countAtoms</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2b80d37867ab890ec868099cfb964aaa" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>coverage</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1050ab9ee94328cb163fa244fafd23ea" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>discrimination</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a3bdb10d862c898893f9f5a1af8146e9e" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>open</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a9563c6ed8745c0929fbf965cd3ae838c" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>predict</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1789dcc52313610c6a84811bda5d041a" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>promote</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a21f26bd561c474323f4c325751b78657" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>reject</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a15d3c2422378a21e5a84bb99906d2b64" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>ruleComplexity</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a2e0c00873f654a344273a6542d07d84c" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>ruleHash</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aead94a105b89aacdd180693379a9eea8" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>RuleTaskService</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a38d818a1bec366a790cdf6a846387d1d" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>Score</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1ee6b3ce21741c51a9e9db632ff79b87" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>score</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a04b1d8fe33483b196322256adfbc568a" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>storedHoldout</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aed22b01990fc62b3fb0ce8cc6d9fc11d" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>storedRuleHash</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a1afbc64f031f302cf51cfbd27042b477" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>storedUsefulness</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1accaa30c459fb704822a83d687f34875e" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>taskByAuthorRun</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ab25511ad63d54e6d52ab458d95967f6d" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>TaskRow</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1ad4bdef6c342c8faf47bd83f725060d24" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>uncertainty</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1a05617112e73748ca72686362685659f4" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::RuleTaskService</scope><name>usefulness</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

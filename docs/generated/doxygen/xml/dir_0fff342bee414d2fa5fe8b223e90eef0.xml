@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_0fff342bee414d2fa5fe8b223e90eef0" kind="dir">
+    <compoundname>src/test-retired</compoundname>
+    <innerdir refid="dir_42fb149c8db03fff7a7759bfb56c66bc">src/test-retired/java</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test-retired/"/>
+  </compounddef>
+</doxygen>

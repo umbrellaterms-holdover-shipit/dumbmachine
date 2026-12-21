@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_45aee26d39e7b30181ee241060ffaa52" kind="dir">
+    <compoundname>src/main/java/dumbmachine/clips</compoundname>
+    <innerfile refid="_composition_rule_8java">CompositionRule.java</innerfile>
+    <innerfile refid="_composition_runner_8java">CompositionRunner.java</innerfile>
+    <innerfile refid="_composition_worker_8java">CompositionWorker.java</innerfile>
+    <innerfile refid="_native_smoke_8java">NativeSmoke.java</innerfile>
+    <innerfile refid="_smoke_worker_8java">SmokeWorker.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/clips/"/>
+  </compounddef>
+</doxygen>

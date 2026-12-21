@@ -1,0 +1,13 @@
+var searchData=
+[
+  ['b_0',['b',['../classdumbmachine_1_1learning_1_1_sparse_membership.html#a17b3c3f41639212cce272e53f21978c3',1,'dumbmachine::learning::SparseMembership']]],
+  ['bank_1',['bank',['../classdumbmachine_1_1generation_1_1_mechanics_1_1_chart.html#a38079def7da03134ba7815165119a863',1,'dumbmachine.generation.Mechanics.Chart.bank'],['../classdumbmachine_1_1generation_1_1_mechanics_1_1_fills.html#a942e5fa4c4607d4325c8fa020c185aee',1,'dumbmachine.generation.Mechanics.Fills.bank']]],
+  ['bb_2',['bb',['../classdumbmachine_1_1learning_1_1_sparse_membership.html#a7363d3b08ae5891ca7a4fda312c3166c',1,'dumbmachine::learning::SparseMembership']]],
+  ['bc_3',['bc',['../classdumbmachine_1_1learning_1_1_sparse_membership.html#a47d60186597ed47bf749f12f8d28ab37',1,'dumbmachine::learning::SparseMembership']]],
+  ['beta_4',['beta',['../classdumbmachine_1_1learning_1_1_bayesian_membership_estimator.html#a45ac12a5c2830a7654f044a65972b604',1,'dumbmachine::learning::BayesianMembershipEstimator']]],
+  ['blocked_5',['BLOCKED',['../classdumbmachine_1_1api_1_1_contract_1_1_states.html#a9dc404ec5a7ac9a352959bf86aa62cb3',1,'dumbmachine::api::Contract::States']]],
+  ['bounds_6',['BOUNDS',['../classdumbmachine_1_1ui_1_1_chat_view.html#a017a1527c1de9e87367544c4843ca235',1,'dumbmachine.ui.ChatView.BOUNDS'],['../classdumbmachine_1_1_gate_h_online_learning_test.html#aa06fa3dcc375c12e50ba8f6a94465f34',1,'dumbmachine.GateHOnlineLearningTest.BOUNDS'],['../classdumbmachine_1_1_discovery_test.html#a7a3b3ef4b3c1d5f4e8c2bff035590290',1,'dumbmachine.DiscoveryTest.BOUNDS'],['../classdumbmachine_1_1_gate_f2_chat_test.html#a51334d595cd834faa913848b203d5427',1,'dumbmachine.GateF2ChatTest.BOUNDS'],['../classdumbmachine_1_1_gate_f_chat_test.html#a1405f9cb6f84a538ea907de357b6de5a',1,'dumbmachine.GateFChatTest.BOUNDS'],['../classdumbmachine_1_1_online_learning_test.html#ad3f5994d939b6c4675abef3adcc14317',1,'dumbmachine.OnlineLearningTest.BOUNDS']]],
+  ['bounds_7',['bounds',['../classdumbmachine_1_1generation_1_1_mechanics_1_1_chart.html#a8029dfbcfe8af95c6bf0df7d2dc00c8f',1,'dumbmachine.generation.Mechanics.Chart.bounds'],['../classdumbmachine_1_1generation_1_1_mechanics_1_1_fills.html#aa36cb1d4bd92c89391f5cbfb60d76a7d',1,'dumbmachine.generation.Mechanics.Fills.bounds']]],
+  ['built_8',['built',['../classdumbmachine_1_1generation_1_1_mechanics_1_1_fills.html#a09707b99fcdd48d7ebbb29d101d96096',1,'dumbmachine::generation::Mechanics::Fills']]],
+  ['bycolor_9',['byColor',['../classdumbmachine_1_1generation_1_1_mechanics_1_1_fills.html#ae9e87100647d537b7492e83eeba4dc66',1,'dumbmachine::generation::Mechanics::Fills']]]
+];

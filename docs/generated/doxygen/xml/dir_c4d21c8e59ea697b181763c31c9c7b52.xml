@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_c4d21c8e59ea697b181763c31c9c7b52" kind="dir">
+    <compoundname>src/main/java/dumbmachine/discovery</compoundname>
+    <innerfile refid="_discovery_8java">Discovery.java</innerfile>
+    <innerfile refid="_discovery_main_8java">DiscoveryMain.java</innerfile>
+    <innerfile refid="_json_out_8java">JsonOut.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/discovery/"/>
+  </compounddef>
+</doxygen>

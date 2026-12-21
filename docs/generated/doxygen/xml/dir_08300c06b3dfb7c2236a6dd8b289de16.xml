@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_08300c06b3dfb7c2236a6dd8b289de16" kind="dir">
+    <compoundname>src/main/java/dumbmachine/population</compoundname>
+    <innerfile refid="_population_compare_8java">PopulationCompare.java</innerfile>
+    <innerfile refid="_population_store_8java">PopulationStore.java</innerfile>
+    <innerfile refid="_resource_ledger_8java">ResourceLedger.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/population/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state" kind="enum" language="Java" prot="public">
+    <compoundname>dumbmachine::production::GrammarStore::State</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1aa4d0a49b8717a478ccb2faf6467d0b75" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.production.GrammarStore.State.VALID</definition>
+        <argsstring></argsstring>
+        <name>VALID</name>
+        <qualifiedname>dumbmachine.production.GrammarStore.State.VALID</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/production/GrammarStore.java" line="9" column="22" bodyfile="src/main/java/dumbmachine/production/GrammarStore.java" bodystart="9" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_gate_e_ui_smoke_1a32fcd0c69d7d9ce3dccdb72dcacd3ce1" compoundref="_gate_e_ui_smoke_8java" startline="128" endline="180">dumbmachine.GateEUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_chat_fixture_1a480dfd73655fa51ec0c916b8b61523b4" compoundref="_chat_fixture_8java" startline="22" endline="44">dumbmachine.generation.ChatFixture.install</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" compoundref="_demo_grammar_8java" startline="14" endline="29">dumbmachine.generation.DemoGrammar.install</referencedby>
+        <referencedby refid="classdumbmachine_1_1discovery_1_1_discovery_1afd18de08dc05a7071fed948c21d6766f" compoundref="_discovery_8java" startline="111" endline="154">dumbmachine.discovery.Discovery.installCorpus</referencedby>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" compoundref="_population_compare_test_8java" startline="17" endline="72">dumbmachine.PopulationCompareTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_recombination_test_1a97b1e547a96358e09ffaf4afdf0e73eb" compoundref="_recombination_test_8java" startline="15" endline="119">dumbmachine.RecombinationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_sentence_generation_test_1a4b430bca49b0ee270f6b4d1d3925d07e" compoundref="_sentence_generation_test_8java" startline="21" endline="84">dumbmachine.SentenceGenerationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_c_mechanics_test_1acdb86e60ae0f49e312b32a351db429dc" compoundref="_gate_c_mechanics_test_8java" startline="35" endline="37">dumbmachine.GateCMechanicsTest.member</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a2e0c5091c03b3e51dce92fb0a947c811" compoundref="_unified_engine_test_8java" startline="31" endline="33">dumbmachine.UnifiedEngineTest.member</referencedby>
+        <referencedby refid="classdumbmachine_1_1discovery_1_1_discovery_1a49f227105447dab550137d8065ec938b" compoundref="_discovery_8java" startline="314" endline="320">dumbmachine.discovery.Discovery.promoteMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1a818ad074b2d4ebbf5599d31f37450d77" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.production.GrammarStore.State.INVALID</definition>
+        <argsstring></argsstring>
+        <name>INVALID</name>
+        <qualifiedname>dumbmachine.production.GrammarStore.State.INVALID</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/production/GrammarStore.java" line="9" column="22" bodyfile="src/main/java/dumbmachine/production/GrammarStore.java" bodystart="9" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_classification_test_1aa31aa2d095df4928565c54c654a2f8ff" compoundref="_classification_test_8java" startline="25" endline="164">dumbmachine.ClassificationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_recombination_test_1a97b1e547a96358e09ffaf4afdf0e73eb" compoundref="_recombination_test_8java" startline="15" endline="119">dumbmachine.RecombinationTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1a343856ceca9933c7f22654f8d5a895ba" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.production.GrammarStore.State.UNCERTAIN</definition>
+        <argsstring></argsstring>
+        <name>UNCERTAIN</name>
+        <qualifiedname>dumbmachine.production.GrammarStore.State.UNCERTAIN</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/production/GrammarStore.java" line="9" column="22" bodyfile="src/main/java/dumbmachine/production/GrammarStore.java" bodystart="9" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/production/GrammarStore.java" line="9" column="11" bodyfile="src/main/java/dumbmachine/production/GrammarStore.java" bodystart="9" bodyend="9"/>
+    <listofallmembers>
+      <member refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1a818ad074b2d4ebbf5599d31f37450d77" prot="public" virt="non-virtual"><scope>dumbmachine::production::GrammarStore::State</scope><name>INVALID</name></member>
+      <member refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1a343856ceca9933c7f22654f8d5a895ba" prot="public" virt="non-virtual"><scope>dumbmachine::production::GrammarStore::State</scope><name>UNCERTAIN</name></member>
+      <member refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1aa4d0a49b8717a478ccb2faf6467d0b75" prot="public" virt="non-virtual"><scope>dumbmachine::production::GrammarStore::State</scope><name>VALID</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

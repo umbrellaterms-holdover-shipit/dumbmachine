@@ -1,0 +1,494 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_population_ledger_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::PopulationLedgerTest</compoundname>
+    <innerclass refid="classdumbmachine_1_1_population_ledger_test_1_1_counting_oracle" prot="private">dumbmachine::PopulationLedgerTest::CountingOracle</innerclass>
+    <innerclass refid="classdumbmachine_1_1_population_ledger_test_1_1_costed_oracle" prot="private">dumbmachine::PopulationLedgerTest::CostedOracle</innerclass>
+    <innerclass refid="classdumbmachine_1_1_population_ledger_test_1_1_shared_result" prot="private">dumbmachine::PopulationLedgerTest::SharedResult</innerclass>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1ad50ec637bc699ebd73cbd557c4198521" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.check</definition>
+        <argsstring>(boolean value, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="18" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="18" bodyend="18"/>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1ae32128b3621dd406709d8714d1a40248" compoundref="_population_ledger_test_8java" startline="106" endline="132">dumbmachine.PopulationLedgerTest.ambiguousOwnerDoesNotDuplicate</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a152b729c04ec65b275f761596aa99c3a" compoundref="_population_ledger_test_8java" startline="92" endline="105">dumbmachine.PopulationLedgerTest.distinctIdentitiesDispatchedSeparately</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" compoundref="_population_ledger_test_8java" startline="217" endline="263">dumbmachine.PopulationLedgerTest.settledAccountingSemantics</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a3004c42bc4f6dc745893a3567f97a9a4" compoundref="_population_ledger_test_8java" startline="71" endline="91">dumbmachine.PopulationLedgerTest.sharedQueryOneDispatchTwoConsumers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a2681007bb03397ddd33e7d3e34db006e" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a9bed91eb49dc08fbdb80516b574636d2" kindref="member">OracleQueue.Config</ref></type>
+        <definition>static OracleQueue.Config dumbmachine.PopulationLedgerTest.config</definition>
+        <argsstring>(String version, long reserve, int requests)</argsstring>
+        <name>config</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.config</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>reserve</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>requests</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="37" column="38" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="37" bodyend="39"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a9bed91eb49dc08fbdb80516b574636d2" compoundref="_oracle_queue_8java" startline="14" endline="27">dumbmachine.oracle.OracleQueue.Config</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1ae32128b3621dd406709d8714d1a40248" compoundref="_population_ledger_test_8java" startline="106" endline="132">dumbmachine.PopulationLedgerTest.ambiguousOwnerDoesNotDuplicate</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a152b729c04ec65b275f761596aa99c3a" compoundref="_population_ledger_test_8java" startline="92" endline="105">dumbmachine.PopulationLedgerTest.distinctIdentitiesDispatchedSeparately</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1aea4659960772b31daebe52106a4ab2f6" compoundref="_population_ledger_test_8java" startline="133" endline="164">dumbmachine.PopulationLedgerTest.finalReservationRaceAndOverrun</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a3004c42bc4f6dc745893a3567f97a9a4" compoundref="_population_ledger_test_8java" startline="71" endline="91">dumbmachine.PopulationLedgerTest.sharedQueryOneDispatchTwoConsumers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a7a8f09051afd6e2808856a84dec9318c" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1_population_ledger_test_1_1_shared_result" kindref="compound">SharedResult</ref></type>
+        <definition>static SharedResult dumbmachine.PopulationLedgerTest.runPair</definition>
+        <argsstring>(Path db, long expA, long expB, Oracle oracleA, Oracle oracleB, long population, Duration sharedWait)</argsstring>
+        <name>runPair</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.runPair</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>expA</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>expB</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1oracle_1_1_oracle" kindref="compound">Oracle</ref></type>
+          <declname>oracleA</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1oracle_1_1_oracle" kindref="compound">Oracle</ref></type>
+          <declname>oracleB</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <param>
+          <type>Duration</type>
+          <declname>sharedWait</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="63" column="33" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="63" bodyend="70"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1acb24d831cfe6fa2bb5d5160c6d06462a" compoundref="_database_8java" startline="21" endline="23">dumbmachine.persistence.Database.client</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a0f1ddbbefd35b47f815be5f49a882e95" compoundref="_oracle_queue_8java" startline="28" endline="28">dumbmachine.oracle.OracleQueue.Progress</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a152b729c04ec65b275f761596aa99c3a" compoundref="_population_ledger_test_8java" startline="92" endline="105">dumbmachine.PopulationLedgerTest.distinctIdentitiesDispatchedSeparately</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a3004c42bc4f6dc745893a3567f97a9a4" compoundref="_population_ledger_test_8java" startline="71" endline="91">dumbmachine.PopulationLedgerTest.sharedQueryOneDispatchTwoConsumers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a3004c42bc4f6dc745893a3567f97a9a4" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.sharedQueryOneDispatchTwoConsumers</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>sharedQueryOneDispatchTwoConsumers</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.sharedQueryOneDispatchTwoConsumers</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="71" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="71" bodyend="91"/>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ad50ec637bc699ebd73cbd557c4198521" compoundref="_population_ledger_test_8java" startline="18" endline="18">dumbmachine.PopulationLedgerTest.check</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a2681007bb03397ddd33e7d3e34db006e" compoundref="_population_ledger_test_8java" startline="37" endline="39">dumbmachine.PopulationLedgerTest.config</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a5eee6cf8874eed7aaae2607d64f18836" compoundref="_resource_ledger_8java" startline="28" endline="28">dumbmachine.population.ResourceLedger.ResourceLedger</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a7a8f09051afd6e2808856a84dec9318c" compoundref="_population_ledger_test_8java" startline="63" endline="70">dumbmachine.PopulationLedgerTest.runPair</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a152b729c04ec65b275f761596aa99c3a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.distinctIdentitiesDispatchedSeparately</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>distinctIdentitiesDispatchedSeparately</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.distinctIdentitiesDispatchedSeparately</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="92" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="92" bodyend="105"/>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ad50ec637bc699ebd73cbd557c4198521" compoundref="_population_ledger_test_8java" startline="18" endline="18">dumbmachine.PopulationLedgerTest.check</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a2681007bb03397ddd33e7d3e34db006e" compoundref="_population_ledger_test_8java" startline="37" endline="39">dumbmachine.PopulationLedgerTest.config</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a7a8f09051afd6e2808856a84dec9318c" compoundref="_population_ledger_test_8java" startline="63" endline="70">dumbmachine.PopulationLedgerTest.runPair</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1ae32128b3621dd406709d8714d1a40248" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.ambiguousOwnerDoesNotDuplicate</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>ambiguousOwnerDoesNotDuplicate</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.ambiguousOwnerDoesNotDuplicate</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="106" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="106" bodyend="132"/>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ad50ec637bc699ebd73cbd557c4198521" compoundref="_population_ledger_test_8java" startline="18" endline="18">dumbmachine.PopulationLedgerTest.check</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a2681007bb03397ddd33e7d3e34db006e" compoundref="_population_ledger_test_8java" startline="37" endline="39">dumbmachine.PopulationLedgerTest.config</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" compoundref="_evidence_store_8java" startline="11" endline="11">dumbmachine.learning.EvidenceStore.Observation</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" compoundref="_evidence_store_8java" startline="10" endline="10">dumbmachine.learning.EvidenceStore.Query</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1aea4659960772b31daebe52106a4ab2f6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.finalReservationRaceAndOverrun</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>finalReservationRaceAndOverrun</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.finalReservationRaceAndOverrun</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="133" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="133" bodyend="164"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1acb24d831cfe6fa2bb5d5160c6d06462a" compoundref="_database_8java" startline="21" endline="23">dumbmachine.persistence.Database.client</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a2681007bb03397ddd33e7d3e34db006e" compoundref="_population_ledger_test_8java" startline="37" endline="39">dumbmachine.PopulationLedgerTest.config</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a194586b5bb70e905ad8238bdbb034c38" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.restartAndStaleOwnership</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>restartAndStaleOwnership</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.restartAndStaleOwnership</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="165" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="165" bodyend="190"/>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ad12be019b0b2269acf984c993308eda6" compoundref="_population_ledger_test_8java" startline="311" endline="314">dumbmachine.PopulationLedgerTest.ids</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a4d6848e5fc6be5d61ca2daf8d693eab7" compoundref="_population_ledger_test_8java" startline="332" endline="339">dumbmachine.PopulationLedgerTest.proposal</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" compoundref="_population_ledger_test_8java" startline="306" endline="310">dumbmachine.PopulationLedgerTest.train</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a615b9e969eb7c0b8ccf11ee8f7cc35e4" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.authorReservationsSettle</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>authorReservationsSettle</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.authorReservationsSettle</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="191" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="191" bodyend="214"/>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ad12be019b0b2269acf984c993308eda6" compoundref="_population_ledger_test_8java" startline="311" endline="314">dumbmachine.PopulationLedgerTest.ids</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a4d6848e5fc6be5d61ca2daf8d693eab7" compoundref="_population_ledger_test_8java" startline="332" endline="339">dumbmachine.PopulationLedgerTest.proposal</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" compoundref="_population_ledger_test_8java" startline="306" endline="310">dumbmachine.PopulationLedgerTest.train</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.settledAccountingSemantics</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>settledAccountingSemantics</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.settledAccountingSemantics</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>P0: settled reservations count their known actual charge; pending/unknown keep the reservation; overruns stay explicit; cumulative and per-stage admission use committed spend, not inflated holds. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="217" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="217" bodyend="263"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a42fcdc5119ecc951befea362b01a043d" compoundref="_resource_ledger_8java" startline="16">dumbmachine.population.ResourceLedger.AUTHOR</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9e919afc7aa8cbf618727846ebfafc7f" compoundref="_resource_ledger_8java" startline="17">dumbmachine.population.ResourceLedger.AUTHOR_RUN</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ad50ec637bc699ebd73cbd557c4198521" compoundref="_population_ledger_test_8java" startline="18" endline="18">dumbmachine.PopulationLedgerTest.check</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1abb79a76840eb8fa72e609b1982554819" compoundref="_resource_ledger_8java" startline="16">dumbmachine.population.ResourceLedger.ORACLE</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3db28b0914af03ed0117a662e0386539" compoundref="_resource_ledger_8java" startline="17">dumbmachine.population.ResourceLedger.ORACLE_ATTEMPT</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a5eee6cf8874eed7aaae2607d64f18836" compoundref="_resource_ledger_8java" startline="28" endline="28">dumbmachine.population.ResourceLedger.ResourceLedger</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1addfe90b913811778e2c6744383d0cf86" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.exhaustedAuthorSettlesLedger</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>exhaustedAuthorSettlesLedger</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.exhaustedAuthorSettlesLedger</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>P0: a provider terminal finish=length author reply is a completed paid request: the reported usage and actual cost are preserved in both <ref refid="classdumbmachine_1_1author_1_1_author_store" kindref="compound">AuthorStore</ref> and the <ref refid="classdumbmachine_1_1population_1_1_resource_ledger" kindref="compound">ResourceLedger</ref>, the penalty is retained, and the next cycle proceeds under the ordinary budget checks. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="267" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="267" bodyend="305"/>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ad12be019b0b2269acf984c993308eda6" compoundref="_population_ledger_test_8java" startline="311" endline="314">dumbmachine.PopulationLedgerTest.ids</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1aed3d81b1f241d04256bec5ac5b6a024d" compoundref="_provider_diagnostics_8java" startline="50" endline="62">dumbmachine.oracle.ProviderDiagnostics.invalid</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a4d6848e5fc6be5d61ca2daf8d693eab7" compoundref="_population_ledger_test_8java" startline="332" endline="339">dumbmachine.PopulationLedgerTest.proposal</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" compoundref="_population_ledger_test_8java" startline="306" endline="310">dumbmachine.PopulationLedgerTest.train</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Path</type>
+        <definition>static Path dumbmachine.PopulationLedgerTest.train</definition>
+        <argsstring>(Connection c, Path dir, String name)</argsstring>
+        <name>train</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.train</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="306" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="306" bodyend="310"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a7347d294acdbbb67eac08ece7bb9e2d7" compoundref="_corpus_importer_8java" startline="18" endline="71">dumbmachine.corpus.CorpusImporter.importFile</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" compoundref="_population_ledger_test_8java" startline="306" endline="310">dumbmachine.PopulationLedgerTest.train</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a615b9e969eb7c0b8ccf11ee8f7cc35e4" compoundref="_population_ledger_test_8java" startline="191" endline="214">dumbmachine.PopulationLedgerTest.authorReservationsSettle</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a7443576d93c75a747f54d8ed00294a36" compoundref="_population_ledger_test_8java" startline="315" endline="331">dumbmachine.PopulationLedgerTest.boundedAuthorRecoveryRecordsAttempts</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1addfe90b913811778e2c6744383d0cf86" compoundref="_population_ledger_test_8java" startline="267" endline="305">dumbmachine.PopulationLedgerTest.exhaustedAuthorSettlesLedger</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a194586b5bb70e905ad8238bdbb034c38" compoundref="_population_ledger_test_8java" startline="165" endline="190">dumbmachine.PopulationLedgerTest.restartAndStaleOwnership</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" compoundref="_population_ledger_test_8java" startline="306" endline="310">dumbmachine.PopulationLedgerTest.train</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1ad12be019b0b2269acf984c993308eda6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long[]</type>
+        <definition>static long[] dumbmachine.PopulationLedgerTest.ids</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>ids</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.ids</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="311" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="311" bodyend="314"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a615b9e969eb7c0b8ccf11ee8f7cc35e4" compoundref="_population_ledger_test_8java" startline="191" endline="214">dumbmachine.PopulationLedgerTest.authorReservationsSettle</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a7443576d93c75a747f54d8ed00294a36" compoundref="_population_ledger_test_8java" startline="315" endline="331">dumbmachine.PopulationLedgerTest.boundedAuthorRecoveryRecordsAttempts</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1addfe90b913811778e2c6744383d0cf86" compoundref="_population_ledger_test_8java" startline="267" endline="305">dumbmachine.PopulationLedgerTest.exhaustedAuthorSettlesLedger</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a194586b5bb70e905ad8238bdbb034c38" compoundref="_population_ledger_test_8java" startline="165" endline="190">dumbmachine.PopulationLedgerTest.restartAndStaleOwnership</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a7443576d93c75a747f54d8ed00294a36" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.boundedAuthorRecoveryRecordsAttempts</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>boundedAuthorRecoveryRecordsAttempts</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.boundedAuthorRecoveryRecordsAttempts</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="315" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="315" bodyend="331"/>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ad12be019b0b2269acf984c993308eda6" compoundref="_population_ledger_test_8java" startline="311" endline="314">dumbmachine.PopulationLedgerTest.ids</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" compoundref="_population_ledger_test_8java" startline="306" endline="310">dumbmachine.PopulationLedgerTest.train</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" compoundref="_population_ledger_test_8java" startline="42" endline="61">dumbmachine.PopulationLedgerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1a4d6848e5fc6be5d61ca2daf8d693eab7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.PopulationLedgerTest.proposal</definition>
+        <argsstring>(long a, long b)</argsstring>
+        <name>proposal</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.proposal</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="332" column="27" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="332" bodyend="339"/>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a615b9e969eb7c0b8ccf11ee8f7cc35e4" compoundref="_population_ledger_test_8java" startline="191" endline="214">dumbmachine.PopulationLedgerTest.authorReservationsSettle</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1addfe90b913811778e2c6744383d0cf86" compoundref="_population_ledger_test_8java" startline="267" endline="305">dumbmachine.PopulationLedgerTest.exhaustedAuthorSettlesLedger</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a194586b5bb70e905ad8238bdbb034c38" compoundref="_population_ledger_test_8java" startline="165" endline="190">dumbmachine.PopulationLedgerTest.restartAndStaleOwnership</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationLedgerTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.PopulationLedgerTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="42" column="24" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="42" bodyend="61"/>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1ae32128b3621dd406709d8714d1a40248" compoundref="_population_ledger_test_8java" startline="106" endline="132">dumbmachine.PopulationLedgerTest.ambiguousOwnerDoesNotDuplicate</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a615b9e969eb7c0b8ccf11ee8f7cc35e4" compoundref="_population_ledger_test_8java" startline="191" endline="214">dumbmachine.PopulationLedgerTest.authorReservationsSettle</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a7443576d93c75a747f54d8ed00294a36" compoundref="_population_ledger_test_8java" startline="315" endline="331">dumbmachine.PopulationLedgerTest.boundedAuthorRecoveryRecordsAttempts</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a152b729c04ec65b275f761596aa99c3a" compoundref="_population_ledger_test_8java" startline="92" endline="105">dumbmachine.PopulationLedgerTest.distinctIdentitiesDispatchedSeparately</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1addfe90b913811778e2c6744383d0cf86" compoundref="_population_ledger_test_8java" startline="267" endline="305">dumbmachine.PopulationLedgerTest.exhaustedAuthorSettlesLedger</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1aea4659960772b31daebe52106a4ab2f6" compoundref="_population_ledger_test_8java" startline="133" endline="164">dumbmachine.PopulationLedgerTest.finalReservationRaceAndOverrun</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a194586b5bb70e905ad8238bdbb034c38" compoundref="_population_ledger_test_8java" startline="165" endline="190">dumbmachine.PopulationLedgerTest.restartAndStaleOwnership</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" compoundref="_population_ledger_test_8java" startline="217" endline="263">dumbmachine.PopulationLedgerTest.settledAccountingSemantics</references>
+        <references refid="classdumbmachine_1_1_population_ledger_test_1a3004c42bc4f6dc745893a3567f97a9a4" compoundref="_population_ledger_test_8java" startline="71" endline="91">dumbmachine.PopulationLedgerTest.sharedQueryOneDispatchTwoConsumers</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Wave C: global reservations, shared-query wait/recovery and concurrency guarantees. </para>
+    </detaileddescription>
+    <location file="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" line="17" column="13" bodyfile="src/test-retired/java/dumbmachine/PopulationLedgerTest.java" bodystart="17" bodyend="340"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1ae32128b3621dd406709d8714d1a40248" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>ambiguousOwnerDoesNotDuplicate</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a615b9e969eb7c0b8ccf11ee8f7cc35e4" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>authorReservationsSettle</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a7443576d93c75a747f54d8ed00294a36" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>boundedAuthorRecoveryRecordsAttempts</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1ad50ec637bc699ebd73cbd557c4198521" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a2681007bb03397ddd33e7d3e34db006e" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>config</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a152b729c04ec65b275f761596aa99c3a" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>distinctIdentitiesDispatchedSeparately</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1addfe90b913811778e2c6744383d0cf86" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>exhaustedAuthorSettlesLedger</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1aea4659960772b31daebe52106a4ab2f6" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>finalReservationRaceAndOverrun</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1ad12be019b0b2269acf984c993308eda6" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>ids</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1af8b61c754aafe646783789152f1049ae" prot="public" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a4d6848e5fc6be5d61ca2daf8d693eab7" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>proposal</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a194586b5bb70e905ad8238bdbb034c38" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>restartAndStaleOwnership</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a7a8f09051afd6e2808856a84dec9318c" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>runPair</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>settledAccountingSemantics</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a3004c42bc4f6dc745893a3567f97a9a4" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>sharedQueryOneDispatchTwoConsumers</name></member>
+      <member refid="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationLedgerTest</scope><name>train</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

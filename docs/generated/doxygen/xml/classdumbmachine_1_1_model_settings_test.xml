@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_model_settings_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ModelSettingsTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_model_settings_test_1a34be54c8de3800aad9a41891329642f0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ModelSettingsTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.ModelSettingsTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ModelSettingsTest.java" line="8" column="25" bodyfile="src/test/java/dumbmachine/ModelSettingsTest.java" bodystart="8" bodyend="8"/>
+        <referencedby refid="classdumbmachine_1_1_model_settings_test_1ab4c93a168a225f70efb021f18d8b23c7" compoundref="_model_settings_test_8java" startline="9" endline="36">dumbmachine.ModelSettingsTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_model_settings_test_1ab4c93a168a225f70efb021f18d8b23c7" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ModelSettingsTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.ModelSettingsTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ModelSettingsTest.java" line="9" column="24" bodyfile="src/test/java/dumbmachine/ModelSettingsTest.java" bodystart="9" bodyend="36"/>
+        <references refid="classdumbmachine_1_1_model_settings_test_1a34be54c8de3800aad9a41891329642f0" compoundref="_model_settings_test_8java" startline="8" endline="8">dumbmachine.ModelSettingsTest.check</references>
+        <references refid="namespacedumbmachine_1_1settings_1af414c0ed518293f1a12152482abb0a0c" compoundref="_model_settings_8java" startline="10" endline="94">dumbmachine.settings.ModelSettings</references>
+        <references refid="classdumbmachine_1_1settings_1_1_model_catalog_1aff099a93ee6a43c17c82f4a6fde40fea" compoundref="_model_catalog_8java" startline="16" endline="24">dumbmachine.settings.ModelCatalog.parse</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/ModelSettingsTest.java" line="7" column="13" bodyfile="src/test/java/dumbmachine/ModelSettingsTest.java" bodystart="7" bodyend="37"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_model_settings_test_1a34be54c8de3800aad9a41891329642f0" prot="private" virt="non-virtual"><scope>dumbmachine::ModelSettingsTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_model_settings_test_1ab4c93a168a225f70efb021f18d8b23c7" prot="public" virt="non-virtual"><scope>dumbmachine::ModelSettingsTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

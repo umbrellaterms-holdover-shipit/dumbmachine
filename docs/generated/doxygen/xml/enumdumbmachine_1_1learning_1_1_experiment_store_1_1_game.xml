@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game" kind="enum" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::ExperimentStore::Game</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a33943dba0e3e9b0e7f69e55a6580718e" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.WORD_COLOR</definition>
+        <argsstring></argsstring>
+        <name>WORD_COLOR</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.WORD_COLOR</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a1803092f18a72d5435592096eb7f14c2" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.FRAGMENT_COLOR</definition>
+        <argsstring></argsstring>
+        <name>FRAGMENT_COLOR</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.FRAGMENT_COLOR</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a8b260c916bf82cc26c4d84ddd153c59f" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.SLOT</definition>
+        <argsstring></argsstring>
+        <name>SLOT</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.SLOT</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a3767859720973a9471e3badfa1357e04" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.COMPOSITION</definition>
+        <argsstring></argsstring>
+        <name>COMPOSITION</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.COMPOSITION</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a13c732a83bf569586b1dfa127b949e6a" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.DISCRIMINATION</definition>
+        <argsstring></argsstring>
+        <name>DISCRIMINATION</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.DISCRIMINATION</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1af3b76e472191e787b55ef82af89e8150" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.REFINEMENT</definition>
+        <argsstring></argsstring>
+        <name>REFINEMENT</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.REFINEMENT</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a8ba20c06c05b94bd104a0688b761e5f3" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.FRAGMENTATION</definition>
+        <argsstring></argsstring>
+        <name>FRAGMENTATION</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.FRAGMENTATION</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1aebf33b7129bdf0a81ecda7372b865fcc" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.INTERACTION</definition>
+        <argsstring></argsstring>
+        <name>INTERACTION</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.INTERACTION</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a3c2f479c0f45fb4ae1b31d45940a1013" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.Game.COVERAGE</definition>
+        <argsstring></argsstring>
+        <name>COVERAGE</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Game.COVERAGE</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="21" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="9" column="11" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="9" bodyend="9"/>
+    <listofallmembers>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a3767859720973a9471e3badfa1357e04" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>COMPOSITION</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a3c2f479c0f45fb4ae1b31d45940a1013" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>COVERAGE</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a13c732a83bf569586b1dfa127b949e6a" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>DISCRIMINATION</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a1803092f18a72d5435592096eb7f14c2" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>FRAGMENT_COLOR</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a8ba20c06c05b94bd104a0688b761e5f3" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>FRAGMENTATION</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1aebf33b7129bdf0a81ecda7372b865fcc" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>INTERACTION</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1af3b76e472191e787b55ef82af89e8150" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>REFINEMENT</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a8b260c916bf82cc26c4d84ddd153c59f" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>SLOT</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a33943dba0e3e9b0e7f69e55a6580718e" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore::Game</scope><name>WORD_COLOR</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

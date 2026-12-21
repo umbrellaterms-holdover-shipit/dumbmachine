@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::oracle::ProviderDiagnostics::Failure</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IllegalArgumentException</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1adf66ad1b1d19d06c19ba080712028347" prot="private" static="no" mutable="no">
+        <type>final <ref refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" kindref="member">Usage</ref></type>
+        <definition>final Usage dumbmachine.oracle.ProviderDiagnostics.Failure.usage</definition>
+        <argsstring></argsstring>
+        <name>usage</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.Failure.usage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="11" column="29" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="11" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a924ea8de48da6e58c2917baf785cbc66" compoundref="_provider_diagnostics_8java" startline="12" endline="12">dumbmachine.oracle.ProviderDiagnostics.Failure.Failure</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a4fef4843ca9d0098e02c51c552edfe6f" compoundref="_provider_diagnostics_8java" startline="13" endline="13">dumbmachine.oracle.ProviderDiagnostics.Failure.usage</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a924ea8de48da6e58c2917baf785cbc66" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.oracle.ProviderDiagnostics.Failure.Failure</definition>
+        <argsstring>(String message, Usage usage)</argsstring>
+        <name>Failure</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.Failure.Failure</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" kindref="member">Usage</ref></type>
+          <declname>usage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="12" column="16" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="12" bodyend="12"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" compoundref="_provider_diagnostics_8java" startline="9" endline="9">dumbmachine.oracle.ProviderDiagnostics.Usage</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1adf66ad1b1d19d06c19ba080712028347" compoundref="_provider_diagnostics_8java" startline="11">dumbmachine.oracle.ProviderDiagnostics.Failure.usage</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1ab5551d9e9d172b4bfde2b32f07bb2425" compoundref="_provider_diagnostics_8java" startline="49" endline="49">dumbmachine.oracle.ProviderDiagnostics.http</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1aed3d81b1f241d04256bec5ac5b6a024d" compoundref="_provider_diagnostics_8java" startline="50" endline="62">dumbmachine.oracle.ProviderDiagnostics.invalid</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a4fef4843ca9d0098e02c51c552edfe6f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" kindref="member">Usage</ref></type>
+        <definition>Usage dumbmachine.oracle.ProviderDiagnostics.Failure.usage</definition>
+        <argsstring>()</argsstring>
+        <name>usage</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.Failure.usage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="13" column="22" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="13" bodyend="13"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" compoundref="_provider_diagnostics_8java" startline="9" endline="9">dumbmachine.oracle.ProviderDiagnostics.Usage</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1adf66ad1b1d19d06c19ba080712028347" compoundref="_provider_diagnostics_8java" startline="11">dumbmachine.oracle.ProviderDiagnostics.Failure.usage</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IllegalArgumentException</label>
+      </node>
+      <node id="1">
+        <label>dumbmachine.oracle.ProviderDiagnostics.Failure</label>
+        <link refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IllegalArgumentException</label>
+      </node>
+      <node id="1">
+        <label>dumbmachine.oracle.ProviderDiagnostics.Failure</label>
+        <link refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="10" column="24" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="10" bodyend="14"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a924ea8de48da6e58c2917baf785cbc66" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics::Failure</scope><name>Failure</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1adf66ad1b1d19d06c19ba080712028347" prot="private" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics::Failure</scope><name>usage</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a4fef4843ca9d0098e02c51c552edfe6f" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics::Failure</scope><name>usage</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_oracle_8java" kind="file" language="Java">
+    <compoundname>Oracle.java</compoundname>
+    <includes local="no">dumbmachine.learning.EvidenceStore</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/oracle/Oracle.java</label>
+        <link refid="_oracle_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.EvidenceStore</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="interfacedumbmachine_1_1oracle_1_1_oracle" prot="public">dumbmachine::oracle::Oracle</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1oracle">dumbmachine::oracle</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.oracle;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.EvidenceStore;</highlight></codeline>
+<codeline lineno="3" refid="interfacedumbmachine_1_1oracle_1_1_oracle" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">interface<sp/></highlight><highlight class="normal"><ref refid="interfacedumbmachine_1_1oracle_1_1_oracle" kindref="compound">Oracle</ref><sp/>{</highlight></codeline>
+<codeline lineno="4" refid="interfacedumbmachine_1_1oracle_1_1_oracle_1aa9e1662066d5ba65bc2cd2affca60c35" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>String<sp/><ref refid="interfacedumbmachine_1_1oracle_1_1_oracle_1aa9e1662066d5ba65bc2cd2affca60c35" kindref="member">version</ref>();</highlight></codeline>
+<codeline lineno="5" refid="interfacedumbmachine_1_1oracle_1_1_oracle_1a735ca2898b80b0867d95457e270f09de" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" kindref="member">EvidenceStore.Observation</ref><sp/><ref refid="interfacedumbmachine_1_1oracle_1_1_oracle_1a735ca2898b80b0867d95457e270f09de" kindref="member">judge</ref>(<ref refid="classdumbmachine_1_1learning_1_1_evidence_store" kindref="compound">EvidenceStore</ref>.<ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" kindref="member">Query</ref><sp/>query)<sp/></highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/oracle/Oracle.java"/>
+  </compounddef>
+</doxygen>

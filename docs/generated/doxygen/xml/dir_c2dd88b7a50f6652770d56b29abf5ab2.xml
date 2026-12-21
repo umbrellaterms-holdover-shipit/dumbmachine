@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_c2dd88b7a50f6652770d56b29abf5ab2" kind="dir">
+    <compoundname>src/main/java/dumbmachine/api</compoundname>
+    <innerfile refid="_artifact_8java">Artifact.java</innerfile>
+    <innerfile refid="_canonical_8java">Canonical.java</innerfile>
+    <innerfile refid="_contract_8java">Contract.java</innerfile>
+    <innerfile refid="_contract_service_8java">ContractService.java</innerfile>
+    <innerfile refid="_evidence_service_8java">EvidenceService.java</innerfile>
+    <innerfile refid="_operation_journal_8java">OperationJournal.java</innerfile>
+    <innerfile refid="_port_8java">Port.java</innerfile>
+    <innerfile refid="_production_system_8java">ProductionSystem.java</innerfile>
+    <innerfile refid="_ref_8java">Ref.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/api/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,390 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1population_1_1_population_compare" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::population::PopulationCompare</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1population_1_1_population_compare_1aca104e138ccf5a459628c279cb77ee06" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.population.PopulationCompare.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="32" column="30" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="32" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1aa35f12f297a9ba26f8eac2bc7d60f569" compoundref="_population_compare_8java" startline="79" endline="89">dumbmachine.population.PopulationCompare.measure</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1aeb6b92e2689e73f48a378cdbc6648feb" compoundref="_population_compare_8java" startline="33" endline="33">dumbmachine.population.PopulationCompare.PopulationCompare</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a154f8a73bc8b9257512730948c730707" compoundref="_population_compare_8java" startline="36" endline="57">dumbmachine.population.PopulationCompare.prepare</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1addf153838dbcb1f04e3b60c2dda14692" compoundref="_population_compare_8java" startline="67" endline="78">dumbmachine.population.PopulationCompare.read</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a7dbe5659fc9159b729375ae92804f63b" compoundref="_population_compare_8java" startline="58" endline="66">dumbmachine.population.PopulationCompare.recent</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1a6713fda500872b32033fe31d37f632b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.population.PopulationCompare.Config</definition>
+        <argsstring>(long seed, int pool, int depth, int minTokens, int maxTokens, int firingCap, int resultCap, int sampleCap, long timeoutSeconds, OracleQueue.Config oracle)</argsstring>
+        <name>Config</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.Config</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>pool</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>depth</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>minTokens</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxTokens</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>firingCap</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>resultCap</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sampleCap</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>timeoutSeconds</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a9bed91eb49dc08fbdb80516b574636d2" kindref="member">OracleQueue.Config</ref></type>
+          <declname>oracle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="15" column="19" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="15" bodyend="22"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1a6713fda500872b32033fe31d37f632b8" compoundref="_population_compare_8java" startline="15" endline="22">dumbmachine.population.PopulationCompare.Config</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a6713fda500872b32033fe31d37f632b8" compoundref="_population_compare_8java" startline="15" endline="22">dumbmachine.population.PopulationCompare.Config</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" compoundref="_population_compare_test_8java" startline="17" endline="72">dumbmachine.PopulationCompareTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a154f8a73bc8b9257512730948c730707" compoundref="_population_compare_8java" startline="36" endline="57">dumbmachine.population.PopulationCompare.prepare</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1a2ef7b68abcca61912098eca8ea6c33e7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.population.PopulationCompare.Head</definition>
+        <argsstring>(long comparison, long learner, String name, long version, long benchmark, long eligible, long sampled, long valid, long invalid, long uncertain, long unknown, boolean bounded, double validNovelLow, double validNovelHigh, double validity, Double efficiency, long intermediateFragments, long reusedIntermediates)</argsstring>
+        <name>Head</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.Head</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>comparison</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>learner</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>benchmark</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>eligible</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>sampled</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>valid</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>invalid</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>uncertain</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>unknown</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>bounded</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>validNovelLow</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>validNovelHigh</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>validity</declname>
+        </param>
+        <param>
+          <type>Double</type>
+          <declname>efficiency</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>intermediateFragments</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>reusedIntermediates</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="23" column="19" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="23" bodyend="28"/>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1aa35f12f297a9ba26f8eac2bc7d60f569" compoundref="_population_compare_8java" startline="79" endline="89">dumbmachine.population.PopulationCompare.measure</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1afb9b9ed79449573f4344d9cf76fc2a0f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.population.PopulationCompare.Result</definition>
+        <argsstring>(long id, long population, String profile, List&lt; Head &gt; heads)</argsstring>
+        <name>Result</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.Result</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>profile</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1population_1_1_population_compare_1a2ef7b68abcca61912098eca8ea6c33e7" kindref="member">Head</ref> &gt;</type>
+          <declname>heads</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="29" column="19" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="29" bodyend="31"/>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1acb0defeca1a1d68c31762b744abb9e08" compoundref="_population_compare_8java" startline="90" endline="93">dumbmachine.population.PopulationCompare.profile</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1addf153838dbcb1f04e3b60c2dda14692" compoundref="_population_compare_8java" startline="67" endline="78">dumbmachine.population.PopulationCompare.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1aeb6b92e2689e73f48a378cdbc6648feb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.population.PopulationCompare.PopulationCompare</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>PopulationCompare</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.PopulationCompare</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="33" column="12" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="33" bodyend="33"/>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1aca104e138ccf5a459628c279cb77ee06" compoundref="_population_compare_8java" startline="32">dumbmachine.population.PopulationCompare.c</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1ad4cc3631e33ef93183991bf5addba309" compoundref="_learn_view_8java" startline="550" endline="564">dumbmachine.ui.LearnView.comparisonLines</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" compoundref="_population_compare_test_8java" startline="17" endline="72">dumbmachine.PopulationCompareTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1a154f8a73bc8b9257512730948c730707" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.population.PopulationCompare.prepare</definition>
+        <argsstring>(long population, Config config)</argsstring>
+        <name>prepare</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.prepare</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1population_1_1_population_compare_1a6713fda500872b32033fe31d37f632b8" kindref="member">Config</ref></type>
+          <declname>config</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Registers matched fixed benchmarks for each enabled learner head. No oracle requests are sent. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="36" column="17" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="36" bodyend="57"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a1916b27b703413fe8276dc0b4c4bad6a" compoundref="_benchmark_8java" startline="38" endline="38">dumbmachine.evaluation.Benchmark.Benchmark</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1aca104e138ccf5a459628c279cb77ee06" compoundref="_population_compare_8java" startline="32">dumbmachine.population.PopulationCompare.c</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a9bed91eb49dc08fbdb80516b574636d2" compoundref="_oracle_queue_8java" startline="14" endline="27">dumbmachine.oracle.OracleQueue.Config</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1a6713fda500872b32033fe31d37f632b8" compoundref="_population_compare_8java" startline="15" endline="22">dumbmachine.population.PopulationCompare.Config</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a4dda89cc234d15406ffcad41a1b8353c" compoundref="_sql_8java" startline="70" endline="75">dumbmachine.persistence.Sql.insert</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1acb0defeca1a1d68c31762b744abb9e08" compoundref="_population_compare_8java" startline="90" endline="93">dumbmachine.population.PopulationCompare.profile</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1a7dbe5659fc9159b729375ae92804f63b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1population_1_1_population_compare_1afb9b9ed79449573f4344d9cf76fc2a0f" kindref="member">Result</ref> &gt;</type>
+        <definition>List&lt; Result &gt; dumbmachine.population.PopulationCompare.recent</definition>
+        <argsstring>(int limit)</argsstring>
+        <name>recent</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.recent</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>limit</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="58" column="17" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="58" bodyend="66"/>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1aca104e138ccf5a459628c279cb77ee06" compoundref="_population_compare_8java" startline="32">dumbmachine.population.PopulationCompare.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1addf153838dbcb1f04e3b60c2dda14692" compoundref="_population_compare_8java" startline="67" endline="78">dumbmachine.population.PopulationCompare.read</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1addf153838dbcb1f04e3b60c2dda14692" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1population_1_1_population_compare_1afb9b9ed79449573f4344d9cf76fc2a0f" kindref="member">Result</ref></type>
+        <definition>Result dumbmachine.population.PopulationCompare.read</definition>
+        <argsstring>(long id)</argsstring>
+        <name>read</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.read</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>id</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="67" column="19" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="67" bodyend="78"/>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1aca104e138ccf5a459628c279cb77ee06" compoundref="_population_compare_8java" startline="32">dumbmachine.population.PopulationCompare.c</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1aa35f12f297a9ba26f8eac2bc7d60f569" compoundref="_population_compare_8java" startline="79" endline="89">dumbmachine.population.PopulationCompare.measure</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1acb0defeca1a1d68c31762b744abb9e08" compoundref="_population_compare_8java" startline="90" endline="93">dumbmachine.population.PopulationCompare.profile</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1afb9b9ed79449573f4344d9cf76fc2a0f" compoundref="_population_compare_8java" startline="29" endline="31">dumbmachine.population.PopulationCompare.Result</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a7dbe5659fc9159b729375ae92804f63b" compoundref="_population_compare_8java" startline="58" endline="66">dumbmachine.population.PopulationCompare.recent</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1aa35f12f297a9ba26f8eac2bc7d60f569" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1population_1_1_population_compare_1a2ef7b68abcca61912098eca8ea6c33e7" kindref="member">Head</ref></type>
+        <definition>Head dumbmachine.population.PopulationCompare.measure</definition>
+        <argsstring>(long learner, String name, long version, long benchmark)</argsstring>
+        <name>measure</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.measure</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>learner</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>benchmark</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="79" column="18" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="79" bodyend="89"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a1916b27b703413fe8276dc0b4c4bad6a" compoundref="_benchmark_8java" startline="38" endline="38">dumbmachine.evaluation.Benchmark.Benchmark</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1aca104e138ccf5a459628c279cb77ee06" compoundref="_population_compare_8java" startline="32">dumbmachine.population.PopulationCompare.c</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1a2ef7b68abcca61912098eca8ea6c33e7" compoundref="_population_compare_8java" startline="23" endline="28">dumbmachine.population.PopulationCompare.Head</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a47d60992f71cb93f92e3c5227aaa93c6" compoundref="_benchmark_8java" startline="149" endline="154">dumbmachine.evaluation.Benchmark.interval</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1addf153838dbcb1f04e3b60c2dda14692" compoundref="_population_compare_8java" startline="67" endline="78">dumbmachine.population.PopulationCompare.read</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_population_compare_1acb0defeca1a1d68c31762b744abb9e08" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.population.PopulationCompare.profile</definition>
+        <argsstring>(Benchmark.Config config)</argsstring>
+        <name>profile</name>
+        <qualifiedname>dumbmachine.population.PopulationCompare.profile</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" kindref="member">Benchmark.Config</ref></type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="90" column="27" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="90" bodyend="93"/>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a154f8a73bc8b9257512730948c730707" compoundref="_population_compare_8java" startline="36" endline="57">dumbmachine.population.PopulationCompare.prepare</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1addf153838dbcb1f04e3b60c2dda14692" compoundref="_population_compare_8java" startline="67" endline="78">dumbmachine.population.PopulationCompare.read</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1afb9b9ed79449573f4344d9cf76fc2a0f" compoundref="_population_compare_8java" startline="29" endline="31">dumbmachine.population.PopulationCompare.Result</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Population comparison: evaluate every enabled learner head with identical generation settings, oracle identity, seed and sample size; persist the profile and report uncertainty, boundedness, valid-novel productivity and payload efficiency per head. No global winner is ever chosen from incomparable runs. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/population/PopulationCompare.java" line="14" column="13" bodyfile="src/main/java/dumbmachine/population/PopulationCompare.java" bodystart="14" bodyend="94"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1aca104e138ccf5a459628c279cb77ee06" prot="private" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1a6713fda500872b32033fe31d37f632b8" prot="public" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>Config</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1a2ef7b68abcca61912098eca8ea6c33e7" prot="public" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>Head</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1aa35f12f297a9ba26f8eac2bc7d60f569" prot="private" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>measure</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1aeb6b92e2689e73f48a378cdbc6648feb" prot="public" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>PopulationCompare</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1a154f8a73bc8b9257512730948c730707" prot="public" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>prepare</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1acb0defeca1a1d68c31762b744abb9e08" prot="private" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>profile</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1addf153838dbcb1f04e3b60c2dda14692" prot="public" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>read</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1a7dbe5659fc9159b729375ae92804f63b" prot="public" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>recent</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_population_compare_1afb9b9ed79449573f4344d9cf76fc2a0f" prot="public" virt="non-virtual"><scope>dumbmachine::population::PopulationCompare</scope><name>Result</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

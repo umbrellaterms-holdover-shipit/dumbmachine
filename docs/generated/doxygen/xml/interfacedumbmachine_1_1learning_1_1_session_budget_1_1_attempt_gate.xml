@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate" kind="interface" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::SessionBudget::AttemptGate</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate_1ae777c437ccd9b9274cbe07e983a3b0b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>boolean</type>
+        <definition>boolean dumbmachine.learning.SessionBudget.AttemptGate.tryAcquire</definition>
+        <argsstring>(String actor, String reason)</argsstring>
+        <name>tryAcquire</name>
+        <qualifiedname>dumbmachine.learning.SessionBudget.AttemptGate.tryAcquire</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>actor</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>reason</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Reserve one additional physical attempt; false = budget exhausted, attempt refused. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="43" column="17"/>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a0d65e7c73eb06be102d546fa3e00b756" compoundref="_open_router_oracle_8java" startline="52" endline="89">dumbmachine.oracle.OpenRouterOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1author_1_1_open_router_author_1a323cf053807c542e9a79a3cfcd27e3fa" compoundref="_open_router_author_8java" startline="35" endline="64">dumbmachine.author.OpenRouterAuthor.propose</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Per-HTTP-attempt gate (REAL_CORPUS_ACCEPTANCE P0): learning-paid provider paths enforce the durable attempt cap AT THE ACTUAL ATTEMPT BOUNDARY. The first attempt rides the caller&apos;s existing logical reservation; every connect RETRY must acquire an additional durable slot (pure consumption — never released) and is refused fail-closed when the budget is spent. Non-learning callers leave the gate unset and keep the legacy allow-all behavior. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/SessionBudget.java" line="41" column="22" bodyfile="src/main/java/dumbmachine/learning/SessionBudget.java" bodystart="41" bodyend="44"/>
+    <listofallmembers>
+      <member refid="interfacedumbmachine_1_1learning_1_1_session_budget_1_1_attempt_gate_1ae777c437ccd9b9274cbe07e983a3b0b9" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SessionBudget::AttemptGate</scope><name>tryAcquire</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_population_compare_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::PopulationCompareTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_population_compare_test_1a068ebfe81233fcd003b5740bfa9b4f67" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationCompareTest.check</definition>
+        <argsstring>(boolean value, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.PopulationCompareTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/PopulationCompareTest.java" line="16" column="25" bodyfile="src/test/java/dumbmachine/PopulationCompareTest.java" bodystart="16" bodyend="16"/>
+        <referencedby refid="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" compoundref="_population_compare_test_8java" startline="17" endline="72">dumbmachine.PopulationCompareTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationCompareTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.PopulationCompareTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/PopulationCompareTest.java" line="17" column="24" bodyfile="src/test/java/dumbmachine/PopulationCompareTest.java" bodystart="17" bodyend="72"/>
+        <references refid="classdumbmachine_1_1_population_compare_test_1a068ebfe81233fcd003b5740bfa9b4f67" compoundref="_population_compare_test_8java" startline="16" endline="16">dumbmachine.PopulationCompareTest.check</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a9bed91eb49dc08fbdb80516b574636d2" compoundref="_oracle_queue_8java" startline="14" endline="27">dumbmachine.oracle.OracleQueue.Config</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1a6713fda500872b32033fe31d37f632b8" compoundref="_population_compare_8java" startline="15" endline="22">dumbmachine.population.PopulationCompare.Config</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1fragments_1_1_fragments_1ac217f53dfa670f2f1fb1f2622ce1a5b0" compoundref="_fragments_8java" startline="16" endline="16">dumbmachine.fragments.Fragments.Fragments</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_basis_1aac2ef84b36e82eabc39ca0ba872545a5" compoundref="_grammar_store_8java" startline="10">dumbmachine.production.GrammarStore.Basis.INFERRED</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1ae9271b756ffccc711beca26acd324f24" compoundref="_grammar_store_8java" startline="11" endline="11">dumbmachine.production.GrammarStore.Membership</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_compare_1aeb6b92e2689e73f48a378cdbc6648feb" compoundref="_population_compare_8java" startline="33" endline="33">dumbmachine.population.PopulationCompare.PopulationCompare</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3b7a219eec3d66456d00c7db58f7bb8c" compoundref="_grammar_store_8java" startline="12" endline="12">dumbmachine.production.GrammarStore.Rule</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1aa4d0a49b8717a478ccb2faf6467d0b75" compoundref="_grammar_store_8java" startline="9">dumbmachine.production.GrammarStore.State.VALID</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Wave D: matched population head comparisons persist and report uncertainty/boundedness/productivity. </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/PopulationCompareTest.java" line="15" column="13" bodyfile="src/test/java/dumbmachine/PopulationCompareTest.java" bodystart="15" bodyend="73"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_population_compare_test_1a068ebfe81233fcd003b5740bfa9b4f67" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationCompareTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" prot="public" virt="non-virtual"><scope>dumbmachine::PopulationCompareTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

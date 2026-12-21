@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_7255c47d161a0dd91c94466defc49b05" kind="dir">
+    <compoundname>src/main/java/dumbmachine/constraints</compoundname>
+    <innerfile refid="_grammar_miner_8java">GrammarMiner.java</innerfile>
+    <innerfile refid="_machine_compose_8java">MachineCompose.java</innerfile>
+    <innerfile refid="_rule_task_service_8java">RuleTaskService.java</innerfile>
+    <innerfile refid="_rule_test_factory_8java">RuleTestFactory.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/constraints/"/>
+  </compounddef>
+</doxygen>

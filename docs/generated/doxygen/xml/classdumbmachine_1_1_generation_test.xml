@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_generation_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GenerationTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_generation_test_1af38effffa6fc32bcbb389c65c5985ff0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GenerationTest.check</definition>
+        <argsstring>(boolean condition, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GenerationTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>condition</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GenerationTest.java" line="10" column="25" bodyfile="src/test/java/dumbmachine/GenerationTest.java" bodystart="10" bodyend="10"/>
+        <referencedby refid="classdumbmachine_1_1_generation_test_1ac3f4d77ea9921433d24d82e0259e9314" compoundref="_generation_test_8java" startline="11" endline="30">dumbmachine.GenerationTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_generation_test_1ac3f4d77ea9921433d24d82e0259e9314" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GenerationTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GenerationTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GenerationTest.java" line="11" column="24" bodyfile="src/test/java/dumbmachine/GenerationTest.java" bodystart="11" bodyend="30"/>
+        <references refid="classdumbmachine_1_1_generation_test_1af38effffa6fc32bcbb389c65c5985ff0" compoundref="_generation_test_8java" startline="10" endline="10">dumbmachine.GenerationTest.check</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</references>
+        <references refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" compoundref="_demo_grammar_8java" startline="14" endline="29">dumbmachine.generation.DemoGrammar.install</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/GenerationTest.java" line="9" column="13" bodyfile="src/test/java/dumbmachine/GenerationTest.java" bodystart="9" bodyend="31"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_generation_test_1af38effffa6fc32bcbb389c65c5985ff0" prot="private" virt="non-virtual"><scope>dumbmachine::GenerationTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_generation_test_1ac3f4d77ea9921433d24d82e0259e9314" prot="public" virt="non-virtual"><scope>dumbmachine::GenerationTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type" kind="enum" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::QueryStore::OriginType</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a9dcf7b3c31f04d2dcb6909518a1e12bc" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.QueryStore.OriginType.SENTENCE</definition>
+        <argsstring></argsstring>
+        <name>SENTENCE</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.OriginType.SENTENCE</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="18" column="27" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="18" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_scale_test_1a53725210fe0cb39a4978a91df4e75e8b" compoundref="_active_sweep_scale_test_8java" startline="27" endline="117">dumbmachine.ActiveSweepScaleTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_test_1aac18b7c107ff729e7ebb7cdc7a368378" compoundref="_active_sweep_test_8java" startline="19" endline="107">dumbmachine.ActiveSweepTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a181df3099c073430e11a70f6dc8843b1" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.QueryStore.OriginType.SOURCE_SPAN</definition>
+        <argsstring></argsstring>
+        <name>SOURCE_SPAN</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.OriginType.SOURCE_SPAN</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="18" column="27" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a54266c9b1544fe119711dc783507ea63" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.QueryStore.OriginType.CONVERSATION</definition>
+        <argsstring></argsstring>
+        <name>CONVERSATION</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.OriginType.CONVERSATION</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="18" column="27" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="18" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_online_learning_test_1aba942e0fa1ab38d90573ebde6c692c6a" compoundref="_online_learning_test_8java" startline="36" endline="124">dumbmachine.OnlineLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_online_materializer_1a8cbe7d94a9e7e492dfe70ddd58692773" compoundref="_online_materializer_8java" startline="33" endline="64">dumbmachine.learning.OnlineMaterializer.materialize</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1ae27b2a2b61f0422c57a56f0c4ed629ae" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.learning.QueryStore.OriginType.COMPOSITION</definition>
+        <argsstring></argsstring>
+        <name>COMPOSITION</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.OriginType.COMPOSITION</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="18" column="27" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="18" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="18" column="11" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="18" bodyend="18"/>
+    <listofallmembers>
+      <member refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1ae27b2a2b61f0422c57a56f0c4ed629ae" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore::OriginType</scope><name>COMPOSITION</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a54266c9b1544fe119711dc783507ea63" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore::OriginType</scope><name>CONVERSATION</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a9dcf7b3c31f04d2dcb6909518a1e12bc" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore::OriginType</scope><name>SENTENCE</name></member>
+      <member refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a181df3099c073430e11a70f6dc8843b1" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore::OriginType</scope><name>SOURCE_SPAN</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

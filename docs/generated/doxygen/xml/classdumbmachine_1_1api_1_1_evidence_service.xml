@@ -1,0 +1,634 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1api_1_1_evidence_service" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::api::EvidenceService</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.api.EvidenceService.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="12" column="30" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="12" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a439751e2aa3aa6694804b0eafcf5126c" compoundref="_evidence_service_8java" startline="113" endline="121">dumbmachine.api.EvidenceService.addConclusion</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a29872847362d88c29bfced2cc5a4ddb3" compoundref="_evidence_service_8java" startline="81" endline="87">dumbmachine.api.EvidenceService.addCriterion</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1aafc5e56b256c65401a639b058c01270d" compoundref="_evidence_service_8java" startline="95" endline="104">dumbmachine.api.EvidenceService.addJudgment</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a08035eefae15e67f1d5f9a5166336906" compoundref="_evidence_service_8java" startline="122" endline="129">dumbmachine.api.EvidenceService.conclusionsFor</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a4483fb56415adb753a782957c3b74579" compoundref="_evidence_service_8java" startline="88" endline="94">dumbmachine.api.EvidenceService.criteria</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a6afe46b760b71ed1383fda79297ab0fa" compoundref="_evidence_service_8java" startline="13" endline="13">dumbmachine.api.EvidenceService.EvidenceService</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a9e0d294d66120d6405ba34ab6fd3a8f4" compoundref="_evidence_service_8java" startline="73" endline="77">dumbmachine.api.EvidenceService.hash</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a980eb6d3d368151d396a4c0e27d8118f" compoundref="_evidence_service_8java" startline="105" endline="112">dumbmachine.api.EvidenceService.judgmentsFor</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a64b11a2cb57edad46d315e131d51e123" compoundref="_evidence_service_8java" startline="56" endline="72">dumbmachine.api.EvidenceService.recordEvent</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a6afe46b760b71ed1383fda79297ab0fa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.api.EvidenceService.EvidenceService</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>EvidenceService</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.EvidenceService</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="13" column="12" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="13" bodyend="13"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a157412c13c5d84f82b172be221e02951" compoundref="_contract_service_8java" startline="80" endline="95">dumbmachine.api.ContractService.capabilities</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_headless_smoke_1a814d3bdf13d08deabcef77df0b773f35" compoundref="_headless_smoke_8java" startline="12" endline="38">dumbmachine.HeadlessSmoke.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ab6e0502a5268f4284c88938de8cbc570" compoundref="_contract_service_8java" startline="389" endline="409">dumbmachine.api.ContractService.selectPromote</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.EvidenceService.Flink</definition>
+        <argsstring>(String namespace, String eventId)</argsstring>
+        <name>Flink</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.Flink</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>namespace</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>eventId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="15" column="19" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="15" bodyend="15"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" compoundref="_evidence_service_8java" startline="16" endline="32">dumbmachine.api.EvidenceService.Event</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a3fe3e0d621d4b90753d176bf55510283" compoundref="_contract_test_8java" startline="133" endline="143">dumbmachine.ContractTest.EventFromFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_headless_smoke_1a814d3bdf13d08deabcef77df0b773f35" compoundref="_headless_smoke_8java" startline="12" endline="38">dumbmachine.HeadlessSmoke.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a57429db72bca2468503d15414a2ec128" compoundref="_evidence_service_8java" startline="138" endline="144">dumbmachine.api.EvidenceService.parseFlinks</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.EvidenceService.Event</definition>
+        <argsstring>(Flink eventRef, List&lt; Ref &gt; subjectRefs, String eventKind, String payloadSchemaRef, Object payload, String observedAt, String contextRef, List&lt; Flink &gt; provenanceRefs)</argsstring>
+        <name>Event</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.Event</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" kindref="member">Flink</ref></type>
+          <declname>eventRef</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+          <declname>subjectRefs</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>eventKind</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>payloadSchemaRef</declname>
+        </param>
+        <param>
+          <type>Object</type>
+          <declname>payload</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>observedAt</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextRef</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" kindref="member">Flink</ref> &gt;</type>
+          <declname>provenanceRefs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="16" column="19" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="16" bodyend="32"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" compoundref="_evidence_service_8java" startline="16" endline="32">dumbmachine.api.EvidenceService.Event</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" compoundref="_evidence_service_8java" startline="15" endline="15">dumbmachine.api.EvidenceService.Flink</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" compoundref="_evidence_service_8java" startline="16" endline="32">dumbmachine.api.EvidenceService.Event</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a3fe3e0d621d4b90753d176bf55510283" compoundref="_contract_test_8java" startline="133" endline="143">dumbmachine.ContractTest.EventFromFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_headless_smoke_1a814d3bdf13d08deabcef77df0b773f35" compoundref="_headless_smoke_8java" startline="12" endline="38">dumbmachine.HeadlessSmoke.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a64b11a2cb57edad46d315e131d51e123" compoundref="_evidence_service_8java" startline="56" endline="72">dumbmachine.api.EvidenceService.recordEvent</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a0df48d7408357f0005a6cb8375d83915" compoundref="_evidence_service_8java" startline="79" endline="79">dumbmachine.api.EvidenceService.submitObservation</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.EvidenceService.Criterion</definition>
+        <argsstring>(String identity, int version, String name, String kind, String descriptor)</argsstring>
+        <name>Criterion</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.Criterion</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>identity</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>kind</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>descriptor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="33" column="19" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="33" bodyend="38"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" compoundref="_evidence_service_8java" startline="33" endline="38">dumbmachine.api.EvidenceService.Criterion</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a29872847362d88c29bfced2cc5a4ddb3" compoundref="_evidence_service_8java" startline="81" endline="87">dumbmachine.api.EvidenceService.addCriterion</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a4483fb56415adb753a782957c3b74579" compoundref="_evidence_service_8java" startline="88" endline="94">dumbmachine.api.EvidenceService.criteria</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" compoundref="_evidence_service_8java" startline="33" endline="38">dumbmachine.api.EvidenceService.Criterion</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.EvidenceService.Judgment</definition>
+        <argsstring>(String judgmentRef, List&lt; Ref &gt; subjectRefs, String criterionRef, String evaluatorRef, List&lt; Flink &gt; observationRefs, Object outcome, String status, String contextRef, String evaluatedAt, String supersedesRef)</argsstring>
+        <name>Judgment</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.Judgment</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>judgmentRef</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+          <declname>subjectRefs</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>criterionRef</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>evaluatorRef</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" kindref="member">Flink</ref> &gt;</type>
+          <declname>observationRefs</declname>
+        </param>
+        <param>
+          <type>Object</type>
+          <declname>outcome</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextRef</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>evaluatedAt</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>supersedesRef</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="39" column="19" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="39" bodyend="45"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" compoundref="_evidence_service_8java" startline="39" endline="45">dumbmachine.api.EvidenceService.Judgment</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1aafc5e56b256c65401a639b058c01270d" compoundref="_evidence_service_8java" startline="95" endline="104">dumbmachine.api.EvidenceService.addJudgment</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" compoundref="_evidence_service_8java" startline="39" endline="45">dumbmachine.api.EvidenceService.Judgment</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a980eb6d3d368151d396a4c0e27d8118f" compoundref="_evidence_service_8java" startline="105" endline="112">dumbmachine.api.EvidenceService.judgmentsFor</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.EvidenceService.Conclusion</definition>
+        <argsstring>(String conclusionRef, List&lt; Ref &gt; subjectRefs, String policyRef, List&lt; Flink &gt; judgmentRefs, List&lt; Flink &gt; observationRefs, String evidenceAsOf, Object result, String limitations)</argsstring>
+        <name>Conclusion</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.Conclusion</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>conclusionRef</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+          <declname>subjectRefs</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>policyRef</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" kindref="member">Flink</ref> &gt;</type>
+          <declname>judgmentRefs</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" kindref="member">Flink</ref> &gt;</type>
+          <declname>observationRefs</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>evidenceAsOf</declname>
+        </param>
+        <param>
+          <type>Object</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>limitations</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="46" column="19" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="46" bodyend="53"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" compoundref="_evidence_service_8java" startline="46" endline="53">dumbmachine.api.EvidenceService.Conclusion</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a439751e2aa3aa6694804b0eafcf5126c" compoundref="_evidence_service_8java" startline="113" endline="121">dumbmachine.api.EvidenceService.addConclusion</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" compoundref="_evidence_service_8java" startline="46" endline="53">dumbmachine.api.EvidenceService.Conclusion</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a08035eefae15e67f1d5f9a5166336906" compoundref="_evidence_service_8java" startline="122" endline="129">dumbmachine.api.EvidenceService.conclusionsFor</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ab6e0502a5268f4284c88938de8cbc570" compoundref="_contract_service_8java" startline="389" endline="409">dumbmachine.api.ContractService.selectPromote</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a64b11a2cb57edad46d315e131d51e123" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>boolean dumbmachine.api.EvidenceService.recordEvent</definition>
+        <argsstring>(Event event)</argsstring>
+        <name>recordEvent</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.recordEvent</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" kindref="member">Event</ref></type>
+          <declname>event</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Idempotent intake: same source event id is a no-op; same id with a different payload is an integrity conflict. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="56" column="20" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="56" bodyend="72"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" compoundref="_evidence_service_8java" startline="16" endline="32">dumbmachine.api.EvidenceService.Event</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a9e0d294d66120d6405ba34ab6fd3a8f4" compoundref="_evidence_service_8java" startline="73" endline="77">dumbmachine.api.EvidenceService.hash</references>
+        <references refid="classdumbmachine_1_1api_1_1_contract_1a8f7921d03aa282bdde72ace4c52f56cc" compoundref="_contract_8java" startline="29" endline="29">dumbmachine.api.Contract.hashOf</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a0df48d7408357f0005a6cb8375d83915" compoundref="_evidence_service_8java" startline="79" endline="79">dumbmachine.api.EvidenceService.submitObservation</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a0df48d7408357f0005a6cb8375d83915" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>boolean dumbmachine.api.EvidenceService.submitObservation</definition>
+        <argsstring>(Event event)</argsstring>
+        <name>submitObservation</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.submitObservation</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" kindref="member">Event</ref></type>
+          <declname>event</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>External evidence intake (contract submitObservation): idempotent; no allowance is consumed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="79" column="20" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="79" bodyend="79"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" compoundref="_evidence_service_8java" startline="16" endline="32">dumbmachine.api.EvidenceService.Event</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a64b11a2cb57edad46d315e131d51e123" compoundref="_evidence_service_8java" startline="56" endline="72">dumbmachine.api.EvidenceService.recordEvent</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a29872847362d88c29bfced2cc5a4ddb3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.api.EvidenceService.addCriterion</definition>
+        <argsstring>(Criterion criterion)</argsstring>
+        <name>addCriterion</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.addCriterion</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" kindref="member">Criterion</ref></type>
+          <declname>criterion</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="81" column="17" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="81" bodyend="87"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" compoundref="_evidence_service_8java" startline="33" endline="38">dumbmachine.api.EvidenceService.Criterion</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a4483fb56415adb753a782957c3b74579" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" kindref="member">Criterion</ref> &gt;</type>
+        <definition>List&lt; Criterion &gt; dumbmachine.api.EvidenceService.criteria</definition>
+        <argsstring>()</argsstring>
+        <name>criteria</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.criteria</qualifiedname>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="88" column="17" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="88" bodyend="94"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" compoundref="_evidence_service_8java" startline="33" endline="38">dumbmachine.api.EvidenceService.Criterion</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1aafc5e56b256c65401a639b058c01270d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.api.EvidenceService.addJudgment</definition>
+        <argsstring>(Judgment judgment)</argsstring>
+        <name>addJudgment</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.addJudgment</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" kindref="member">Judgment</ref></type>
+          <declname>judgment</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="95" column="17" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="95" bodyend="104"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ae75fe0deb3b54b51d1ce3e3477a025cd" compoundref="_evidence_service_8java" startline="131" endline="131">dumbmachine.api.EvidenceService.flinksJson</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" compoundref="_evidence_service_8java" startline="39" endline="45">dumbmachine.api.EvidenceService.Judgment</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1afd4918ab5dbbb7edd05685a4adcbea6a" compoundref="_evidence_service_8java" startline="130" endline="130">dumbmachine.api.EvidenceService.refsJson</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a980eb6d3d368151d396a4c0e27d8118f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" kindref="member">Judgment</ref> &gt;</type>
+        <definition>List&lt; Judgment &gt; dumbmachine.api.EvidenceService.judgmentsFor</definition>
+        <argsstring>(long grammarVersion, Ref subject)</argsstring>
+        <name>judgmentsFor</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.judgmentsFor</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>grammarVersion</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref></type>
+          <declname>subject</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="105" column="17" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="105" bodyend="112"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" compoundref="_evidence_service_8java" startline="39" endline="45">dumbmachine.api.EvidenceService.Judgment</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a57429db72bca2468503d15414a2ec128" compoundref="_evidence_service_8java" startline="138" endline="144">dumbmachine.api.EvidenceService.parseFlinks</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ace432be7cf38360ffb46b442eedae6cf" compoundref="_evidence_service_8java" startline="132" endline="137">dumbmachine.api.EvidenceService.parseRefs</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a439751e2aa3aa6694804b0eafcf5126c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.api.EvidenceService.addConclusion</definition>
+        <argsstring>(Conclusion conclusion)</argsstring>
+        <name>addConclusion</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.addConclusion</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" kindref="member">Conclusion</ref></type>
+          <declname>conclusion</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="113" column="17" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="113" bodyend="121"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" compoundref="_evidence_service_8java" startline="46" endline="53">dumbmachine.api.EvidenceService.Conclusion</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ae75fe0deb3b54b51d1ce3e3477a025cd" compoundref="_evidence_service_8java" startline="131" endline="131">dumbmachine.api.EvidenceService.flinksJson</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1afd4918ab5dbbb7edd05685a4adcbea6a" compoundref="_evidence_service_8java" startline="130" endline="130">dumbmachine.api.EvidenceService.refsJson</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a08035eefae15e67f1d5f9a5166336906" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" kindref="member">Conclusion</ref> &gt;</type>
+        <definition>List&lt; Conclusion &gt; dumbmachine.api.EvidenceService.conclusionsFor</definition>
+        <argsstring>(Ref subject)</argsstring>
+        <name>conclusionsFor</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.conclusionsFor</qualifiedname>
+        <param>
+          <type><ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref></type>
+          <declname>subject</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="122" column="17" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="122" bodyend="129"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" compoundref="_evidence_service_8java" startline="46" endline="53">dumbmachine.api.EvidenceService.Conclusion</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a57429db72bca2468503d15414a2ec128" compoundref="_evidence_service_8java" startline="138" endline="144">dumbmachine.api.EvidenceService.parseFlinks</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ace432be7cf38360ffb46b442eedae6cf" compoundref="_evidence_service_8java" startline="132" endline="137">dumbmachine.api.EvidenceService.parseRefs</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a9e0d294d66120d6405ba34ab6fd3a8f4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.api.EvidenceService.hash</definition>
+        <argsstring>(String source, String eventId)</argsstring>
+        <name>hash</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.hash</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>eventId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="73" column="20" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="73" bodyend="77"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" compoundref="_evidence_service_8java" startline="12">dumbmachine.api.EvidenceService.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a64b11a2cb57edad46d315e131d51e123" compoundref="_evidence_service_8java" startline="56" endline="72">dumbmachine.api.EvidenceService.recordEvent</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1afd4918ab5dbbb7edd05685a4adcbea6a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.api.EvidenceService.refsJson</definition>
+        <argsstring>(List&lt; Ref &gt; refs)</argsstring>
+        <name>refsJson</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.refsJson</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+          <declname>refs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="130" column="27" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="130" bodyend="130"/>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a439751e2aa3aa6694804b0eafcf5126c" compoundref="_evidence_service_8java" startline="113" endline="121">dumbmachine.api.EvidenceService.addConclusion</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1aafc5e56b256c65401a639b058c01270d" compoundref="_evidence_service_8java" startline="95" endline="104">dumbmachine.api.EvidenceService.addJudgment</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1ae75fe0deb3b54b51d1ce3e3477a025cd" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.api.EvidenceService.flinksJson</definition>
+        <argsstring>(List&lt; Flink &gt; refs)</argsstring>
+        <name>flinksJson</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.flinksJson</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" kindref="member">Flink</ref> &gt;</type>
+          <declname>refs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="131" column="27" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="131" bodyend="131"/>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a439751e2aa3aa6694804b0eafcf5126c" compoundref="_evidence_service_8java" startline="113" endline="121">dumbmachine.api.EvidenceService.addConclusion</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1aafc5e56b256c65401a639b058c01270d" compoundref="_evidence_service_8java" startline="95" endline="104">dumbmachine.api.EvidenceService.addJudgment</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1ace432be7cf38360ffb46b442eedae6cf" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+        <definition>static List&lt; Ref &gt; dumbmachine.api.EvidenceService.parseRefs</definition>
+        <argsstring>(String json)</argsstring>
+        <name>parseRefs</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.parseRefs</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>json</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="132" column="25" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="132" bodyend="137"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a08035eefae15e67f1d5f9a5166336906" compoundref="_evidence_service_8java" startline="122" endline="129">dumbmachine.api.EvidenceService.conclusionsFor</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a980eb6d3d368151d396a4c0e27d8118f" compoundref="_evidence_service_8java" startline="105" endline="112">dumbmachine.api.EvidenceService.judgmentsFor</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_evidence_service_1a57429db72bca2468503d15414a2ec128" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" kindref="member">Flink</ref> &gt;</type>
+        <definition>static List&lt; Flink &gt; dumbmachine.api.EvidenceService.parseFlinks</definition>
+        <argsstring>(String json)</argsstring>
+        <name>parseFlinks</name>
+        <qualifiedname>dumbmachine.api.EvidenceService.parseFlinks</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>json</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="138" column="24" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="138" bodyend="144"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" compoundref="_evidence_service_8java" startline="15" endline="15">dumbmachine.api.EvidenceService.Flink</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a3fd7d0349f718fa9657b38c502a96f7b" compoundref="_json_8java" startline="59" endline="59">dumbmachine.oracle.Json.text</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a08035eefae15e67f1d5f9a5166336906" compoundref="_evidence_service_8java" startline="122" endline="129">dumbmachine.api.EvidenceService.conclusionsFor</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a980eb6d3d368151d396a4c0e27d8118f" compoundref="_evidence_service_8java" startline="105" endline="112">dumbmachine.api.EvidenceService.judgmentsFor</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Event-based evidence: observations are authoritative source events, independent of interpretation. <ref refid="classdumbmachine_1_1oracle_1_1_criteria" kindref="compound">Criteria</ref>, judgments and conclusions are separate append-only records; corrections supersede an exact earlier ref without deleting it. Category of these does not overload the legacy one-answer per-query cache. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/api/EvidenceService.java" line="11" column="13" bodyfile="src/main/java/dumbmachine/api/EvidenceService.java" bodystart="11" bodyend="145"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a439751e2aa3aa6694804b0eafcf5126c" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>addConclusion</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a29872847362d88c29bfced2cc5a4ddb3" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>addCriterion</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1aafc5e56b256c65401a639b058c01270d" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>addJudgment</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1ad9e66c0e282c4fedd66f667b7531fa0d" prot="private" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>Conclusion</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a08035eefae15e67f1d5f9a5166336906" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>conclusionsFor</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a4483fb56415adb753a782957c3b74579" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>criteria</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>Criterion</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>Event</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a6afe46b760b71ed1383fda79297ab0fa" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>EvidenceService</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>Flink</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1ae75fe0deb3b54b51d1ce3e3477a025cd" prot="private" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>flinksJson</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a9e0d294d66120d6405ba34ab6fd3a8f4" prot="private" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>hash</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>Judgment</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a980eb6d3d368151d396a4c0e27d8118f" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>judgmentsFor</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a57429db72bca2468503d15414a2ec128" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>parseFlinks</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1ace432be7cf38360ffb46b442eedae6cf" prot="private" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>parseRefs</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a64b11a2cb57edad46d315e131d51e123" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>recordEvent</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1afd4918ab5dbbb7edd05685a4adcbea6a" prot="private" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>refsJson</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_evidence_service_1a0df48d7408357f0005a6cb8375d83915" prot="public" virt="non-virtual"><scope>dumbmachine::api::EvidenceService</scope><name>submitObservation</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

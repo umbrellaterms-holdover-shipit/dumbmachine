@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1ui_1_1_telemetry_controls" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ui::TelemetryControls</compoundname>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_telemetry_controls_1a30e26fa2557d977c19a8ec815331408c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.ui.TelemetryControls.TelemetryControls</definition>
+        <argsstring>()</argsstring>
+        <name>TelemetryControls</name>
+        <qualifiedname>dumbmachine.ui.TelemetryControls.TelemetryControls</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/TelemetryControls.java" line="11" column="13" bodyfile="src/main/java/dumbmachine/ui/TelemetryControls.java" bodystart="11" bodyend="11"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_telemetry_controls_1ae6844fa841e05e936f93139f5ca8fca1" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>VBox</type>
+        <definition>static VBox dumbmachine.ui.TelemetryControls.create</definition>
+        <argsstring>(Window owner, Path db)</argsstring>
+        <name>create</name>
+        <qualifiedname>dumbmachine.ui.TelemetryControls.create</qualifiedname>
+        <param>
+          <type>Window</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/TelemetryControls.java" line="12" column="24" bodyfile="src/main/java/dumbmachine/ui/TelemetryControls.java" bodystart="12" bodyend="26"/>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_telemetry_controls_1a6993ce626086f9413cc6ccbf224d2928" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ui.TelemetryControls.openFolder</definition>
+        <argsstring>()</argsstring>
+        <name>openFolder</name>
+        <qualifiedname>dumbmachine.ui.TelemetryControls.openFolder</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/TelemetryControls.java" line="27" column="25" bodyfile="src/main/java/dumbmachine/ui/TelemetryControls.java" bodystart="27" bodyend="33"/>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1ace51012e1e0b076976893d4c9427a48c" compoundref="_session_telemetry_8java" startline="52" endline="52">dumbmachine.telemetry.SessionTelemetry.folder</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/ui/TelemetryControls.java" line="10" column="13" bodyfile="src/main/java/dumbmachine/ui/TelemetryControls.java" bodystart="10" bodyend="34"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1ui_1_1_telemetry_controls_1ae6844fa841e05e936f93139f5ca8fca1" prot="public" virt="non-virtual"><scope>dumbmachine::ui::TelemetryControls</scope><name>create</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_telemetry_controls_1a6993ce626086f9413cc6ccbf224d2928" prot="private" virt="non-virtual"><scope>dumbmachine::ui::TelemetryControls</scope><name>openFolder</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_telemetry_controls_1a30e26fa2557d977c19a8ec815331408c" prot="private" virt="non-virtual"><scope>dumbmachine::ui::TelemetryControls</scope><name>TelemetryControls</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

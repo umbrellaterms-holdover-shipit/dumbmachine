@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_cold_start_acceptance_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ColdStartAcceptanceTest</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_cold_start_acceptance_test_1a6d37b3a82338d1d0aef6f3c5df0fac17" prot="private" static="yes" mutable="no">
+        <type>final Set&lt; String &gt;</type>
+        <definition>final Set&lt;String&gt; dumbmachine.ColdStartAcceptanceTest.animals</definition>
+        <argsstring></argsstring>
+        <name>animals</name>
+        <qualifiedname>dumbmachine.ColdStartAcceptanceTest.animals</qualifiedname>
+        <initializer>=Set.of(&quot;dogs&quot;,&quot;cats&quot;,&quot;birds&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ColdStartAcceptanceTest.java" line="28" column="30" bodyfile="src/test/java/dumbmachine/ColdStartAcceptanceTest.java" bodystart="28" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" compoundref="_cold_start_acceptance_test_8java" startline="30" endline="149">dumbmachine.ColdStartAcceptanceTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_cold_start_acceptance_test_1a40b33f7e4a0a4a29ce6eb5560edd9038" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ColdStartAcceptanceTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.ColdStartAcceptanceTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ColdStartAcceptanceTest.java" line="27" column="25" bodyfile="src/test/java/dumbmachine/ColdStartAcceptanceTest.java" bodystart="27" bodyend="27"/>
+        <referencedby refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" compoundref="_cold_start_acceptance_test_8java" startline="30" endline="149">dumbmachine.ColdStartAcceptanceTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ColdStartAcceptanceTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.ColdStartAcceptanceTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ColdStartAcceptanceTest.java" line="30" column="24" bodyfile="src/test/java/dumbmachine/ColdStartAcceptanceTest.java" bodystart="30" bodyend="149"/>
+        <references refid="classdumbmachine_1_1_cold_start_acceptance_test_1a6d37b3a82338d1d0aef6f3c5df0fac17" compoundref="_cold_start_acceptance_test_8java" startline="28">dumbmachine.ColdStartAcceptanceTest.animals</references>
+        <references refid="classdumbmachine_1_1_cold_start_acceptance_test_1a40b33f7e4a0a4a29ce6eb5560edd9038" compoundref="_cold_start_acceptance_test_8java" startline="27" endline="27">dumbmachine.ColdStartAcceptanceTest.check</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1aee7bdb062494feee76a0f453893cd703" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.INVALID</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a4282d785b6541cbfca9c91a951af67bf" compoundref="_learning_coordinator_8java" startline="56" endline="56">dumbmachine.learning.LearningCoordinator.LearningCoordinator</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" compoundref="_learning_coordinator_8java" startline="49" endline="50">dumbmachine.learning.LearningCoordinator.Spec</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1ae875ba498560912d7b5f19517819bc0b" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.VALID</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>STANDALONE acceptance §3 — genuinely cold-start production learning (offline, in-memory, real native CLIPS, scripted oracle/author ONLY at the external inference boundary, no paid inference): from a truly cold state with NO installed grammar (the learner sits on the bare Root head), a small ordinary corpus with real sentence punctuation is imported. The coordinator derives fragments/one-hole queries and seeds PROVENANCE evidence (bootstrap), acquires empirical substitution evidence (active sweep), mines an open query, opens a code-only rule task, scores against an independently held-out exact-label split, promotes on measured generalization, and machine-constructs a COMPOSE rule into a new sealed head. A second cycle REUSES the adopted head for informed acquisition, and paragraph generation against the final learned head yields NOVEL grammatical sentences (not copied corpus, no preinstalled grammar). No fixture rule installation. </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/ColdStartAcceptanceTest.java" line="26" column="13" bodyfile="src/test/java/dumbmachine/ColdStartAcceptanceTest.java" bodystart="26" bodyend="150"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_cold_start_acceptance_test_1a6d37b3a82338d1d0aef6f3c5df0fac17" prot="private" virt="non-virtual"><scope>dumbmachine::ColdStartAcceptanceTest</scope><name>animals</name></member>
+      <member refid="classdumbmachine_1_1_cold_start_acceptance_test_1a40b33f7e4a0a4a29ce6eb5560edd9038" prot="private" virt="non-virtual"><scope>dumbmachine::ColdStartAcceptanceTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" prot="public" virt="non-virtual"><scope>dumbmachine::ColdStartAcceptanceTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

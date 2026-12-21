@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1telemetry_1_1_telemetry_export" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::telemetry::TelemetryExport</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1affac5e8267d026d15d7519f81c515c36" prot="private" static="yes" mutable="no">
+        <type>Path</type>
+        <definition>Path dumbmachine.telemetry.TelemetryExport.pending</definition>
+        <argsstring></argsstring>
+        <name>pending</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.pending</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="11" column="25" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="11" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" compoundref="_telemetry_export_8java" startline="12" endline="37">dumbmachine.telemetry.TelemetryExport.exportCurrent</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a9ebc2596f241a56dfa881a0521819941" prot="private" static="yes" mutable="no">
+        <type>Path</type>
+        <definition>Path dumbmachine.telemetry.TelemetryExport.lastPacked</definition>
+        <argsstring></argsstring>
+        <name>lastPacked</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.lastPacked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="11" column="32" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="11" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" compoundref="_telemetry_export_8java" startline="12" endline="37">dumbmachine.telemetry.TelemetryExport.exportCurrent</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a9bc57259b976c8efb6ea05a11f424ed2" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.telemetry.TelemetryExport.TelemetryExport</definition>
+        <argsstring>()</argsstring>
+        <name>TelemetryExport</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.TelemetryExport</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="10" column="13" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="10" bodyend="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>synchronized Path</type>
+        <definition>static synchronized Path dumbmachine.telemetry.TelemetryExport.exportCurrent</definition>
+        <argsstring>()</argsstring>
+        <name>exportCurrent</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.exportCurrent</qualifiedname>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="12" column="37" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="12" bodyend="37"/>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aa2fb7dd704081e9b09c7a8755aba081c" compoundref="_telemetry_export_8java" startline="80" endline="97">dumbmachine.telemetry.TelemetryExport.compress</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a9ebc2596f241a56dfa881a0521819941" compoundref="_telemetry_export_8java" startline="11">dumbmachine.telemetry.TelemetryExport.lastPacked</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1ab8243a4900a793575a3add807810e444" compoundref="_session_telemetry_8java" startline="25">dumbmachine.telemetry.SessionTelemetry.path</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1affac5e8267d026d15d7519f81c515c36" compoundref="_telemetry_export_8java" startline="11">dumbmachine.telemetry.TelemetryExport.pending</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a788bd55a045cbf30fc44d1a8f6d81047" compoundref="_session_telemetry_8java" startline="164" endline="175">dumbmachine.telemetry.SessionTelemetry.sealForPacking</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a977070738928e9957dc4a524251f993d" compoundref="_telemetry_export_8java" startline="60" endline="71">dumbmachine.telemetry.TelemetryExport.sevenZip</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1accff513fef7501ff482379b5707d3543" compoundref="_telemetry_export_8java" startline="38" endline="51">dumbmachine.telemetry.TelemetryExport.verify</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aac845113644ed8462ecc77f0fc937b42" compoundref="_telemetry_export_8java" startline="73" endline="79">dumbmachine.telemetry.TelemetryExport.windowsTar</references>
+        <referencedby refid="classdumbmachine_1_1_telemetry_test_1a79184e90b1f55894532cf206034e9652" compoundref="_telemetry_test_8java" startline="10" endline="44">dumbmachine.TelemetryTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a977070738928e9957dc4a524251f993d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Optional&lt; String &gt;</type>
+        <definition>static Optional&lt; String &gt; dumbmachine.telemetry.TelemetryExport.sevenZip</definition>
+        <argsstring>()</argsstring>
+        <name>sevenZip</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.sevenZip</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="60" column="28" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="60" bodyend="71"/>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aa2fb7dd704081e9b09c7a8755aba081c" compoundref="_telemetry_export_8java" startline="80" endline="97">dumbmachine.telemetry.TelemetryExport.compress</referencedby>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" compoundref="_telemetry_export_8java" startline="12" endline="37">dumbmachine.telemetry.TelemetryExport.exportCurrent</referencedby>
+        <referencedby refid="classdumbmachine_1_1_telemetry_test_1a79184e90b1f55894532cf206034e9652" compoundref="_telemetry_test_8java" startline="10" endline="44">dumbmachine.TelemetryTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1accff513fef7501ff482379b5707d3543" compoundref="_telemetry_export_8java" startline="38" endline="51">dumbmachine.telemetry.TelemetryExport.verify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aac845113644ed8462ecc77f0fc937b42" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Optional&lt; String &gt;</type>
+        <definition>static Optional&lt; String &gt; dumbmachine.telemetry.TelemetryExport.windowsTar</definition>
+        <argsstring>()</argsstring>
+        <name>windowsTar</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.windowsTar</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Windows&apos; inbox libarchive tar.exe supports 7zip output. Use the system binary, not an arbitrary PATH tar. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="73" column="28" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="73" bodyend="79"/>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aa2fb7dd704081e9b09c7a8755aba081c" compoundref="_telemetry_export_8java" startline="80" endline="97">dumbmachine.telemetry.TelemetryExport.compress</referencedby>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" compoundref="_telemetry_export_8java" startline="12" endline="37">dumbmachine.telemetry.TelemetryExport.exportCurrent</referencedby>
+        <referencedby refid="classdumbmachine_1_1_telemetry_test_1a79184e90b1f55894532cf206034e9652" compoundref="_telemetry_test_8java" startline="10" endline="44">dumbmachine.TelemetryTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1accff513fef7501ff482379b5707d3543" compoundref="_telemetry_export_8java" startline="38" endline="51">dumbmachine.telemetry.TelemetryExport.verify</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1accff513fef7501ff482379b5707d3543" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.telemetry.TelemetryExport.verify</definition>
+        <argsstring>(Path source, Path archive, Path work)</argsstring>
+        <name>verify</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.verify</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>archive</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>work</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="38" column="25" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="38" bodyend="51"/>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a977070738928e9957dc4a524251f993d" compoundref="_telemetry_export_8java" startline="60" endline="71">dumbmachine.telemetry.TelemetryExport.sevenZip</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a65ac081724a3ea595cf71eb4480a131a" compoundref="_telemetry_export_8java" startline="52" endline="59">dumbmachine.telemetry.TelemetryExport.verifyWith</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aac845113644ed8462ecc77f0fc937b42" compoundref="_telemetry_export_8java" startline="73" endline="79">dumbmachine.telemetry.TelemetryExport.windowsTar</references>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" compoundref="_telemetry_export_8java" startline="12" endline="37">dumbmachine.telemetry.TelemetryExport.exportCurrent</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a65ac081724a3ea595cf71eb4480a131a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.telemetry.TelemetryExport.verifyWith</definition>
+        <argsstring>(Path source, Path check, List&lt; String &gt; command)</argsstring>
+        <name>verifyWith</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.verifyWith</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>check</declname>
+        </param>
+        <param>
+          <type>List&lt; String &gt;</type>
+          <declname>command</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="52" column="25" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="52" bodyend="59"/>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1accff513fef7501ff482379b5707d3543" compoundref="_telemetry_export_8java" startline="38" endline="51">dumbmachine.telemetry.TelemetryExport.verify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aa2fb7dd704081e9b09c7a8755aba081c" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.telemetry.TelemetryExport.compress</definition>
+        <argsstring>(Path input, Path output)</argsstring>
+        <name>compress</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.compress</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>output</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="80" column="25" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="80" bodyend="97"/>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1ab35e47fde3650e2a888a0b1783ad6440" compoundref="_telemetry_export_8java" startline="98" endline="108">dumbmachine.telemetry.TelemetryExport.runCompressor</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a977070738928e9957dc4a524251f993d" compoundref="_telemetry_export_8java" startline="60" endline="71">dumbmachine.telemetry.TelemetryExport.sevenZip</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aac845113644ed8462ecc77f0fc937b42" compoundref="_telemetry_export_8java" startline="73" endline="79">dumbmachine.telemetry.TelemetryExport.windowsTar</references>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" compoundref="_telemetry_export_8java" startline="12" endline="37">dumbmachine.telemetry.TelemetryExport.exportCurrent</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1telemetry_1_1_telemetry_export_1ab35e47fde3650e2a888a0b1783ad6440" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.telemetry.TelemetryExport.runCompressor</definition>
+        <argsstring>(Path input, Path output, List&lt; String &gt; command)</argsstring>
+        <name>runCompressor</name>
+        <qualifiedname>dumbmachine.telemetry.TelemetryExport.runCompressor</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>List&lt; String &gt;</type>
+          <declname>command</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="98" column="25" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="98" bodyend="108"/>
+        <referencedby refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aa2fb7dd704081e9b09c7a8755aba081c" compoundref="_telemetry_export_8java" startline="80" endline="97">dumbmachine.telemetry.TelemetryExport.compress</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Compress just the current process journal, never historical database contents. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/telemetry/TelemetryExport.java" line="9" column="13" bodyfile="src/main/java/dumbmachine/telemetry/TelemetryExport.java" bodystart="9" bodyend="109"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aa2fb7dd704081e9b09c7a8755aba081c" prot="private" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>compress</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a067cae2f753826b9ec20a547b008a07b" prot="public" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>exportCurrent</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a9ebc2596f241a56dfa881a0521819941" prot="private" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>lastPacked</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1affac5e8267d026d15d7519f81c515c36" prot="private" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>pending</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1ab35e47fde3650e2a888a0b1783ad6440" prot="private" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>runCompressor</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a977070738928e9957dc4a524251f993d" prot="public" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>sevenZip</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a9bc57259b976c8efb6ea05a11f424ed2" prot="private" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>TelemetryExport</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1accff513fef7501ff482379b5707d3543" prot="private" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>verify</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1a65ac081724a3ea595cf71eb4480a131a" prot="private" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>verifyWith</name></member>
+      <member refid="classdumbmachine_1_1telemetry_1_1_telemetry_export_1aac845113644ed8462ecc77f0fc937b42" prot="public" virt="non-virtual"><scope>dumbmachine::telemetry::TelemetryExport</scope><name>windowsTar</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

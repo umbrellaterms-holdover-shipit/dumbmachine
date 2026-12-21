@@ -1,0 +1,413 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GateLearnContinuousUiSmoke</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ac00ce951d6c20e774aa7882c3493a7f2" prot="private" static="yes" mutable="no">
+        <type>final Set&lt; String &gt;</type>
+        <definition>final Set&lt;String&gt; dumbmachine.GateLearnContinuousUiSmoke.animals</definition>
+        <argsstring></argsstring>
+        <name>animals</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.animals</qualifiedname>
+        <initializer>=Set.of(&quot;dogs&quot;,&quot;cats&quot;,&quot;birds&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="38" column="30" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="38" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa16e9c3a2c356eaf450b4414076f90c5" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnContinuousUiSmoke.check</definition>
+        <argsstring>(boolean b, String s)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="30" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="30" bodyend="30"/>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa48d1fa53bcbe45599e3b6bfe2ccb3b3" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="140" endline="147">dumbmachine.GateLearnContinuousUiSmoke.onFx</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a9066c81dc8f8fab5c21772adbb9eeabb" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateLearnContinuousUiSmoke.dialogShowing</definition>
+        <argsstring>()</argsstring>
+        <name>dialogShowing</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.dialogShowing</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Any modal confirmation still open? (renewal dialog health check) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="32" column="28" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="32" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ac04d0668a791270e89671c31b0506208" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnContinuousUiSmoke.main2</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>main2</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.main2</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="46" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="46" bodyend="121"/>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a7bdabf0d987ce51415bd7e2de5be905c" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="40" endline="44">dumbmachine.GateLearnContinuousUiSmoke.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aaaf875cc30bb13581e49cdad8ef38812" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.GateLearnContinuousUiSmoke.buildFixture</definition>
+        <argsstring>(Path db)</argsstring>
+        <name>buildFixture</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.buildFixture</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="123" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="123" bodyend="138"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a7347d294acdbbb67eac08ece7bb9e2d7" compoundref="_corpus_importer_8java" startline="18" endline="71">dumbmachine.corpus.CorpusImporter.importFile</references>
+        <references refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" compoundref="_demo_grammar_8java" startline="14" endline="29">dumbmachine.generation.DemoGrammar.install</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa48d1fa53bcbe45599e3b6bfe2ccb3b3" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>static&lt; T &gt; T</type>
+        <definition>static&lt; T &gt; T dumbmachine.GateLearnContinuousUiSmoke.onFx</definition>
+        <argsstring>(Callable&lt; T &gt; work)</argsstring>
+        <name>onFx</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.onFx</qualifiedname>
+        <param>
+          <type>Callable&lt; T &gt;</type>
+          <declname>work</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="140" column="23" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="140" bodyend="147"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa16e9c3a2c356eaf450b4414076f90c5" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="30" endline="30">dumbmachine.GateLearnContinuousUiSmoke.check</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a19449d7556bf684316f5e633428b2d4e" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="149" endline="149">dumbmachine.GateLearnContinuousUiSmoke.fxBool</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ad72abdf5761e272ece1b4417ed3e677b" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="148" endline="148">dumbmachine.GateLearnContinuousUiSmoke.onFxQuietly</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ad72abdf5761e272ece1b4417ed3e677b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnContinuousUiSmoke.onFxQuietly</definition>
+        <argsstring>(Runnable work)</argsstring>
+        <name>onFxQuietly</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.onFxQuietly</qualifiedname>
+        <param>
+          <type>Runnable</type>
+          <declname>work</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="148" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="148" bodyend="148"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa48d1fa53bcbe45599e3b6bfe2ccb3b3" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="140" endline="147">dumbmachine.GateLearnContinuousUiSmoke.onFx</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a19449d7556bf684316f5e633428b2d4e" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateLearnContinuousUiSmoke.fxBool</definition>
+        <argsstring>(Callable&lt; Boolean &gt; work)</argsstring>
+        <name>fxBool</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.fxBool</qualifiedname>
+        <param>
+          <type>Callable&lt; Boolean &gt;</type>
+          <declname>work</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="149" column="28" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="149" bodyend="149"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa48d1fa53bcbe45599e3b6bfe2ccb3b3" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="140" endline="147">dumbmachine.GateLearnContinuousUiSmoke.onFx</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a984f124894797cae8b18d72e2d72b041" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateLearnContinuousUiSmoke.waitUntil</definition>
+        <argsstring>(Supplier&lt; Boolean &gt; cond, int timeoutSec)</argsstring>
+        <name>waitUntil</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.waitUntil</qualifiedname>
+        <param>
+          <type>Supplier&lt; Boolean &gt;</type>
+          <declname>cond</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>timeoutSec</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="150" column="28" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="150" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa73486260f3617b63dadc4ea6de2efa8" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Node &gt;</type>
+        <definition>static List&lt; Node &gt; dumbmachine.GateLearnContinuousUiSmoke.nodes</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>nodes</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.nodes</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="155" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="155" bodyend="155"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4003ccefc1d577e94d36d682984e7678" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="156" endline="156">dumbmachine.GateLearnContinuousUiSmoke.collect</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a366aec320cb4c6c59c011bbd3d830063" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="158" endline="161">dumbmachine.GateLearnContinuousUiSmoke.button</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa0831c11fc3542edc9ddc4d80efe9f90" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="157" endline="157">dumbmachine.GateLearnContinuousUiSmoke.hasButton</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aad60ff680c01b4a5c27f9e9cdfc2e750" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="173" endline="178">dumbmachine.GateLearnContinuousUiSmoke.labels</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4201507f35d7af1fdc68eadba4609b0b" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="163" endline="167">dumbmachine.GateLearnContinuousUiSmoke.spinners</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a6051078afdce686a944ae192ddcd9a7b" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="168" endline="171">dumbmachine.GateLearnContinuousUiSmoke.status</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4003ccefc1d577e94d36d682984e7678" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnContinuousUiSmoke.collect</definition>
+        <argsstring>(Node n, List&lt; Node &gt; out)</argsstring>
+        <name>collect</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.collect</qualifiedname>
+        <param>
+          <type>Node</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>List&lt; Node &gt;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="156" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="156" bodyend="156"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4003ccefc1d577e94d36d682984e7678" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="156" endline="156">dumbmachine.GateLearnContinuousUiSmoke.collect</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4003ccefc1d577e94d36d682984e7678" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="156" endline="156">dumbmachine.GateLearnContinuousUiSmoke.collect</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa73486260f3617b63dadc4ea6de2efa8" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="155" endline="155">dumbmachine.GateLearnContinuousUiSmoke.nodes</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa0831c11fc3542edc9ddc4d80efe9f90" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateLearnContinuousUiSmoke.hasButton</definition>
+        <argsstring>(Stage stage, String text)</argsstring>
+        <name>hasButton</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.hasButton</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="157" column="28" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="157" bodyend="157"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa73486260f3617b63dadc4ea6de2efa8" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="155" endline="155">dumbmachine.GateLearnContinuousUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a366aec320cb4c6c59c011bbd3d830063" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Button</type>
+        <definition>static Button dumbmachine.GateLearnContinuousUiSmoke.button</definition>
+        <argsstring>(Stage stage, String text)</argsstring>
+        <name>button</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.button</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="158" column="27" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="158" bodyend="161"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa73486260f3617b63dadc4ea6de2efa8" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="155" endline="155">dumbmachine.GateLearnContinuousUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4201507f35d7af1fdc68eadba4609b0b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Spinner &gt;</type>
+        <definition>static List&lt; Spinner &gt; dumbmachine.GateLearnContinuousUiSmoke.spinners</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>spinners</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.spinners</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="163" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="163" bodyend="167"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa73486260f3617b63dadc4ea6de2efa8" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="155" endline="155">dumbmachine.GateLearnContinuousUiSmoke.nodes</references>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4201507f35d7af1fdc68eadba4609b0b" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="163" endline="167">dumbmachine.GateLearnContinuousUiSmoke.spinners</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4201507f35d7af1fdc68eadba4609b0b" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="163" endline="167">dumbmachine.GateLearnContinuousUiSmoke.spinners</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a6051078afdce686a944ae192ddcd9a7b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.GateLearnContinuousUiSmoke.status</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>status</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.status</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="168" column="27" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="168" bodyend="171"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa73486260f3617b63dadc4ea6de2efa8" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="155" endline="155">dumbmachine.GateLearnContinuousUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aad60ff680c01b4a5c27f9e9cdfc2e750" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.GateLearnContinuousUiSmoke.labels</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>labels</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.labels</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>All label texts — failure diagnostics (the informative status may not contain &quot;cycles=&quot;). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="173" column="27" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="173" bodyend="178"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa73486260f3617b63dadc4ea6de2efa8" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="155" endline="155">dumbmachine.GateLearnContinuousUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ad59125dc11ba73a466766ff41692f732" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnContinuousUiSmoke.deleteBestEffort</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>deleteBestEffort</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.deleteBestEffort</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="179" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="179" bodyend="187"/>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a7bdabf0d987ce51415bd7e2de5be905c" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="40" endline="44">dumbmachine.GateLearnContinuousUiSmoke.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a7bdabf0d987ce51415bd7e2de5be905c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnContinuousUiSmoke.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GateLearnContinuousUiSmoke.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="40" column="24" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="40" bodyend="44"/>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ad59125dc11ba73a466766ff41692f732" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="179" endline="187">dumbmachine.GateLearnContinuousUiSmoke.deleteBestEffort</references>
+        <references refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ac04d0668a791270e89671c31b0506208" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="46" endline="121">dumbmachine.GateLearnContinuousUiSmoke.main2</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>STANDALONE P1 acceptance on a REAL JavaFX toolkit: open the actual primary <ref refid="classdumbmachine_1_1ui_1_1_learn_view" kindref="compound">LearnView</ref> on an off-screen Stage, inject scripted providers ONLY at the external inference boundary, fire the real &quot;Start learning&quot; control (no lab switch, no Sweep screen, no repeated cycle clicks), and wait for the production coordinator&apos;s continuous run to complete automatic bounded cycles that advance the learner head through earned promotion + machine COMPOSE. Real glass/event-loop/layout/skins; no mocks of the coordinator; no provider call, no payment; offline database only. </para>
+    </detaileddescription>
+    <location file="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" line="29" column="13" bodyfile="src/testfx/java/dumbmachine/GateLearnContinuousUiSmoke.java" bodystart="29" bodyend="188"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ac00ce951d6c20e774aa7882c3493a7f2" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>animals</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aaaf875cc30bb13581e49cdad8ef38812" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>buildFixture</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a366aec320cb4c6c59c011bbd3d830063" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>button</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa16e9c3a2c356eaf450b4414076f90c5" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4003ccefc1d577e94d36d682984e7678" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>collect</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ad59125dc11ba73a466766ff41692f732" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>deleteBestEffort</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a9066c81dc8f8fab5c21772adbb9eeabb" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>dialogShowing</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a19449d7556bf684316f5e633428b2d4e" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>fxBool</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa0831c11fc3542edc9ddc4d80efe9f90" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>hasButton</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aad60ff680c01b4a5c27f9e9cdfc2e750" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>labels</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a7bdabf0d987ce51415bd7e2de5be905c" prot="public" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ac04d0668a791270e89671c31b0506208" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>main2</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa73486260f3617b63dadc4ea6de2efa8" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>nodes</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aa48d1fa53bcbe45599e3b6bfe2ccb3b3" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>onFx</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1ad72abdf5761e272ece1b4417ed3e677b" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>onFxQuietly</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a4201507f35d7af1fdc68eadba4609b0b" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>spinners</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a6051078afdce686a944ae192ddcd9a7b" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>status</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1a984f124894797cae8b18d72e2d72b041" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnContinuousUiSmoke</scope><name>waitUntil</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

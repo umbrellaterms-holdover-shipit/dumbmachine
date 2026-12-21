@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::BayesianMembershipEstimator</compoundname>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1ad8d79f88bb0ab62ffd531975651cd88b" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.learning.BayesianMembershipEstimator.NAME</definition>
+        <argsstring></argsstring>
+        <name>NAME</name>
+        <qualifiedname>dumbmachine.learning.BayesianMembershipEstimator.NAME</qualifiedname>
+        <initializer>= &quot;bayesian-frequency-v1&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="14" column="32" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="14" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1acda79e57b89ae9aa804b87831a767d14" prot="private" static="no" mutable="no">
+        <type>final <ref refid="classdumbmachine_1_1learning_1_1_evidence_store_v2" kindref="compound">EvidenceStoreV2</ref></type>
+        <definition>final EvidenceStoreV2 dumbmachine.learning.BayesianMembershipEstimator.store</definition>
+        <argsstring></argsstring>
+        <name>store</name>
+        <qualifiedname>dumbmachine.learning.BayesianMembershipEstimator.store</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="15" column="35" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="15" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1aa70ab16f74dee31de0ad8de3522c5a26" compoundref="_bayesian_membership_estimator_8java" startline="19" endline="22">dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1afe0c059d22ad12cddcb5c5f0c10cb064" compoundref="_bayesian_membership_estimator_8java" startline="26" endline="32">dumbmachine.learning.BayesianMembershipEstimator.probabilityValid</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a1f758659b9f4497a67ac13cb12447181" prot="private" static="no" mutable="no">
+        <type>final double</type>
+        <definition>final double dumbmachine.learning.BayesianMembershipEstimator.alpha</definition>
+        <argsstring></argsstring>
+        <name>alpha</name>
+        <qualifiedname>dumbmachine.learning.BayesianMembershipEstimator.alpha</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="16" column="26" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="16" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1aa70ab16f74dee31de0ad8de3522c5a26" compoundref="_bayesian_membership_estimator_8java" startline="19" endline="22">dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1afe0c059d22ad12cddcb5c5f0c10cb064" compoundref="_bayesian_membership_estimator_8java" startline="26" endline="32">dumbmachine.learning.BayesianMembershipEstimator.probabilityValid</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a45ac12a5c2830a7654f044a65972b604" prot="private" static="no" mutable="no">
+        <type>final double</type>
+        <definition>final double dumbmachine.learning.BayesianMembershipEstimator.beta</definition>
+        <argsstring></argsstring>
+        <name>beta</name>
+        <qualifiedname>dumbmachine.learning.BayesianMembershipEstimator.beta</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="16" column="32" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="16" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1aa70ab16f74dee31de0ad8de3522c5a26" compoundref="_bayesian_membership_estimator_8java" startline="19" endline="22">dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1afe0c059d22ad12cddcb5c5f0c10cb064" compoundref="_bayesian_membership_estimator_8java" startline="26" endline="32">dumbmachine.learning.BayesianMembershipEstimator.probabilityValid</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a438332731e5c7a44a5762451945bf7e9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>BayesianMembershipEstimator</name>
+        <qualifiedname>dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="18" column="12" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="18" bodyend="18"/>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1aca9eadf02115029a167e61a17527c11f" compoundref="_evidence_store_v2_8java" startline="26" endline="26">dumbmachine.learning.EvidenceStoreV2.EvidenceStoreV2</references>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="71" endline="80">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1aa70ab16f74dee31de0ad8de3522c5a26" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</definition>
+        <argsstring>(EvidenceStoreV2 store, double alpha, double beta)</argsstring>
+        <name>BayesianMembershipEstimator</name>
+        <qualifiedname>dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_v2" kindref="compound">EvidenceStoreV2</ref></type>
+          <declname>store</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>alpha</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>beta</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="19" column="12" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="19" bodyend="22"/>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a1f758659b9f4497a67ac13cb12447181" compoundref="_bayesian_membership_estimator_8java" startline="16">dumbmachine.learning.BayesianMembershipEstimator.alpha</references>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a45ac12a5c2830a7654f044a65972b604" compoundref="_bayesian_membership_estimator_8java" startline="16">dumbmachine.learning.BayesianMembershipEstimator.beta</references>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1acda79e57b89ae9aa804b87831a767d14" compoundref="_bayesian_membership_estimator_8java" startline="15">dumbmachine.learning.BayesianMembershipEstimator.store</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1afe0c059d22ad12cddcb5c5f0c10cb064" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.learning.BayesianMembershipEstimator.probabilityValid</definition>
+        <argsstring>(long fragmentId, long queryId, String contextKey)</argsstring>
+        <name>probabilityValid</name>
+        <qualifiedname>dumbmachine.learning.BayesianMembershipEstimator.probabilityValid</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Probability that fragment fills this query&apos;s hole as VALID, blended over the query&apos;s observed partition and the fragment&apos;s own context-scoped binary evidence. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="26" column="19" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="26" bodyend="32"/>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a1f758659b9f4497a67ac13cb12447181" compoundref="_bayesian_membership_estimator_8java" startline="16">dumbmachine.learning.BayesianMembershipEstimator.alpha</references>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a45ac12a5c2830a7654f044a65972b604" compoundref="_bayesian_membership_estimator_8java" startline="16">dumbmachine.learning.BayesianMembershipEstimator.beta</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1ae0ce30d1b5cb14416f859241e8f0696d" compoundref="_evidence_store_v2_8java" startline="62" endline="66">dumbmachine.learning.EvidenceStoreV2.binaryCounts</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1a4cee3686baca73c5ab71624321f7e7f7" compoundref="_evidence_store_v2_8java" startline="69" endline="73">dumbmachine.learning.EvidenceStoreV2.fragmentBinaryCounts</references>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1acda79e57b89ae9aa804b87831a767d14" compoundref="_bayesian_membership_estimator_8java" startline="15">dumbmachine.learning.BayesianMembershipEstimator.store</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Beta-smoothed blend of query-local and fragment-side observed frequencies, ported at equation parity from the reference <javadoccode>learning/membership.py</javadoccode> (<ref refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator" kindref="compound">BayesianMembershipEstimator</ref>): <preformatted>yes = alpha + queryYes + fragmentYes; no = beta + queryNo + fragmentNo; p = yes/(yes+no)</preformatted> The reference blends a query-local partition count (restricted to the candidate population) with the fragment&apos;s own global binary evidence. Here the fragment-side count is restricted to the same learning context, as required by mandate §5 evidence isolation (no cross-context evidence). UNKNOWN and UNCERTAIN contribute nothing; the estimator never manufactures labels. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.learning.BayesianMembershipEstimator</label>
+        <link refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>store</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.EvidenceStoreV2</label>
+        <link refid="classdumbmachine_1_1learning_1_1_evidence_store_v2"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" line="13" column="13" bodyfile="src/main/java/dumbmachine/learning/BayesianMembershipEstimator.java" bodystart="13" bodyend="33"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a1f758659b9f4497a67ac13cb12447181" prot="private" virt="non-virtual"><scope>dumbmachine::learning::BayesianMembershipEstimator</scope><name>alpha</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a438332731e5c7a44a5762451945bf7e9" prot="public" virt="non-virtual"><scope>dumbmachine::learning::BayesianMembershipEstimator</scope><name>BayesianMembershipEstimator</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1aa70ab16f74dee31de0ad8de3522c5a26" prot="public" virt="non-virtual"><scope>dumbmachine::learning::BayesianMembershipEstimator</scope><name>BayesianMembershipEstimator</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a45ac12a5c2830a7654f044a65972b604" prot="private" virt="non-virtual"><scope>dumbmachine::learning::BayesianMembershipEstimator</scope><name>beta</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1ad8d79f88bb0ab62ffd531975651cd88b" prot="public" virt="non-virtual"><scope>dumbmachine::learning::BayesianMembershipEstimator</scope><name>NAME</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1afe0c059d22ad12cddcb5c5f0c10cb064" prot="public" virt="non-virtual"><scope>dumbmachine::learning::BayesianMembershipEstimator</scope><name>probabilityValid</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1acda79e57b89ae9aa804b87831a767d14" prot="private" virt="non-virtual"><scope>dumbmachine::learning::BayesianMembershipEstimator</scope><name>store</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

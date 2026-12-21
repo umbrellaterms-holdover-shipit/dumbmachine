@@ -1,0 +1,346 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_coordinator_runtime" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::CoordinatorRuntime</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aa82410f10284bb96b7aa2f2129f300ae" prot="private" static="yes" mutable="no">
+        <type>volatile <ref refid="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle" kindref="compound">ActiveSweep.Oracle</ref></type>
+        <definition>volatile ActiveSweep.Oracle dumbmachine.learning.CoordinatorRuntime.scriptedOracle</definition>
+        <argsstring></argsstring>
+        <name>scriptedOracle</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.scriptedOracle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Optional offline-acceptance seam (consumed once per spec build): inject scripted providers at the external inference boundary so the production coordinator is driven through the real UI without any provider call. When empty, the configured adapters are used. Never a metric/mock on the live path. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="29" column="47" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="29" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a15e2fc46c6a877405f84760830c518bc" compoundref="_coordinator_runtime_8java" startline="35" endline="37">dumbmachine.learning.CoordinatorRuntime.clearScriptedProviders</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aac602b7a147268161e481077f4a2d4ed" compoundref="_coordinator_runtime_8java" startline="38" endline="38">dumbmachine.learning.CoordinatorRuntime.hasScriptedOracle</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aae2aa391bd4b9c4917521708363717cf" compoundref="_coordinator_runtime_8java" startline="32" endline="34">dumbmachine.learning.CoordinatorRuntime.injectScriptedProviders</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a103a9d52d39c089ee8f01cf7c55be442" prot="private" static="yes" mutable="no">
+        <type>volatile <ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" kindref="compound">LearningCoordinator.Author</ref></type>
+        <definition>volatile LearningCoordinator.Author dumbmachine.learning.CoordinatorRuntime.scriptedAuthor</definition>
+        <argsstring></argsstring>
+        <name>scriptedAuthor</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.scriptedAuthor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="30" column="55" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="30" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a15e2fc46c6a877405f84760830c518bc" compoundref="_coordinator_runtime_8java" startline="35" endline="37">dumbmachine.learning.CoordinatorRuntime.clearScriptedProviders</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aae2aa391bd4b9c4917521708363717cf" compoundref="_coordinator_runtime_8java" startline="32" endline="34">dumbmachine.learning.CoordinatorRuntime.injectScriptedProviders</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a1764c0fe05a5dc896da75b5ca026fc23" prot="private" static="yes" mutable="no">
+        <type>volatile String</type>
+        <definition>volatile String dumbmachine.learning.CoordinatorRuntime.scriptedOracleVersion</definition>
+        <argsstring></argsstring>
+        <name>scriptedOracleVersion</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.scriptedOracleVersion</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="31" column="36" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="31" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a15e2fc46c6a877405f84760830c518bc" compoundref="_coordinator_runtime_8java" startline="35" endline="37">dumbmachine.learning.CoordinatorRuntime.clearScriptedProviders</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aae2aa391bd4b9c4917521708363717cf" compoundref="_coordinator_runtime_8java" startline="32" endline="34">dumbmachine.learning.CoordinatorRuntime.injectScriptedProviders</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1ab066c04c067d989eec9005c592ef59ea" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.CoordinatorRuntime.CoordinatorRuntime</definition>
+        <argsstring>()</argsstring>
+        <name>CoordinatorRuntime</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.CoordinatorRuntime</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="23" column="13" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="23" bodyend="23"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aae2aa391bd4b9c4917521708363717cf" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.learning.CoordinatorRuntime.injectScriptedProviders</definition>
+        <argsstring>(ActiveSweep.Oracle oracle, LearningCoordinator.Author author, String oracleVersion)</argsstring>
+        <name>injectScriptedProviders</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.injectScriptedProviders</qualifiedname>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle" kindref="compound">ActiveSweep.Oracle</ref></type>
+          <declname>oracle</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" kindref="compound">LearningCoordinator.Author</ref></type>
+          <declname>author</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="32" column="24" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="32" bodyend="34"/>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a103a9d52d39c089ee8f01cf7c55be442" compoundref="_coordinator_runtime_8java" startline="30">dumbmachine.learning.CoordinatorRuntime.scriptedAuthor</references>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aa82410f10284bb96b7aa2f2129f300ae" compoundref="_coordinator_runtime_8java" startline="29">dumbmachine.learning.CoordinatorRuntime.scriptedOracle</references>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a1764c0fe05a5dc896da75b5ca026fc23" compoundref="_coordinator_runtime_8java" startline="31">dumbmachine.learning.CoordinatorRuntime.scriptedOracleVersion</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1a4ae9217b982b5c4c1ca262911a56f85b" compoundref="_learn_view_8java" startline="43" endline="45">dumbmachine.ui.LearnView.injectScriptedProviders</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa8f5a0ea7d190893b55cc3c7b52a7acb" compoundref="_sweep_view_8java" startline="36" endline="38">dumbmachine.ui.SweepView.injectScriptedProviders</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a15e2fc46c6a877405f84760830c518bc" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.learning.CoordinatorRuntime.clearScriptedProviders</definition>
+        <argsstring>()</argsstring>
+        <name>clearScriptedProviders</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.clearScriptedProviders</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="35" column="24" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="35" bodyend="37"/>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a103a9d52d39c089ee8f01cf7c55be442" compoundref="_coordinator_runtime_8java" startline="30">dumbmachine.learning.CoordinatorRuntime.scriptedAuthor</references>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aa82410f10284bb96b7aa2f2129f300ae" compoundref="_coordinator_runtime_8java" startline="29">dumbmachine.learning.CoordinatorRuntime.scriptedOracle</references>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a1764c0fe05a5dc896da75b5ca026fc23" compoundref="_coordinator_runtime_8java" startline="31">dumbmachine.learning.CoordinatorRuntime.scriptedOracleVersion</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_learn_view_1a466f15ae830924b594db04151f4b2de6" compoundref="_learn_view_8java" startline="46" endline="48">dumbmachine.ui.LearnView.clearScriptedProviders</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa70ce06d66b5c70c0200a6546f9834c2" compoundref="_sweep_view_8java" startline="39" endline="41">dumbmachine.ui.SweepView.clearScriptedProviders</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1ad9e6829103efce9cae16a909f70a9647" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" kindref="member">PopulationStore.Learner</ref></type>
+        <definition>static PopulationStore.Learner dumbmachine.learning.CoordinatorRuntime.configuredLearner</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>configuredLearner</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.configuredLearner</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Resolve the active learner deterministically (not silently the first row). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="41" column="42" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="41" bodyend="50"/>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" compoundref="_population_store_8java" startline="17" endline="18">dumbmachine.population.PopulationStore.Learner</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" kindref="member">LearningCoordinator.Spec</ref></type>
+        <definition>static LearningCoordinator.Spec dumbmachine.learning.CoordinatorRuntime.spec</definition>
+        <argsstring>(Connection c, int budget, int workers, double exploration, int pool, int maxTasks, String oracleVersion)</argsstring>
+        <name>spec</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.spec</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>budget</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>workers</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>exploration</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>pool</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxTasks</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Build the full coordinator spec on a live, worker-owned connection (stays open for the whole run). Returns null when no active learner/context is available. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="54" column="43" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="54" bodyend="86"/>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1ad9e6829103efce9cae16a909f70a9647" compoundref="_coordinator_runtime_8java" startline="41" endline="50">dumbmachine.learning.CoordinatorRuntime.configuredLearner</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a9371966226714315f4a635f982c41e4e" compoundref="_open_router_oracle_8java" startline="36" endline="39">dumbmachine.oracle.OpenRouterOracle.criterionFor</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a71b041bc29adf07ec8383ccb8ef687dd" compoundref="_open_router_oracle_8java" startline="40" endline="43">dumbmachine.oracle.OpenRouterOracle.forVersion</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1aee7bdb062494feee76a0f453893cd703" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.INVALID</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a53b3c384743d64784d7a88bfc45cfd73" compoundref="_learning_context_8java" startline="24" endline="24">dumbmachine.learning.LearningContext.LearningContext</references>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a6e3ea7f83ce1bcae92498d5c7d4d3f60" compoundref="_coordinator_runtime_8java" startline="88" endline="120">dumbmachine.learning.CoordinatorRuntime.model</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" compoundref="_evidence_store_8java" startline="10" endline="10">dumbmachine.learning.EvidenceStore.Query</references>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aa82410f10284bb96b7aa2f2129f300ae" compoundref="_coordinator_runtime_8java" startline="29">dumbmachine.learning.CoordinatorRuntime.scriptedOracle</references>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a1764c0fe05a5dc896da75b5ca026fc23" compoundref="_coordinator_runtime_8java" startline="31">dumbmachine.learning.CoordinatorRuntime.scriptedOracleVersion</references>
+        <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a2e5cb2aa96933df11384d8b760c1a46a" compoundref="_session_budget_8java" startline="46" endline="46">dumbmachine.learning.SessionBudget.SessionBudget</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a3f4e2e7656b17e968f63659135622dd6" compoundref="_open_router_oracle_8java" startline="21" endline="21">dumbmachine.oracle.OpenRouterOracle.setAttemptGate</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" compoundref="_learning_coordinator_8java" startline="49" endline="50">dumbmachine.learning.LearningCoordinator.Spec</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1a44628b83bc6d27de1894639f9ab1ca9a" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.UNCERTAIN</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1ae875ba498560912d7b5f19517819bc0b" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.VALID</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a8fbc18dce039b783277873dc9197ffd6" compoundref="_open_router_oracle_8java" startline="32" endline="32">dumbmachine.oracle.OpenRouterOracle.versionFor</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="package-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aac602b7a147268161e481077f4a2d4ed" prot="package" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.learning.CoordinatorRuntime.hasScriptedOracle</definition>
+        <argsstring>()</argsstring>
+        <name>hasScriptedOracle</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.hasScriptedOracle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="38" column="20" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="38" bodyend="38"/>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aa82410f10284bb96b7aa2f2129f300ae" compoundref="_coordinator_runtime_8java" startline="29">dumbmachine.learning.CoordinatorRuntime.scriptedOracle</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a6e3ea7f83ce1bcae92498d5c7d4d3f60" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model" kindref="compound">RuleInformedSweepModel</ref></type>
+        <definition>static RuleInformedSweepModel dumbmachine.learning.CoordinatorRuntime.model</definition>
+        <argsstring>(Connection c, String contextKey, long version, String oracleVersion)</argsstring>
+        <name>model</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.model</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="88" column="43" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="88" bodyend="120"/>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a01de9a838ef65e1c973e23fccf1f779e" compoundref="_coordinator_runtime_8java" startline="121" endline="125">dumbmachine.learning.CoordinatorRuntime.confidences</references>
+        <references refid="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" compoundref="_rule_bank_8java" startline="17" endline="38">dumbmachine.generation.RuleBank.load</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a022a2cf975b3bba7f35f2acc081669f2" compoundref="_prediction_cache_8java" startline="23" endline="23">dumbmachine.learning.PredictionCache.Prediction</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1af4945f2eb88866338bd2876fe6092fb8" compoundref="_prediction_cache_8java" startline="26" endline="26">dumbmachine.learning.PredictionCache.PredictionCache</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a83074c14a9db8ad6082adcbca8538379" compoundref="_prediction_cache_8java" startline="30" endline="38">dumbmachine.learning.PredictionCache.rulesHash</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a01de9a838ef65e1c973e23fccf1f779e" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt; Long, Double &gt;</type>
+        <definition>static Map&lt; Long, Double &gt; dumbmachine.learning.CoordinatorRuntime.confidences</definition>
+        <argsstring>(RuleBank.Bank bank)</argsstring>
+        <name>confidences</name>
+        <qualifiedname>dumbmachine.learning.CoordinatorRuntime.confidences</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" kindref="member">RuleBank.Bank</ref></type>
+          <declname>bank</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="121" column="24" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="121" bodyend="125"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a6e3ea7f83ce1bcae92498d5c7d4d3f60" compoundref="_coordinator_runtime_8java" startline="88" endline="120">dumbmachine.learning.CoordinatorRuntime.model</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Shared production runtime hooks for the <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator" kindref="compound">LearningCoordinator</ref></computeroutput>, used by BOTH the primary Learn workflow and the diagnostic Sweep screen (STANDALONE P1): they drive the exact same coordinator/service path through the configured provider adapters, with a single optional seam for offline acceptance where scripted providers are injected at the EXTERNAL INFERENCE BOUNDARY only. The classifier/oracle/author are built on the caller&apos;s live, worker-owned connection (never a connection that is closed when metadata is read). </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.learning.CoordinatorRuntime</label>
+        <link refid="classdumbmachine_1_1learning_1_1_coordinator_runtime"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>scriptedOracle</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>scriptedAuthor</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.ActiveSweep</label>
+        <link refid="classdumbmachine_1_1learning_1_1_active_sweep"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>model</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>sessionBudget</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>dumbmachine.learning.LearningCoordinator</label>
+        <link refid="classdumbmachine_1_1learning_1_1_learning_coordinator"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>NOOP</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>dumbmachine.learning.LearningCoordinator.StageLog</label>
+        <link refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_stage_log"/>
+      </node>
+      <node id="4">
+        <label>dumbmachine.learning.SessionBudget</label>
+        <link refid="classdumbmachine_1_1learning_1_1_session_budget"/>
+      </node>
+      <node id="3">
+        <label>dumbmachine.learning.SweepModel</label>
+        <link refid="interfacedumbmachine_1_1learning_1_1_sweep_model"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" line="22" column="13" bodyfile="src/main/java/dumbmachine/learning/CoordinatorRuntime.java" bodystart="22" bodyend="126"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a15e2fc46c6a877405f84760830c518bc" prot="public" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>clearScriptedProviders</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a01de9a838ef65e1c973e23fccf1f779e" prot="private" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>confidences</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1ad9e6829103efce9cae16a909f70a9647" prot="public" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>configuredLearner</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1ab066c04c067d989eec9005c592ef59ea" prot="private" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>CoordinatorRuntime</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aac602b7a147268161e481077f4a2d4ed" prot="package" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>hasScriptedOracle</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aae2aa391bd4b9c4917521708363717cf" prot="public" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>injectScriptedProviders</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a6e3ea7f83ce1bcae92498d5c7d4d3f60" prot="private" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>model</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a103a9d52d39c089ee8f01cf7c55be442" prot="private" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>scriptedAuthor</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aa82410f10284bb96b7aa2f2129f300ae" prot="private" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>scriptedOracle</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a1764c0fe05a5dc896da75b5ca026fc23" prot="private" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>scriptedOracleVersion</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" prot="public" virt="non-virtual"><scope>dumbmachine::learning::CoordinatorRuntime</scope><name>spec</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

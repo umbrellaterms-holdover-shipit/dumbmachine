@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l" kind="class" language="Java" prot="private">
+    <compoundname>dumbmachine::learning::RuleInformedSweepModel::UncheckedSQL</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">RuntimeException</basecompoundref>
+    <sectiondef kind="package-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l_1a10932e9b07a3fba4d5a7c7882bd9a108" prot="package" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.RuleInformedSweepModel.UncheckedSQL.UncheckedSQL</definition>
+        <argsstring>(SQLException cause)</argsstring>
+        <name>UncheckedSQL</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.UncheckedSQL.UncheckedSQL</qualifiedname>
+        <param>
+          <type>SQLException</type>
+          <declname>cause</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="260" column="9" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="260" bodyend="260"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="245" endline="257">dumbmachine.learning.RuleInformedSweepModel.compatibility</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" compoundref="_rule_informed_sweep_model_8java" startline="209" endline="220">dumbmachine.learning.RuleInformedSweepModel.partitionOf</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="221" endline="226">dumbmachine.learning.RuleInformedSweepModel.queryCounts</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>RuntimeException</label>
+      </node>
+      <node id="1">
+        <label>dumbmachine.learning.RuleInformedSweepModel.UncheckedSQL</label>
+        <link refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>RuntimeException</label>
+      </node>
+      <node id="1">
+        <label>dumbmachine.learning.RuleInformedSweepModel.UncheckedSQL</label>
+        <link refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="259" column="25" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="259" bodyend="261"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l_1a10932e9b07a3fba4d5a7c7882bd9a108" prot="package" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel::UncheckedSQL</scope><name>UncheckedSQL</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

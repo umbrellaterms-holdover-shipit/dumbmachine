@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_transcript_importer_8java" kind="file" language="Java">
+    <compoundname>TranscriptImporter.java</compoundname>
+    <includes local="no">dumbmachine.persistence.Sql</includes>
+    <includes local="no">java.io.IOException</includes>
+    <includes local="no">java.nio.charset.StandardCharsets</includes>
+    <includes local="no">java.nio.file.*</includes>
+    <includes local="no">java.sql.*</includes>
+    <includes local="no">java.util.*</includes>
+    <includes local="no">java.util.function.Consumer</includes>
+    <includes local="no">java.util.regex.Pattern</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/corpus/TranscriptImporter.java</label>
+        <link refid="_transcript_importer_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.persistence.Sql</label>
+      </node>
+      <node id="3">
+        <label>java.io.IOException</label>
+      </node>
+      <node id="4">
+        <label>java.nio.charset.StandardCharsets</label>
+      </node>
+      <node id="5">
+        <label>java.nio.file.*</label>
+      </node>
+      <node id="6">
+        <label>java.sql.*</label>
+      </node>
+      <node id="7">
+        <label>java.util.*</label>
+      </node>
+      <node id="8">
+        <label>java.util.function.Consumer</label>
+      </node>
+      <node id="9">
+        <label>java.util.regex.Pattern</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1corpus_1_1_transcript_importer" prot="public">dumbmachine::corpus::TranscriptImporter</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1corpus">dumbmachine::corpus</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.corpus;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.persistence.Sql;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.io.IOException;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.charset.StandardCharsets;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.file.*;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.sql.*;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.*;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.function.Consumer;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.regex.Pattern;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="classdumbmachine_1_1corpus_1_1_transcript_importer" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a0b630996f0fab811e72addd57f31b77c" kindref="member">TranscriptImporter</ref><sp/>{</highlight></codeline>
+<codeline lineno="19" refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1ac355583938a11a6b6daf32c9152957a9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/>Pattern<sp/><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1ac355583938a11a6b6daf32c9152957a9" kindref="member">DELIMITER</ref>=Pattern.compile(</highlight><highlight class="stringliteral">&quot;^(USER|ASSISTANT):<sp/>?(.*)$&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="20" refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1acadb23d3662c68e5efde5aabff68e418" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/>Connection<sp/><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1acadb23d3662c68e5efde5aabff68e418" kindref="member">c</ref>;</highlight></codeline>
+<codeline lineno="21" refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a0b630996f0fab811e72addd57f31b77c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a0b630996f0fab811e72addd57f31b77c" kindref="member">TranscriptImporter</ref>(Connection<sp/><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1acadb23d3662c68e5efde5aabff68e418" kindref="member">c</ref>){this.c=<ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1acadb23d3662c68e5efde5aabff68e418" kindref="member">c</ref>;}</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1aa628749f300471ba49c30fe4c36fd4ba" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>List&lt;<ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive" kindref="compound">ConversationArchive</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" kindref="member">Message</ref>&gt;<sp/><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1aa628749f300471ba49c30fe4c36fd4ba" kindref="member">parse</ref>(String<sp/>name,Path<sp/>file)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>IOException{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>List&lt;String&gt;<sp/>lines;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{lines=Files.readAllLines(file,StandardCharsets.UTF_8);}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(java.nio.charset.CharacterCodingException<sp/>e){</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IOException(</highlight><highlight class="stringliteral">&quot;Transcript<sp/>must<sp/>be<sp/>UTF-8<sp/>text:<sp/>&quot;</highlight><highlight class="normal">+file,e);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>out=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>ArrayList&lt;<ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive" kindref="compound">ConversationArchive</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" kindref="member">Message</ref>&gt;();</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>role=</highlight><highlight class="keyword">null</highlight><highlight class="normal">;StringBuilder<sp/>body=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StringBuilder();</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ordinal=0,lineNo=0;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(String<sp/>raw:lines){</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>lineNo++;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>m=<ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1ac355583938a11a6b6daf32c9152957a9" kindref="member">DELIMITER</ref>.matcher(raw);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(m.matches()){</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(role!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">&amp;&amp;!body.toString().strip().isEmpty()){</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ordinal++;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>out.add(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive" kindref="compound">ConversationArchive</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" kindref="member">Message</ref>(name,</highlight><highlight class="stringliteral">&quot;transcript&quot;</highlight><highlight class="normal">,String.valueOf(ordinal),role,body.toString()));</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>role=m.group(1).toLowerCase(Locale.ROOT);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>body=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StringBuilder(m.group(2));</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(role==</highlight><highlight class="keyword">null</highlight><highlight class="normal">)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IOException(</highlight><highlight class="stringliteral">&quot;Transcript<sp/>must<sp/>begin<sp/>with<sp/>a<sp/>USER:<sp/>or<sp/>ASSISTANT:<sp/>marker<sp/>(line<sp/>&quot;</highlight><highlight class="normal">+lineNo+</highlight><highlight class="stringliteral">&quot;)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(body.length()&gt;0)body.append(</highlight><highlight class="charliteral">&apos;\n&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>body.append(raw);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(role!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">&amp;&amp;!body.toString().strip().isEmpty()){</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ordinal++;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>out.add(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive" kindref="compound">ConversationArchive</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" kindref="member">Message</ref>(name,</highlight><highlight class="stringliteral">&quot;transcript&quot;</highlight><highlight class="normal">,String.valueOf(ordinal),role,body.toString()));</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(out.isEmpty())</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IOException(</highlight><highlight class="stringliteral">&quot;No<sp/>USER:/ASSISTANT:<sp/>contributions<sp/>found<sp/>in<sp/>&quot;</highlight><highlight class="normal">+file);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>List.copyOf(out);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56" refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a33a4c7bc2bcfd3cb55b5a2639d439169" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_archive_importer_1aa7128d1efc09e75c80cd5c2bc6f8a73a" kindref="member">ArchiveImporter.Result</ref><sp/><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a33a4c7bc2bcfd3cb55b5a2639d439169" kindref="member">importFile</ref>(Path<sp/>file,<ref refid="classdumbmachine_1_1corpus_1_1_corpus_importer" kindref="compound">CorpusImporter</ref>.<ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split" kindref="compound">Split</ref><sp/>split)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>IOException,SQLException{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a33a4c7bc2bcfd3cb55b5a2639d439169" kindref="member">importFile</ref>(file,split,p-&gt;{});</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59" refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a1feef8a6165ed4c8c1a32ad57768357e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_archive_importer_1aa7128d1efc09e75c80cd5c2bc6f8a73a" kindref="member">ArchiveImporter.Result</ref><sp/><ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a1feef8a6165ed4c8c1a32ad57768357e" kindref="member">importFile</ref>(Path<sp/>file,<ref refid="classdumbmachine_1_1corpus_1_1_corpus_importer" kindref="compound">CorpusImporter</ref>.<ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split" kindref="compound">Split</ref><sp/>split,Consumer&lt;ArchiveImporter.Progress&gt;<sp/>progress)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>IOException,SQLException{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>name=file.getFileName()==</highlight><highlight class="keyword">null</highlight><highlight class="normal">?</highlight><highlight class="stringliteral">&quot;transcript&quot;</highlight><highlight class="normal">:file.getFileName().toString();</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>List&lt;<ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive" kindref="compound">ConversationArchive</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" kindref="member">Message</ref>&gt;<sp/>messages=<ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1aa628749f300471ba49c30fe4c36fd4ba" kindref="member">parse</ref>(name,file);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>digest=<ref refid="classdumbmachine_1_1corpus_1_1_archive_importer" kindref="compound">ArchiveImporter</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_archive_importer_1a06e776e7bdb74fb3089060e6b95180ef" kindref="member">transcriptHash</ref>(name,messages);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_archive_importer_1aea8e568aab558e7bfbfb4b91c7fafbb2" kindref="member">ArchiveImporter</ref>(<ref refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1acadb23d3662c68e5efde5aabff68e418" kindref="member">c</ref>).importMessages(name,messages,digest,split,</highlight><highlight class="stringliteral">&quot;TRANSCRIPT&quot;</highlight><highlight class="normal">,progress);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/corpus/TranscriptImporter.java"/>
+  </compounddef>
+</doxygen>

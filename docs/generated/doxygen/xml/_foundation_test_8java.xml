@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_foundation_test_8java" kind="file" language="Java">
+    <compoundname>FoundationTest.java</compoundname>
+    <includes local="no">dumbmachine.clips.NativeSmoke</includes>
+    <includes local="no">dumbmachine.persistence.Database</includes>
+    <includes local="no">java.nio.file.Files</includes>
+    <includes local="no">java.time.Duration</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/test/java/dumbmachine/FoundationTest.java</label>
+        <link refid="_foundation_test_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.clips.NativeSmoke</label>
+      </node>
+      <node id="3">
+        <label>dumbmachine.persistence.Database</label>
+      </node>
+      <node id="4">
+        <label>java.nio.file.Files</label>
+      </node>
+      <node id="5">
+        <label>java.time.Duration</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1_foundation_test" prot="public">dumbmachine::FoundationTest</innerclass>
+    <innernamespace refid="namespacedumbmachine">dumbmachine</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.clips.NativeSmoke;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.persistence.Database;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.file.Files;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.time.Duration;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="classdumbmachine_1_1_foundation_test" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1_foundation_test" kindref="compound">FoundationTest</ref><sp/>{</highlight></codeline>
+<codeline lineno="9" refid="classdumbmachine_1_1_foundation_test_1aca5642bc313553248097bfbc28b68e0c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_foundation_test_1aca5642bc313553248097bfbc28b68e0c" kindref="member">main</ref>(String[]<sp/>args)<sp/></highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception<sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>(var<sp/>db<sp/>=<sp/><ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" kindref="member">memory</ref>())<sp/>{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1a3dbe10d77020e596302be3eef0bec728" kindref="member">verify</ref>(db).contains(</highlight><highlight class="stringliteral">&quot;schema<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/><ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1aefdcf9a49772f1ce21535da55fb99c38" kindref="member">SCHEMA_VERSION</ref>))<sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AssertionError(</highlight><highlight class="stringliteral">&quot;Schema<sp/>verification<sp/>failed&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>(var<sp/>statement<sp/>=<sp/>db.createStatement())<sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>statement.execute(</highlight><highlight class="stringliteral">&quot;CREATE<sp/>TABLE<sp/>smoke<sp/>(id<sp/>INTEGER<sp/>PRIMARY<sp/>KEY,<sp/>value<sp/>TEXT<sp/>NOT<sp/>NULL)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>statement.execute(</highlight><highlight class="stringliteral">&quot;INSERT<sp/>INTO<sp/>smoke<sp/>VALUES<sp/>(1,<sp/>&apos;persisted&apos;)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>(var<sp/>rows<sp/>=<sp/>statement.executeQuery(</highlight><highlight class="stringliteral">&quot;SELECT<sp/>value<sp/>FROM<sp/>smoke<sp/>WHERE<sp/>id=1&quot;</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!rows.next()<sp/>||<sp/>!</highlight><highlight class="stringliteral">&quot;persisted&quot;</highlight><highlight class="normal">.equals(rows.getString(1)))<sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AssertionError(</highlight><highlight class="stringliteral">&quot;SQLite<sp/>round<sp/>trip<sp/>failed&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>folder<sp/>=<sp/>Files.createTempDirectory(</highlight><highlight class="stringliteral">&quot;dumbmachine-db-test-&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>path<sp/>=<sp/>folder.resolve(</highlight><highlight class="stringliteral">&quot;test.db&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>(var<sp/>db<sp/>=<sp/><ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" kindref="member">open</ref>(path);<sp/>var<sp/>s<sp/>=<sp/>db.createStatement())<sp/>{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.execute(</highlight><highlight class="stringliteral">&quot;CREATE<sp/>TABLE<sp/>persistence_probe<sp/>(value<sp/>TEXT)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.execute(</highlight><highlight class="stringliteral">&quot;INSERT<sp/>INTO<sp/>persistence_probe<sp/>VALUES<sp/>(&apos;hello&apos;)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>(var<sp/>db<sp/>=<sp/><ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" kindref="member">open</ref>(path);<sp/>var<sp/>s<sp/>=<sp/>db.createStatement();</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>rows<sp/>=<sp/>s.executeQuery(</highlight><highlight class="stringliteral">&quot;SELECT<sp/>value<sp/>FROM<sp/>persistence_probe&quot;</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!rows.next()<sp/>||<sp/>!</highlight><highlight class="stringliteral">&quot;hello&quot;</highlight><highlight class="normal">.equals(rows.getString(1)))<sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AssertionError(</highlight><highlight class="stringliteral">&quot;Reopen<sp/>failed&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">finally</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.deleteIfExists(folder.resolve(</highlight><highlight class="stringliteral">&quot;test.db-wal&quot;</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.deleteIfExists(folder.resolve(</highlight><highlight class="stringliteral">&quot;test.db-shm&quot;</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.deleteIfExists(path);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.deleteIfExists(folder);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;PASS:<sp/>SQLite<sp/>round<sp/>trip<sp/>and<sp/>reopen&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;PASS:<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/><ref refid="classdumbmachine_1_1clips_1_1_native_smoke" kindref="compound">NativeSmoke</ref>.<ref refid="classdumbmachine_1_1clips_1_1_native_smoke_1aa5d7b935c2fe538005b7a0787d7bcb47" kindref="member">run</ref>(Duration.ofSeconds(15)));</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;Foundation<sp/>tests<sp/>passed.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/test/java/dumbmachine/FoundationTest.java"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_foundation_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::FoundationTest</compoundname>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_foundation_test_1aca5642bc313553248097bfbc28b68e0c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.FoundationTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.FoundationTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/FoundationTest.java" line="9" column="24" bodyfile="src/test/java/dumbmachine/FoundationTest.java" bodystart="9" bodyend="40"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1clips_1_1_native_smoke_1aa5d7b935c2fe538005b7a0787d7bcb47" compoundref="_native_smoke_8java" startline="13" endline="39">dumbmachine.clips.NativeSmoke.run</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1aefdcf9a49772f1ce21535da55fb99c38" compoundref="_database_8java" startline="10">dumbmachine.persistence.Database.SCHEMA_VERSION</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a3dbe10d77020e596302be3eef0bec728" compoundref="_database_8java" startline="86" endline="92">dumbmachine.persistence.Database.verify</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/FoundationTest.java" line="8" column="13" bodyfile="src/test/java/dumbmachine/FoundationTest.java" bodystart="8" bodyend="41"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_foundation_test_1aca5642bc313553248097bfbc28b68e0c" prot="public" virt="non-virtual"><scope>dumbmachine::FoundationTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

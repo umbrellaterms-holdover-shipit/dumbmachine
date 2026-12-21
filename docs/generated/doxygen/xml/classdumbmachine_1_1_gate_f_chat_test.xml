@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_gate_f_chat_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GateFChatTest</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_gate_f_chat_test_1a1405f9cb6f84a538ea907de357b6de5a" prot="private" static="yes" mutable="no">
+        <type>final <ref refid="classdumbmachine_1_1generation_1_1_mechanics_1a8cad446ee0e62f308275bf8af1ce9e11" kindref="member">Mechanics.Bounds</ref></type>
+        <definition>final Mechanics.Bounds dumbmachine.GateFChatTest.BOUNDS</definition>
+        <argsstring></argsstring>
+        <name>BOUNDS</name>
+        <qualifiedname>dumbmachine.GateFChatTest.BOUNDS</qualifiedname>
+        <initializer>=new <ref refid="classdumbmachine_1_1generation_1_1_mechanics_1a8cad446ee0e62f308275bf8af1ce9e11" kindref="member">Mechanics.Bounds</ref>(8,4000,200,64,Duration.ofSeconds(15),42)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GateFChatTest.java" line="21" column="42" bodyfile="src/test/java/dumbmachine/GateFChatTest.java" bodystart="21" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_gate_f_chat_test_1ab488cf940ee8df97cb0857559987ca4b" compoundref="_gate_f_chat_test_8java" startline="23" endline="123">dumbmachine.GateFChatTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_chat_test_1a1a8011a8db8346788c0e0927c9c20a77" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateFChatTest.check</definition>
+        <argsstring>(boolean b, String s)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GateFChatTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GateFChatTest.java" line="20" column="25" bodyfile="src/test/java/dumbmachine/GateFChatTest.java" bodystart="20" bodyend="20"/>
+        <referencedby refid="classdumbmachine_1_1_gate_f_chat_test_1ab488cf940ee8df97cb0857559987ca4b" compoundref="_gate_f_chat_test_8java" startline="23" endline="123">dumbmachine.GateFChatTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_chat_test_1a38f0e358db501793165cdf1964edcf63" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1generation_1_1_mechanics_1ac70812f06059d703ebda30f8c88d074c" kindref="member">Mechanics.Parse</ref></type>
+        <definition>static Mechanics.Parse dumbmachine.GateFChatTest.parse</definition>
+        <argsstring>(List&lt; Mechanics.Parse &gt; parses, long color)</argsstring>
+        <name>parse</name>
+        <qualifiedname>dumbmachine.GateFChatTest.parse</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1generation_1_1_mechanics_1ac70812f06059d703ebda30f8c88d074c" kindref="member">Mechanics.Parse</ref> &gt;</type>
+          <declname>parses</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GateFChatTest.java" line="125" column="35" bodyfile="src/test/java/dumbmachine/GateFChatTest.java" bodystart="125" bodyend="128"/>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1ac70812f06059d703ebda30f8c88d074c" compoundref="_mechanics_8java" startline="28" endline="30">dumbmachine.generation.Mechanics.Parse</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_chat_test_1ac4227b6b7d38682940e755aa5aee80bc" compoundref="_gate_f_chat_test_8java" startline="129" endline="131">dumbmachine.GateFChatTest.childColor</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_chat_test_1ab488cf940ee8df97cb0857559987ca4b" compoundref="_gate_f_chat_test_8java" startline="23" endline="123">dumbmachine.GateFChatTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_chat_test_1ac4227b6b7d38682940e755aa5aee80bc" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.GateFChatTest.childColor</definition>
+        <argsstring>(Mechanics.Parse parse, int index)</argsstring>
+        <name>childColor</name>
+        <qualifiedname>dumbmachine.GateFChatTest.childColor</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_mechanics_1ac70812f06059d703ebda30f8c88d074c" kindref="member">Mechanics.Parse</ref></type>
+          <declname>parse</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GateFChatTest.java" line="129" column="25" bodyfile="src/test/java/dumbmachine/GateFChatTest.java" bodystart="129" bodyend="131"/>
+        <references refid="classdumbmachine_1_1_gate_f_chat_test_1a38f0e358db501793165cdf1964edcf63" compoundref="_gate_f_chat_test_8java" startline="125" endline="128">dumbmachine.GateFChatTest.parse</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_chat_test_1ab488cf940ee8df97cb0857559987ca4b" compoundref="_gate_f_chat_test_8java" startline="23" endline="123">dumbmachine.GateFChatTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_chat_test_1ab488cf940ee8df97cb0857559987ca4b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateFChatTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GateFChatTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GateFChatTest.java" line="23" column="24" bodyfile="src/test/java/dumbmachine/GateFChatTest.java" bodystart="23" bodyend="123"/>
+        <references refid="classdumbmachine_1_1_gate_f_chat_test_1a1405f9cb6f84a538ea907de357b6de5a" compoundref="_gate_f_chat_test_8java" startline="21">dumbmachine.GateFChatTest.BOUNDS</references>
+        <references refid="classdumbmachine_1_1_gate_f_chat_test_1a1a8011a8db8346788c0e0927c9c20a77" compoundref="_gate_f_chat_test_8java" startline="20" endline="20">dumbmachine.GateFChatTest.check</references>
+        <references refid="classdumbmachine_1_1_gate_f_chat_test_1ac4227b6b7d38682940e755aa5aee80bc" compoundref="_gate_f_chat_test_8java" startline="129" endline="131">dumbmachine.GateFChatTest.childColor</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1af163e2e77826cbc72bbf46551ac5eb21" compoundref="_mechanics_8java" startline="41" endline="43">dumbmachine.generation.Mechanics.CompleteRequest</references>
+        <references refid="classdumbmachine_1_1generation_1_1_chat_fixture_1a480dfd73655fa51ec0c916b8b61523b4" compoundref="_chat_fixture_8java" startline="22" endline="44">dumbmachine.generation.ChatFixture.install</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1a0757a226558e915759d50e71d381c325" compoundref="_mechanics_8java" startline="19" endline="19">dumbmachine.generation.Mechanics.Mechanics</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1_gate_f_chat_test_1a38f0e358db501793165cdf1964edcf63" compoundref="_gate_f_chat_test_8java" startline="125" endline="128">dumbmachine.GateFChatTest.parse</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1a7f37a1b0a098d0a0d08d1ae89c8d866b" compoundref="_mechanics_8java" startline="35" endline="37">dumbmachine.generation.Mechanics.RecognizeRequest</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1ae0f696012f775133a60aeb5e27a17206" compoundref="_mechanics_8java" startline="59" endline="64">dumbmachine.generation.Mechanics.reconstructMaterial</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1aa020ce4f2198d062f1cf9a92d485d353" compoundref="_mechanics_8java" startline="51">dumbmachine.generation.Mechanics.STATUS_HYPOTHESIS</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1acd4510dbc704bbfc2ee2701dce6185f4" compoundref="_mechanics_8java" startline="51">dumbmachine.generation.Mechanics.STATUS_IMPOSSIBLE</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1a7687430eef48229095dda846b20f13f2" compoundref="_mechanics_8java" startline="52">dumbmachine.generation.Mechanics.STATUS_NONE</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1a6d19cb35e227b1c5cf08af3468faf865" compoundref="_mechanics_8java" startline="52">dumbmachine.generation.Mechanics.STATUS_SUPPORTED</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1aad1bb6d79a30ddaef80d1b2d8a0a0e3e" compoundref="_mechanics_8java" startline="51">dumbmachine.generation.Mechanics.STATUS_VERIFIED</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a0b630996f0fab811e72addd57f31b77c" compoundref="_transcript_importer_8java" startline="21" endline="21">dumbmachine.corpus.TranscriptImporter.TranscriptImporter</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Gate F — integrated Chat (spec §7): the hand-authored chat fixture grammar loaded through the common fragment/color/rule machine, two recognized inputs under the SAME seed demonstrably changing the applicable production and the response-slot color, grammatical multi-turn replies from actual common completion (never a predefined answer map), byte-for-byte reconstruction of every reply from its production derivation, truthful unknown-input diagnostics, and no provider requests and no writes from the chat queries. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.GateFChatTest</label>
+        <link refid="classdumbmachine_1_1_gate_f_chat_test"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>BOUNDS</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.generation.Mechanics</label>
+        <link refid="classdumbmachine_1_1generation_1_1_mechanics"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/test/java/dumbmachine/GateFChatTest.java" line="19" column="13" bodyfile="src/test/java/dumbmachine/GateFChatTest.java" bodystart="19" bodyend="132"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_gate_f_chat_test_1a1405f9cb6f84a538ea907de357b6de5a" prot="private" virt="non-virtual"><scope>dumbmachine::GateFChatTest</scope><name>BOUNDS</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_chat_test_1a1a8011a8db8346788c0e0927c9c20a77" prot="private" virt="non-virtual"><scope>dumbmachine::GateFChatTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_chat_test_1ac4227b6b7d38682940e755aa5aee80bc" prot="private" virt="non-virtual"><scope>dumbmachine::GateFChatTest</scope><name>childColor</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_chat_test_1ab488cf940ee8df97cb0857559987ca4b" prot="public" virt="non-virtual"><scope>dumbmachine::GateFChatTest</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_chat_test_1a38f0e358db501793165cdf1964edcf63" prot="private" virt="non-virtual"><scope>dumbmachine::GateFChatTest</scope><name>parse</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state" kind="class" language="Java" prot="private">
+    <compoundname>dumbmachine::corpus::ArchiveImporter::State</compoundname>
+    <sectiondef kind="package-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a18e9e1c46b5148f367332bae3c928d27" prot="package" static="no" mutable="no">
+        <type>final long</type>
+        <definition>final long dumbmachine.corpus.ArchiveImporter.State.source</definition>
+        <argsstring></argsstring>
+        <name>source</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.source</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="54" column="20" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="54" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a54b988626b8a663d891ef84927609b95" compoundref="_archive_importer_8java" startline="56" endline="56">dumbmachine.corpus.ArchiveImporter.State.State</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a1a28db2d8e5df6335db5730af7c73755" prot="package" static="no" mutable="no">
+        <type>final <ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split" kindref="compound">CorpusImporter.Split</ref></type>
+        <definition>final CorpusImporter.Split dumbmachine.corpus.ArchiveImporter.State.split</definition>
+        <argsstring></argsstring>
+        <name>split</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.split</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="54" column="52" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="54" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a54b988626b8a663d891ef84927609b95" compoundref="_archive_importer_8java" startline="56" endline="56">dumbmachine.corpus.ArchiveImporter.State.State</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1af17bdd3e621b794421024a7dd7a9bbd0" prot="package" static="no" mutable="no">
+        <type>final Consumer&lt; <ref refid="classdumbmachine_1_1corpus_1_1_archive_importer_1a2255e1cad6952e317e8a6d631dfcbc59" kindref="member">Progress</ref> &gt;</type>
+        <definition>final Consumer&lt;Progress&gt; dumbmachine.corpus.ArchiveImporter.State.report</definition>
+        <argsstring></argsstring>
+        <name>report</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.report</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="54" column="72" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="54" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a54b988626b8a663d891ef84927609b95" compoundref="_archive_importer_8java" startline="56" endline="56">dumbmachine.corpus.ArchiveImporter.State.State</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a9047135cdef077c466e9774449efafc2" prot="package" static="no" mutable="no">
+        <type>long</type>
+        <definition>long dumbmachine.corpus.ArchiveImporter.State.messages</definition>
+        <argsstring></argsstring>
+        <name>messages</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.messages</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="55" column="14" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="55" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aacd561de83d87d231f6ff1aba986c6f3" compoundref="_archive_importer_8java" startline="57" endline="57">dumbmachine.corpus.ArchiveImporter.State.progress</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1ac8df01076b1c49c146ca73dead553dd5" prot="package" static="no" mutable="no">
+        <type>long</type>
+        <definition>long dumbmachine.corpus.ArchiveImporter.State.duplicates</definition>
+        <argsstring></argsstring>
+        <name>duplicates</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.duplicates</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="55" column="22" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="55" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aacd561de83d87d231f6ff1aba986c6f3" compoundref="_archive_importer_8java" startline="57" endline="57">dumbmachine.corpus.ArchiveImporter.State.progress</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a7f133b926f088fa59eafd5cb428c2676" prot="package" static="no" mutable="no">
+        <type>long</type>
+        <definition>long dumbmachine.corpus.ArchiveImporter.State.utterances</definition>
+        <argsstring></argsstring>
+        <name>utterances</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.utterances</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="55" column="32" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="55" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aacd561de83d87d231f6ff1aba986c6f3" compoundref="_archive_importer_8java" startline="57" endline="57">dumbmachine.corpus.ArchiveImporter.State.progress</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1ad82fde91022828d8869c7850c4c8eceb" prot="package" static="no" mutable="no">
+        <type>long</type>
+        <definition>long dumbmachine.corpus.ArchiveImporter.State.added</definition>
+        <argsstring></argsstring>
+        <name>added</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.added</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="55" column="42" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="55" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aacd561de83d87d231f6ff1aba986c6f3" compoundref="_archive_importer_8java" startline="57" endline="57">dumbmachine.corpus.ArchiveImporter.State.progress</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="package-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a54b988626b8a663d891ef84927609b95" prot="package" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.corpus.ArchiveImporter.State.State</definition>
+        <argsstring>(long source, CorpusImporter.Split split, Consumer&lt; Progress &gt; report)</argsstring>
+        <name>State</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.State</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split" kindref="compound">CorpusImporter.Split</ref></type>
+          <declname>split</declname>
+        </param>
+        <param>
+          <type>Consumer&lt; <ref refid="classdumbmachine_1_1corpus_1_1_archive_importer_1a2255e1cad6952e317e8a6d631dfcbc59" kindref="member">Progress</ref> &gt;</type>
+          <declname>report</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="56" column="9" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="56" bodyend="56"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1af17bdd3e621b794421024a7dd7a9bbd0" compoundref="_archive_importer_8java" startline="54">dumbmachine.corpus.ArchiveImporter.State.report</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a18e9e1c46b5148f367332bae3c928d27" compoundref="_archive_importer_8java" startline="54">dumbmachine.corpus.ArchiveImporter.State.source</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a1a28db2d8e5df6335db5730af7c73755" compoundref="_archive_importer_8java" startline="54">dumbmachine.corpus.ArchiveImporter.State.split</references>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1a1c761f8d088266c5483b54937153889b" compoundref="_archive_importer_8java" startline="33" endline="52">dumbmachine.corpus.ArchiveImporter.importMessages</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aacd561de83d87d231f6ff1aba986c6f3" prot="package" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1corpus_1_1_archive_importer_1a2255e1cad6952e317e8a6d631dfcbc59" kindref="member">Progress</ref></type>
+        <definition>Progress dumbmachine.corpus.ArchiveImporter.State.progress</definition>
+        <argsstring>()</argsstring>
+        <name>progress</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.progress</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="57" column="18" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="57" bodyend="57"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1ad82fde91022828d8869c7850c4c8eceb" compoundref="_archive_importer_8java" startline="55">dumbmachine.corpus.ArchiveImporter.State.added</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1ac8df01076b1c49c146ca73dead553dd5" compoundref="_archive_importer_8java" startline="55">dumbmachine.corpus.ArchiveImporter.State.duplicates</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a9047135cdef077c466e9774449efafc2" compoundref="_archive_importer_8java" startline="55">dumbmachine.corpus.ArchiveImporter.State.messages</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1a2255e1cad6952e317e8a6d631dfcbc59" compoundref="_archive_importer_8java" startline="16" endline="16">dumbmachine.corpus.ArchiveImporter.Progress</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a7f133b926f088fa59eafd5cb428c2676" compoundref="_archive_importer_8java" startline="55">dumbmachine.corpus.ArchiveImporter.State.utterances</references>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" prot="package" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.corpus.ArchiveImporter.State.message</definition>
+        <argsstring>(ConversationArchive.Message m, SentenceWriter writer)</argsstring>
+        <name>message</name>
+        <qualifiedname>dumbmachine.corpus.ArchiveImporter.State.message</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" kindref="member">ConversationArchive.Message</ref></type>
+          <declname>m</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_sentence_writer" kindref="compound">SentenceWriter</ref></type>
+          <declname>writer</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="58" column="14" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="58" bodyend="85"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1ad82fde91022828d8869c7850c4c8eceb" compoundref="_archive_importer_8java" startline="55">dumbmachine.corpus.ArchiveImporter.State.added</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1a1125a5280ecd7fb82bb9edf8e6b8bdef" compoundref="_archive_importer_8java" startline="18">dumbmachine.corpus.ArchiveImporter.c</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1add3161caa48bd91e845ef63377f21adc" compoundref="_archive_importer_8java" startline="138" endline="140">dumbmachine.corpus.ArchiveImporter.digest</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1ac8df01076b1c49c146ca73dead553dd5" compoundref="_archive_importer_8java" startline="55">dumbmachine.corpus.ArchiveImporter.State.duplicates</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_utterances_1a25ce54886de777afb866409f3457426d" compoundref="_utterances_8java" startline="9" endline="31">dumbmachine.corpus.Utterances.fromMessage</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a4dda89cc234d15406ffcad41a1b8353c" compoundref="_sql_8java" startline="70" endline="75">dumbmachine.persistence.Sql.insert</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a9047135cdef077c466e9774449efafc2" compoundref="_archive_importer_8java" startline="55">dumbmachine.corpus.ArchiveImporter.State.messages</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aacd561de83d87d231f6ff1aba986c6f3" compoundref="_archive_importer_8java" startline="57" endline="57">dumbmachine.corpus.ArchiveImporter.State.progress</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1af17bdd3e621b794421024a7dd7a9bbd0" compoundref="_archive_importer_8java" startline="54">dumbmachine.corpus.ArchiveImporter.State.report</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1a00b83c72a1814f4276517a3330719993" compoundref="_archive_importer_8java" startline="141" endline="141">dumbmachine.corpus.ArchiveImporter.sha</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a18e9e1c46b5148f367332bae3c928d27" compoundref="_archive_importer_8java" startline="54">dumbmachine.corpus.ArchiveImporter.State.source</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a1a28db2d8e5df6335db5730af7c73755" compoundref="_archive_importer_8java" startline="54">dumbmachine.corpus.ArchiveImporter.State.split</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a7f133b926f088fa59eafd5cb428c2676" compoundref="_archive_importer_8java" startline="55">dumbmachine.corpus.ArchiveImporter.State.utterances</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.corpus.ArchiveImporter.State</label>
+        <link refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>split</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.corpus.CorpusImporter</label>
+        <link refid="classdumbmachine_1_1corpus_1_1_corpus_importer"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/corpus/ArchiveImporter.java" line="53" column="18" bodyfile="src/main/java/dumbmachine/corpus/ArchiveImporter.java" bodystart="53" bodyend="86"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1ad82fde91022828d8869c7850c4c8eceb" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>added</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1ac8df01076b1c49c146ca73dead553dd5" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>duplicates</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>message</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a9047135cdef077c466e9774449efafc2" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>messages</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aacd561de83d87d231f6ff1aba986c6f3" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>progress</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1af17bdd3e621b794421024a7dd7a9bbd0" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>report</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a18e9e1c46b5148f367332bae3c928d27" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>source</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a1a28db2d8e5df6335db5730af7c73755" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>split</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a54b988626b8a663d891ef84927609b95" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>State</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1a7f133b926f088fa59eafd5cb428c2676" prot="package" virt="non-virtual"><scope>dumbmachine::corpus::ArchiveImporter::State</scope><name>utterances</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

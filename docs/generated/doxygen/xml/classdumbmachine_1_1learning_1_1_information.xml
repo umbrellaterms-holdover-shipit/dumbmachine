@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_information" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::Information</compoundname>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_information_1ac6206014fc1b5f8ace1f52374dacb0d4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.Information.Information</definition>
+        <argsstring>()</argsstring>
+        <name>Information</name>
+        <qualifiedname>dumbmachine.learning.Information.Information</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/Information.java" line="7" column="13" bodyfile="src/main/java/dumbmachine/learning/Information.java" bodystart="7" bodyend="7"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_information_1a0778f64b50d9593d417011e07f77d3ac" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double dumbmachine.learning.Information.entropy</definition>
+        <argsstring>(double... probabilities)</argsstring>
+        <name>entropy</name>
+        <qualifiedname>dumbmachine.learning.Information.entropy</qualifiedname>
+        <param>
+          <type>double...</type>
+          <declname>probabilities</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Shannon entropy in bits, ignoring zero-mass outcomes. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/Information.java" line="10" column="26" bodyfile="src/main/java/dumbmachine/learning/Information.java" bodystart="10" bodyend="16"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_information_1a943121d409554d4bfb2520d5f24a1522" compoundref="_information_8java" startline="19" endline="23">dumbmachine.learning.Information.expectedBinaryInformation</referencedby>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_information_1a943121d409554d4bfb2520d5f24a1522" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double dumbmachine.learning.Information.expectedBinaryInformation</definition>
+        <argsstring>(double validMass, double invalidMass, double uncertainMass)</argsstring>
+        <name>expectedBinaryInformation</name>
+        <qualifiedname>dumbmachine.learning.Information.expectedBinaryInformation</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>validMass</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>invalidMass</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>uncertainMass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Expected binary information over the (normalized) valid/invalid/uncertain mass. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/Information.java" line="19" column="26" bodyfile="src/main/java/dumbmachine/learning/Information.java" bodystart="19" bodyend="23"/>
+        <references refid="classdumbmachine_1_1learning_1_1_information_1a0778f64b50d9593d417011e07f77d3ac" compoundref="_information_8java" startline="10" endline="16">dumbmachine.learning.Information.entropy</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_information_1a380ed77c65a086372f35abe6973b88c9" compoundref="_information_8java" startline="26" endline="31">dumbmachine.learning.Information.knownPartitionUtility</referencedby>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_selector_1a348ba69140b1c3d315f374a294d8a353" compoundref="_query_selector_8java" startline="14" endline="27">dumbmachine.learning.QuerySelector.scoreQuery</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_information_1a380ed77c65a086372f35abe6973b88c9" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double dumbmachine.learning.Information.knownPartitionUtility</definition>
+        <argsstring>(long valid, long invalid, long uncertain, long unknown)</argsstring>
+        <name>knownPartitionUtility</name>
+        <qualifiedname>dumbmachine.learning.Information.knownPartitionUtility</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>valid</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>invalid</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>uncertain</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>unknown</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Observed split utility discounted by coverage; UNKNOWN contributes no fake labels. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/Information.java" line="26" column="26" bodyfile="src/main/java/dumbmachine/learning/Information.java" bodystart="26" bodyend="31"/>
+        <references refid="classdumbmachine_1_1learning_1_1_information_1a943121d409554d4bfb2520d5f24a1522" compoundref="_information_8java" startline="19" endline="23">dumbmachine.learning.Information.expectedBinaryInformation</references>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_information_1a49b2a08f280125026f640da52120a7f8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double dumbmachine.learning.Information.sparseExplorationValue</definition>
+        <argsstring>(long valid, long invalid, long uncertain, long unknown)</argsstring>
+        <name>sparseExplorationValue</name>
+        <qualifiedname>dumbmachine.learning.Information.sparseExplorationValue</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>valid</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>invalid</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>uncertain</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>unknown</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Value of buying evidence, kept separate from known partition utility. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/Information.java" line="34" column="26" bodyfile="src/main/java/dumbmachine/learning/Information.java" bodystart="34" bodyend="38"/>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Information-theoretic utilities ported at equation parity from the reference V2 learner (<javadoccode>learning/information.py</javadoccode> and <javadoccode>learning/game.py</javadoccode>). No massaging: these functions reproduce the reference numbers exactly on the same inputs. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/Information.java" line="6" column="13" bodyfile="src/main/java/dumbmachine/learning/Information.java" bodystart="6" bodyend="39"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_information_1a0778f64b50d9593d417011e07f77d3ac" prot="public" virt="non-virtual"><scope>dumbmachine::learning::Information</scope><name>entropy</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_information_1a943121d409554d4bfb2520d5f24a1522" prot="public" virt="non-virtual"><scope>dumbmachine::learning::Information</scope><name>expectedBinaryInformation</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_information_1ac6206014fc1b5f8ace1f52374dacb0d4" prot="private" virt="non-virtual"><scope>dumbmachine::learning::Information</scope><name>Information</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_information_1a380ed77c65a086372f35abe6973b88c9" prot="public" virt="non-virtual"><scope>dumbmachine::learning::Information</scope><name>knownPartitionUtility</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_information_1a49b2a08f280125026f640da52120a7f8" prot="public" virt="non-virtual"><scope>dumbmachine::learning::Information</scope><name>sparseExplorationValue</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,26 @@
+var classdumbmachine_1_1generation_1_1_chat_store =
+[
+    [ "ChatStore", "classdumbmachine_1_1generation_1_1_chat_store.html#a83b6d9c79107ee34e5856a62ef075f98", null ],
+    [ "appendAssistant", "classdumbmachine_1_1generation_1_1_chat_store.html#afc58f74a7b2ba3207c34d8454675e5d0", null ],
+    [ "appendUser", "classdumbmachine_1_1generation_1_1_chat_store.html#a07a4e94198a49a90c2d30e68a695e281", null ],
+    [ "Conversation", "classdumbmachine_1_1generation_1_1_chat_store.html#abf385c96362c68f1b04ffca0d0e9bd7d", null ],
+    [ "conversation", "classdumbmachine_1_1generation_1_1_chat_store.html#a8c0c891e36c399dced5d41b57e046efa", null ],
+    [ "conversations", "classdumbmachine_1_1generation_1_1_chat_store.html#a8476a23c062aaa66748a7e097ef8b5bc", null ],
+    [ "createConversation", "classdumbmachine_1_1generation_1_1_chat_store.html#a2d56d1e104df28b47a4b456580b48bf7", null ],
+    [ "feedbackEvidence", "classdumbmachine_1_1generation_1_1_chat_store.html#ad3266a6522ec5190ba76ecc1c445987d", null ],
+    [ "liveContributions", "classdumbmachine_1_1generation_1_1_chat_store.html#a8f72348e44d38a5fc89afd2b543ad4bd", null ],
+    [ "liveMessageIds", "classdumbmachine_1_1generation_1_1_chat_store.html#a90dbcf21aa4fbc4fa7b1b48e512ada4b", null ],
+    [ "LiveSource", "classdumbmachine_1_1generation_1_1_chat_store.html#a15e46bab0233622064fb108b02bb860f", null ],
+    [ "liveSource", "classdumbmachine_1_1generation_1_1_chat_store.html#a5192e44e52b9b75de693993ca59fdd09", null ],
+    [ "materializeLiveAsMessages", "classdumbmachine_1_1generation_1_1_chat_store.html#a3a606917e2610274ef262b3af53f18c1", null ],
+    [ "Message", "classdumbmachine_1_1generation_1_1_chat_store.html#ad6ecf28f5a248bf52c4c30fa7bb3439e", null ],
+    [ "messages", "classdumbmachine_1_1generation_1_1_chat_store.html#ae1a64016b5011499eff8895a5d4ea46a", null ],
+    [ "nextOrd", "classdumbmachine_1_1generation_1_1_chat_store.html#a50b5d3a9c5249d8f11293f5ad9b0956e", null ],
+    [ "recordFeedback", "classdumbmachine_1_1generation_1_1_chat_store.html#aebfe4f3722b1706b58cfec9d43adbde1", null ],
+    [ "resolveUser", "classdumbmachine_1_1generation_1_1_chat_store.html#a80a1d92bb6363214211e09090300afb3", null ],
+    [ "setFollowLatest", "classdumbmachine_1_1generation_1_1_chat_store.html#ad45846ac51ca7776e404b0a6fd5a341d", null ],
+    [ "sha", "classdumbmachine_1_1generation_1_1_chat_store.html#a324e9a0527932f2646ba3c5668b6f019", null ],
+    [ "suffixPrefix", "classdumbmachine_1_1generation_1_1_chat_store.html#a373d7fcb760c23a371680e2dce7c381a", null ],
+    [ "touch", "classdumbmachine_1_1generation_1_1_chat_store.html#aa1342860626ff08ea325ced5c5e9bb29", null ],
+    [ "transcriptMaterial", "classdumbmachine_1_1generation_1_1_chat_store.html#a76a1281d717ec85cd4da6da63c364ad3", null ]
+];

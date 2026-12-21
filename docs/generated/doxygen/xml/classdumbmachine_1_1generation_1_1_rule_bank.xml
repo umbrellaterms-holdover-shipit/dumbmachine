@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1generation_1_1_rule_bank" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::generation::RuleBank</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.RuleBank.Bank</definition>
+        <argsstring>(List&lt; CompositionRule &gt; rules, Map&lt; Long, CompositionRule &gt; byId)</argsstring>
+        <name>Bank</name>
+        <qualifiedname>dumbmachine.generation.RuleBank.Bank</qualifiedname>
+        <param>
+          <type>List&lt; CompositionRule &gt;</type>
+          <declname>rules</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, CompositionRule &gt;</type>
+          <declname>byId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/RuleBank.java" line="13" column="19" bodyfile="src/main/java/dumbmachine/generation/RuleBank.java" bodystart="13" bodyend="15"/>
+        <references refid="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" compoundref="_rule_bank_8java" startline="13" endline="15">dumbmachine.generation.RuleBank.Bank</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" compoundref="_rule_bank_8java" startline="13" endline="15">dumbmachine.generation.RuleBank.Bank</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" compoundref="_rule_bank_8java" startline="17" endline="38">dumbmachine.generation.RuleBank.load</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_rule_bank_1a9b4b6688ec77eab248e02ac56f55a99d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.generation.RuleBank.RuleBank</definition>
+        <argsstring>()</argsstring>
+        <name>RuleBank</name>
+        <qualifiedname>dumbmachine.generation.RuleBank.RuleBank</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/RuleBank.java" line="16" column="13" bodyfile="src/main/java/dumbmachine/generation/RuleBank.java" bodystart="16" bodyend="16"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" kindref="member">Bank</ref></type>
+        <definition>static Bank dumbmachine.generation.RuleBank.load</definition>
+        <argsstring>(Connection c, long version, Set&lt; Long &gt; excludedRules)</argsstring>
+        <name>load</name>
+        <qualifiedname>dumbmachine.generation.RuleBank.load</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>Set&lt; Long &gt;</type>
+          <declname>excludedRules</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/RuleBank.java" line="17" column="24" bodyfile="src/main/java/dumbmachine/generation/RuleBank.java" bodystart="17" bodyend="38"/>
+        <references refid="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" compoundref="_rule_bank_8java" startline="13" endline="15">dumbmachine.generation.RuleBank.Bank</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" compoundref="_learning_coordinator_8java" startline="303" endline="334">dumbmachine.learning.LearningCoordinator.buildModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_mechanics_1aa0d577e83dab4a5a2636be903f33e6d1" compoundref="_mechanics_8java" startline="114" endline="151">dumbmachine.generation.Mechanics.completeInternal</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" compoundref="_generator_8java" startline="41" endline="200">dumbmachine.generation.Generator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_mechanics_1a6d73f274b3ed383eca5f1fecf3dc5407" compoundref="_mechanics_8java" startline="396" endline="453">dumbmachine.generation.Mechanics.loadReservoir</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a6e432c75e26d7976857d63d877c988d1" compoundref="_sentence_generator_8java" startline="54" endline="68">dumbmachine.generation.SentenceGenerator.minSentenceTokens</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a6e3ea7f83ce1bcae92498d5c7d4d3f60" compoundref="_coordinator_runtime_8java" startline="88" endline="120">dumbmachine.learning.CoordinatorRuntime.model</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_mechanics_1a1757a702263fca24a97b354e39929e9f" compoundref="_mechanics_8java" startline="98" endline="112">dumbmachine.generation.Mechanics.recognizeInternal</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1aac3ea8875ec2e6d6b9289eafc35133e2" compoundref="_sentence_generator_8java" startline="32" endline="50">dumbmachine.generation.SentenceGenerator.sentenceColor</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Parses the executable rules of a sealed version into one ordered bank. Generation, recognition and completion all read the SAME rule representation from the SAME source (spec §3.3/§4); rules that are neither legacy binary CLIPS nor canonical sequence text are sealed typed-era artifacts from the retired engine and remain readable but are not executable on the unified surface. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/generation/RuleBank.java" line="12" column="13" bodyfile="src/main/java/dumbmachine/generation/RuleBank.java" bodystart="12" bodyend="39"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" prot="public" virt="non-virtual"><scope>dumbmachine::generation::RuleBank</scope><name>Bank</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" prot="public" virt="non-virtual"><scope>dumbmachine::generation::RuleBank</scope><name>load</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_rule_bank_1a9b4b6688ec77eab248e02ac56f55a99d" prot="private" virt="non-virtual"><scope>dumbmachine::generation::RuleBank</scope><name>RuleBank</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

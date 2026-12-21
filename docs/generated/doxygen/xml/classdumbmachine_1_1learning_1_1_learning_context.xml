@@ -1,0 +1,306 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_learning_context" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::LearningContext</compoundname>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_learning_context_1aa8af0c71d29b921f93b93cc2b521d985" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.learning.LearningContext.EPOCH_KEY</definition>
+        <argsstring></argsstring>
+        <name>EPOCH_KEY</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.EPOCH_KEY</qualifiedname>
+        <initializer>=&quot;learning.context.epoch&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="21" column="32" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="21" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1abb86bf383b20bd893448a154c774fe82" compoundref="_learning_context_8java" startline="29" endline="33">dumbmachine.learning.LearningContext.epoch</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" compoundref="_learning_context_8java" startline="61" endline="99">dumbmachine.learning.LearningContext.resetInTransaction</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_learning_context_1a2833494912ca943276e400f105e35a50" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.learning.LearningContext.DEFAULT_CONTEXT</definition>
+        <argsstring></argsstring>
+        <name>DEFAULT_CONTEXT</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.DEFAULT_CONTEXT</qualifiedname>
+        <initializer>=&quot;ctx-0&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="22" column="32" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="22" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_learning_context_1a673ef8c58283978e325b7bb771fbb00b" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.LearningContext.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="23" column="30" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="23" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1abb86bf383b20bd893448a154c774fe82" compoundref="_learning_context_8java" startline="29" endline="33">dumbmachine.learning.LearningContext.epoch</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a53b3c384743d64784d7a88bfc45cfd73" compoundref="_learning_context_8java" startline="24" endline="24">dumbmachine.learning.LearningContext.LearningContext</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1acfb757b24364f5a6547c5751ea6e392e" compoundref="_learning_context_8java" startline="58" endline="60">dumbmachine.learning.LearningContext.reset</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" compoundref="_learning_context_8java" startline="61" endline="99">dumbmachine.learning.LearningContext.resetInTransaction</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1a53b3c384743d64784d7a88bfc45cfd73" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.LearningContext.LearningContext</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>LearningContext</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.LearningContext</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="24" column="12" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="24" bodyend="24"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a673ef8c58283978e325b7bb771fbb00b" compoundref="_learning_context_8java" startline="23">dumbmachine.learning.LearningContext.c</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+        <referencedby refid="classdumbmachine_1_1_learning_context_test_1a6838caf52ad2f5156184194b3edc34fb" compoundref="_learning_context_test_8java" startline="15" endline="83">dumbmachine.LearningContextTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1ae6915a77d542f8b6a07a61d4d86867a2" compoundref="_sweep_view_8java" startline="226" endline="238">dumbmachine.ui.SweepView.metadata</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1abb86bf383b20bd893448a154c774fe82" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.learning.LearningContext.epoch</definition>
+        <argsstring>()</argsstring>
+        <name>epoch</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.epoch</qualifiedname>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Current monotonic epoch (0 when the settings row is absent). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="29" column="17" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="29" bodyend="33"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a673ef8c58283978e325b7bb771fbb00b" compoundref="_learning_context_8java" startline="23">dumbmachine.learning.LearningContext.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1aa8af0c71d29b921f93b93cc2b521d985" compoundref="_learning_context_8java" startline="21">dumbmachine.learning.LearningContext.EPOCH_KEY</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1ac40bffeef1fd53d48401c98c6116633c" compoundref="_learning_context_8java" startline="26" endline="26">dumbmachine.learning.LearningContext.context</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a824dd07843a8db8930f12b3e1be45503" compoundref="_learning_context_8java" startline="35" endline="35">dumbmachine.learning.LearningContext.current</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a18528050e334b4671c559a64c087bb45" compoundref="_learning_context_8java" startline="52" endline="52">dumbmachine.learning.LearningContext.Reset</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" compoundref="_learning_context_8java" startline="61" endline="99">dumbmachine.learning.LearningContext.resetInTransaction</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1a824dd07843a8db8930f12b3e1be45503" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.learning.LearningContext.current</definition>
+        <argsstring>()</argsstring>
+        <name>current</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.current</qualifiedname>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Current context key of this database. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="35" column="19" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="35" bodyend="35"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1ac40bffeef1fd53d48401c98c6116633c" compoundref="_learning_context_8java" startline="26" endline="26">dumbmachine.learning.LearningContext.context</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1abb86bf383b20bd893448a154c774fe82" compoundref="_learning_context_8java" startline="29" endline="33">dumbmachine.learning.LearningContext.epoch</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_store_1a51a6cd8e4b855ccbcd4befdaa1f2c520" compoundref="_population_store_8java" startline="165" endline="173">dumbmachine.population.PopulationStore.addLearner</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a703045e1e40f1b00ac16b59744ce865b" compoundref="_learning_context_8java" startline="38" endline="38">dumbmachine.learning.LearningContext.capture</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_store_1a643e83f7148bc677c7965dfab7cbb270" compoundref="_population_store_8java" startline="114" endline="130">dumbmachine.population.PopulationStore.ensureLearnerCount</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a81f518502e8f0c924189bc3358aa49cf" compoundref="_learning_context_8java" startline="44" endline="50">dumbmachine.learning.LearningContext.fence</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_store_1aa697cce71bcb57389e3fb7390051ffca" compoundref="_population_store_8java" startline="137" endline="147">dumbmachine.population.PopulationStore.requireCurrentContext</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1a703045e1e40f1b00ac16b59744ce865b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.learning.LearningContext.capture</definition>
+        <argsstring>()</argsstring>
+        <name>capture</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.capture</qualifiedname>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Capture the current context so a later <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_learning_context_1a81f518502e8f0c924189bc3358aa49cf" kindref="member">fence(String)</ref></computeroutput> can detect invalidation. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="38" column="19" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="38" bodyend="38"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a824dd07843a8db8930f12b3e1be45503" compoundref="_learning_context_8java" startline="35" endline="35">dumbmachine.learning.LearningContext.current</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1a81f518502e8f0c924189bc3358aa49cf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.learning.LearningContext.fence</definition>
+        <argsstring>(String captured)</argsstring>
+        <name>fence</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.fence</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>captured</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Region check for writers: throws when the writer&apos;s captured context is not the context now current (the learning context was invalidated after capture). A stale writer therefore records results as history only and can never write into fresh learning state. Call before every durable write in a worker session. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="44" column="17" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="44" bodyend="50"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a824dd07843a8db8930f12b3e1be45503" compoundref="_learning_context_8java" startline="35" endline="35">dumbmachine.learning.LearningContext.current</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1a18528050e334b4671c559a64c087bb45" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.LearningContext.Reset</definition>
+        <argsstring>(long epoch, String contextKey, long previousEpoch, List&lt; Long &gt; freshHeads, int archivedRows)</argsstring>
+        <name>Reset</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.Reset</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>epoch</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>previousEpoch</declname>
+        </param>
+        <param>
+          <type>List&lt; Long &gt;</type>
+          <declname>freshHeads</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>archivedRows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="52" column="19" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="52" bodyend="52"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1abb86bf383b20bd893448a154c774fe82" compoundref="_learning_context_8java" startline="29" endline="33">dumbmachine.learning.LearningContext.epoch</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1acfb757b24364f5a6547c5751ea6e392e" compoundref="_learning_context_8java" startline="58" endline="60">dumbmachine.learning.LearningContext.reset</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" compoundref="_learning_context_8java" startline="61" endline="99">dumbmachine.learning.LearningContext.resetInTransaction</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1acfb757b24364f5a6547c5751ea6e392e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_learning_context_1a18528050e334b4671c559a64c087bb45" kindref="member">Reset</ref></type>
+        <definition>Reset dumbmachine.learning.LearningContext.reset</definition>
+        <argsstring>(String reason)</argsstring>
+        <name>reset</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.reset</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>reason</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Invalidate learning and start fresh. Archives current learned state (learner heads, in-flight learner states, unsealed authored work) to <javadoccode>quarantine_history</javadoccode> under the old context, then forks a fresh sealed head for every learner from the preserved root under the new context. No rows are deleted; corpus and provenance stay untouched. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="58" column="18" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="58" bodyend="60"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a673ef8c58283978e325b7bb771fbb00b" compoundref="_learning_context_8java" startline="23">dumbmachine.learning.LearningContext.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a18528050e334b4671c559a64c087bb45" compoundref="_learning_context_8java" startline="52" endline="52">dumbmachine.learning.LearningContext.Reset</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" compoundref="_learning_context_8java" startline="61" endline="99">dumbmachine.learning.LearningContext.resetInTransaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_learning_context_1a18528050e334b4671c559a64c087bb45" kindref="member">Reset</ref></type>
+        <definition>Reset dumbmachine.learning.LearningContext.resetInTransaction</definition>
+        <argsstring>(String reason)</argsstring>
+        <name>resetInTransaction</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.resetInTransaction</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>reason</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="61" column="18" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="61" bodyend="99"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a673ef8c58283978e325b7bb771fbb00b" compoundref="_learning_context_8java" startline="23">dumbmachine.learning.LearningContext.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1ac40bffeef1fd53d48401c98c6116633c" compoundref="_learning_context_8java" startline="26" endline="26">dumbmachine.learning.LearningContext.context</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1abb86bf383b20bd893448a154c774fe82" compoundref="_learning_context_8java" startline="29" endline="33">dumbmachine.learning.LearningContext.epoch</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1aa8af0c71d29b921f93b93cc2b521d985" compoundref="_learning_context_8java" startline="21">dumbmachine.learning.LearningContext.EPOCH_KEY</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a18528050e334b4671c559a64c087bb45" compoundref="_learning_context_8java" startline="52" endline="52">dumbmachine.learning.LearningContext.Reset</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1acfb757b24364f5a6547c5751ea6e392e" compoundref="_learning_context_8java" startline="58" endline="60">dumbmachine.learning.LearningContext.reset</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_context_1ac40bffeef1fd53d48401c98c6116633c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.learning.LearningContext.context</definition>
+        <argsstring>(long epoch)</argsstring>
+        <name>context</name>
+        <qualifiedname>dumbmachine.learning.LearningContext.context</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>epoch</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="26" column="26" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="26" bodyend="26"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1abb86bf383b20bd893448a154c774fe82" compoundref="_learning_context_8java" startline="29" endline="33">dumbmachine.learning.LearningContext.epoch</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a824dd07843a8db8930f12b3e1be45503" compoundref="_learning_context_8java" startline="35" endline="35">dumbmachine.learning.LearningContext.current</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" compoundref="_learning_context_8java" startline="61" endline="99">dumbmachine.learning.LearningContext.resetInTransaction</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Durable invalidation context (mandate §5 / plan §6). The epoch lives in the settings table under <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_learning_context_1aa8af0c71d29b921f93b93cc2b521d985" kindref="member">EPOCH_KEY</ref></computeroutput>; every dm_v2 table and learner head is scoped by a <javadoccode>context_key</javadoccode> of the form <javadoccode>ctx-&lt;epoch&gt;</javadoccode>. </para>
+<para>Reset (&quot;Invalidate learning / Start fresh&quot;) increments the epoch, archives current learned state to <javadoccode>quarantine_history</javadoccode> under the old context and forks fresh sealed active heads for every learner from the preserved root under the new context. Corpus, provenance, settings, Chat and ledger rows are preserved byte-identical; old learned rows stay durable but are never read by the fresh context. A writer that captured an older context fails its region check and can never write into fresh learning state. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/LearningContext.java" line="20" column="13" bodyfile="src/main/java/dumbmachine/learning/LearningContext.java" bodystart="20" bodyend="100"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1a673ef8c58283978e325b7bb771fbb00b" prot="private" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1a703045e1e40f1b00ac16b59744ce865b" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>capture</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1ac40bffeef1fd53d48401c98c6116633c" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>context</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1a824dd07843a8db8930f12b3e1be45503" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>current</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1a2833494912ca943276e400f105e35a50" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>DEFAULT_CONTEXT</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1abb86bf383b20bd893448a154c774fe82" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>epoch</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1aa8af0c71d29b921f93b93cc2b521d985" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>EPOCH_KEY</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1a81f518502e8f0c924189bc3358aa49cf" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>fence</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1a53b3c384743d64784d7a88bfc45cfd73" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>LearningContext</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1a18528050e334b4671c559a64c087bb45" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>Reset</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1acfb757b24364f5a6547c5751ea6e392e" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>reset</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_context_1a33962e378a211b29a75a4b823289e221" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningContext</scope><name>resetInTransaction</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

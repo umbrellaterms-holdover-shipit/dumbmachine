@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="interfacedumbmachine_1_1discovery_1_1_discovery_1_1_score_provider" kind="interface" language="Java" prot="public">
+    <compoundname>dumbmachine::discovery::Discovery::ScoreProvider</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="interfacedumbmachine_1_1discovery_1_1_discovery_1_1_score_provider_1ae1e1c4556afbe60e7b51db696f6c1db5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.discovery.Discovery.ScoreProvider.score</definition>
+        <argsstring>(Candidate c)</argsstring>
+        <name>score</name>
+        <qualifiedname>dumbmachine.discovery.Discovery.ScoreProvider.score</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1discovery_1_1_discovery_1a291ac134d623dfadb43ea12ece08f353" kindref="member">Candidate</ref></type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/discovery/Discovery.java" line="68" column="42"/>
+        <references refid="classdumbmachine_1_1discovery_1_1_discovery_1a291ac134d623dfadb43ea12ece08f353" compoundref="_discovery_8java" startline="42" endline="55">dumbmachine.discovery.Discovery.Candidate</references>
+        <references refid="interfacedumbmachine_1_1discovery_1_1_discovery_1_1_score_provider_1ae1e1c4556afbe60e7b51db696f6c1db5">dumbmachine.discovery.Discovery.ScoreProvider.score</references>
+        <referencedby refid="interfacedumbmachine_1_1discovery_1_1_discovery_1_1_score_provider_1ae1e1c4556afbe60e7b51db696f6c1db5">dumbmachine.discovery.Discovery.ScoreProvider.score</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>External scorer boundary: actual Ganglion scores for candidates. Return NaN to decline. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/discovery/Discovery.java" line="68" column="22" bodyfile="src/main/java/dumbmachine/discovery/Discovery.java" bodystart="68" bodyend="68"/>
+    <listofallmembers>
+      <member refid="interfacedumbmachine_1_1discovery_1_1_discovery_1_1_score_provider_1ae1e1c4556afbe60e7b51db696f6c1db5" prot="public" virt="non-virtual"><scope>dumbmachine::discovery::Discovery::ScoreProvider</scope><name>score</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

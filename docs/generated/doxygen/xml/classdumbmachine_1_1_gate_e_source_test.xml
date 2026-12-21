@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_gate_e_source_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GateESourceTest</compoundname>
+    <innerclass refid="classdumbmachine_1_1_gate_e_source_test_1_1_permissive_oracle" prot="private">dumbmachine::GateESourceTest::PermissiveOracle</innerclass>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_e_source_test_1ab7004adedb3adf13631954c14256203a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateESourceTest.check</definition>
+        <argsstring>(boolean b, String s)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GateESourceTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateESourceTest.java" line="25" column="25" bodyfile="src/test-retired/java/dumbmachine/GateESourceTest.java" bodystart="25" bodyend="25"/>
+        <referencedby refid="classdumbmachine_1_1_gate_e_source_test_1a928c2122f3b7ff5976636124ff2fd8bb" compoundref="_gate_e_source_test_8java" startline="151" endline="162">dumbmachine.GateESourceTest.compile</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_e_source_test_1aced9edc9116491a8d029b68bc9d3da5c" compoundref="_gate_e_source_test_8java" startline="36" endline="148">dumbmachine.GateESourceTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_e_source_test_1a928c2122f3b7ff5976636124ff2fd8bb" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateESourceTest.compile</definition>
+        <argsstring>(Path source, Path outDir)</argsstring>
+        <name>compile</name>
+        <qualifiedname>dumbmachine.GateESourceTest.compile</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>outDir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Compile one known safe .java fixture with the locally available JDK. Never run it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateESourceTest.java" line="151" column="25" bodyfile="src/test-retired/java/dumbmachine/GateESourceTest.java" bodystart="151" bodyend="162"/>
+        <references refid="classdumbmachine_1_1_gate_e_source_test_1ab7004adedb3adf13631954c14256203a" compoundref="_gate_e_source_test_8java" startline="25" endline="25">dumbmachine.GateESourceTest.check</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_e_source_test_1aced9edc9116491a8d029b68bc9d3da5c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateESourceTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GateESourceTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateESourceTest.java" line="36" column="24" bodyfile="src/test-retired/java/dumbmachine/GateESourceTest.java" bodystart="36" bodyend="148"/>
+        <references refid="classdumbmachine_1_1_gate_e_source_test_1ab7004adedb3adf13631954c14256203a" compoundref="_gate_e_source_test_8java" startline="25" endline="25">dumbmachine.GateESourceTest.check</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_folder_importer_1a81b72150133e32462c99e7f2ed18ee5c" compoundref="_folder_importer_8java" startline="26" endline="26">dumbmachine.corpus.FolderImporter.FolderImporter</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a699b894b03d373ea2305b486e4f559c1" compoundref="_json_8java" startline="9" endline="17">dumbmachine.oracle.Json.quote</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a0b630996f0fab811e72addd57f31b77c" compoundref="_transcript_importer_8java" startline="21" endline="21">dumbmachine.corpus.TranscriptImporter.TranscriptImporter</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Gate E — source output (spec §7): a tiny REAL Java corpus (two class files sharing a skeleton, differing only in class-name and numeric-literal spans), scripted author discovery on the one canonical fragment/color/rule machine, generation of a NOVEL supported combination absent from the corpus, export of exact .java bytes reconstructed from the persisted derivation, and compilation of that known safe fixture with the locally available JDK. No domain-specific engine, no hard-coded results, no generated-program execution. </para>
+    </detaileddescription>
+    <location file="src/test-retired/java/dumbmachine/GateESourceTest.java" line="24" column="13" bodyfile="src/test-retired/java/dumbmachine/GateESourceTest.java" bodystart="24" bodyend="163"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_gate_e_source_test_1ab7004adedb3adf13631954c14256203a" prot="private" virt="non-virtual"><scope>dumbmachine::GateESourceTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_gate_e_source_test_1a928c2122f3b7ff5976636124ff2fd8bb" prot="private" virt="non-virtual"><scope>dumbmachine::GateESourceTest</scope><name>compile</name></member>
+      <member refid="classdumbmachine_1_1_gate_e_source_test_1aced9edc9116491a8d029b68bc9d3da5c" prot="public" virt="non-virtual"><scope>dumbmachine::GateESourceTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

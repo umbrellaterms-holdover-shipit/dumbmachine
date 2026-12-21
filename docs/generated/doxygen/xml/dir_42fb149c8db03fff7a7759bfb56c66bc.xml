@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_42fb149c8db03fff7a7759bfb56c66bc" kind="dir">
+    <compoundname>src/test-retired/java</compoundname>
+    <innerdir refid="dir_7dcc555352c1a807b25acd04a10eb0ea">src/test-retired/java/dumbmachine</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test-retired/java/"/>
+  </compounddef>
+</doxygen>

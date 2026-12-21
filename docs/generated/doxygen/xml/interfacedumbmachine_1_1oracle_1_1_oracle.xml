@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="interfacedumbmachine_1_1oracle_1_1_oracle" kind="interface" language="Java" prot="public">
+    <compoundname>dumbmachine::oracle::Oracle</compoundname>
+    <derivedcompoundref refid="classdumbmachine_1_1_gate_d2_scope_test_1_1_permissive_oracle" prot="public" virt="non-virtual">dumbmachine.GateD2ScopeTest.PermissiveOracle</derivedcompoundref>
+    <derivedcompoundref refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle" prot="public" virt="non-virtual">dumbmachine.GateDLearningTest.GateOracle</derivedcompoundref>
+    <derivedcompoundref refid="classdumbmachine_1_1_gate_e_source_test_1_1_permissive_oracle" prot="public" virt="non-virtual">dumbmachine.GateESourceTest.PermissiveOracle</derivedcompoundref>
+    <derivedcompoundref refid="classdumbmachine_1_1_gate_h_online_learning_test_1_1_permissive_oracle" prot="public" virt="non-virtual">dumbmachine.GateHOnlineLearningTest.PermissiveOracle</derivedcompoundref>
+    <derivedcompoundref refid="classdumbmachine_1_1_population_ledger_test_1_1_costed_oracle" prot="public" virt="non-virtual">dumbmachine.PopulationLedgerTest.CostedOracle</derivedcompoundref>
+    <derivedcompoundref refid="classdumbmachine_1_1_population_ledger_test_1_1_counting_oracle" prot="public" virt="non-virtual">dumbmachine.PopulationLedgerTest.CountingOracle</derivedcompoundref>
+    <derivedcompoundref refid="classdumbmachine_1_1oracle_1_1_fake_oracle" prot="public" virt="non-virtual">dumbmachine.oracle.FakeOracle</derivedcompoundref>
+    <derivedcompoundref refid="classdumbmachine_1_1oracle_1_1_open_router_oracle" prot="public" virt="non-virtual">dumbmachine.oracle.OpenRouterOracle</derivedcompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="interfacedumbmachine_1_1oracle_1_1_oracle_1aa9e1662066d5ba65bc2cd2affca60c35" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.oracle.Oracle.version</definition>
+        <argsstring>()</argsstring>
+        <name>version</name>
+        <qualifiedname>dumbmachine.oracle.Oracle.version</qualifiedname>
+        <reimplementedby refid="classdumbmachine_1_1_gate_d2_scope_test_1_1_permissive_oracle_1a2072fce633d096b1431aa159b31cc131">version</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a7b15c2f840eb2b5e734b6ce626c14550">version</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_gate_e_source_test_1_1_permissive_oracle_1a79638efee2498f65d8712de94f37b076">version</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_gate_h_online_learning_test_1_1_permissive_oracle_1a43f18f72bf9744c996f6adc26e3ca7fa">version</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1a8f4e5cd3851f580915cb445a3173e090">version</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1ada22c68cbd1407eecee41722d0e65e67">version</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_population_ledger_test_1_1_costed_oracle_1ab91d4d5d4a477430a2d9bb39aa91502a">version</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_population_ledger_test_1_1_counting_oracle_1a7bd7afae88ec44591df27ed2959ac318">version</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/Oracle.java" line="4" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="interfacedumbmachine_1_1oracle_1_1_oracle_1a735ca2898b80b0867d95457e270f09de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" kindref="member">EvidenceStore.Observation</ref></type>
+        <definition>EvidenceStore.Observation dumbmachine.oracle.Oracle.judge</definition>
+        <argsstring>(EvidenceStore.Query query)</argsstring>
+        <name>judge</name>
+        <qualifiedname>dumbmachine.oracle.Oracle.judge</qualifiedname>
+        <reimplementedby refid="classdumbmachine_1_1_gate_d2_scope_test_1_1_permissive_oracle_1a2525d9ef83bfde3d95037da452c976ed">judge</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a0da0e76e9d7a4c9075c5b1aa98db7ff1">judge</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_gate_e_source_test_1_1_permissive_oracle_1a388e220d5b20204a4b3f0a8ac5ff0055">judge</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_gate_h_online_learning_test_1_1_permissive_oracle_1a84da0d192a558273d2818006271160bd">judge</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1ab365a065168eb97c04dcb497de33dc49">judge</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a0d65e7c73eb06be102d546fa3e00b756">judge</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_population_ledger_test_1_1_costed_oracle_1aa896c977e5a88cd574c8f36a22c54f15">judge</reimplementedby>
+        <reimplementedby refid="classdumbmachine_1_1_population_ledger_test_1_1_counting_oracle_1a586643b83652cf34f0ae2a3c4596bbc8">judge</reimplementedby>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" kindref="member">EvidenceStore.Query</ref></type>
+          <declname>query</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/Oracle.java" line="5" column="30"/>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" compoundref="_evidence_store_8java" startline="11" endline="11">dumbmachine.learning.EvidenceStore.Observation</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>dumbmachine.oracle.Oracle</label>
+        <link refid="interfacedumbmachine_1_1oracle_1_1_oracle"/>
+      </node>
+      <node id="2">
+        <label>dumbmachine.GateD2ScopeTest.PermissiveOracle</label>
+        <link refid="classdumbmachine_1_1_gate_d2_scope_test_1_1_permissive_oracle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>dumbmachine.GateDLearningTest.GateOracle</label>
+        <link refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>dumbmachine.GateESourceTest.PermissiveOracle</label>
+        <link refid="classdumbmachine_1_1_gate_e_source_test_1_1_permissive_oracle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>dumbmachine.GateHOnlineLearningTest.PermissiveOracle</label>
+        <link refid="classdumbmachine_1_1_gate_h_online_learning_test_1_1_permissive_oracle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>dumbmachine.PopulationLedgerTest.CostedOracle</label>
+        <link refid="classdumbmachine_1_1_population_ledger_test_1_1_costed_oracle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>dumbmachine.PopulationLedgerTest.CountingOracle</label>
+        <link refid="classdumbmachine_1_1_population_ledger_test_1_1_counting_oracle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>dumbmachine.oracle.FakeOracle</label>
+        <link refid="classdumbmachine_1_1oracle_1_1_fake_oracle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>dumbmachine.oracle.OpenRouterOracle</label>
+        <link refid="classdumbmachine_1_1oracle_1_1_open_router_oracle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="src/main/java/dumbmachine/oracle/Oracle.java" line="3" column="18" bodyfile="src/main/java/dumbmachine/oracle/Oracle.java" bodystart="3" bodyend="6"/>
+    <listofallmembers>
+      <member refid="interfacedumbmachine_1_1oracle_1_1_oracle_1a735ca2898b80b0867d95457e270f09de" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::Oracle</scope><name>judge</name></member>
+      <member refid="interfacedumbmachine_1_1oracle_1_1_oracle_1aa9e1662066d5ba65bc2cd2affca60c35" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::Oracle</scope><name>version</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

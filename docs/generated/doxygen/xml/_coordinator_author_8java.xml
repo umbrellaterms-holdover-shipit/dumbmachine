@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_coordinator_author_8java" kind="file" language="Java">
+    <compoundname>CoordinatorAuthor.java</compoundname>
+    <includes local="no">dumbmachine.clips.CompositionRule</includes>
+    <includes local="no">dumbmachine.constraints.RuleTaskService</includes>
+    <includes local="no">dumbmachine.learning.LearningCoordinator</includes>
+    <includes local="no">dumbmachine.settings.ModelSettings</includes>
+    <includes local="no">java.sql.Connection</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/author/CoordinatorAuthor.java</label>
+        <link refid="_coordinator_author_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.clips.CompositionRule</label>
+      </node>
+      <node id="3">
+        <label>dumbmachine.constraints.RuleTaskService</label>
+      </node>
+      <node id="4">
+        <label>dumbmachine.learning.LearningCoordinator</label>
+      </node>
+      <node id="5">
+        <label>dumbmachine.settings.ModelSettings</label>
+      </node>
+      <node id="6">
+        <label>java.sql.Connection</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1author_1_1_coordinator_author" prot="public">dumbmachine::author::CoordinatorAuthor</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1author">dumbmachine::author</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.author;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.clips.CompositionRule;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.constraints.RuleTaskService;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.LearningCoordinator;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.settings.ModelSettings;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.sql.Connection;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="classdumbmachine_1_1author_1_1_coordinator_author" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1author_1_1_coordinator_author_1aaed1ff6be4070aaf6f05619c04547b52" kindref="member">CoordinatorAuthor</ref><sp/></highlight><highlight class="keyword">implements</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator" kindref="compound">LearningCoordinator</ref>.Author<sp/>{</highlight></codeline>
+<codeline lineno="15" refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/>Connection<sp/><ref refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" kindref="member">c</ref>;</highlight></codeline>
+<codeline lineno="16" refid="classdumbmachine_1_1author_1_1_coordinator_author_1aaed1ff6be4070aaf6f05619c04547b52" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1author_1_1_coordinator_author_1aaed1ff6be4070aaf6f05619c04547b52" kindref="member">CoordinatorAuthor</ref>(Connection<sp/><ref refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" kindref="member">c</ref>){this.c=<ref refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" kindref="member">c</ref>;}</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>@Override</highlight></codeline>
+<codeline lineno="19" refid="classdumbmachine_1_1author_1_1_coordinator_author_1a530bcec4442c4f683b9ebf1ff25440c3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>CompositionRule<sp/><ref refid="classdumbmachine_1_1author_1_1_coordinator_author_1a530bcec4442c4f683b9ebf1ff25440c3" kindref="member">call</ref>(<ref refid="classdumbmachine_1_1constraints_1_1_rule_task_service" kindref="compound">RuleTaskService</ref>.<ref refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aa287ade0581681f157e20612da5b97b3" kindref="member">Brief</ref><sp/>brief)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>s=ModelSettings.current();</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/><ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1author_1_1_open_router_author_1a922e5192fb66f63dcf18f44d2b874ba5" kindref="member">OpenRouterAuthor</ref>(s.authorModel(),ModelSettings.credential(),</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.authorTokens(),s.authorEffort(),s.authorTimeoutSeconds());</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Per-attempt<sp/>budget<sp/>enforcement:<sp/>the<sp/>first<sp/>HTTP<sp/>attempt<sp/>rides<sp/>this<sp/>author<sp/>call&apos;s<sp/>existing</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>session<sp/>reservation<sp/>(held<sp/>by<sp/>the<sp/>coordinator);<sp/>every<sp/>connect<sp/>retry<sp/>acquires<sp/>an<sp/>additional</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>durable<sp/>slot<sp/>from<sp/>the<sp/>SAME<sp/>budget<sp/>row<sp/>—<sp/>refused<sp/>fail-closed<sp/>when<sp/>exhausted.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>.setAttemptGate((actor,reason)-&gt;</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="namespacedumbmachine" kindref="compound">dumbmachine</ref>.<ref refid="namespacedumbmachine_1_1learning" kindref="compound">learning</ref>.<ref refid="classdumbmachine_1_1learning_1_1_session_budget" kindref="compound">SessionBudget</ref>(<ref refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" kindref="member">c</ref>).<ref refid="classdumbmachine_1_1learning_1_1_session_budget_1a57b7dac1420171b8ba8cbcd503308c4a" kindref="member">tryAcquire</ref>());</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>reply=<ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>.propose(brief.render());</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Record<sp/>the<sp/>provider<sp/>response<sp/>durably<sp/>(the<sp/>attempt<sp/>identity<sp/>was<sp/>allocated<sp/>at<sp/>open<sp/>time).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1author_1_1_author_store_1a3aa6cd10e2fb99824a4b94f41575a365" kindref="member">AuthorStore</ref>(<ref refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" kindref="member">c</ref>).complete(brief.authorRunId(),reply.content(),reply.input(),reply.output(),</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>reply.cost(),reply.requestId());</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>content=reply.content().strip();</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>sep=content.indexOf(</highlight><highlight class="stringliteral">&quot;::&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(sep&lt;0)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalArgumentException(</highlight><highlight class="stringliteral">&quot;Author<sp/>reply<sp/>is<sp/>not<sp/>a<sp/>canonical<sp/>production<sp/>rule&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>name=content.substring(0,sep).strip();</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>CompositionRule.parse(brief.testId(),name,content);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/author/CoordinatorAuthor.java"/>
+  </compounddef>
+</doxygen>

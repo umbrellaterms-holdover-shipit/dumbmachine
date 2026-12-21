@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_gate_d_learning_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GateDLearningTest</compoundname>
+    <innerclass refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle" prot="private">dumbmachine::GateDLearningTest::GateOracle</innerclass>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_d_learning_test_1a29c92abb048d8b784cf11730147ea87b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateDLearningTest.check</definition>
+        <argsstring>(boolean b, String s)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GateDLearningTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="26" column="25" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="26" bodyend="26"/>
+        <referencedby refid="classdumbmachine_1_1_gate_d_learning_test_1a28cb54f5e5ffe3155efc7fb2df38984a" compoundref="_gate_d_learning_test_8java" startline="40">dumbmachine.GateDLearningTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_d_learning_test_1a28cb54f5e5ffe3155efc7fb2df38984a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateDLearningTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GateDLearningTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="40" column="24" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="40" bodyend="-1"/>
+        <references refid="classdumbmachine_1_1author_1_1_author_store_1a3aa6cd10e2fb99824a4b94f41575a365" compoundref="_author_store_8java" startline="8" endline="8">dumbmachine.author.AuthorStore.AuthorStore</references>
+        <references refid="classdumbmachine_1_1_gate_d_learning_test_1a29c92abb048d8b784cf11730147ea87b" compoundref="_gate_d_learning_test_8java" startline="26" endline="26">dumbmachine.GateDLearningTest.check</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_folder_importer_1a81b72150133e32462c99e7f2ed18ee5c" compoundref="_folder_importer_8java" startline="26" endline="26">dumbmachine.corpus.FolderImporter.FolderImporter</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a4dda89cc234d15406ffcad41a1b8353c" compoundref="_sql_8java" startline="70" endline="75">dumbmachine.persistence.Sql.insert</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a0b630996f0fab811e72addd57f31b77c" compoundref="_transcript_importer_8java" startline="21" endline="21">dumbmachine.corpus.TranscriptImporter.TranscriptImporter</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Gate D: learner proposals carry exact corpus spans (source-file byte ranges and conversation contributions) resolved to exact-material literal fragments, composed by the one canonical production machine, with heldout-safe matched experiments and no failed-hypothesis replay. </para>
+    </detaileddescription>
+    <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="25" column="13" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="25" bodyend="226"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_gate_d_learning_test_1a29c92abb048d8b784cf11730147ea87b" prot="private" virt="non-virtual"><scope>dumbmachine::GateDLearningTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_gate_d_learning_test_1a28cb54f5e5ffe3155efc7fb2df38984a" prot="public" virt="non-virtual"><scope>dumbmachine::GateDLearningTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

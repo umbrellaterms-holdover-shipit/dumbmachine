@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="interfacedumbmachine_1_1api_1_1_contract_service_1_1_conclusion_work" kind="interface" language="Java" prot="public">
+    <compoundname>dumbmachine::api::ContractService::ConclusionWork</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="interfacedumbmachine_1_1api_1_1_contract_service_1_1_conclusion_work_1af94c5abe59441e1f3e73c6a1ce3684e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.api.ContractService.ConclusionWork.run</definition>
+        <argsstring>()</argsstring>
+        <name>run</name>
+        <qualifiedname>dumbmachine.api.ContractService.ConclusionWork.run</qualifiedname>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/ContractService.java" line="99" column="45"/>
+        <references refid="interfacedumbmachine_1_1api_1_1_contract_service_1_1_conclusion_work_1af94c5abe59441e1f3e73c6a1ce3684e4">dumbmachine.api.ContractService.ConclusionWork.run</references>
+        <referencedby refid="interfacedumbmachine_1_1api_1_1_contract_service_1_1_conclusion_work_1af94c5abe59441e1f3e73c6a1ce3684e4">dumbmachine.api.ContractService.ConclusionWork.run</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/api/ContractService.java" line="99" column="24" bodyfile="src/main/java/dumbmachine/api/ContractService.java" bodystart="99" bodyend="99"/>
+    <listofallmembers>
+      <member refid="interfacedumbmachine_1_1api_1_1_contract_service_1_1_conclusion_work_1af94c5abe59441e1f3e73c6a1ce3684e4" prot="public" virt="non-virtual"><scope>dumbmachine::api::ContractService::ConclusionWork</scope><name>run</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

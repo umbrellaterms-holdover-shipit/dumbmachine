@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1app_1_1_dumbmachine_app" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::app::DumbmachineApp</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Application</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1app_1_1_dumbmachine_app_1aaea359d38b465ddf40928d5a6e02e53c" prot="private" static="no" mutable="no">
+        <type>final ExecutorService</type>
+        <definition>final ExecutorService dumbmachine.app.DumbmachineApp.worker</definition>
+        <argsstring></argsstring>
+        <name>worker</name>
+        <qualifiedname>dumbmachine.app.DumbmachineApp.worker</qualifiedname>
+        <initializer>                                     = Executors.newSingleThreadExecutor(r -&gt; {
+    Thread t = new Thread(r, &quot;foundation-diagnostics&quot;);
+    t.setDaemon(true);
+    return t;
+})</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="26" column="35" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="26" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a16c55d92fa7cb13938d359c120065675" compoundref="_dumbmachine_app_8java" startline="157" endline="157">dumbmachine.app.DumbmachineApp.stop</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1app_1_1_dumbmachine_app_1af3ff820265fde8e0ac945b95435e0c39" prot="private" static="no" mutable="no">
+        <type>javafx.animation.Timeline</type>
+        <definition>javafx.animation.Timeline dumbmachine.app.DumbmachineApp.telemetrySamples</definition>
+        <argsstring></argsstring>
+        <name>telemetrySamples</name>
+        <qualifiedname>dumbmachine.app.DumbmachineApp.telemetrySamples</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="31" column="37" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="31" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a16c55d92fa7cb13938d359c120065675" compoundref="_dumbmachine_app_8java" startline="157" endline="157">dumbmachine.app.DumbmachineApp.stop</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1app_1_1_dumbmachine_app_1a66528714c446aaa7b8e2672c0b2bb24c" prot="private" static="no" mutable="no">
+        <type>final TextArea</type>
+        <definition>final TextArea dumbmachine.app.DumbmachineApp.diagnostics</definition>
+        <argsstring></argsstring>
+        <name>diagnostics</name>
+        <qualifiedname>dumbmachine.app.DumbmachineApp.diagnostics</qualifiedname>
+        <initializer>= new TextArea()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="32" column="28" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="32" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1app_1_1_dumbmachine_app_1a370278e13bb2687d1329f56c9b7799f5" prot="private" static="no" mutable="no">
+        <type>final Label</type>
+        <definition>final Label dumbmachine.app.DumbmachineApp.status</definition>
+        <argsstring></argsstring>
+        <name>status</name>
+        <qualifiedname>dumbmachine.app.DumbmachineApp.status</qualifiedname>
+        <initializer>= new Label(&quot;Not checked&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="33" column="25" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="33" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1app_1_1_dumbmachine_app_1aac397fe9b44578498b64b7f2af61b4bb" prot="private" static="no" mutable="no">
+        <type>final Button</type>
+        <definition>final Button dumbmachine.app.DumbmachineApp.run</definition>
+        <argsstring></argsstring>
+        <name>run</name>
+        <qualifiedname>dumbmachine.app.DumbmachineApp.run</qualifiedname>
+        <initializer>= new Button(&quot;Run foundation checks&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="34" column="26" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="34" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.app.DumbmachineApp.start</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>start</name>
+        <qualifiedname>dumbmachine.app.DumbmachineApp.start</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="36" column="18" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="36" bodyend="120"/>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</references>
+        <references refid="classdumbmachine_1_1ui_1_1_telemetry_controls_1ae6844fa841e05e936f93139f5ca8fca1" compoundref="_telemetry_controls_8java" startline="12" endline="26">dumbmachine.ui.TelemetryControls.create</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a66528714c446aaa7b8e2672c0b2bb24c" compoundref="_dumbmachine_app_8java" startline="32">dumbmachine.app.DumbmachineApp.diagnostics</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1aaab8258d9774b44b50c7a39f30f81656" compoundref="_session_telemetry_8java" startline="104" endline="109">dumbmachine.telemetry.SessionTelemetry.error</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1ui_1_1_library_views_1a235ce22986e9e7ae6abd69d3eb9b8bac" compoundref="_library_views_8java" startline="46" endline="46">dumbmachine.ui.LibraryViews.LibraryViews</references>
+        <references refid="classdumbmachine_1_1ui_1_1_chat_view_1a672368b623c25ce2797da4d38bd58e80" compoundref="_chat_view_8java" startline="82" endline="386">dumbmachine.ui.ChatView.open</references>
+        <references refid="classdumbmachine_1_1ui_1_1_generate_view_1a8b40ae9f00db7519247f60f1548d1d1a" compoundref="_generate_view_8java" startline="38" endline="120">dumbmachine.ui.GenerateView.open</references>
+        <references refid="classdumbmachine_1_1ui_1_1_generator_view_1aaa285802a74ea4b1c2655ac282f3feee" compoundref="_generator_view_8java" startline="21" endline="151">dumbmachine.ui.GeneratorView.open</references>
+        <references refid="classdumbmachine_1_1ui_1_1_learn_view_1a45beca9d7370b86d3b906aa1790f2bf5" compoundref="_learn_view_8java" startline="50" endline="532">dumbmachine.ui.LearnView.open</references>
+        <references refid="classdumbmachine_1_1ui_1_1_oracle_view_1a2e37b5a602d8dffdc0bb9f9ab1bf5175" compoundref="_oracle_view_8java" startline="19" endline="79">dumbmachine.ui.OracleView.open</references>
+        <references refid="classdumbmachine_1_1ui_1_1_performance_view_1a7ae468d985b529b00fbcdf518d3504fd" compoundref="_performance_view_8java" startline="23" endline="149">dumbmachine.ui.PerformanceView.open</references>
+        <references refid="classdumbmachine_1_1ui_1_1_settings_view_1a3d5b1dfab438179a45f7c4c4b2898fea" compoundref="_settings_view_8java" startline="12" endline="14">dumbmachine.ui.SettingsView.open</references>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1a6a6f6027d3971c48f009172fa9919b90" compoundref="_sweep_view_8java" startline="43" endline="197">dumbmachine.ui.SweepView.open</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aac397fe9b44578498b64b7f2af61b4bb" compoundref="_dumbmachine_app_8java" startline="34">dumbmachine.app.DumbmachineApp.run</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1aa483d3078cf748817fc892c9065359bf" compoundref="_session_telemetry_8java" startline="34" endline="50">dumbmachine.telemetry.SessionTelemetry.start</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a370278e13bb2687d1329f56c9b7799f5" compoundref="_dumbmachine_app_8java" startline="33">dumbmachine.app.DumbmachineApp.status</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1af3ff820265fde8e0ac945b95435e0c39" compoundref="_dumbmachine_app_8java" startline="31">dumbmachine.app.DumbmachineApp.telemetrySamples</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aaea359d38b465ddf40928d5a6e02e53c" compoundref="_dumbmachine_app_8java" startline="26">dumbmachine.app.DumbmachineApp.worker</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1app_1_1_dumbmachine_app_1a16c55d92fa7cb13938d359c120065675" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.app.DumbmachineApp.stop</definition>
+        <argsstring>()</argsstring>
+        <name>stop</name>
+        <qualifiedname>dumbmachine.app.DumbmachineApp.stop</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="157" column="18" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="157" bodyend="157"/>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a06e6cfbe0e8d43d985e461a3807dc800" compoundref="_session_telemetry_8java" startline="204" endline="214">dumbmachine.telemetry.SessionTelemetry.stop</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1af3ff820265fde8e0ac945b95435e0c39" compoundref="_dumbmachine_app_8java" startline="31">dumbmachine.app.DumbmachineApp.telemetrySamples</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aaea359d38b465ddf40928d5a6e02e53c" compoundref="_dumbmachine_app_8java" startline="26">dumbmachine.app.DumbmachineApp.worker</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.app.DumbmachineApp.check</definition>
+        <argsstring>()</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.app.DumbmachineApp.check</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="122" column="18" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="122" bodyend="155"/>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a66528714c446aaa7b8e2672c0b2bb24c" compoundref="_dumbmachine_app_8java" startline="32">dumbmachine.app.DumbmachineApp.diagnostics</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aac397fe9b44578498b64b7f2af61b4bb" compoundref="_dumbmachine_app_8java" startline="34">dumbmachine.app.DumbmachineApp.run</references>
+        <references refid="classdumbmachine_1_1clips_1_1_native_smoke_1aa5d7b935c2fe538005b7a0787d7bcb47" compoundref="_native_smoke_8java" startline="13" endline="39">dumbmachine.clips.NativeSmoke.run</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a370278e13bb2687d1329f56c9b7799f5" compoundref="_dumbmachine_app_8java" startline="33">dumbmachine.app.DumbmachineApp.status</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a3dbe10d77020e596302be3eef0bec728" compoundref="_database_8java" startline="86" endline="92">dumbmachine.persistence.Database.verify</references>
+        <references refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aaea359d38b465ddf40928d5a6e02e53c" compoundref="_dumbmachine_app_8java" startline="26">dumbmachine.app.DumbmachineApp.worker</references>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Application</label>
+      </node>
+      <node id="1">
+        <label>dumbmachine.app.DumbmachineApp</label>
+        <link refid="classdumbmachine_1_1app_1_1_dumbmachine_app"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Application</label>
+      </node>
+      <node id="1">
+        <label>dumbmachine.app.DumbmachineApp</label>
+        <link refid="classdumbmachine_1_1app_1_1_dumbmachine_app"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/app/DumbmachineApp.java" line="25" column="13" bodyfile="src/main/java/dumbmachine/app/DumbmachineApp.java" bodystart="25" bodyend="158"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" prot="private" virt="non-virtual"><scope>dumbmachine::app::DumbmachineApp</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a66528714c446aaa7b8e2672c0b2bb24c" prot="private" virt="non-virtual"><scope>dumbmachine::app::DumbmachineApp</scope><name>diagnostics</name></member>
+      <member refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aac397fe9b44578498b64b7f2af61b4bb" prot="private" virt="non-virtual"><scope>dumbmachine::app::DumbmachineApp</scope><name>run</name></member>
+      <member refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" prot="public" virt="non-virtual"><scope>dumbmachine::app::DumbmachineApp</scope><name>start</name></member>
+      <member refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a370278e13bb2687d1329f56c9b7799f5" prot="private" virt="non-virtual"><scope>dumbmachine::app::DumbmachineApp</scope><name>status</name></member>
+      <member refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a16c55d92fa7cb13938d359c120065675" prot="public" virt="non-virtual"><scope>dumbmachine::app::DumbmachineApp</scope><name>stop</name></member>
+      <member refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1af3ff820265fde8e0ac945b95435e0c39" prot="private" virt="non-virtual"><scope>dumbmachine::app::DumbmachineApp</scope><name>telemetrySamples</name></member>
+      <member refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aaea359d38b465ddf40928d5a6e02e53c" prot="private" virt="non-virtual"><scope>dumbmachine::app::DumbmachineApp</scope><name>worker</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

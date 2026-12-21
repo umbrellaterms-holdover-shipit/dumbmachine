@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1ui_1_1_performance_view" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ui::PerformanceView</compoundname>
+    <innerclass refid="interfacedumbmachine_1_1ui_1_1_performance_view_1_1_work" prot="public">dumbmachine::ui::PerformanceView::Work</innerclass>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_performance_view_1afeb78e93301c9a3f943bc2eb200dc412" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.ui.PerformanceView.PerformanceView</definition>
+        <argsstring>()</argsstring>
+        <name>PerformanceView</name>
+        <qualifiedname>dumbmachine.ui.PerformanceView.PerformanceView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/PerformanceView.java" line="21" column="13" bodyfile="src/main/java/dumbmachine/ui/PerformanceView.java" bodystart="21" bodyend="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_performance_view_1a7ae468d985b529b00fbcdf518d3504fd" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>VBox</type>
+        <definition>static VBox dumbmachine.ui.PerformanceView.open</definition>
+        <argsstring>(Executor worker, Path db)</argsstring>
+        <name>open</name>
+        <qualifiedname>dumbmachine.ui.PerformanceView.open</qualifiedname>
+        <param>
+          <type>Executor</type>
+          <declname>worker</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/PerformanceView.java" line="23" column="24" bodyfile="src/main/java/dumbmachine/ui/PerformanceView.java" bodystart="23" bodyend="149"/>
+        <references refid="classdumbmachine_1_1ui_1_1_performance_view_1a88617c7f70c052b20d4a27e87e57eef8" compoundref="_performance_view_8java" startline="150" endline="153">dumbmachine.ui.PerformanceView.column</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" compoundref="_benchmark_8java" startline="22" endline="34">dumbmachine.evaluation.Benchmark.Measurement</references>
+        <references refid="classdumbmachine_1_1ui_1_1_model_picker_1a7b8b410c0830a56b0af69a912d2e3cb2" compoundref="_model_picker_8java" startline="15" endline="26">dumbmachine.ui.ModelPicker.ModelPicker</references>
+        <references refid="interfacedumbmachine_1_1ui_1_1_performance_view_1_1_work_1ad5f3e42af0199a6bc33464fb39965218">dumbmachine.ui.PerformanceView.Work&lt; T &gt;.run</references>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_performance_view_1a88617c7f70c052b20d4a27e87e57eef8" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ui.PerformanceView.column</definition>
+        <argsstring>(TableView&lt; Benchmark.Measurement &gt; table, String title, Function&lt; Benchmark.Measurement, String &gt; format)</argsstring>
+        <name>column</name>
+        <qualifiedname>dumbmachine.ui.PerformanceView.column</qualifiedname>
+        <param>
+          <type>TableView&lt; <ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" kindref="member">Benchmark.Measurement</ref> &gt;</type>
+          <declname>table</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>title</declname>
+        </param>
+        <param>
+          <type>Function&lt; <ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" kindref="member">Benchmark.Measurement</ref>, String &gt;</type>
+          <declname>format</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/PerformanceView.java" line="150" column="25" bodyfile="src/main/java/dumbmachine/ui/PerformanceView.java" bodystart="150" bodyend="153"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" compoundref="_benchmark_8java" startline="22" endline="34">dumbmachine.evaluation.Benchmark.Measurement</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_performance_view_1a7ae468d985b529b00fbcdf518d3504fd" compoundref="_performance_view_8java" startline="23" endline="149">dumbmachine.ui.PerformanceView.open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_performance_view_1ab7bf59aef16fc888fe53a4edf34d3414" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.ui.PerformanceView.decimal</definition>
+        <argsstring>(Double x)</argsstring>
+        <name>decimal</name>
+        <qualifiedname>dumbmachine.ui.PerformanceView.decimal</qualifiedname>
+        <param>
+          <type>Double</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/PerformanceView.java" line="154" column="27" bodyfile="src/main/java/dumbmachine/ui/PerformanceView.java" bodystart="154" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_performance_view_1abfdbd2304d54489c1cf7653772a89cd4" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.ui.PerformanceView.percent</definition>
+        <argsstring>(Double x)</argsstring>
+        <name>percent</name>
+        <qualifiedname>dumbmachine.ui.PerformanceView.percent</qualifiedname>
+        <param>
+          <type>Double</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/PerformanceView.java" line="155" column="27" bodyfile="src/main/java/dumbmachine/ui/PerformanceView.java" bodystart="155" bodyend="155"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/ui/PerformanceView.java" line="20" column="13" bodyfile="src/main/java/dumbmachine/ui/PerformanceView.java" bodystart="20" bodyend="156"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1ui_1_1_performance_view_1a88617c7f70c052b20d4a27e87e57eef8" prot="private" virt="non-virtual"><scope>dumbmachine::ui::PerformanceView</scope><name>column</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_performance_view_1ab7bf59aef16fc888fe53a4edf34d3414" prot="private" virt="non-virtual"><scope>dumbmachine::ui::PerformanceView</scope><name>decimal</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_performance_view_1a7ae468d985b529b00fbcdf518d3504fd" prot="public" virt="non-virtual"><scope>dumbmachine::ui::PerformanceView</scope><name>open</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_performance_view_1abfdbd2304d54489c1cf7653772a89cd4" prot="private" virt="non-virtual"><scope>dumbmachine::ui::PerformanceView</scope><name>percent</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_performance_view_1afeb78e93301c9a3f943bc2eb200dc412" prot="private" virt="non-virtual"><scope>dumbmachine::ui::PerformanceView</scope><name>PerformanceView</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

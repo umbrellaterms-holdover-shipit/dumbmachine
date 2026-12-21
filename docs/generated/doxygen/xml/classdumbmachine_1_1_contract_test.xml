@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_contract_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ContractTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_contract_test_1a9a054a113c993a3c81f62ee486ea4a0e" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ContractTest.check</definition>
+        <argsstring>(boolean value, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.ContractTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ContractTest.java" line="15" column="25" bodyfile="src/test/java/dumbmachine/ContractTest.java" bodystart="15" bodyend="15"/>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_contract_test_1a83b56e746ba85887256060dbaa5e3426" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.ContractTest.resource</definition>
+        <argsstring>(String name)</argsstring>
+        <name>resource</name>
+        <qualifiedname>dumbmachine.ContractTest.resource</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ContractTest.java" line="16" column="27" bodyfile="src/test/java/dumbmachine/ContractTest.java" bodystart="16" bodyend="18"/>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a0c962de050dbcacaf9829ac61533f58d" compoundref="_contract_test_8java" startline="20" endline="20">dumbmachine.ContractTest.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_contract_test_1a0c962de050dbcacaf9829ac61533f58d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt; String, Object &gt;</type>
+        <definition>static Map&lt; String, Object &gt; dumbmachine.ContractTest.read</definition>
+        <argsstring>(String name)</argsstring>
+        <name>read</name>
+        <qualifiedname>dumbmachine.ContractTest.read</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ContractTest.java" line="20" column="24" bodyfile="src/test/java/dumbmachine/ContractTest.java" bodystart="20" bodyend="20"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1_contract_test_1a0c962de050dbcacaf9829ac61533f58d" compoundref="_contract_test_8java" startline="20" endline="20">dumbmachine.ContractTest.read</references>
+        <references refid="classdumbmachine_1_1_contract_test_1a83b56e746ba85887256060dbaa5e3426" compoundref="_contract_test_8java" startline="16" endline="18">dumbmachine.ContractTest.resource</references>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a3fe3e0d621d4b90753d176bf55510283" compoundref="_contract_test_8java" startline="133" endline="143">dumbmachine.ContractTest.EventFromFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a0c962de050dbcacaf9829ac61533f58d" compoundref="_contract_test_8java" startline="20" endline="20">dumbmachine.ContractTest.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_contract_test_1aef27c01d79a032abe7c7b04dd1ca6bd8" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref></type>
+        <definition>static Ref dumbmachine.ContractTest.ref</definition>
+        <argsstring>(String id)</argsstring>
+        <name>ref</name>
+        <qualifiedname>dumbmachine.ContractTest.ref</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ContractTest.java" line="132" column="24" bodyfile="src/test/java/dumbmachine/ContractTest.java" bodystart="132" bodyend="132"/>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a3fe3e0d621d4b90753d176bf55510283" compoundref="_contract_test_8java" startline="133" endline="143">dumbmachine.ContractTest.EventFromFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_contract_test_1a3fe3e0d621d4b90753d176bf55510283" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" kindref="member">EvidenceService.Event</ref></type>
+        <definition>static EvidenceService.Event dumbmachine.ContractTest.EventFromFixture</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>EventFromFixture</name>
+        <qualifiedname>dumbmachine.ContractTest.EventFromFixture</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ContractTest.java" line="133" column="41" bodyfile="src/test/java/dumbmachine/ContractTest.java" bodystart="133" bodyend="143"/>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" compoundref="_evidence_service_8java" startline="16" endline="32">dumbmachine.api.EvidenceService.Event</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" compoundref="_evidence_service_8java" startline="15" endline="15">dumbmachine.api.EvidenceService.Flink</references>
+        <references refid="classdumbmachine_1_1_contract_test_1a0c962de050dbcacaf9829ac61533f58d" compoundref="_contract_test_8java" startline="20" endline="20">dumbmachine.ContractTest.read</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <references refid="classdumbmachine_1_1_contract_test_1aef27c01d79a032abe7c7b04dd1ca6bd8" compoundref="_contract_test_8java" startline="132" endline="132">dumbmachine.ContractTest.ref</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a3fd7d0349f718fa9657b38c502a96f7b" compoundref="_json_8java" startline="59" endline="59">dumbmachine.oracle.Json.text</references>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ContractTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.ContractTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/ContractTest.java" line="22" column="24" bodyfile="src/test/java/dumbmachine/ContractTest.java" bodystart="22" bodyend="131"/>
+        <references refid="classdumbmachine_1_1_contract_test_1a9a054a113c993a3c81f62ee486ea4a0e" compoundref="_contract_test_8java" startline="15" endline="15">dumbmachine.ContractTest.check</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a5ed607bbbae8a896c6ea4430c03e93c6" compoundref="_evidence_service_8java" startline="46" endline="53">dumbmachine.api.EvidenceService.Conclusion</references>
+        <references refid="classdumbmachine_1_1api_1_1_contract_service_1adb19dd22db66d5ad158637ae244e05d4" compoundref="_contract_service_8java" startline="19" endline="19">dumbmachine.api.ContractService.ContractService</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a93d45bf2d4eb5fd7890aedb97f09ff94" compoundref="_evidence_service_8java" startline="33" endline="38">dumbmachine.api.EvidenceService.Criterion</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a2d05d994904b557c0d95959460bf8255" compoundref="_evidence_service_8java" startline="16" endline="32">dumbmachine.api.EvidenceService.Event</references>
+        <references refid="classdumbmachine_1_1_contract_test_1a3fe3e0d621d4b90753d176bf55510283" compoundref="_contract_test_8java" startline="133" endline="143">dumbmachine.ContractTest.EventFromFixture</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a6afe46b760b71ed1383fda79297ab0fa" compoundref="_evidence_service_8java" startline="13" endline="13">dumbmachine.api.EvidenceService.EvidenceService</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a7c9a7606f8914b51e6f3b30da35cffe7" compoundref="_evidence_service_8java" startline="15" endline="15">dumbmachine.api.EvidenceService.Flink</references>
+        <references refid="classdumbmachine_1_1api_1_1_contract_service_1a87379b687062aeea58cbd99a13e58cb9" compoundref="_contract_service_8java" startline="21" endline="39">dumbmachine.api.ContractService.GenerationRequest</references>
+        <references refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" compoundref="_demo_grammar_8java" startline="14" endline="29">dumbmachine.generation.DemoGrammar.install</references>
+        <references refid="classdumbmachine_1_1api_1_1_evidence_service_1a480bfc6887f3f0ad804770a8784401f4" compoundref="_evidence_service_8java" startline="39" endline="45">dumbmachine.api.EvidenceService.Judgment</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1api_1_1_operation_journal_1a3e2dc81c9192b93d4c39f9c10d727cbd" compoundref="_operation_journal_8java" startline="11" endline="11">dumbmachine.api.OperationJournal.OperationJournal</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_contract_test_1a0c962de050dbcacaf9829ac61533f58d" compoundref="_contract_test_8java" startline="20" endline="20">dumbmachine.ContractTest.read</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <references refid="classdumbmachine_1_1_contract_test_1aef27c01d79a032abe7c7b04dd1ca6bd8" compoundref="_contract_test_8java" startline="132" endline="132">dumbmachine.ContractTest.ref</references>
+        <references refid="classdumbmachine_1_1_contract_test_1a83b56e746ba85887256060dbaa5e3426" compoundref="_contract_test_8java" startline="16" endline="18">dumbmachine.ContractTest.resource</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><ref refid="classdumbmachine_1_1api_1_1_contract" kindref="compound">Contract</ref> production/1.0: canonical boundaries, idempotent operations, event-based evidence, system create/fork/recombine, legacy execute, and expected-head promote over real SQLite + CLIPS. The external modify/proposal-patch operation was retired with the author-driven AAC learning path. </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/ContractTest.java" line="14" column="13" bodyfile="src/test/java/dumbmachine/ContractTest.java" bodystart="14" bodyend="144"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_contract_test_1a9a054a113c993a3c81f62ee486ea4a0e" prot="private" virt="non-virtual"><scope>dumbmachine::ContractTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_contract_test_1a3fe3e0d621d4b90753d176bf55510283" prot="private" virt="non-virtual"><scope>dumbmachine::ContractTest</scope><name>EventFromFixture</name></member>
+      <member refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" prot="public" virt="non-virtual"><scope>dumbmachine::ContractTest</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_contract_test_1a0c962de050dbcacaf9829ac61533f58d" prot="private" virt="non-virtual"><scope>dumbmachine::ContractTest</scope><name>read</name></member>
+      <member refid="classdumbmachine_1_1_contract_test_1aef27c01d79a032abe7c7b04dd1ca6bd8" prot="private" virt="non-virtual"><scope>dumbmachine::ContractTest</scope><name>ref</name></member>
+      <member refid="classdumbmachine_1_1_contract_test_1a83b56e746ba85887256060dbaa5e3426" prot="private" virt="non-virtual"><scope>dumbmachine::ContractTest</scope><name>resource</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_f5a6e16c3e0fccd72acb22b0056b00f0" kind="dir">
+    <compoundname>src/test/java/dumbmachine</compoundname>
+    <innerfile refid="_active_learning_test_8java">ActiveLearningTest.java</innerfile>
+    <innerfile refid="_active_sweep_scale_test_8java">ActiveSweepScaleTest.java</innerfile>
+    <innerfile refid="_active_sweep_test_8java">ActiveSweepTest.java</innerfile>
+    <innerfile refid="_archive_test_8java">ArchiveTest.java</innerfile>
+    <innerfile refid="_benchmark_test_8java">BenchmarkTest.java</innerfile>
+    <innerfile refid="_classification_test_8java">ClassificationTest.java</innerfile>
+    <innerfile refid="_cold_start_acceptance_test_8java">ColdStartAcceptanceTest.java</innerfile>
+    <innerfile refid="_contract_test_8java">ContractTest.java</innerfile>
+    <innerfile refid="_coordinator_continuous_test_8java">CoordinatorContinuousTest.java</innerfile>
+    <innerfile refid="_coordinator_test_8java">CoordinatorTest.java</innerfile>
+    <innerfile refid="_coordinator_walk_8java">CoordinatorWalk.java</innerfile>
+    <innerfile refid="_corpus_bootstrap_test_8java">CorpusBootstrapTest.java</innerfile>
+    <innerfile refid="_discovery_test_8java">DiscoveryTest.java</innerfile>
+    <innerfile refid="_foundation_test_8java">FoundationTest.java</innerfile>
+    <innerfile refid="_gate_c_mechanics_test_8java">GateCMechanicsTest.java</innerfile>
+    <innerfile refid="_gate_f2_chat_test_8java">GateF2ChatTest.java</innerfile>
+    <innerfile refid="_gate_f_chat_test_8java">GateFChatTest.java</innerfile>
+    <innerfile refid="_generate_prose_test_8java">GenerateProseTest.java</innerfile>
+    <innerfile refid="_generation_test_8java">GenerationTest.java</innerfile>
+    <innerfile refid="_learning_context_test_8java">LearningContextTest.java</innerfile>
+    <innerfile refid="_model_settings_test_8java">ModelSettingsTest.java</innerfile>
+    <innerfile refid="_online_learning_test_8java">OnlineLearningTest.java</innerfile>
+    <innerfile refid="_oracle_test_8java">OracleTest.java</innerfile>
+    <innerfile refid="_persistence_test_8java">PersistenceTest.java</innerfile>
+    <innerfile refid="_population_compare_test_8java">PopulationCompareTest.java</innerfile>
+    <innerfile refid="_query_substrate_test_8java">QuerySubstrateTest.java</innerfile>
+    <innerfile refid="_recombination_test_8java">RecombinationTest.java</innerfile>
+    <innerfile refid="_rule_task_correctness_test_8java">RuleTaskCorrectnessTest.java</innerfile>
+    <innerfile refid="_rule_task_test_8java">RuleTaskTest.java</innerfile>
+    <innerfile refid="_sentence_generation_test_8java">SentenceGenerationTest.java</innerfile>
+    <innerfile refid="_source_corpus_test_8java">SourceCorpusTest.java</innerfile>
+    <innerfile refid="_telemetry_test_8java">TelemetryTest.java</innerfile>
+    <innerfile refid="_unified_engine_test_8java">UnifiedEngineTest.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/"/>
+  </compounddef>
+</doxygen>

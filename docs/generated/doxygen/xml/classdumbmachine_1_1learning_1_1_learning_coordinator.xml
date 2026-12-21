@@ -1,0 +1,481 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_learning_coordinator" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::LearningCoordinator</compoundname>
+    <innerclass refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" prot="public">dumbmachine::learning::LearningCoordinator::Author</innerclass>
+    <innerclass refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_stage_log" prot="public">dumbmachine::learning::LearningCoordinator::StageLog</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1a5b42b944a7f3f91866412f9bd1872de4" prot="private" static="yes" mutable="no">
+        <type>final <ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_stage_log" kindref="compound">StageLog</ref></type>
+        <definition>final StageLog dumbmachine.learning.LearningCoordinator.NOOP</definition>
+        <argsstring></argsstring>
+        <name>NOOP</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.NOOP</qualifiedname>
+        <initializer>= (stage, detail) -&gt; {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="47" column="35" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="47" bodyend="47"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6924485cb47503b16dda2e5e62845d61" compoundref="_learning_coordinator_8java" startline="58" endline="58">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1a33fa2a0d0102ce435c72364fd776e88f" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.LearningCoordinator.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="55" column="30" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="55" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" compoundref="_learning_coordinator_8java" startline="303" endline="334">dumbmachine.learning.LearningCoordinator.buildModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a4282d785b6541cbfca9c91a951af67bf" compoundref="_learning_coordinator_8java" startline="56" endline="56">dumbmachine.learning.LearningCoordinator.LearningCoordinator</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" compoundref="_learning_coordinator_8java" startline="240" endline="296">dumbmachine.learning.LearningCoordinator.runContinuous</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.LearningCoordinator.Spec</definition>
+        <argsstring>(String contextKey, long learnerId, int budget, int workers, double exploration, int pool, int maxTasks, String oracleVersion, ActiveSweep.Oracle oracle, Author author)</argsstring>
+        <name>Spec</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.Spec</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>learnerId</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>budget</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>workers</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>exploration</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>pool</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxTasks</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle" kindref="compound">ActiveSweep.Oracle</ref></type>
+          <declname>oracle</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" kindref="compound">Author</ref></type>
+          <declname>author</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="49" column="19" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="49" bodyend="50"/>
+        <referencedby refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" compoundref="_cold_start_acceptance_test_8java" startline="30" endline="149">dumbmachine.ColdStartAcceptanceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" compoundref="_coordinator_continuous_test_8java" startline="27" endline="96">dumbmachine.CoordinatorContinuousTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_test_1ab8eb528044a835eb2bd7a65373f73585" compoundref="_coordinator_test_8java" startline="26" endline="109">dumbmachine.CoordinatorTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_walk_1aad1a8ac3caba11ae60f4c20070f1e8c1" compoundref="_coordinator_walk_8java" startline="39" endline="106">dumbmachine.CoordinatorWalk.main2</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" compoundref="_learning_coordinator_8java" startline="240" endline="296">dumbmachine.learning.LearningCoordinator.runContinuous</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6924485cb47503b16dda2e5e62845d61" compoundref="_learning_coordinator_8java" startline="58" endline="58">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aac0bb8ff19a56f6d2cd731a6d8a11215" compoundref="_learning_coordinator_8java" startline="59" endline="59">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.LearningCoordinator.Cycle</definition>
+        <argsstring>(int sweepJudgments, int queriesExamined, int queriesOpen, int tasksOpened, int promoted, int rejected, int composed, long head, boolean budgetExhausted)</argsstring>
+        <name>Cycle</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.Cycle</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>sweepJudgments</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>queriesExamined</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>queriesOpen</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>tasksOpened</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>promoted</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rejected</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>composed</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>budgetExhausted</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="52" column="19" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="52" bodyend="53"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a24f2373ebf943a3342e4601592d595ac" compoundref="_learning_coordinator_8java" startline="220" endline="229">dumbmachine.learning.LearningCoordinator.Continuous</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_walk_1aad1a8ac3caba11ae60f4c20070f1e8c1" compoundref="_coordinator_walk_8java" startline="39" endline="106">dumbmachine.CoordinatorWalk.main2</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" compoundref="_learning_coordinator_8java" startline="240" endline="296">dumbmachine.learning.LearningCoordinator.runContinuous</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6924485cb47503b16dda2e5e62845d61" compoundref="_learning_coordinator_8java" startline="58" endline="58">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aac0bb8ff19a56f6d2cd731a6d8a11215" compoundref="_learning_coordinator_8java" startline="59" endline="59">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1a4282d785b6541cbfca9c91a951af67bf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.LearningCoordinator.LearningCoordinator</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>LearningCoordinator</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.LearningCoordinator</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="56" column="12" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="56" bodyend="56"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a33fa2a0d0102ce435c72364fd776e88f" compoundref="_learning_coordinator_8java" startline="55">dumbmachine.learning.LearningCoordinator.c</references>
+        <referencedby refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" compoundref="_cold_start_acceptance_test_8java" startline="30" endline="149">dumbmachine.ColdStartAcceptanceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" compoundref="_coordinator_continuous_test_8java" startline="27" endline="96">dumbmachine.CoordinatorContinuousTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_test_1ab8eb528044a835eb2bd7a65373f73585" compoundref="_coordinator_test_8java" startline="26" endline="109">dumbmachine.CoordinatorTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_walk_1aad1a8ac3caba11ae60f4c20070f1e8c1" compoundref="_coordinator_walk_8java" startline="39" endline="106">dumbmachine.CoordinatorWalk.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6924485cb47503b16dda2e5e62845d61" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" kindref="member">Cycle</ref></type>
+        <definition>Cycle dumbmachine.learning.LearningCoordinator.runCycle</definition>
+        <argsstring>(Spec s)</argsstring>
+        <name>runCycle</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.runCycle</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" kindref="member">Spec</ref></type>
+          <declname>s</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="58" column="18" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="58" bodyend="58"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" compoundref="_learning_coordinator_8java" startline="52" endline="53">dumbmachine.learning.LearningCoordinator.Cycle</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a5b42b944a7f3f91866412f9bd1872de4" compoundref="_learning_coordinator_8java" startline="47" endline="47">dumbmachine.learning.LearningCoordinator.NOOP</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6924485cb47503b16dda2e5e62845d61" compoundref="_learning_coordinator_8java" startline="58" endline="58">dumbmachine.learning.LearningCoordinator.runCycle</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" compoundref="_learning_coordinator_8java" startline="49" endline="50">dumbmachine.learning.LearningCoordinator.Spec</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" compoundref="_learning_coordinator_8java" startline="240" endline="296">dumbmachine.learning.LearningCoordinator.runContinuous</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6924485cb47503b16dda2e5e62845d61" compoundref="_learning_coordinator_8java" startline="58" endline="58">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1aac0bb8ff19a56f6d2cd731a6d8a11215" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" kindref="member">Cycle</ref></type>
+        <definition>Cycle dumbmachine.learning.LearningCoordinator.runCycle</definition>
+        <argsstring>(Spec s, StageLog progress)</argsstring>
+        <name>runCycle</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.runCycle</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" kindref="member">Spec</ref></type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_stage_log" kindref="compound">StageLog</ref></type>
+          <declname>progress</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="59" column="18" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="59" bodyend="59"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" compoundref="_learning_coordinator_8java" startline="52" endline="53">dumbmachine.learning.LearningCoordinator.Cycle</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aac0bb8ff19a56f6d2cd731a6d8a11215" compoundref="_learning_coordinator_8java" startline="59" endline="59">dumbmachine.learning.LearningCoordinator.runCycle</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" compoundref="_learning_coordinator_8java" startline="49" endline="50">dumbmachine.learning.LearningCoordinator.Spec</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aac0bb8ff19a56f6d2cd731a6d8a11215" compoundref="_learning_coordinator_8java" startline="59" endline="59">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" kindref="member">Cycle</ref></type>
+        <definition>Cycle dumbmachine.learning.LearningCoordinator.runCycle</definition>
+        <argsstring>(Spec s, StageLog progress, BooleanSupplier pause)</argsstring>
+        <name>runCycle</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.runCycle</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" kindref="member">Spec</ref></type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_stage_log" kindref="compound">StageLog</ref></type>
+          <declname>progress</declname>
+        </param>
+        <param>
+          <type>BooleanSupplier</type>
+          <declname>pause</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="61" column="18" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="61" bodyend="218"/>
+        <references refid="classdumbmachine_1_1learning_1_1_active_sweep_1a75b341e81a6b05806d7e738179fbb562" compoundref="_active_sweep_8java" startline="81" endline="83">dumbmachine.learning.ActiveSweep.ActiveSweep</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" compoundref="_learning_coordinator_8java" startline="303" endline="334">dumbmachine.learning.LearningCoordinator.buildModel</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a33fa2a0d0102ce435c72364fd776e88f" compoundref="_learning_coordinator_8java" startline="55">dumbmachine.learning.LearningCoordinator.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1a70b65372a00f44d120fd0b70d1714c30" compoundref="_corpus_bootstrap_8java" startline="60" endline="60">dumbmachine.learning.CorpusBootstrap.CorpusBootstrap</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a273d8e557d0c5f2f7c5a0f68aa5fa0f8" compoundref="_live_telemetry_8java" startline="112" endline="115">dumbmachine.telemetry.LiveTelemetry.count</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1aeec5a2ec5bc282f126fb3f6dab4c8a97" compoundref="_live_telemetry_8java" startline="125" endline="131">dumbmachine.telemetry.LiveTelemetry.countEvent</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" compoundref="_learning_coordinator_8java" startline="52" endline="53">dumbmachine.learning.LearningCoordinator.Cycle</references>
+        <references refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1a1a0fe3c0c7ad92ad7eca9f49a191ea67" compoundref="_corpus_bootstrap_8java" startline="50">dumbmachine.learning.CorpusBootstrap.DEFAULT_WINDOW_MILLIS</references>
+        <references refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap_1aaf921cf938abe78e0c4753b512a2bad3" compoundref="_corpus_bootstrap_8java" startline="48">dumbmachine.learning.CorpusBootstrap.DEFAULT_WINDOW_SENTENCES</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a4a0d85329421d486eaef29962f85a53a" compoundref="_live_telemetry_8java" startline="32">dumbmachine.telemetry.LiveTelemetry.FAILED</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_grammar_miner_1a15efdf97e40f20f5baeeb81dc2ffbfd5" compoundref="_grammar_miner_8java" startline="21" endline="21">dumbmachine.constraints.GrammarMiner.GrammarMiner</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a702807b23f6086655de6d51ab4718bb6" compoundref="_live_telemetry_8java" startline="134" endline="137">dumbmachine.telemetry.LiveTelemetry.instrumented</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a53b3c384743d64784d7a88bfc45cfd73" compoundref="_learning_context_8java" startline="24" endline="24">dumbmachine.learning.LearningContext.LearningContext</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_machine_compose_1aeab81f053b42d6a8d5d769f1731841d5" compoundref="_machine_compose_8java" startline="26" endline="26">dumbmachine.constraints.MachineCompose.MachineCompose</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1learning_1_1_online_materializer_1afbd29f0d15e1a6f7c9d690059f37fd6d" compoundref="_online_materializer_8java" startline="27" endline="27">dumbmachine.learning.OnlineMaterializer.OnlineMaterializer</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a147aa999a21fd490935ee94c8d99cb71" compoundref="_machine_compose_8java" startline="55" endline="57">dumbmachine.constraints.MachineCompose.queryId</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aead94a105b89aacdd180693379a9eea8" compoundref="_rule_task_service_8java" startline="46" endline="46">dumbmachine.constraints.RuleTaskService.RuleTaskService</references>
+        <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a2e5cb2aa96933df11384d8b760c1a46a" compoundref="_session_budget_8java" startline="46" endline="46">dumbmachine.learning.SessionBudget.SessionBudget</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a1bf621eb34a556f3c25883db0e847115" compoundref="_live_telemetry_8java" startline="118" endline="120">dumbmachine.telemetry.LiveTelemetry.setCounter</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" compoundref="_learning_coordinator_8java" startline="49" endline="50">dumbmachine.learning.LearningCoordinator.Spec</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a0d289050ff3ed4d703339c2dcd14ac7d" compoundref="_live_telemetry_8java" startline="92" endline="94">dumbmachine.telemetry.LiveTelemetry.stageEnd</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1adf58b6865828eb36f2e66bb37233ebbf" compoundref="_sql_8java" startline="13">dumbmachine.persistence.Sql.STATEMENTS</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a90fdf585a590b1c9adb6d54b26c6abf5" compoundref="_sql_8java" startline="14">dumbmachine.persistence.Sql.TRANSACTIONS</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1a24f2373ebf943a3342e4601592d595ac" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.LearningCoordinator.Continuous</definition>
+        <argsstring>(Cycle last, int cyclesRun, boolean paused, boolean stopped, boolean noProgress, boolean exhausted, boolean budgetExhausted, long head)</argsstring>
+        <name>Continuous</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.Continuous</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" kindref="member">Cycle</ref></type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>cyclesRun</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>paused</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>stopped</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>noProgress</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>exhausted</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>budgetExhausted</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>head</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="220" column="19" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="220" bodyend="229"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" compoundref="_learning_coordinator_8java" startline="52" endline="53">dumbmachine.learning.LearningCoordinator.Cycle</references>
+        <referencedby refid="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" compoundref="_coordinator_continuous_test_8java" startline="27" endline="96">dumbmachine.CoordinatorContinuousTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" compoundref="_learning_coordinator_8java" startline="240" endline="296">dumbmachine.learning.LearningCoordinator.runContinuous</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a24f2373ebf943a3342e4601592d595ac" kindref="member">Continuous</ref></type>
+        <definition>Continuous dumbmachine.learning.LearningCoordinator.runContinuous</definition>
+        <argsstring>(Spec s, StageLog progress, BooleanSupplier pause, BooleanSupplier stop, int maxCycles)</argsstring>
+        <name>runContinuous</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.runContinuous</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" kindref="member">Spec</ref></type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_stage_log" kindref="compound">StageLog</ref></type>
+          <declname>progress</declname>
+        </param>
+        <param>
+          <type>BooleanSupplier</type>
+          <declname>pause</declname>
+        </param>
+        <param>
+          <type>BooleanSupplier</type>
+          <declname>stop</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxCycles</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Run repeated bounded cycles automatically (continuous autonomous learning, STANDALONE P1): bootstrap/materialize → sweep → mine open queries → task author → score → promote/reject → machine COMPOSE → refresh adopted head → acquire again. Each cycle is bounded by the Spec&apos;s per-cycle budget; the loop keeps going until the caller pauses/stops, a genuine no-progress state is reached (a cycle produced no new judgments, no new tasks and no promotions), or an explicit unrecoverable error. The sweep inside each cycle honors the pause hook at safe boundaries; open queries already resolved are never re-authored (dedupe), and the adopted head is reused on the next cycle. Persists nothing beyond the coordinator&apos;s own durable rows; the caller&apos;s worker owns the connection for the whole loop (no shared CLIPS/SQLite races). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="240" column="23" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="240" bodyend="296"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a33fa2a0d0102ce435c72364fd776e88f" compoundref="_learning_coordinator_8java" startline="55">dumbmachine.learning.LearningCoordinator.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a24f2373ebf943a3342e4601592d595ac" compoundref="_learning_coordinator_8java" startline="220" endline="229">dumbmachine.learning.LearningCoordinator.Continuous</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" compoundref="_learning_coordinator_8java" startline="52" endline="53">dumbmachine.learning.LearningCoordinator.Cycle</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a4a0d85329421d486eaef29962f85a53a" compoundref="_live_telemetry_8java" startline="32">dumbmachine.telemetry.LiveTelemetry.FAILED</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a01cebdf5f2b6f59180239e23e48700c7" compoundref="_session_budget_8java" startline="111" endline="111">dumbmachine.learning.SessionBudget.resetInflight</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1abbaf63b940bc05f98ab80e49b4ac4b17" compoundref="_live_telemetry_8java" startline="58" endline="62">dumbmachine.telemetry.LiveTelemetry.runBegin</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6924485cb47503b16dda2e5e62845d61" compoundref="_learning_coordinator_8java" startline="58" endline="58">dumbmachine.learning.LearningCoordinator.runCycle</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a5547d7d9950a5bef111b64cc6a374025" compoundref="_live_telemetry_8java" startline="67" endline="73">dumbmachine.telemetry.LiveTelemetry.runEnd</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" compoundref="_learning_coordinator_8java" startline="49" endline="50">dumbmachine.learning.LearningCoordinator.Spec</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_live_telemetry_1a301c16042b8222bb6041c69c9283a48d" compoundref="_live_telemetry_8java" startline="172" endline="174">dumbmachine.telemetry.LiveTelemetry.start</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model" kindref="compound">RuleInformedSweepModel</ref></type>
+        <definition>RuleInformedSweepModel dumbmachine.learning.LearningCoordinator.buildModel</definition>
+        <argsstring>(String contextKey, long version)</argsstring>
+        <name>buildModel</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.buildModel</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Rule-informed sweep model over the current head with lazy executable color classification. Scale-safe (REAL_CORPUS_ACCEPTANCE P0): the population enters as a SIZE over one aggregate query — never materialized fragment/query id lists (owner scale: ~74k fragments, millions of queries). All per-predict work is bounded by sparse evidence aggregates and lazily-built color indexes; classification stays lazy and prediction-cache-backed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="303" column="36" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="303" bodyend="334"/>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a33fa2a0d0102ce435c72364fd776e88f" compoundref="_learning_coordinator_8java" startline="55">dumbmachine.learning.LearningCoordinator.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1ae2dfc565438246c09ce3ef5aef3e8243" compoundref="_learning_coordinator_8java" startline="335" endline="339">dumbmachine.learning.LearningCoordinator.confidences</references>
+        <references refid="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" compoundref="_rule_bank_8java" startline="17" endline="38">dumbmachine.generation.RuleBank.load</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a022a2cf975b3bba7f35f2acc081669f2" compoundref="_prediction_cache_8java" startline="23" endline="23">dumbmachine.learning.PredictionCache.Prediction</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1af4945f2eb88866338bd2876fe6092fb8" compoundref="_prediction_cache_8java" startline="26" endline="26">dumbmachine.learning.PredictionCache.PredictionCache</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a83074c14a9db8ad6082adcbca8538379" compoundref="_prediction_cache_8java" startline="30" endline="38">dumbmachine.learning.PredictionCache.rulesHash</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_learning_coordinator_1ae2dfc565438246c09ce3ef5aef3e8243" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt; Long, Double &gt;</type>
+        <definition>static Map&lt; Long, Double &gt; dumbmachine.learning.LearningCoordinator.confidences</definition>
+        <argsstring>(RuleBank.Bank bank)</argsstring>
+        <name>confidences</name>
+        <qualifiedname>dumbmachine.learning.LearningCoordinator.confidences</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" kindref="member">RuleBank.Bank</ref></type>
+          <declname>bank</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="335" column="24" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="335" bodyend="339"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" compoundref="_learning_coordinator_8java" startline="303" endline="334">dumbmachine.learning.LearningCoordinator.buildModel</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>One machine-owned integration cycle (INTEGRATION_COMPLETION §2.B critical path): the machine owns every experiment, source span, membership, grammar, objective and label. From a fresh/invalidated context it cold-starts from ordinary TRAIN corpus material, runs a budgeted active sweep through the configured oracle, mines supported open queries, hands each open query&apos;s evidence to the theory author as a code-only rule task, scores and promotes/rejects by measured policy, then mechanically emits a query-backed COMPOSE rule into a new sealed head so learned classification + composition reach the executable grammar used by generation.</para>
+<para>No paid inference is used to verify implementation: the caller supplies an oracle and an author (production uses the configured models; tests inject scripted fakes). The author receives only the machine-allocated target color, evidence and capability surface — never spans, memberships, grammars, objectives, expected labels or scores. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.learning.LearningCoordinator</label>
+        <link refid="classdumbmachine_1_1learning_1_1_learning_coordinator"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>NOOP</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.LearningCoordinator.StageLog</label>
+        <link refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_stage_log"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/learning/LearningCoordinator.java" line="32" column="13" bodyfile="src/main/java/dumbmachine/learning/LearningCoordinator.java" bodystart="32" bodyend="340"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" prot="private" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>buildModel</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a33fa2a0d0102ce435c72364fd776e88f" prot="private" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1ae2dfc565438246c09ce3ef5aef3e8243" prot="private" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>confidences</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a24f2373ebf943a3342e4601592d595ac" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>Continuous</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>Cycle</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a4282d785b6541cbfca9c91a951af67bf" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>LearningCoordinator</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a5b42b944a7f3f91866412f9bd1872de4" prot="private" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>NOOP</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6525c455a052b56dac3b90519813ccd0" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>runContinuous</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a6924485cb47503b16dda2e5e62845d61" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>runCycle</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aac0bb8ff19a56f6d2cd731a6d8a11215" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>runCycle</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>runCycle</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" prot="public" virt="non-virtual"><scope>dumbmachine::learning::LearningCoordinator</scope><name>Spec</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

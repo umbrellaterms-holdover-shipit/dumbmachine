@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_oracle_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::OracleTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_oracle_test_1abacbf67cde0495e5b11f739348d30137" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.OracleTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.OracleTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/OracleTest.java" line="9" column="25" bodyfile="src/test/java/dumbmachine/OracleTest.java" bodystart="9" bodyend="9"/>
+        <referencedby refid="classdumbmachine_1_1_oracle_test_1a4d10e33022b92e285dfe92421934412e" compoundref="_oracle_test_8java" startline="10" endline="83">dumbmachine.OracleTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_oracle_test_1a4d10e33022b92e285dfe92421934412e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.OracleTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.OracleTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/OracleTest.java" line="10" column="24" bodyfile="src/test/java/dumbmachine/OracleTest.java" bodystart="10" bodyend="83"/>
+        <references refid="classdumbmachine_1_1_oracle_test_1abacbf67cde0495e5b11f739348d30137" compoundref="_oracle_test_8java" startline="9" endline="9">dumbmachine.OracleTest.check</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a9bed91eb49dc08fbdb80516b574636d2" compoundref="_oracle_queue_8java" startline="14" endline="27">dumbmachine.oracle.OracleQueue.Config</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/OracleTest.java" line="8" column="13" bodyfile="src/test/java/dumbmachine/OracleTest.java" bodystart="8" bodyend="84"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_oracle_test_1abacbf67cde0495e5b11f739348d30137" prot="private" virt="non-virtual"><scope>dumbmachine::OracleTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_oracle_test_1a4d10e33022b92e285dfe92421934412e" prot="public" virt="non-virtual"><scope>dumbmachine::OracleTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,268 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1corpus_1_1_transcripts" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::corpus::Transcripts</compoundname>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_transcripts_1a5f1815472723615d6ff8bcaa17a94e08" prot="public" static="yes" mutable="no">
+        <type>final char</type>
+        <definition>final char dumbmachine.corpus.Transcripts.ESC</definition>
+        <argsstring></argsstring>
+        <name>ESC</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.ESC</qualifiedname>
+        <initializer>=&apos;\u0001&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="13" column="30" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="13" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a16b8c98fabba6f88e7ba312f34ca7918" compoundref="_transcripts_8java" startline="75" endline="84">dumbmachine.corpus.Transcripts.escape</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1af6d3762550dc8c9680bf5136a605e7e0" compoundref="_transcripts_8java" startline="45" endline="74">dumbmachine.corpus.Transcripts.restore</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_transcripts_1ac0748aa4f62cead747053d690aa5d640" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.corpus.Transcripts.USER_BOUNDARY</definition>
+        <argsstring></argsstring>
+        <name>USER_BOUNDARY</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.USER_BOUNDARY</qualifiedname>
+        <initializer>=&quot;\u0001U\u0001&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="14" column="32" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="14" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a1d33a272173416012671ec27facff696" compoundref="_transcripts_8java" startline="21" endline="27">dumbmachine.corpus.Transcripts.boundary</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_transcripts_1a015ed08a6fbbca02f547d4319bc6444b" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.corpus.Transcripts.ASSISTANT_BOUNDARY</definition>
+        <argsstring></argsstring>
+        <name>ASSISTANT_BOUNDARY</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.ASSISTANT_BOUNDARY</qualifiedname>
+        <initializer>=&quot;\u0001A\u0001&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="15" column="32" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="15" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a1d33a272173416012671ec27facff696" compoundref="_transcripts_8java" startline="21" endline="27">dumbmachine.corpus.Transcripts.boundary</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_transcripts_1a1e687ff5368dae71b63f4f0890c2a730" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.corpus.Transcripts.END_BOUNDARY</definition>
+        <argsstring></argsstring>
+        <name>END_BOUNDARY</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.END_BOUNDARY</qualifiedname>
+        <initializer>=&quot;\u0001E\u0001&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="16" column="32" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="16" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a25cc38a74e8b8363b214f97788101405" compoundref="_transcripts_8java" startline="29" endline="36">dumbmachine.corpus.Transcripts.serialize</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a376e579f8d5ce673080ea8974cea20b8" compoundref="_transcripts_8java" startline="38" endline="43">dumbmachine.corpus.Transcripts.serializeTurns</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_transcripts_1a29acc65eae713bd1a505bc3f3cc6c8a0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.corpus.Transcripts.Turn</definition>
+        <argsstring>(String role, String text)</argsstring>
+        <name>Turn</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.Turn</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>role</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="17" column="19" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="17" bodyend="17"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1af6d3762550dc8c9680bf5136a605e7e0" compoundref="_transcripts_8java" startline="45" endline="74">dumbmachine.corpus.Transcripts.restore</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_transcripts_1a5454b3ef49c6672cd014836ac0c89d01" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.corpus.Transcripts.Transcripts</definition>
+        <argsstring>()</argsstring>
+        <name>Transcripts</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.Transcripts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="18" column="13" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="18" bodyend="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_transcripts_1a1d33a272173416012671ec27facff696" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.corpus.Transcripts.boundary</definition>
+        <argsstring>(String role)</argsstring>
+        <name>boundary</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.boundary</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>role</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>One contribution boundary in the role of the message (&apos;user&apos; -&gt; USER_BOUNDARY, &apos;assistant&apos; -&gt; ASSISTANT_BOUNDARY). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="21" column="26" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="21" bodyend="27"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a015ed08a6fbbca02f547d4319bc6444b" compoundref="_transcripts_8java" startline="15">dumbmachine.corpus.Transcripts.ASSISTANT_BOUNDARY</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1ac0748aa4f62cead747053d690aa5d640" compoundref="_transcripts_8java" startline="14">dumbmachine.corpus.Transcripts.USER_BOUNDARY</references>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a25cc38a74e8b8363b214f97788101405" compoundref="_transcripts_8java" startline="29" endline="36">dumbmachine.corpus.Transcripts.serialize</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a376e579f8d5ce673080ea8974cea20b8" compoundref="_transcripts_8java" startline="38" endline="43">dumbmachine.corpus.Transcripts.serializeTurns</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_transcripts_1a25cc38a74e8b8363b214f97788101405" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.corpus.Transcripts.serialize</definition>
+        <argsstring>(List&lt; ConversationArchive.Message &gt; messages)</argsstring>
+        <name>serialize</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.serialize</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" kindref="member">ConversationArchive.Message</ref> &gt;</type>
+          <declname>messages</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Serializable exact ordered material: boundary + escaped text per contribution, then the end marker. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="29" column="26" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="29" bodyend="36"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a1d33a272173416012671ec27facff696" compoundref="_transcripts_8java" startline="21" endline="27">dumbmachine.corpus.Transcripts.boundary</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a1e687ff5368dae71b63f4f0890c2a730" compoundref="_transcripts_8java" startline="16">dumbmachine.corpus.Transcripts.END_BOUNDARY</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a16b8c98fabba6f88e7ba312f34ca7918" compoundref="_transcripts_8java" startline="75" endline="84">dumbmachine.corpus.Transcripts.escape</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_transcripts_1a376e579f8d5ce673080ea8974cea20b8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.corpus.Transcripts.serializeTurns</definition>
+        <argsstring>(List&lt; Turn &gt; turns)</argsstring>
+        <name>serializeTurns</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.serializeTurns</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1corpus_1_1_transcripts_1a29acc65eae713bd1a505bc3f3cc6c8a0" kindref="member">Turn</ref> &gt;</type>
+          <declname>turns</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Serialize synthesized turns (used by Chat fixture builders). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="38" column="26" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="38" bodyend="43"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a1d33a272173416012671ec27facff696" compoundref="_transcripts_8java" startline="21" endline="27">dumbmachine.corpus.Transcripts.boundary</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a1e687ff5368dae71b63f4f0890c2a730" compoundref="_transcripts_8java" startline="16">dumbmachine.corpus.Transcripts.END_BOUNDARY</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a16b8c98fabba6f88e7ba312f34ca7918" compoundref="_transcripts_8java" startline="75" endline="84">dumbmachine.corpus.Transcripts.escape</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_transcripts_1af6d3762550dc8c9680bf5136a605e7e0" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1corpus_1_1_transcripts_1a29acc65eae713bd1a505bc3f3cc6c8a0" kindref="member">Turn</ref> &gt;</type>
+        <definition>static List&lt; Turn &gt; dumbmachine.corpus.Transcripts.restore</definition>
+        <argsstring>(String serialized)</argsstring>
+        <name>restore</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.restore</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>serialized</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Exact inverse of <computeroutput><ref refid="classdumbmachine_1_1corpus_1_1_transcripts_1a25cc38a74e8b8363b214f97788101405" kindref="member">serialize</ref></computeroutput>; malformed input is rejected, never guessed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="45" column="24" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="45" bodyend="74"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a5f1815472723615d6ff8bcaa17a94e08" compoundref="_transcripts_8java" startline="13">dumbmachine.corpus.Transcripts.ESC</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a29acc65eae713bd1a505bc3f3cc6c8a0" compoundref="_transcripts_8java" startline="17" endline="17">dumbmachine.corpus.Transcripts.Turn</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1ac5b5caafff832e19af6dc1e5dcddb6d9" compoundref="_transcripts_8java" startline="87" endline="87">dumbmachine.corpus.Transcripts.unescape</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_transcripts_1a16b8c98fabba6f88e7ba312f34ca7918" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.corpus.Transcripts.escape</definition>
+        <argsstring>(String s)</argsstring>
+        <name>escape</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.escape</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="75" column="27" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="75" bodyend="84"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcripts_1a5f1815472723615d6ff8bcaa17a94e08" compoundref="_transcripts_8java" startline="13">dumbmachine.corpus.Transcripts.ESC</references>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a25cc38a74e8b8363b214f97788101405" compoundref="_transcripts_8java" startline="29" endline="36">dumbmachine.corpus.Transcripts.serialize</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1a376e579f8d5ce673080ea8974cea20b8" compoundref="_transcripts_8java" startline="38" endline="43">dumbmachine.corpus.Transcripts.serializeTurns</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_transcripts_1ac5b5caafff832e19af6dc1e5dcddb6d9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.corpus.Transcripts.unescape</definition>
+        <argsstring>(String s)</argsstring>
+        <name>unescape</name>
+        <qualifiedname>dumbmachine.corpus.Transcripts.unescape</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="87" column="27" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="87" bodyend="87"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcripts_1af6d3762550dc8c9680bf5136a605e7e0" compoundref="_transcripts_8java" startline="45" endline="74">dumbmachine.corpus.Transcripts.restore</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Stable reversible transcript serialization (spec §3.1): ordered contributions with literal participant boundary material, escaping collisions so exact message text is preserved. The serialized form is the material the production machine composes over — boundaries are authored literal elements, message texts fill slots. Boundaries use the control character U+0001, which is the one excluded character: any literal U+0001 inside a message is doubled, so a single boundary marker can never be forged by message text. <computeroutput><ref refid="classdumbmachine_1_1corpus_1_1_transcripts_1af6d3762550dc8c9680bf5136a605e7e0" kindref="member">restore</ref></computeroutput> is the exact inverse. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/corpus/Transcripts.java" line="12" column="13" bodyfile="src/main/java/dumbmachine/corpus/Transcripts.java" bodystart="12" bodyend="88"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a015ed08a6fbbca02f547d4319bc6444b" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>ASSISTANT_BOUNDARY</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a1d33a272173416012671ec27facff696" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>boundary</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a1e687ff5368dae71b63f4f0890c2a730" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>END_BOUNDARY</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a5f1815472723615d6ff8bcaa17a94e08" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>ESC</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a16b8c98fabba6f88e7ba312f34ca7918" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>escape</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1af6d3762550dc8c9680bf5136a605e7e0" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>restore</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a25cc38a74e8b8363b214f97788101405" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>serialize</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a376e579f8d5ce673080ea8974cea20b8" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>serializeTurns</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a5454b3ef49c6672cd014836ac0c89d01" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>Transcripts</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1a29acc65eae713bd1a505bc3f3cc6c8a0" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>Turn</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1ac5b5caafff832e19af6dc1e5dcddb6d9" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>unescape</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_transcripts_1ac0748aa4f62cead747053d690aa5d640" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Transcripts</scope><name>USER_BOUNDARY</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

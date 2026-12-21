@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_committee_store" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::CommitteeStore</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_committee_store_1ab840ff59465243ed551d7cfbfc470d41" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.CommitteeStore.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.CommitteeStore.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CommitteeStore.java" line="9" column="30" bodyfile="src/main/java/dumbmachine/learning/CommitteeStore.java" bodystart="9" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_committee_store_1a0e8d86d08567aa1bcf46f9b729c15ef6" compoundref="_committee_store_8java" startline="28" endline="39">dumbmachine.learning.CommitteeStore.add</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_committee_store_1adc47d8865282575cf0bfa7121a5592ee" compoundref="_committee_store_8java" startline="10" endline="10">dumbmachine.learning.CommitteeStore.CommitteeStore</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_committee_store_1a564709aa079055dc543e12e607d5c419" compoundref="_committee_store_8java" startline="11" endline="27">dumbmachine.learning.CommitteeStore.load</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_committee_store_1adc47d8865282575cf0bfa7121a5592ee" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.CommitteeStore.CommitteeStore</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>CommitteeStore</name>
+        <qualifiedname>dumbmachine.learning.CommitteeStore.CommitteeStore</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CommitteeStore.java" line="10" column="12" bodyfile="src/main/java/dumbmachine/learning/CommitteeStore.java" bodystart="10" bodyend="10"/>
+        <references refid="classdumbmachine_1_1learning_1_1_committee_store_1ab840ff59465243ed551d7cfbfc470d41" compoundref="_committee_store_8java" startline="9">dumbmachine.learning.CommitteeStore.c</references>
+        <referencedby refid="classdumbmachine_1_1_active_learning_test_1a84e551bcbc94ec96f4f3cec5875cbff6" compoundref="_active_learning_test_8java" startline="10" endline="46">dumbmachine.ActiveLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_scoring_1a0e42018cb052c5b339f95fdedc815731" compoundref="_active_scoring_8java" startline="23" endline="73">dumbmachine.learning.ActiveScoring.refresh</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_committee_store_1a564709aa079055dc543e12e607d5c419" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_committee" kindref="compound">Committee</ref></type>
+        <definition>Committee dumbmachine.learning.CommitteeStore.load</definition>
+        <argsstring>(long experiment)</argsstring>
+        <name>load</name>
+        <qualifiedname>dumbmachine.learning.CommitteeStore.load</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>experiment</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CommitteeStore.java" line="11" column="22" bodyfile="src/main/java/dumbmachine/learning/CommitteeStore.java" bodystart="11" bodyend="27"/>
+        <references refid="classdumbmachine_1_1learning_1_1_committee_store_1ab840ff59465243ed551d7cfbfc470d41" compoundref="_committee_store_8java" startline="9">dumbmachine.learning.CommitteeStore.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_committee_1a570080401e70489ccc00d81af1c8e01c" compoundref="_committee_8java" startline="18" endline="37">dumbmachine.learning.Committee.Committee</references>
+        <references refid="classdumbmachine_1_1learning_1_1_committee_1ab115bd424b45800587959665f99e04b4" compoundref="_committee_8java" startline="8" endline="13">dumbmachine.learning.Committee.Hypothesis</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_committee_store_1a0e8d86d08567aa1bcf46f9b729c15ef6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.learning.CommitteeStore.add</definition>
+        <argsstring>(long experiment, String label, double prior, Map&lt; Long, Committee.Prediction &gt; predictions)</argsstring>
+        <name>add</name>
+        <qualifiedname>dumbmachine.learning.CommitteeStore.add</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>experiment</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>label</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>prior</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, <ref refid="enumdumbmachine_1_1learning_1_1_committee_1_1_prediction" kindref="compound">Committee.Prediction</ref> &gt;</type>
+          <declname>predictions</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/CommitteeStore.java" line="28" column="17" bodyfile="src/main/java/dumbmachine/learning/CommitteeStore.java" bodystart="28" bodyend="39"/>
+        <references refid="classdumbmachine_1_1learning_1_1_committee_store_1ab840ff59465243ed551d7cfbfc470d41" compoundref="_committee_store_8java" startline="9">dumbmachine.learning.CommitteeStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a4dda89cc234d15406ffcad41a1b8353c" compoundref="_sql_8java" startline="70" endline="75">dumbmachine.persistence.Sql.insert</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><ref refid="classdumbmachine_1_1learning_1_1_committee" kindref="compound">Committee</ref> priors and predictions are persistent; posterior is derived from the observation cache. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/CommitteeStore.java" line="8" column="13" bodyfile="src/main/java/dumbmachine/learning/CommitteeStore.java" bodystart="8" bodyend="40"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_committee_store_1a0e8d86d08567aa1bcf46f9b729c15ef6" prot="public" virt="non-virtual"><scope>dumbmachine::learning::CommitteeStore</scope><name>add</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_committee_store_1ab840ff59465243ed551d7cfbfc470d41" prot="private" virt="non-virtual"><scope>dumbmachine::learning::CommitteeStore</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_committee_store_1adc47d8865282575cf0bfa7121a5592ee" prot="public" virt="non-virtual"><scope>dumbmachine::learning::CommitteeStore</scope><name>CommitteeStore</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_committee_store_1a564709aa079055dc543e12e607d5c419" prot="public" virt="non-virtual"><scope>dumbmachine::learning::CommitteeStore</scope><name>load</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,658 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1evaluation_1_1_benchmark" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::evaluation::Benchmark</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.evaluation.Benchmark.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="37" column="30" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="37" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a1916b27b703413fe8276dc0b4c4bad6a" compoundref="_benchmark_8java" startline="38" endline="38">dumbmachine.evaluation.Benchmark.Benchmark</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a1c07cdfcd37b967be60b1d54feb3608b" compoundref="_benchmark_8java" startline="105" endline="108">dumbmachine.evaluation.Benchmark.heldoutMaterial</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa7c4ba493f4beb8a560153b072da5f5d" compoundref="_benchmark_8java" startline="39" endline="47">dumbmachine.evaluation.Benchmark.prepare</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a07c0f63b23d9c72fbb791284b8b35801" compoundref="_benchmark_8java" startline="114" endline="139">dumbmachine.evaluation.Benchmark.read</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a7efe32e81820725a796e5bb7f2862fbe" compoundref="_benchmark_8java" startline="140" endline="147">dumbmachine.evaluation.Benchmark.recent</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" compoundref="_benchmark_8java" startline="58" endline="90">dumbmachine.evaluation.Benchmark.register</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa4f87ded5dbcc6b7032e665ce1989c0f" compoundref="_benchmark_8java" startline="91" endline="103">dumbmachine.evaluation.Benchmark.size</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a6f5e10fa838932d5018a921269310603" compoundref="_benchmark_8java" startline="110" endline="113">dumbmachine.evaluation.Benchmark.trainingMaterial</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ac43309afb70a2894305f498b4ddf21fc" compoundref="_benchmark_8java" startline="48" endline="52">dumbmachine.evaluation.Benchmark.verify</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.evaluation.Benchmark.Config</definition>
+        <argsstring>(long version, Long excludedRule, long seed, int pool, int depth, int minTokens, int maxTokens, int firingCap, int resultCap, int sampleCap, Duration timeout, OracleQueue.Config oracle)</argsstring>
+        <name>Config</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.Config</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>excludedRule</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>pool</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>depth</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>minTokens</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxTokens</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>firingCap</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>resultCap</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sampleCap</declname>
+        </param>
+        <param>
+          <type>Duration</type>
+          <declname>timeout</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a9bed91eb49dc08fbdb80516b574636d2" kindref="member">OracleQueue.Config</ref></type>
+          <declname>oracle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="12" column="19" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="12" bodyend="21"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a6713fda500872b32033fe31d37f632b8" compoundref="_population_compare_8java" startline="15" endline="22">dumbmachine.population.PopulationCompare.Config</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a0c32498bed4e6a25a9a8eb7bb9a1a4fd" compoundref="_contract_service_8java" startline="373" endline="383">dumbmachine.api.ContractService.evaluate</referencedby>
+        <referencedby refid="classdumbmachine_1_1_benchmark_test_1a353e62df2916cd623a8267d86dcc8e68" compoundref="_benchmark_test_8java" startline="14" endline="79">dumbmachine.BenchmarkTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa7c4ba493f4beb8a560153b072da5f5d" compoundref="_benchmark_8java" startline="39" endline="47">dumbmachine.evaluation.Benchmark.prepare</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a154f8a73bc8b9257512730948c730707" compoundref="_population_compare_8java" startline="36" endline="57">dumbmachine.population.PopulationCompare.prepare</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1adcfc3b8ba09583cf5a6483c357d1d538" compoundref="_benchmark_8java" startline="54" endline="56">dumbmachine.evaluation.Benchmark.register</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" compoundref="_benchmark_8java" startline="58" endline="90">dumbmachine.evaluation.Benchmark.register</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa4f87ded5dbcc6b7032e665ce1989c0f" compoundref="_benchmark_8java" startline="91" endline="103">dumbmachine.evaluation.Benchmark.size</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ac43309afb70a2894305f498b4ddf21fc" compoundref="_benchmark_8java" startline="48" endline="52">dumbmachine.evaluation.Benchmark.verify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.evaluation.Benchmark.Measurement</definition>
+        <argsstring>(long id, long version, Long excludedRule, Long experiment, String oracleVersion, String profile, long unique, long eligible, long novel, long sampled, long valid, long invalid, long uncertain, long unknown, long sampleValidNovel, long sampleNovel, long firings, long derivations, long intermediateFragments, long reusedIntermediates, long elapsedMs, boolean bounded, long payloadBytes, long seedFragments, double meanSeedTokens, long heldoutHits, long heldoutTotal, long attempts, long knownMicros, long accountedMicros)</argsstring>
+        <name>Measurement</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.Measurement</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>excludedRule</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>experiment</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>profile</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>unique</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>eligible</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>novel</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>sampled</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>valid</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>invalid</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>uncertain</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>unknown</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>sampleValidNovel</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>sampleNovel</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>firings</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>derivations</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>intermediateFragments</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>reusedIntermediates</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>elapsedMs</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>bounded</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>payloadBytes</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>seedFragments</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>meanSeedTokens</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>heldoutHits</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>heldoutTotal</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>attempts</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>knownMicros</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>accountedMicros</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="22" column="19" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="22" bodyend="34"/>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_performance_view_1a88617c7f70c052b20d4a27e87e57eef8" compoundref="_performance_view_8java" startline="150" endline="153">dumbmachine.ui.PerformanceView.column</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_performance_view_1a7ae468d985b529b00fbcdf518d3504fd" compoundref="_performance_view_8java" startline="23" endline="149">dumbmachine.ui.PerformanceView.open</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a07c0f63b23d9c72fbb791284b8b35801" compoundref="_benchmark_8java" startline="114" endline="139">dumbmachine.evaluation.Benchmark.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a1916b27b703413fe8276dc0b4c4bad6a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.evaluation.Benchmark.Benchmark</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>Benchmark</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.Benchmark</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="38" column="12" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="38" bodyend="38"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a0c32498bed4e6a25a9a8eb7bb9a1a4fd" compoundref="_contract_service_8java" startline="373" endline="383">dumbmachine.api.ContractService.evaluate</referencedby>
+        <referencedby refid="classdumbmachine_1_1_benchmark_test_1a353e62df2916cd623a8267d86dcc8e68" compoundref="_benchmark_test_8java" startline="14" endline="79">dumbmachine.BenchmarkTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1aa35f12f297a9ba26f8eac2bc7d60f569" compoundref="_population_compare_8java" startline="79" endline="89">dumbmachine.population.PopulationCompare.measure</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1a154f8a73bc8b9257512730948c730707" compoundref="_population_compare_8java" startline="36" endline="57">dumbmachine.population.PopulationCompare.prepare</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1aa7c4ba493f4beb8a560153b072da5f5d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.evaluation.Benchmark.prepare</definition>
+        <argsstring>(Config config)</argsstring>
+        <name>prepare</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.prepare</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" kindref="member">Config</ref></type>
+          <declname>config</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="39" column="17" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="39" bodyend="47"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1adcfc3b8ba09583cf5a6483c357d1d538" compoundref="_benchmark_8java" startline="54" endline="56">dumbmachine.evaluation.Benchmark.register</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ac43309afb70a2894305f498b4ddf21fc" compoundref="_benchmark_8java" startline="48" endline="52">dumbmachine.evaluation.Benchmark.verify</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1adcfc3b8ba09583cf5a6483c357d1d538" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.evaluation.Benchmark.register</definition>
+        <argsstring>(Config config, Collection&lt; String &gt; raw, long firings, long derivations, long elapsedMs, boolean bounded)</argsstring>
+        <name>register</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.register</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" kindref="member">Config</ref></type>
+          <declname>config</declname>
+        </param>
+        <param>
+          <type>Collection&lt; String &gt;</type>
+          <declname>raw</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>firings</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>derivations</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>elapsedMs</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>bounded</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Also used by offline fixtures. Caller supplies distinct composed surfaces from the specified run. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="54" column="17" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="54" bodyend="56"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1adcfc3b8ba09583cf5a6483c357d1d538" compoundref="_benchmark_8java" startline="54" endline="56">dumbmachine.evaluation.Benchmark.register</references>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa7c4ba493f4beb8a560153b072da5f5d" compoundref="_benchmark_8java" startline="39" endline="47">dumbmachine.evaluation.Benchmark.prepare</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1adcfc3b8ba09583cf5a6483c357d1d538" compoundref="_benchmark_8java" startline="54" endline="56">dumbmachine.evaluation.Benchmark.register</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.evaluation.Benchmark.register</definition>
+        <argsstring>(Config config, Collection&lt; String &gt; raw, long firings, long derivations, long intermediateFragments, long reusedIntermediates, long elapsedMs, boolean bounded)</argsstring>
+        <name>register</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.register</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" kindref="member">Config</ref></type>
+          <declname>config</declname>
+        </param>
+        <param>
+          <type>Collection&lt; String &gt;</type>
+          <declname>raw</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>firings</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>derivations</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>intermediateFragments</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>reusedIntermediates</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>elapsedMs</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>bounded</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Full registration including intermediate-fragment productivity (0 when offline fixtures did not measure it). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="58" column="17" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="58" bodyend="90"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a1c07cdfcd37b967be60b1d54feb3608b" compoundref="_benchmark_8java" startline="105" endline="108">dumbmachine.evaluation.Benchmark.heldoutMaterial</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a4dda89cc234d15406ffcad41a1b8353c" compoundref="_sql_8java" startline="70" endline="75">dumbmachine.persistence.Sql.insert</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ab8ddd6bf67e4f57cb03485a97d848b4b" compoundref="_benchmark_8java" startline="36" endline="36">dumbmachine.evaluation.Benchmark.Size</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa4f87ded5dbcc6b7032e665ce1989c0f" compoundref="_benchmark_8java" startline="91" endline="103">dumbmachine.evaluation.Benchmark.size</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1adf6033da0405f58a9c6d0a18f9fdcc19" compoundref="_benchmark_8java" startline="35" endline="35">dumbmachine.evaluation.Benchmark.Surface</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a6f5e10fa838932d5018a921269310603" compoundref="_benchmark_8java" startline="110" endline="113">dumbmachine.evaluation.Benchmark.trainingMaterial</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ac43309afb70a2894305f498b4ddf21fc" compoundref="_benchmark_8java" startline="48" endline="52">dumbmachine.evaluation.Benchmark.verify</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a07c0f63b23d9c72fbb791284b8b35801" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" kindref="member">Measurement</ref></type>
+        <definition>Measurement dumbmachine.evaluation.Benchmark.read</definition>
+        <argsstring>(long id)</argsstring>
+        <name>read</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.read</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>id</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="114" column="24" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="114" bodyend="139"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" compoundref="_benchmark_8java" startline="22" endline="34">dumbmachine.evaluation.Benchmark.Measurement</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a7efe32e81820725a796e5bb7f2862fbe" compoundref="_benchmark_8java" startline="140" endline="147">dumbmachine.evaluation.Benchmark.recent</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a7efe32e81820725a796e5bb7f2862fbe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" kindref="member">Measurement</ref> &gt;</type>
+        <definition>List&lt; Measurement &gt; dumbmachine.evaluation.Benchmark.recent</definition>
+        <argsstring>(int limit)</argsstring>
+        <name>recent</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.recent</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>limit</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="140" column="17" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="140" bodyend="147"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a07c0f63b23d9c72fbb791284b8b35801" compoundref="_benchmark_8java" startline="114" endline="139">dumbmachine.evaluation.Benchmark.read</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1adf6033da0405f58a9c6d0a18f9fdcc19" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.evaluation.Benchmark.Surface</definition>
+        <argsstring>(String text, boolean novel, boolean heldout)</argsstring>
+        <name>Surface</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.Surface</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>novel</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>heldout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="35" column="20" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="35" bodyend="35"/>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" compoundref="_benchmark_8java" startline="58" endline="90">dumbmachine.evaluation.Benchmark.register</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1ab8ddd6bf67e4f57cb03485a97d848b4b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.evaluation.Benchmark.Size</definition>
+        <argsstring>(long bytes, long seeds, double mean)</argsstring>
+        <name>Size</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.Size</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>seeds</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>mean</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="36" column="20" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="36" bodyend="36"/>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" compoundref="_benchmark_8java" startline="58" endline="90">dumbmachine.evaluation.Benchmark.register</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa4f87ded5dbcc6b7032e665ce1989c0f" compoundref="_benchmark_8java" startline="91" endline="103">dumbmachine.evaluation.Benchmark.size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1ac43309afb70a2894305f498b4ddf21fc" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.evaluation.Benchmark.verify</definition>
+        <argsstring>(Config config)</argsstring>
+        <name>verify</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.verify</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" kindref="member">Config</ref></type>
+          <declname>config</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="48" column="18" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="48" bodyend="52"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa7c4ba493f4beb8a560153b072da5f5d" compoundref="_benchmark_8java" startline="39" endline="47">dumbmachine.evaluation.Benchmark.prepare</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" compoundref="_benchmark_8java" startline="58" endline="90">dumbmachine.evaluation.Benchmark.register</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1aa4f87ded5dbcc6b7032e665ce1989c0f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ab8ddd6bf67e4f57cb03485a97d848b4b" kindref="member">Size</ref></type>
+        <definition>Size dumbmachine.evaluation.Benchmark.size</definition>
+        <argsstring>(Config config)</argsstring>
+        <name>size</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.size</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" kindref="member">Config</ref></type>
+          <declname>config</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="91" column="18" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="91" bodyend="103"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ab8ddd6bf67e4f57cb03485a97d848b4b" compoundref="_benchmark_8java" startline="36" endline="36">dumbmachine.evaluation.Benchmark.Size</references>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" compoundref="_benchmark_8java" startline="58" endline="90">dumbmachine.evaluation.Benchmark.register</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a1c07cdfcd37b967be60b1d54feb3608b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.evaluation.Benchmark.heldoutMaterial</definition>
+        <argsstring>(Connection c, String surface)</argsstring>
+        <name>heldoutMaterial</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.heldoutMaterial</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>surface</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Exact surface present as a TEST sentence or a TEST-corpus source span (immutable holdout material). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="105" column="27" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="105" bodyend="108"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a604c161403dbf7aa841525d6d65127bf" compoundref="_oracle_queue_8java" startline="40" endline="75">dumbmachine.oracle.OracleQueue.createInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_chat_store_1a8f72348e44d38a5fc89afd2b543ad4bd" compoundref="_chat_store_8java" startline="122" endline="139">dumbmachine.generation.ChatStore.liveContributions</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d2_scope_test_1a934634ee5ed8fb758a27412d35497a63" compoundref="_gate_d2_scope_test_8java" startline="33" endline="103">dumbmachine.GateD2ScopeTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_online_materializer_1a8cbe7d94a9e7e492dfe70ddd58692773" compoundref="_online_materializer_8java" startline="33" endline="64">dumbmachine.learning.OnlineMaterializer.materialize</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_chat_store_1a3a606917e2610274ef262b3af53f18c1" compoundref="_chat_store_8java" startline="162" endline="191">dumbmachine.generation.ChatStore.materializeLiveAsMessages</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" compoundref="_benchmark_8java" startline="58" endline="90">dumbmachine.evaluation.Benchmark.register</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a6f5e10fa838932d5018a921269310603" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.evaluation.Benchmark.trainingMaterial</definition>
+        <argsstring>(Connection c, String surface)</argsstring>
+        <name>trainingMaterial</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.trainingMaterial</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>surface</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Exact surface present as a TRAIN sentence or a TRAIN-corpus source span (seen training material). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="110" column="27" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="110" bodyend="113"/>
+        <references refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" compoundref="_benchmark_8java" startline="37">dumbmachine.evaluation.Benchmark.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" compoundref="_benchmark_8java" startline="58" endline="90">dumbmachine.evaluation.Benchmark.register</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1evaluation_1_1_benchmark_1a47d60992f71cb93f92e3c5227aaa93c6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double[]</type>
+        <definition>static double[] dumbmachine.evaluation.Benchmark.interval</definition>
+        <argsstring>(long success, long total)</argsstring>
+        <name>interval</name>
+        <qualifiedname>dumbmachine.evaluation.Benchmark.interval</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>success</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>total</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Wilson interval over sampled binary outcomes (approximate; conservative for finite pools). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="149" column="26" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="149" bodyend="154"/>
+        <referencedby refid="classdumbmachine_1_1improvement_1_1_promotion_1adf010a2f0f1ecaf4cd1ab7998d9abcff" compoundref="_promotion_8java" startline="24" endline="28">dumbmachine.improvement.Promotion.bound</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_population_compare_1aa35f12f297a9ba26f8eac2bc7d60f569" compoundref="_population_compare_8java" startline="79" endline="89">dumbmachine.population.PopulationCompare.measure</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Fixed-budget development measurement. Random validation sample frozen before labels are read. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/evaluation/Benchmark.java" line="11" column="13" bodyfile="src/main/java/dumbmachine/evaluation/Benchmark.java" bodystart="11" bodyend="155"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a1916b27b703413fe8276dc0b4c4bad6a" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>Benchmark</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a9af416066ad408acd4be5c561cd62952" prot="private" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>Config</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a1c07cdfcd37b967be60b1d54feb3608b" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>heldoutMaterial</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a47d60992f71cb93f92e3c5227aaa93c6" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>interval</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aed92b5abfaa1678b45866b898879c28b" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>Measurement</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa7c4ba493f4beb8a560153b072da5f5d" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>prepare</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a07c0f63b23d9c72fbb791284b8b35801" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>read</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a7efe32e81820725a796e5bb7f2862fbe" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>recent</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1adcfc3b8ba09583cf5a6483c357d1d538" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>register</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a062ba0c265329ff342d03ba0ca9e2ec4" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>register</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ab8ddd6bf67e4f57cb03485a97d848b4b" prot="private" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>Size</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa4f87ded5dbcc6b7032e665ce1989c0f" prot="private" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>size</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1adf6033da0405f58a9c6d0a18f9fdcc19" prot="private" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>Surface</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a6f5e10fa838932d5018a921269310603" prot="public" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>trainingMaterial</name></member>
+      <member refid="classdumbmachine_1_1evaluation_1_1_benchmark_1ac43309afb70a2894305f498b4ddf21fc" prot="private" virt="non-virtual"><scope>dumbmachine::evaluation::Benchmark</scope><name>verify</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

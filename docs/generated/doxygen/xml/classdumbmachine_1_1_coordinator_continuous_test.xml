@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_coordinator_continuous_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::CoordinatorContinuousTest</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_coordinator_continuous_test_1afd172b6116889ba52ccb54ce9879e381" prot="private" static="yes" mutable="no">
+        <type>final Set&lt; String &gt;</type>
+        <definition>final Set&lt;String&gt; dumbmachine.CoordinatorContinuousTest.animals</definition>
+        <argsstring></argsstring>
+        <name>animals</name>
+        <qualifiedname>dumbmachine.CoordinatorContinuousTest.animals</qualifiedname>
+        <initializer>=Set.of(&quot;dogs&quot;,&quot;cats&quot;,&quot;birds&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/CoordinatorContinuousTest.java" line="25" column="30" bodyfile="src/test/java/dumbmachine/CoordinatorContinuousTest.java" bodystart="25" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" compoundref="_coordinator_continuous_test_8java" startline="27" endline="96">dumbmachine.CoordinatorContinuousTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_coordinator_continuous_test_1a45f4ae194538eb071e487df4be8ffa03" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.CoordinatorContinuousTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.CoordinatorContinuousTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/CoordinatorContinuousTest.java" line="24" column="25" bodyfile="src/test/java/dumbmachine/CoordinatorContinuousTest.java" bodystart="24" bodyend="24"/>
+        <referencedby refid="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" compoundref="_coordinator_continuous_test_8java" startline="27" endline="96">dumbmachine.CoordinatorContinuousTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.CoordinatorContinuousTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.CoordinatorContinuousTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/CoordinatorContinuousTest.java" line="27" column="24" bodyfile="src/test/java/dumbmachine/CoordinatorContinuousTest.java" bodystart="27" bodyend="96"/>
+        <references refid="classdumbmachine_1_1_coordinator_continuous_test_1afd172b6116889ba52ccb54ce9879e381" compoundref="_coordinator_continuous_test_8java" startline="25">dumbmachine.CoordinatorContinuousTest.animals</references>
+        <references refid="classdumbmachine_1_1_coordinator_continuous_test_1a45f4ae194538eb071e487df4be8ffa03" compoundref="_coordinator_continuous_test_8java" startline="24" endline="24">dumbmachine.CoordinatorContinuousTest.check</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a24f2373ebf943a3342e4601592d595ac" compoundref="_learning_coordinator_8java" startline="220" endline="229">dumbmachine.learning.LearningCoordinator.Continuous</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" compoundref="_demo_grammar_8java" startline="14" endline="29">dumbmachine.generation.DemoGrammar.install</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1aee7bdb062494feee76a0f453893cd703" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.INVALID</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a4282d785b6541cbfca9c91a951af67bf" compoundref="_learning_coordinator_8java" startline="56" endline="56">dumbmachine.learning.LearningCoordinator.LearningCoordinator</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1learning_1_1_session_budget_1aee3791dccf0fbda656d418b19e621c50" compoundref="_session_budget_8java" startline="54" endline="58">dumbmachine.learning.SessionBudget.setLimit</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" compoundref="_learning_coordinator_8java" startline="49" endline="50">dumbmachine.learning.LearningCoordinator.Spec</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1ae875ba498560912d7b5f19517819bc0b" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.VALID</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>STANDALONE P1 acceptance — continuous autonomous learning through the production coordinator (offline, in-memory, real native CLIPS, scripted oracle/author at the external inference boundary only, no paid inference). Verifies <javadoccode>runContinuous</javadoccode> runs REPEATED bounded cycles automatically (bootstrap→sweep→mine→task→score→promote→COMPOSE→reuse head→acquire again) with no per-cycle button clicks, and that the adopted head from one cycle is reused as the base for the next (successive cycles advance the head). Also verifies pause/resume semantics: a pause hook stops the loop at a safe boundary and a follow-up call resumes from the durable head/context without re-authoring an already-resolved query. </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/CoordinatorContinuousTest.java" line="23" column="13" bodyfile="src/test/java/dumbmachine/CoordinatorContinuousTest.java" bodystart="23" bodyend="97"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_coordinator_continuous_test_1afd172b6116889ba52ccb54ce9879e381" prot="private" virt="non-virtual"><scope>dumbmachine::CoordinatorContinuousTest</scope><name>animals</name></member>
+      <member refid="classdumbmachine_1_1_coordinator_continuous_test_1a45f4ae194538eb071e487df4be8ffa03" prot="private" virt="non-virtual"><scope>dumbmachine::CoordinatorContinuousTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" prot="public" virt="non-virtual"><scope>dumbmachine::CoordinatorContinuousTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

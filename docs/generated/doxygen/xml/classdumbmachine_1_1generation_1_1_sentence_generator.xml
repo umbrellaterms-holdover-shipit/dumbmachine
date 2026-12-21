@@ -1,0 +1,380 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1generation_1_1_sentence_generator" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::generation::SentenceGenerator</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a480f3a061f260564de23c105174ee5d1" prot="private" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.generation.SentenceGenerator.TERMINAL</definition>
+        <argsstring></argsstring>
+        <name>TERMINAL</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.TERMINAL</qualifiedname>
+        <initializer>=&quot;.!?…&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="19" column="33" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a8fd7b871a8a61fac185bf03d03fc3e95" prot="private" static="yes" mutable="no">
+        <type>final char[]</type>
+        <definition>final char [] dumbmachine.generation.SentenceGenerator.TERMINAL_CHARS</definition>
+        <argsstring></argsstring>
+        <name>TERMINAL_CHARS</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.TERMINAL_CHARS</qualifiedname>
+        <initializer>={&apos;.&apos;,&apos;!&apos;,&apos;?&apos;,&apos;…&apos;}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="20" column="31" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="20" bodyend="20"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a67f7064cf59380cb6adebc65574854e9" compoundref="_sentence_generator_8java" startline="113" endline="118">dumbmachine.generation.SentenceGenerator.endsTerminal</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a5311727d4f51be60adf3658bbdceec83" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.generation.SentenceGenerator.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="22" column="30" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="22" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a6e432c75e26d7976857d63d877c988d1" compoundref="_sentence_generator_8java" startline="54" endline="68">dumbmachine.generation.SentenceGenerator.minSentenceTokens</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1aac3ea8875ec2e6d6b9289eafc35133e2" compoundref="_sentence_generator_8java" startline="32" endline="50">dumbmachine.generation.SentenceGenerator.sentenceColor</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a91843f2b3b49a9a62fd4eff4e40b1620" compoundref="_sentence_generator_8java" startline="23" endline="23">dumbmachine.generation.SentenceGenerator.SentenceGenerator</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a91843f2b3b49a9a62fd4eff4e40b1620" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.generation.SentenceGenerator.SentenceGenerator</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>SentenceGenerator</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.SentenceGenerator</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="23" column="12" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="23" bodyend="23"/>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a5311727d4f51be60adf3658bbdceec83" compoundref="_sentence_generator_8java" startline="22">dumbmachine.generation.SentenceGenerator.c</references>
+        <referencedby refid="classdumbmachine_1_1_sentence_generation_test_1a4b430bca49b0ee270f6b4d1d3925d07e" compoundref="_sentence_generation_test_8java" startline="21" endline="84">dumbmachine.SentenceGenerationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_generate_view_1a8b40ae9f00db7519247f60f1548d1d1a" compoundref="_generate_view_8java" startline="38" endline="120">dumbmachine.ui.GenerateView.open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1ab9deace42f2b27d9bfd83958f6795641" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.SentenceGenerator.SentenceColor</definition>
+        <argsstring>(long color, List&lt; String &gt; terminalMaterials, boolean capitalize)</argsstring>
+        <name>SentenceColor</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.SentenceColor</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>color</declname>
+        </param>
+        <param>
+          <type>List&lt; String &gt;</type>
+          <declname>terminalMaterials</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>capitalize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="25" column="19" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="25" bodyend="25"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1aac3ea8875ec2e6d6b9289eafc35133e2" compoundref="_sentence_generator_8java" startline="32" endline="50">dumbmachine.generation.SentenceGenerator.sentenceColor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1aac3ea8875ec2e6d6b9289eafc35133e2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Optional&lt; <ref refid="classdumbmachine_1_1generation_1_1_sentence_generator_1ab9deace42f2b27d9bfd83958f6795641" kindref="member">SentenceColor</ref> &gt;</type>
+        <definition>Optional&lt; SentenceColor &gt; dumbmachine.generation.SentenceGenerator.sentenceColor</definition>
+        <argsstring>(long version)</argsstring>
+        <name>sentenceColor</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.sentenceColor</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Identify the sentence color(s) of a sealed version from its COMPOSE productions. A production contributes a terminal-punctuation material when its literal elements, concatenated, end with one of the terminal punctuation marks as learned literal material. Capitalization is required when the version carries at least one such sentence production whose first literal begins with an uppercase letter. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="32" column="21" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="32" bodyend="50"/>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a5311727d4f51be60adf3658bbdceec83" compoundref="_sentence_generator_8java" startline="22">dumbmachine.generation.SentenceGenerator.c</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a67f7064cf59380cb6adebc65574854e9" compoundref="_sentence_generator_8java" startline="113" endline="118">dumbmachine.generation.SentenceGenerator.endsTerminal</references>
+        <references refid="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" compoundref="_rule_bank_8java" startline="17" endline="38">dumbmachine.generation.RuleBank.load</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1ab9deace42f2b27d9bfd83958f6795641" compoundref="_sentence_generator_8java" startline="25" endline="25">dumbmachine.generation.SentenceGenerator.SentenceColor</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a6e432c75e26d7976857d63d877c988d1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int dumbmachine.generation.SentenceGenerator.minSentenceTokens</definition>
+        <argsstring>(long version)</argsstring>
+        <name>minSentenceTokens</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.minSentenceTokens</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Smallest complete-sentence token length among the version&apos;s terminal productions (the minTokens floor for the sentence path). Returns <javadoccode>-1</javadoccode> when no sentence color exists. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="54" column="16" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="54" bodyend="68"/>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a5311727d4f51be60adf3658bbdceec83" compoundref="_sentence_generator_8java" startline="22">dumbmachine.generation.SentenceGenerator.c</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a67f7064cf59380cb6adebc65574854e9" compoundref="_sentence_generator_8java" startline="113" endline="118">dumbmachine.generation.SentenceGenerator.endsTerminal</references>
+        <references refid="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" compoundref="_rule_bank_8java" startline="17" endline="38">dumbmachine.generation.RuleBank.load</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a057c1f7a0dc3c374198b10c5aacd3130" compoundref="_sentence_generator_8java" startline="119" endline="124">dumbmachine.generation.SentenceGenerator.tokenizeCount</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a1e4f54fddef7ce9de4c0d239747c8c15" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.SentenceGenerator.Request</definition>
+        <argsstring>(long version, long seed, int pool, int count, Duration timeout)</argsstring>
+        <name>Request</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.Request</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>pool</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>Duration</type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="70" column="19" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="70" bodyend="75"/>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a1e4f54fddef7ce9de4c0d239747c8c15" compoundref="_sentence_generator_8java" startline="70" endline="75">dumbmachine.generation.SentenceGenerator.Request</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1_sentence_generation_test_1a4b430bca49b0ee270f6b4d1d3925d07e" compoundref="_sentence_generation_test_8java" startline="21" endline="84">dumbmachine.SentenceGenerationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_generate_view_1a8b40ae9f00db7519247f60f1548d1d1a" compoundref="_generate_view_8java" startline="38" endline="120">dumbmachine.ui.GenerateView.open</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a1e4f54fddef7ce9de4c0d239747c8c15" compoundref="_sentence_generator_8java" startline="70" endline="75">dumbmachine.generation.SentenceGenerator.Request</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a9d40ba371382edc4bdc2bd86e057a435" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.SentenceGenerator.Output</definition>
+        <argsstring>(String surface, long fragment, long derivation, int observedSlots, int predictedSlots, String trace)</argsstring>
+        <name>Output</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.Output</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>surface</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragment</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>derivation</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>observedSlots</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>predictedSlots</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>trace</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="76" column="19" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="76" bodyend="76"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a15af128baf7b81f2ac44986a18761852" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.SentenceGenerator.Result</definition>
+        <argsstring>(List&lt; Output &gt; outputs, long firings, int candidates, int uniqueSurfaces, boolean truncated, int requested, int produced, String status)</argsstring>
+        <name>Result</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.Result</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a9d40ba371382edc4bdc2bd86e057a435" kindref="member">Output</ref> &gt;</type>
+          <declname>outputs</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>firings</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>candidates</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>uniqueSurfaces</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>truncated</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>requested</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>produced</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>status</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="77" column="19" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="77" bodyend="79"/>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a15af128baf7b81f2ac44986a18761852" compoundref="_sentence_generator_8java" startline="77" endline="79">dumbmachine.generation.SentenceGenerator.Result</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_generate_view_1a8b40ae9f00db7519247f60f1548d1d1a" compoundref="_generate_view_8java" startline="38" endline="120">dumbmachine.ui.GenerateView.open</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a15af128baf7b81f2ac44986a18761852" compoundref="_sentence_generator_8java" startline="77" endline="79">dumbmachine.generation.SentenceGenerator.Result</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a15af128baf7b81f2ac44986a18761852" kindref="member">Result</ref></type>
+        <definition>Result dumbmachine.generation.SentenceGenerator.generate</definition>
+        <argsstring>(Request req)</argsstring>
+        <name>generate</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.generate</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a1e4f54fddef7ce9de4c0d239747c8c15" kindref="member">Request</ref></type>
+          <declname>req</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Run the sentence path: target the sentence color, admit only complete compositions ending in the learned terminal punctuation (capitalized when required), never bare seeds, carry slot basis, and report honest shortfall/repeats. Zero oracle calls. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="84" column="19" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="84" bodyend="111"/>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a5311727d4f51be60adf3658bbdceec83" compoundref="_sentence_generator_8java" startline="22">dumbmachine.generation.SentenceGenerator.c</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a67f7064cf59380cb6adebc65574854e9" compoundref="_sentence_generator_8java" startline="113" endline="118">dumbmachine.generation.SentenceGenerator.endsTerminal</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a6e432c75e26d7976857d63d877c988d1" compoundref="_sentence_generator_8java" startline="54" endline="68">dumbmachine.generation.SentenceGenerator.minSentenceTokens</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a9d40ba371382edc4bdc2bd86e057a435" compoundref="_sentence_generator_8java" startline="76" endline="76">dumbmachine.generation.SentenceGenerator.Output</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a1e4f54fddef7ce9de4c0d239747c8c15" compoundref="_sentence_generator_8java" startline="70" endline="75">dumbmachine.generation.SentenceGenerator.Request</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a15af128baf7b81f2ac44986a18761852" compoundref="_sentence_generator_8java" startline="77" endline="79">dumbmachine.generation.SentenceGenerator.Result</references>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1aac3ea8875ec2e6d6b9289eafc35133e2" compoundref="_sentence_generator_8java" startline="32" endline="50">dumbmachine.generation.SentenceGenerator.sentenceColor</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a67f7064cf59380cb6adebc65574854e9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.generation.SentenceGenerator.endsTerminal</definition>
+        <argsstring>(String s)</argsstring>
+        <name>endsTerminal</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.endsTerminal</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="113" column="28" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="113" bodyend="118"/>
+        <references refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a8fd7b871a8a61fac185bf03d03fc3e95" compoundref="_sentence_generator_8java" startline="20" endline="20">dumbmachine.generation.SentenceGenerator.TERMINAL_CHARS</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a6e432c75e26d7976857d63d877c988d1" compoundref="_sentence_generator_8java" startline="54" endline="68">dumbmachine.generation.SentenceGenerator.minSentenceTokens</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1aac3ea8875ec2e6d6b9289eafc35133e2" compoundref="_sentence_generator_8java" startline="32" endline="50">dumbmachine.generation.SentenceGenerator.sentenceColor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_sentence_generator_1a057c1f7a0dc3c374198b10c5aacd3130" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int dumbmachine.generation.SentenceGenerator.tokenizeCount</definition>
+        <argsstring>(String m)</argsstring>
+        <name>tokenizeCount</name>
+        <qualifiedname>dumbmachine.generation.SentenceGenerator.tokenizeCount</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>m</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="119" column="24" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="119" bodyend="124"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a6e432c75e26d7976857d63d877c988d1" compoundref="_sentence_generator_8java" startline="54" endline="68">dumbmachine.generation.SentenceGenerator.minSentenceTokens</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Sentence-level generation (plan Section 7, mandate Section 6). The simple Generate screen must produce bona fide complete corpus-derived sentence compositions from the learned grammar, never arbitrary seed/intermediate fragments. A sentence color is a color that is the output of at least one COMPOSE production whose concatenated literal material ends with learned terminal punctuation (period/question/exclamation). The generator then admits ONLY outputs at that sentence color whose derivation is a complete composition (derivation != null, never a bare seed) whose material ends with the learned terminal punctuation and is capitalized when the grammar requires it. Each output carries its slot basis (observed vs predicted INFERRED slots) honestly. Bounded, local, zero oracle calls; honest shortfall when the grammar cannot produce the requested count. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/generation/SentenceGenerator.java" line="18" column="13" bodyfile="src/main/java/dumbmachine/generation/SentenceGenerator.java" bodystart="18" bodyend="125"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a5311727d4f51be60adf3658bbdceec83" prot="private" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a67f7064cf59380cb6adebc65574854e9" prot="private" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>endsTerminal</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" prot="public" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>generate</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a6e432c75e26d7976857d63d877c988d1" prot="public" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>minSentenceTokens</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a9d40ba371382edc4bdc2bd86e057a435" prot="public" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>Output</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a1e4f54fddef7ce9de4c0d239747c8c15" prot="public" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>Request</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a15af128baf7b81f2ac44986a18761852" prot="public" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>Result</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1ab9deace42f2b27d9bfd83958f6795641" prot="public" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>SentenceColor</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1aac3ea8875ec2e6d6b9289eafc35133e2" prot="public" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>sentenceColor</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a91843f2b3b49a9a62fd4eff4e40b1620" prot="public" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>SentenceGenerator</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a480f3a061f260564de23c105174ee5d1" prot="private" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>TERMINAL</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a8fd7b871a8a61fac185bf03d03fc3e95" prot="private" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>TERMINAL_CHARS</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a057c1f7a0dc3c374198b10c5aacd3130" prot="private" virt="non-virtual"><scope>dumbmachine::generation::SentenceGenerator</scope><name>tokenizeCount</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

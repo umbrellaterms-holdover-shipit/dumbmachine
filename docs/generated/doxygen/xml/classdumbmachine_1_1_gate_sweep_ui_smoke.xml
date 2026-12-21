@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_gate_sweep_ui_smoke" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GateSweepUiSmoke</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a89916ca3e21d5fa07d5745afae49b096" prot="private" static="yes" mutable="no">
+        <type>final Set&lt; String &gt;</type>
+        <definition>final Set&lt;String&gt; dumbmachine.GateSweepUiSmoke.animals</definition>
+        <argsstring></argsstring>
+        <name>animals</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.animals</qualifiedname>
+        <initializer>=Set.of(&quot;dogs&quot;,&quot;cats&quot;,&quot;birds&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="32" column="30" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a164d46a46aedc68d183d09a20dea4243" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateSweepUiSmoke.check</definition>
+        <argsstring>(boolean b, String s)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="31" column="25" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="31" bodyend="31"/>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1aded80f78cef1b438446ab2a4f951f3d0" compoundref="_gate_sweep_ui_smoke_8java" startline="125" endline="132">dumbmachine.GateSweepUiSmoke.onFx</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a7c594f92312af20f973645fec308de07" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateSweepUiSmoke.main2</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>main2</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.main2</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="40" column="25" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="40" bodyend="103"/>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a0a240face68437f69b7144fd840270af" compoundref="_gate_sweep_ui_smoke_8java" startline="34" endline="38">dumbmachine.GateSweepUiSmoke.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a4e5b2e0cd89cfd7d219f753f3a862560" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.GateSweepUiSmoke.buildFixture</definition>
+        <argsstring>(Path db)</argsstring>
+        <name>buildFixture</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.buildFixture</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Ordinary imported TRAIN corpus + a real learner on the demo grammar head (the loop must fork strictly from here; no hand-seeded rules, no installed grammar added by this fixture). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="107" column="25" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="107" bodyend="122"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a7347d294acdbbb67eac08ece7bb9e2d7" compoundref="_corpus_importer_8java" startline="18" endline="71">dumbmachine.corpus.CorpusImporter.importFile</references>
+        <references refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" compoundref="_demo_grammar_8java" startline="14" endline="29">dumbmachine.generation.DemoGrammar.install</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1aded80f78cef1b438446ab2a4f951f3d0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>static&lt; T &gt; T</type>
+        <definition>static&lt; T &gt; T dumbmachine.GateSweepUiSmoke.onFx</definition>
+        <argsstring>(Callable&lt; T &gt; work)</argsstring>
+        <name>onFx</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.onFx</qualifiedname>
+        <param>
+          <type>Callable&lt; T &gt;</type>
+          <declname>work</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="125" column="23" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="125" bodyend="132"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a164d46a46aedc68d183d09a20dea4243" compoundref="_gate_sweep_ui_smoke_8java" startline="31" endline="31">dumbmachine.GateSweepUiSmoke.check</references>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a13ee4c646c52d47df6efc7126e7da955" compoundref="_gate_sweep_ui_smoke_8java" startline="136" endline="138">dumbmachine.GateSweepUiSmoke.fxBool</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a7d831d8a1314d6cee2038ed20ded8679" compoundref="_gate_sweep_ui_smoke_8java" startline="133" endline="135">dumbmachine.GateSweepUiSmoke.onFxQuietly</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a7d831d8a1314d6cee2038ed20ded8679" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateSweepUiSmoke.onFxQuietly</definition>
+        <argsstring>(Runnable work)</argsstring>
+        <name>onFxQuietly</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.onFxQuietly</qualifiedname>
+        <param>
+          <type>Runnable</type>
+          <declname>work</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="133" column="25" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="133" bodyend="135"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1aded80f78cef1b438446ab2a4f951f3d0" compoundref="_gate_sweep_ui_smoke_8java" startline="125" endline="132">dumbmachine.GateSweepUiSmoke.onFx</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a13ee4c646c52d47df6efc7126e7da955" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateSweepUiSmoke.fxBool</definition>
+        <argsstring>(Callable&lt; Boolean &gt; work)</argsstring>
+        <name>fxBool</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.fxBool</qualifiedname>
+        <param>
+          <type>Callable&lt; Boolean &gt;</type>
+          <declname>work</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="136" column="28" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="136" bodyend="138"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1aded80f78cef1b438446ab2a4f951f3d0" compoundref="_gate_sweep_ui_smoke_8java" startline="125" endline="132">dumbmachine.GateSweepUiSmoke.onFx</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8a1119f95a3c30f954a21c7069324e69" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateSweepUiSmoke.waitUntil</definition>
+        <argsstring>(Supplier&lt; Boolean &gt; cond, int timeoutSec)</argsstring>
+        <name>waitUntil</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.waitUntil</qualifiedname>
+        <param>
+          <type>Supplier&lt; Boolean &gt;</type>
+          <declname>cond</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>timeoutSec</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="139" column="28" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="139" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1acbce785bad02ee27bb9ee7ae476850c9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Node &gt;</type>
+        <definition>static List&lt; Node &gt; dumbmachine.GateSweepUiSmoke.nodes</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>nodes</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.nodes</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="147" column="25" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="147" bodyend="151"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8cd4b955a2e1f8cfe8dc8b783dc7ce84" compoundref="_gate_sweep_ui_smoke_8java" startline="152" endline="155">dumbmachine.GateSweepUiSmoke.collect</references>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a302f8b263331f065ee83aaecd2cbd6b1" compoundref="_gate_sweep_ui_smoke_8java" startline="162" endline="165">dumbmachine.GateSweepUiSmoke.button</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1aeccf209bbec5328e3329beb45281c10b" compoundref="_gate_sweep_ui_smoke_8java" startline="170" endline="173">dumbmachine.GateSweepUiSmoke.cycleReport</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8b6441917e7809c61315f009d5419239" compoundref="_gate_sweep_ui_smoke_8java" startline="157" endline="161">dumbmachine.GateSweepUiSmoke.spinners</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1aa76698c59eaa63fb19af7db53ff5b892" compoundref="_gate_sweep_ui_smoke_8java" startline="166" endline="169">dumbmachine.GateSweepUiSmoke.status</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8cd4b955a2e1f8cfe8dc8b783dc7ce84" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateSweepUiSmoke.collect</definition>
+        <argsstring>(Node n, List&lt; Node &gt; out)</argsstring>
+        <name>collect</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.collect</qualifiedname>
+        <param>
+          <type>Node</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>List&lt; Node &gt;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="152" column="25" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="152" bodyend="155"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8cd4b955a2e1f8cfe8dc8b783dc7ce84" compoundref="_gate_sweep_ui_smoke_8java" startline="152" endline="155">dumbmachine.GateSweepUiSmoke.collect</references>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8cd4b955a2e1f8cfe8dc8b783dc7ce84" compoundref="_gate_sweep_ui_smoke_8java" startline="152" endline="155">dumbmachine.GateSweepUiSmoke.collect</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1acbce785bad02ee27bb9ee7ae476850c9" compoundref="_gate_sweep_ui_smoke_8java" startline="147" endline="151">dumbmachine.GateSweepUiSmoke.nodes</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8b6441917e7809c61315f009d5419239" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Spinner &gt;</type>
+        <definition>static List&lt; Spinner &gt; dumbmachine.GateSweepUiSmoke.spinners</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>spinners</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.spinners</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="157" column="25" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="157" bodyend="161"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1acbce785bad02ee27bb9ee7ae476850c9" compoundref="_gate_sweep_ui_smoke_8java" startline="147" endline="151">dumbmachine.GateSweepUiSmoke.nodes</references>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8b6441917e7809c61315f009d5419239" compoundref="_gate_sweep_ui_smoke_8java" startline="157" endline="161">dumbmachine.GateSweepUiSmoke.spinners</references>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8b6441917e7809c61315f009d5419239" compoundref="_gate_sweep_ui_smoke_8java" startline="157" endline="161">dumbmachine.GateSweepUiSmoke.spinners</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a302f8b263331f065ee83aaecd2cbd6b1" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Button</type>
+        <definition>static Button dumbmachine.GateSweepUiSmoke.button</definition>
+        <argsstring>(Stage stage, String text)</argsstring>
+        <name>button</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.button</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="162" column="27" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="162" bodyend="165"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1acbce785bad02ee27bb9ee7ae476850c9" compoundref="_gate_sweep_ui_smoke_8java" startline="147" endline="151">dumbmachine.GateSweepUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1aa76698c59eaa63fb19af7db53ff5b892" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.GateSweepUiSmoke.status</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>status</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.status</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="166" column="27" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="166" bodyend="169"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1acbce785bad02ee27bb9ee7ae476850c9" compoundref="_gate_sweep_ui_smoke_8java" startline="147" endline="151">dumbmachine.GateSweepUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1aeccf209bbec5328e3329beb45281c10b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.GateSweepUiSmoke.cycleReport</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>cycleReport</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.cycleReport</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="170" column="27" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="170" bodyend="173"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1acbce785bad02ee27bb9ee7ae476850c9" compoundref="_gate_sweep_ui_smoke_8java" startline="147" endline="151">dumbmachine.GateSweepUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1ae7cd6d6baf13fa4d224ad4f89ed12178" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateSweepUiSmoke.deleteBestEffort</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>deleteBestEffort</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.deleteBestEffort</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Windows keeps WAL handles briefly after the last close; deleting is best-effort here. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="176" column="25" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="176" bodyend="187"/>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a0a240face68437f69b7144fd840270af" compoundref="_gate_sweep_ui_smoke_8java" startline="34" endline="38">dumbmachine.GateSweepUiSmoke.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_sweep_ui_smoke_1a0a240face68437f69b7144fd840270af" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateSweepUiSmoke.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GateSweepUiSmoke.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="34" column="24" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="34" bodyend="38"/>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1ae7cd6d6baf13fa4d224ad4f89ed12178" compoundref="_gate_sweep_ui_smoke_8java" startline="176" endline="187">dumbmachine.GateSweepUiSmoke.deleteBestEffort</references>
+        <references refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a7c594f92312af20f973645fec308de07" compoundref="_gate_sweep_ui_smoke_8java" startline="40" endline="103">dumbmachine.GateSweepUiSmoke.main2</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>INTEGRATION_COMPLETION §3.6 acceptance on a REAL JavaFX toolkit: open the actual <ref refid="classdumbmachine_1_1ui_1_1_sweep_view" kindref="compound">SweepView</ref> on an off-screen Stage, inject scripted providers ONLY at the external inference boundary, fire the real &quot;Run learning cycle&quot; control and wait for the production coordinator to complete a full loop — cold start from ordinary imported TRAIN corpus -&gt; active sweep -&gt; open-query mining -&gt; machine rule task -&gt; scripted theory author -&gt; score -&gt; policy-gated promote -&gt; machine COMPOSE into a new sealed head. Real glass/event-loop/layout/skins; no mocks of the coordinator; no provider call, no payment; offline database only. </para>
+    </detaileddescription>
+    <location file="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" line="30" column="13" bodyfile="src/testfx/java/dumbmachine/GateSweepUiSmoke.java" bodystart="30" bodyend="188"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a89916ca3e21d5fa07d5745afae49b096" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>animals</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a4e5b2e0cd89cfd7d219f753f3a862560" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>buildFixture</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a302f8b263331f065ee83aaecd2cbd6b1" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>button</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a164d46a46aedc68d183d09a20dea4243" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8cd4b955a2e1f8cfe8dc8b783dc7ce84" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>collect</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1aeccf209bbec5328e3329beb45281c10b" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>cycleReport</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1ae7cd6d6baf13fa4d224ad4f89ed12178" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>deleteBestEffort</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a13ee4c646c52d47df6efc7126e7da955" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>fxBool</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a0a240face68437f69b7144fd840270af" prot="public" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a7c594f92312af20f973645fec308de07" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>main2</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1acbce785bad02ee27bb9ee7ae476850c9" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>nodes</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1aded80f78cef1b438446ab2a4f951f3d0" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>onFx</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a7d831d8a1314d6cee2038ed20ded8679" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>onFxQuietly</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8b6441917e7809c61315f009d5419239" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>spinners</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1aa76698c59eaa63fb19af7db53ff5b892" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>status</name></member>
+      <member refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a8a1119f95a3c30f954a21c7069324e69" prot="private" virt="non-virtual"><scope>dumbmachine::GateSweepUiSmoke</scope><name>waitUntil</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

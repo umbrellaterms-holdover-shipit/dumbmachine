@@ -1,0 +1,354 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_sparse_membership" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::SparseMembership</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1adc0cf650572a714a2622c217c51aaa17" prot="private" static="no" mutable="no">
+        <type>final Map&lt; String, Integer &gt;</type>
+        <definition>final Map&lt;String,Integer&gt; dumbmachine.learning.SparseMembership.words</definition>
+        <argsstring></argsstring>
+        <name>words</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.words</qualifiedname>
+        <initializer>=new TreeMap&lt;&gt;()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="12" column="23" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="12" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aa1d61ee3481c02768450779be24e34b0" compoundref="_sparse_membership_8java" startline="53" endline="60">dumbmachine.learning.SparseMembership.estimate</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a157e366b13199f8de682d7ffc221f60b" prot="private" static="no" mutable="no">
+        <type>final Map&lt; String, Integer &gt;</type>
+        <definition>final Map&lt;String,Integer&gt; dumbmachine.learning.SparseMembership.contexts</definition>
+        <argsstring></argsstring>
+        <name>contexts</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.contexts</qualifiedname>
+        <initializer>=new TreeMap&lt;&gt;()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="12" column="28" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="12" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aa1d61ee3481c02768450779be24e34b0" compoundref="_sparse_membership_8java" startline="53" endline="60">dumbmachine.learning.SparseMembership.estimate</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a963f613fb886323d29a784369480f956" prot="private" static="no" mutable="no">
+        <type>final double[][]</type>
+        <definition>final double [][] dumbmachine.learning.SparseMembership.a</definition>
+        <argsstring></argsstring>
+        <name>a</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.a</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="13" column="26" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="13" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" compoundref="_sparse_membership_8java" startline="47" endline="52">dumbmachine.learning.SparseMembership.prob</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a17b3c3f41639212cce272e53f21978c3" prot="private" static="no" mutable="no">
+        <type>final double[][]</type>
+        <definition>final double [][] dumbmachine.learning.SparseMembership.b</definition>
+        <argsstring></argsstring>
+        <name>b</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.b</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="13" column="27" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="13" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" compoundref="_sparse_membership_8java" startline="47" endline="52">dumbmachine.learning.SparseMembership.prob</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a6e636988fedbc02cb2685197dcee550b" prot="private" static="no" mutable="no">
+        <type>final double[]</type>
+        <definition>final double [] dumbmachine.learning.SparseMembership.ab</definition>
+        <argsstring></argsstring>
+        <name>ab</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.ab</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="14" column="26" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="14" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" compoundref="_sparse_membership_8java" startline="47" endline="52">dumbmachine.learning.SparseMembership.prob</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a7363d3b08ae5891ca7a4fda312c3166c" prot="private" static="no" mutable="no">
+        <type>final double[]</type>
+        <definition>final double [] dumbmachine.learning.SparseMembership.bb</definition>
+        <argsstring></argsstring>
+        <name>bb</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.bb</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="14" column="28" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="14" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" compoundref="_sparse_membership_8java" startline="47" endline="52">dumbmachine.learning.SparseMembership.prob</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a06f18aed3e0bf0127506649dc65e50ec" prot="private" static="no" mutable="no">
+        <type>final int[]</type>
+        <definition>final int [] dumbmachine.learning.SparseMembership.ac</definition>
+        <argsstring></argsstring>
+        <name>ac</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.ac</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="15" column="23" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="15" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aa1d61ee3481c02768450779be24e34b0" compoundref="_sparse_membership_8java" startline="53" endline="60">dumbmachine.learning.SparseMembership.estimate</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a47d60186597ed47bf749f12f8d28ab37" prot="private" static="no" mutable="no">
+        <type>final int[]</type>
+        <definition>final int [] dumbmachine.learning.SparseMembership.bc</definition>
+        <argsstring></argsstring>
+        <name>bc</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.bc</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="15" column="25" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="15" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aa1d61ee3481c02768450779be24e34b0" compoundref="_sparse_membership_8java" startline="53" endline="60">dumbmachine.learning.SparseMembership.estimate</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a379b61cd068688bd4d46101c231060ed" prot="private" static="no" mutable="no">
+        <type>final int</type>
+        <definition>final int dumbmachine.learning.SparseMembership.rank</definition>
+        <argsstring></argsstring>
+        <name>rank</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.rank</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="16" column="23" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="16" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" compoundref="_sparse_membership_8java" startline="47" endline="52">dumbmachine.learning.SparseMembership.prob</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a457c8c72f498fe2632a0caccaa97a46e" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double dumbmachine.learning.SparseMembership.intercept</definition>
+        <argsstring></argsstring>
+        <name>intercept</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.intercept</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="17" column="20" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="17" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" compoundref="_sparse_membership_8java" startline="47" endline="52">dumbmachine.learning.SparseMembership.prob</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a4256858450f174a069298f31b07fbf0a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.SparseMembership.Cell</definition>
+        <argsstring>(String entity, String context, boolean valid)</argsstring>
+        <name>Cell</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.Cell</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>entity</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>valid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="10" column="19" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="10" bodyend="10"/>
+        <referencedby refid="classdumbmachine_1_1_active_learning_test_1a84e551bcbc94ec96f4f3cec5875cbff6" compoundref="_active_learning_test_8java" startline="10" endline="46">dumbmachine.ActiveLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_scoring_1a0e42018cb052c5b339f95fdedc815731" compoundref="_active_scoring_8java" startline="23" endline="73">dumbmachine.learning.ActiveScoring.refresh</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_sparse_membership_1aeedcc9bc54a718785daeafff71a0e560" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.SparseMembership.Estimate</definition>
+        <argsstring>(double probability, double support, double uncertainty)</argsstring>
+        <name>Estimate</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.Estimate</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>probability</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>support</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>uncertainty</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="11" column="19" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="11" bodyend="11"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aa1d61ee3481c02768450779be24e34b0" compoundref="_sparse_membership_8java" startline="53" endline="60">dumbmachine.learning.SparseMembership.estimate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.SparseMembership.SparseMembership</definition>
+        <argsstring>(List&lt; Cell &gt; cells, int rank, int epochs, long seed)</argsstring>
+        <name>SparseMembership</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.SparseMembership</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a4256858450f174a069298f31b07fbf0a" kindref="member">Cell</ref> &gt;</type>
+          <declname>cells</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rank</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>epochs</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="18" column="12" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="18" bodyend="46"/>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a963f613fb886323d29a784369480f956" compoundref="_sparse_membership_8java" startline="13">dumbmachine.learning.SparseMembership.a</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a6e636988fedbc02cb2685197dcee550b" compoundref="_sparse_membership_8java" startline="14">dumbmachine.learning.SparseMembership.ab</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a06f18aed3e0bf0127506649dc65e50ec" compoundref="_sparse_membership_8java" startline="15">dumbmachine.learning.SparseMembership.ac</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a17b3c3f41639212cce272e53f21978c3" compoundref="_sparse_membership_8java" startline="13">dumbmachine.learning.SparseMembership.b</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a7363d3b08ae5891ca7a4fda312c3166c" compoundref="_sparse_membership_8java" startline="14">dumbmachine.learning.SparseMembership.bb</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a47d60186597ed47bf749f12f8d28ab37" compoundref="_sparse_membership_8java" startline="15">dumbmachine.learning.SparseMembership.bc</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a157e366b13199f8de682d7ffc221f60b" compoundref="_sparse_membership_8java" startline="12">dumbmachine.learning.SparseMembership.contexts</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a457c8c72f498fe2632a0caccaa97a46e" compoundref="_sparse_membership_8java" startline="17">dumbmachine.learning.SparseMembership.intercept</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" compoundref="_sparse_membership_8java" startline="47" endline="52">dumbmachine.learning.SparseMembership.prob</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a379b61cd068688bd4d46101c231060ed" compoundref="_sparse_membership_8java" startline="16">dumbmachine.learning.SparseMembership.rank</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1adc0cf650572a714a2622c217c51aaa17" compoundref="_sparse_membership_8java" startline="12">dumbmachine.learning.SparseMembership.words</references>
+        <referencedby refid="classdumbmachine_1_1_active_learning_test_1a84e551bcbc94ec96f4f3cec5875cbff6" compoundref="_active_learning_test_8java" startline="10" endline="46">dumbmachine.ActiveLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_scoring_1a0e42018cb052c5b339f95fdedc815731" compoundref="_active_scoring_8java" startline="23" endline="73">dumbmachine.learning.ActiveScoring.refresh</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_sparse_membership_1aa1d61ee3481c02768450779be24e34b0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aeedcc9bc54a718785daeafff71a0e560" kindref="member">Estimate</ref></type>
+        <definition>Estimate dumbmachine.learning.SparseMembership.estimate</definition>
+        <argsstring>(String entity, String context)</argsstring>
+        <name>estimate</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.estimate</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>entity</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="53" column="21" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="53" bodyend="60"/>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a06f18aed3e0bf0127506649dc65e50ec" compoundref="_sparse_membership_8java" startline="15">dumbmachine.learning.SparseMembership.ac</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a47d60186597ed47bf749f12f8d28ab37" compoundref="_sparse_membership_8java" startline="15">dumbmachine.learning.SparseMembership.bc</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a157e366b13199f8de682d7ffc221f60b" compoundref="_sparse_membership_8java" startline="12">dumbmachine.learning.SparseMembership.contexts</references>
+        <references refid="classdumbmachine_1_1learning_1_1_committee_1ab9831470914da41177e1bb144fabfdba" compoundref="_committee_8java" startline="51" endline="54">dumbmachine.learning.Committee.entropy</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aeedcc9bc54a718785daeafff71a0e560" compoundref="_sparse_membership_8java" startline="11" endline="11">dumbmachine.learning.SparseMembership.Estimate</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" compoundref="_sparse_membership_8java" startline="47" endline="52">dumbmachine.learning.SparseMembership.prob</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1adc0cf650572a714a2622c217c51aaa17" compoundref="_sparse_membership_8java" startline="12">dumbmachine.learning.SparseMembership.words</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.learning.SparseMembership.prob</definition>
+        <argsstring>(Integer i, Integer j)</argsstring>
+        <name>prob</name>
+        <qualifiedname>dumbmachine.learning.SparseMembership.prob</qualifiedname>
+        <param>
+          <type>Integer</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>Integer</type>
+          <declname>j</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="47" column="20" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="47" bodyend="52"/>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a963f613fb886323d29a784369480f956" compoundref="_sparse_membership_8java" startline="13">dumbmachine.learning.SparseMembership.a</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a6e636988fedbc02cb2685197dcee550b" compoundref="_sparse_membership_8java" startline="14">dumbmachine.learning.SparseMembership.ab</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a17b3c3f41639212cce272e53f21978c3" compoundref="_sparse_membership_8java" startline="13">dumbmachine.learning.SparseMembership.b</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a7363d3b08ae5891ca7a4fda312c3166c" compoundref="_sparse_membership_8java" startline="14">dumbmachine.learning.SparseMembership.bb</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a457c8c72f498fe2632a0caccaa97a46e" compoundref="_sparse_membership_8java" startline="17">dumbmachine.learning.SparseMembership.intercept</references>
+        <references refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a379b61cd068688bd4d46101c231060ed" compoundref="_sparse_membership_8java" startline="16">dumbmachine.learning.SparseMembership.rank</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aa1d61ee3481c02768450779be24e34b0" compoundref="_sparse_membership_8java" startline="53" endline="60">dumbmachine.learning.SparseMembership.estimate</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" compoundref="_sparse_membership_8java" startline="18" endline="46">dumbmachine.learning.SparseMembership.SparseMembership</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Bounded regularized logistic matrix factorization. Unknown cells are not negative examples. Only binary observations enter training. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/SparseMembership.java" line="9" column="13" bodyfile="src/main/java/dumbmachine/learning/SparseMembership.java" bodystart="9" bodyend="61"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a963f613fb886323d29a784369480f956" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>a</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a6e636988fedbc02cb2685197dcee550b" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>ab</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a06f18aed3e0bf0127506649dc65e50ec" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>ac</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a17b3c3f41639212cce272e53f21978c3" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>b</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a7363d3b08ae5891ca7a4fda312c3166c" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>bb</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a47d60186597ed47bf749f12f8d28ab37" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>bc</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a4256858450f174a069298f31b07fbf0a" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>Cell</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a157e366b13199f8de682d7ffc221f60b" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>contexts</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aeedcc9bc54a718785daeafff71a0e560" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>Estimate</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1aa1d61ee3481c02768450779be24e34b0" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>estimate</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a457c8c72f498fe2632a0caccaa97a46e" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>intercept</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a274d49a343d68aada5d7400611c80898" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>prob</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a379b61cd068688bd4d46101c231060ed" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>rank</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1a260859de515f0b30add1ace2ea9d1a1c" prot="public" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>SparseMembership</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_sparse_membership_1adc0cf650572a714a2622c217c51aaa17" prot="private" virt="non-virtual"><scope>dumbmachine::learning::SparseMembership</scope><name>words</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_f22860fc8396df5e010e5682756fe122" kind="dir">
+    <compoundname>src/testfx/java/dumbmachine</compoundname>
+    <innerfile refid="_gate_e_ui_smoke_8java">GateEUiSmoke.java</innerfile>
+    <innerfile refid="_gate_f_ui_smoke_8java">GateFUiSmoke.java</innerfile>
+    <innerfile refid="_gate_generate_ui_smoke_8java">GateGenerateUiSmoke.java</innerfile>
+    <innerfile refid="_gate_learn_continuous_ui_smoke_8java">GateLearnContinuousUiSmoke.java</innerfile>
+    <innerfile refid="_gate_learn_lifecycle_ui_smoke_8java">GateLearnLifecycleUiSmoke.java</innerfile>
+    <innerfile refid="_gate_learn_ui_smoke_8java">GateLearnUiSmoke.java</innerfile>
+    <innerfile refid="_gate_sweep_ui_smoke_8java">GateSweepUiSmoke.java</innerfile>
+    <innerfile refid="_repro_continuous_8java">ReproContinuous.java</innerfile>
+    <innerfile refid="_ui_8java">Ui.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/testfx/java/dumbmachine/"/>
+  </compounddef>
+</doxygen>

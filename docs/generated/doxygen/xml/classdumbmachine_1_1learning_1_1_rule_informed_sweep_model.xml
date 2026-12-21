@@ -1,0 +1,736 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::RuleInformedSweepModel</compoundname>
+    <basecompoundref refid="interfacedumbmachine_1_1learning_1_1_sweep_model" prot="public" virt="non-virtual">dumbmachine.learning.SweepModel</basecompoundref>
+    <innerclass refid="interfacedumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_color_classifier" prot="public">dumbmachine::learning::RuleInformedSweepModel::ColorClassifier</innerclass>
+    <innerclass refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l" prot="private">dumbmachine::learning::RuleInformedSweepModel::UncheckedSQL</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1accd10ea0207d43394fa7bfdfb4ec2ada" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.RuleInformedSweepModel.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="26" column="30" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="26" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" compoundref="_rule_informed_sweep_model_8java" startline="209" endline="220">dumbmachine.learning.RuleInformedSweepModel.partitionOf</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="221" endline="226">dumbmachine.learning.RuleInformedSweepModel.queryCounts</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ac0f0863506bc5bfc77491b14db1bbb4b" compoundref="_rule_informed_sweep_model_8java" startline="229" endline="242">dumbmachine.learning.RuleInformedSweepModel.refreshFragmentBinary</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" compoundref="_rule_informed_sweep_model_8java" startline="65" endline="68">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="71" endline="80">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" prot="private" static="no" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.learning.RuleInformedSweepModel.contextKey</definition>
+        <argsstring></argsstring>
+        <name>contextKey</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.contextKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="27" column="26" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="27" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" compoundref="_rule_informed_sweep_model_8java" startline="209" endline="220">dumbmachine.learning.RuleInformedSweepModel.partitionOf</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="221" endline="226">dumbmachine.learning.RuleInformedSweepModel.queryCounts</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ac0f0863506bc5bfc77491b14db1bbb4b" compoundref="_rule_informed_sweep_model_8java" startline="229" endline="242">dumbmachine.learning.RuleInformedSweepModel.refreshFragmentBinary</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" compoundref="_rule_informed_sweep_model_8java" startline="65" endline="68">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="71" endline="80">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ab5446d38115ac1d58570dfc2c7541db3" prot="private" static="no" mutable="no">
+        <type>final <ref refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator" kindref="compound">BayesianMembershipEstimator</ref></type>
+        <definition>final BayesianMembershipEstimator dumbmachine.learning.RuleInformedSweepModel.estimator</definition>
+        <argsstring></argsstring>
+        <name>estimator</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.estimator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="28" column="47" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="28" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a3ec5bcaccaf9a0bc0b192eb0df077e87" prot="private" static="no" mutable="no">
+        <type>final <ref refid="interfacedumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_color_classifier" kindref="compound">ColorClassifier</ref></type>
+        <definition>final ColorClassifier dumbmachine.learning.RuleInformedSweepModel.classifier</definition>
+        <argsstring></argsstring>
+        <name>classifier</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.classifier</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="29" column="35" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="29" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" compoundref="_rule_informed_sweep_model_8java" startline="65" endline="68">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="71" endline="80">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a89e6103a2cc493cc2b882db59cab10b0" prot="private" static="no" mutable="no">
+        <type>final long</type>
+        <definition>final long dumbmachine.learning.RuleInformedSweepModel.populationSize</definition>
+        <argsstring></argsstring>
+        <name>populationSize</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.populationSize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Population size of the learner&apos;s candidate fragments (TRAIN token leaves ∪ context-observed fragments). Never materialized as a list at owner scale — counts and sparse evidence only. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="33" column="24" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="33" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="71" endline="80">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1aa1ec4face24840ebac3cee4b1498b102" prot="private" static="no" mutable="no">
+        <type>final Long</type>
+        <definition>final Long dumbmachine.learning.RuleInformedSweepModel.predictionVersion</definition>
+        <argsstring></argsstring>
+        <name>predictionVersion</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.predictionVersion</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Optional prediction-cache identity for seeding the color-reach index from persisted INFERRED facts (nullable in component tests). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="36" column="24" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="36" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="71" endline="80">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a41b124d3b1c0dbb4c421c56f2c4f6565" prot="private" static="no" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.learning.RuleInformedSweepModel.predictionHash</definition>
+        <argsstring></argsstring>
+        <name>predictionHash</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.predictionHash</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="37" column="26" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="37" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" compoundref="_rule_informed_sweep_model_8java" startline="71" endline="80">dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a58ad98790b9a6cfb8e7c26afe2f7f740" prot="private" static="no" mutable="no">
+        <type>final Map&lt; Long, Map&lt; Long, <ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment" kindref="compound">EvidenceStoreV2.Judgment</ref> &gt; &gt;</type>
+        <definition>final Map&lt;Long, Map&lt;Long, EvidenceStoreV2.Judgment&gt; &gt; dumbmachine.learning.RuleInformedSweepModel.partitionCache</definition>
+        <argsstring></argsstring>
+        <name>partitionCache</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.partitionCache</qualifiedname>
+        <initializer>= new HashMap&lt;&gt;()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Per-query observed partition (by queryId): fragment -&gt; judgment. Bounded: only the query&apos;s own observed rows, never the population. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="41" column="23" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="41" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" compoundref="_rule_informed_sweep_model_8java" startline="209" endline="220">dumbmachine.learning.RuleInformedSweepModel.partitionOf</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9e7f9e34aa2fda1e26ea0e4591ea2823" prot="private" static="no" mutable="no">
+        <type>final Map&lt; Long, long[]&gt;</type>
+        <definition>final Map&lt;Long, long[]&gt; dumbmachine.learning.RuleInformedSweepModel.queryCountsCache</definition>
+        <argsstring></argsstring>
+        <name>queryCountsCache</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.queryCountsCache</qualifiedname>
+        <initializer>= new HashMap&lt;&gt;()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Cached per-query VALID/INVALID counts (estimator query-side term). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="43" column="23" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="43" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="221" endline="226">dumbmachine.learning.RuleInformedSweepModel.queryCounts</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1aed242d4932358e3b5e7a777e8610118c" prot="private" static="no" mutable="no">
+        <type>final Map&lt; Long, Set&lt; Long &gt; &gt;</type>
+        <definition>final Map&lt;Long, Set&lt;Long&gt; &gt; dumbmachine.learning.RuleInformedSweepModel.colorCache</definition>
+        <argsstring></argsstring>
+        <name>colorCache</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.colorCache</qualifiedname>
+        <initializer>= new HashMap&lt;&gt;()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Lazy per-fragment derived colors (cached so repeated queries cost one classification). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="45" column="23" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="45" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a2d3549009a219bda16567050cfa60346" prot="private" static="no" mutable="no">
+        <type>final Map&lt; Long, Map&lt; Long, long[]&gt; &gt;</type>
+        <definition>final Map&lt;Long, Map&lt;Long, long[]&gt; &gt; dumbmachine.learning.RuleInformedSweepModel.compatibilityCache</definition>
+        <argsstring></argsstring>
+        <name>compatibilityCache</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.compatibilityCache</qualifiedname>
+        <initializer>= new HashMap&lt;&gt;()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Lazy per-(query,color) compatibility [valid, observed]. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="47" column="23" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="47" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="245" endline="257">dumbmachine.learning.RuleInformedSweepModel.compatibility</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae70eb73acf1c1612046ea801590b18bb" prot="private" static="no" mutable="no">
+        <type>Map&lt; Long, long[]&gt;</type>
+        <definition>Map&lt;Long, long[]&gt; dumbmachine.learning.RuleInformedSweepModel.fragmentBinary</definition>
+        <argsstring></argsstring>
+        <name>fragmentBinary</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.fragmentBinary</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Fragment binary counts GROUP BY over the context&apos;s observations (sparse: one row per fragment with any binary evidence). Refreshed when the observation row count changes. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="52" column="17" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="52" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ac0f0863506bc5bfc77491b14db1bbb4b" compoundref="_rule_informed_sweep_model_8java" startline="229" endline="242">dumbmachine.learning.RuleInformedSweepModel.refreshFragmentBinary</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ab6f6946628b1f9e4656b089265e2ffee" prot="private" static="no" mutable="no">
+        <type>long</type>
+        <definition>long dumbmachine.learning.RuleInformedSweepModel.fragmentBinaryObsRows</definition>
+        <argsstring></argsstring>
+        <name>fragmentBinaryObsRows</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.fragmentBinaryObsRows</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="53" column="18" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="53" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ac0f0863506bc5bfc77491b14db1bbb4b" compoundref="_rule_informed_sweep_model_8java" startline="229" endline="242">dumbmachine.learning.RuleInformedSweepModel.refreshFragmentBinary</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a169bb87d05ab3342ff9744608276dcdf" prot="private" static="no" mutable="no">
+        <type>Map&lt; Long, Set&lt; Long &gt; &gt;</type>
+        <definition>Map&lt;Long, Set&lt;Long&gt; &gt; dumbmachine.learning.RuleInformedSweepModel.queryColors</definition>
+        <argsstring></argsstring>
+        <name>queryColors</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.queryColors</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>query -&gt; colors seen among its observed fragments (for bounded reach). Built only from already-known colors (persisted predictions + runtime classifications) — never a mass classification of the population. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="57" column="17" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="57" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a978efa5d7d8e42bbb83541c52ec06a1b" compoundref="_rule_informed_sweep_model_8java" startline="145" endline="157">dumbmachine.learning.RuleInformedSweepModel.reach</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a0b4c177d3f34b1846cc5b8c444460839" prot="private" static="no" mutable="no">
+        <type>Map&lt; Long, List&lt; Long &gt; &gt;</type>
+        <definition>Map&lt;Long, List&lt;Long&gt; &gt; dumbmachine.learning.RuleInformedSweepModel.queriesObserving</definition>
+        <argsstring></argsstring>
+        <name>queriesObserving</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.queriesObserving</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>fragment -&gt; queries whose observed population contains it (reverse index for runtime merges). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="59" column="17" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="59" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abde7b4551f47e4dd44d5c31ccf1c8840" prot="private" static="no" mutable="no">
+        <type>Map&lt; Long, Integer &gt;</type>
+        <definition>Map&lt;Long, Integer&gt; dumbmachine.learning.RuleInformedSweepModel.colorFragmentCount</definition>
+        <argsstring></argsstring>
+        <name>colorFragmentCount</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.colorFragmentCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>color -&gt; number of fragments KNOWN (persisted or runtime-classified) to carry it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="61" column="17" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="61" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a978efa5d7d8e42bbb83541c52ec06a1b" compoundref="_rule_informed_sweep_model_8java" startline="145" endline="157">dumbmachine.learning.RuleInformedSweepModel.reach</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae1992847512cef330dbdb63ea3a7206f" prot="private" static="no" mutable="no">
+        <type>Set&lt; Long &gt;</type>
+        <definition>Set&lt;Long&gt; dumbmachine.learning.RuleInformedSweepModel.colorCountedFragments</definition>
+        <argsstring></argsstring>
+        <name>colorCountedFragments</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.colorCountedFragments</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>fragments already reflected in <javadoccode>colorFragmentCount</javadoccode>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="63" column="17" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="63" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</definition>
+        <argsstring>(Connection c, String contextKey, List&lt; Long &gt; fragmentPool, List&lt; Long &gt; queryPool, ColorClassifier classifier)</argsstring>
+        <name>RuleInformedSweepModel</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>List&lt; Long &gt;</type>
+          <declname>fragmentPool</declname>
+        </param>
+        <param>
+          <type>List&lt; Long &gt;</type>
+          <declname>queryPool</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_color_classifier" kindref="compound">ColorClassifier</ref></type>
+          <declname>classifier</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="65" column="12" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="65" bodyend="68"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1accd10ea0207d43394fa7bfdfb4ec2ada" compoundref="_rule_informed_sweep_model_8java" startline="26">dumbmachine.learning.RuleInformedSweepModel.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a3ec5bcaccaf9a0bc0b192eb0df077e87" compoundref="_rule_informed_sweep_model_8java" startline="29">dumbmachine.learning.RuleInformedSweepModel.classifier</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" compoundref="_rule_informed_sweep_model_8java" startline="27">dumbmachine.learning.RuleInformedSweepModel.contextKey</references>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_scale_test_1a53725210fe0cb39a4978a91df4e75e8b" compoundref="_active_sweep_scale_test_8java" startline="27" endline="117">dumbmachine.ActiveSweepScaleTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_test_1aac18b7c107ff729e7ebb7cdc7a368378" compoundref="_active_sweep_test_8java" startline="19" endline="107">dumbmachine.ActiveSweepTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" compoundref="_corpus_bootstrap_test_8java" startline="18" endline="71">dumbmachine.CorpusBootstrapTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</definition>
+        <argsstring>(Connection c, String contextKey, long populationSize, ColorClassifier classifier, Long predictionVersion, String predictionHash)</argsstring>
+        <name>RuleInformedSweepModel</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.RuleInformedSweepModel</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>populationSize</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_color_classifier" kindref="compound">ColorClassifier</ref></type>
+          <declname>classifier</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>predictionVersion</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>predictionHash</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Scale-safe constructor: population SIZE + sparse evidence, no materialized id lists. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="71" column="12" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="71" bodyend="80"/>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a438332731e5c7a44a5762451945bf7e9" compoundref="_bayesian_membership_estimator_8java" startline="18" endline="18">dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1accd10ea0207d43394fa7bfdfb4ec2ada" compoundref="_rule_informed_sweep_model_8java" startline="26">dumbmachine.learning.RuleInformedSweepModel.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a3ec5bcaccaf9a0bc0b192eb0df077e87" compoundref="_rule_informed_sweep_model_8java" startline="29">dumbmachine.learning.RuleInformedSweepModel.classifier</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" compoundref="_rule_informed_sweep_model_8java" startline="27">dumbmachine.learning.RuleInformedSweepModel.contextKey</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a89e6103a2cc493cc2b882db59cab10b0" compoundref="_rule_informed_sweep_model_8java" startline="33">dumbmachine.learning.RuleInformedSweepModel.populationSize</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a41b124d3b1c0dbb4c421c56f2c4f6565" compoundref="_rule_informed_sweep_model_8java" startline="37">dumbmachine.learning.RuleInformedSweepModel.predictionHash</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1aa1ec4face24840ebac3cee4b1498b102" compoundref="_rule_informed_sweep_model_8java" startline="36">dumbmachine.learning.RuleInformedSweepModel.predictionVersion</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1a2c1e3aa0f6ecabcd2300bd269347e6c6" kindref="member">Prediction</ref></type>
+        <definition>Prediction dumbmachine.learning.RuleInformedSweepModel.predict</definition>
+        <argsstring>(String contextKey, long fragmentId, long queryId)</argsstring>
+        <name>predict</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.predict</qualifiedname>
+        <reimplements refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1ae78ebdb646ccb246608c8dc6294ed3b7">predict</reimplements>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="83" column="23" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="83" bodyend="123"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a23c0bab0c985c6de75d51b1fb72027c4" compoundref="_rule_informed_sweep_model_8java" startline="126" endline="136">dumbmachine.learning.RuleInformedSweepModel.blend</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" compoundref="_rule_informed_sweep_model_8java" startline="27">dumbmachine.learning.RuleInformedSweepModel.contextKey</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ab5446d38115ac1d58570dfc2c7541db3" compoundref="_rule_informed_sweep_model_8java" startline="28">dumbmachine.learning.RuleInformedSweepModel.estimator</references>
+        <references refid="classdumbmachine_1_1learning_1_1_information_1a943121d409554d4bfb2520d5f24a1522" compoundref="_information_8java" startline="19" endline="23">dumbmachine.learning.Information.expectedBinaryInformation</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae70eb73acf1c1612046ea801590b18bb" compoundref="_rule_informed_sweep_model_8java" startline="52">dumbmachine.learning.RuleInformedSweepModel.fragmentBinary</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" compoundref="_rule_informed_sweep_model_8java" startline="209" endline="220">dumbmachine.learning.RuleInformedSweepModel.partitionOf</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a89e6103a2cc493cc2b882db59cab10b0" compoundref="_rule_informed_sweep_model_8java" startline="33">dumbmachine.learning.RuleInformedSweepModel.populationSize</references>
+        <references refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1a2c1e3aa0f6ecabcd2300bd269347e6c6" compoundref="_sweep_model_8java" startline="18" endline="24">dumbmachine.learning.SweepModel.Prediction</references>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1afe0c059d22ad12cddcb5c5f0c10cb064" compoundref="_bayesian_membership_estimator_8java" startline="26" endline="32">dumbmachine.learning.BayesianMembershipEstimator.probabilityValid</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" compoundref="_rule_informed_sweep_model_8java" startline="221" endline="226">dumbmachine.learning.RuleInformedSweepModel.queryCounts</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a978efa5d7d8e42bbb83541c52ec06a1b" compoundref="_rule_informed_sweep_model_8java" startline="145" endline="157">dumbmachine.learning.RuleInformedSweepModel.reach</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ac0f0863506bc5bfc77491b14db1bbb4b" compoundref="_rule_informed_sweep_model_8java" startline="229" endline="242">dumbmachine.learning.RuleInformedSweepModel.refreshFragmentBinary</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a23c0bab0c985c6de75d51b1fb72027c4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.learning.RuleInformedSweepModel.blend</definition>
+        <argsstring>(double empirical, long queryId, Set&lt; Long &gt; colors)</argsstring>
+        <name>blend</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.blend</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>empirical</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>Set&lt; Long &gt;</type>
+          <declname>colors</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Support-weighted blend of the empirical estimate and the rule-informed compatibility. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="126" column="20" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="126" bodyend="136"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="245" endline="257">dumbmachine.learning.RuleInformedSweepModel.compatibility</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a978efa5d7d8e42bbb83541c52ec06a1b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double dumbmachine.learning.RuleInformedSweepModel.reach</definition>
+        <argsstring>(long queryId, Set&lt; Long &gt; colors)</argsstring>
+        <name>reach</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.reach</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>Set&lt; Long &gt;</type>
+          <declname>colors</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Color-reach of (fragment,query) over BOUNDED indexes: 1 + the number of OTHER queries whose observed population carries a shared color + the number of OTHER fragments KNOWN to carry a shared color. &quot;Known&quot; = persisted prediction-cache rows plus colors derived during this model&apos;s lifetime — the machine never mass-classifies the population to score one pair (REAL_CORPUS_ACCEPTANCE P0: hidden all-population work removed; semantics preserved in the sparse-evidence limit the reference operated on). The fragment&apos;s own colors were just classified (non-empty), so its own contribution per shared color is subtracted. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="145" column="20" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="145" bodyend="157"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abde7b4551f47e4dd44d5c31ccf1c8840" compoundref="_rule_informed_sweep_model_8java" startline="61">dumbmachine.learning.RuleInformedSweepModel.colorFragmentCount</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a169bb87d05ab3342ff9744608276dcdf" compoundref="_rule_informed_sweep_model_8java" startline="57">dumbmachine.learning.RuleInformedSweepModel.queryColors</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</definition>
+        <argsstring>()</argsstring>
+        <name>refreshReachIndexes</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</qualifiedname>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Build the bounded reach indexes once: persisted INFERRED color facts (one bounded query) plus the context&apos;s observed (query, fragment) edges; no classification is triggered. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="161" column="18" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="161" bodyend="189"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1accd10ea0207d43394fa7bfdfb4ec2ada" compoundref="_rule_informed_sweep_model_8java" startline="26">dumbmachine.learning.RuleInformedSweepModel.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae1992847512cef330dbdb63ea3a7206f" compoundref="_rule_informed_sweep_model_8java" startline="63">dumbmachine.learning.RuleInformedSweepModel.colorCountedFragments</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abde7b4551f47e4dd44d5c31ccf1c8840" compoundref="_rule_informed_sweep_model_8java" startline="61">dumbmachine.learning.RuleInformedSweepModel.colorFragmentCount</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" compoundref="_rule_informed_sweep_model_8java" startline="27">dumbmachine.learning.RuleInformedSweepModel.contextKey</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a41b124d3b1c0dbb4c421c56f2c4f6565" compoundref="_rule_informed_sweep_model_8java" startline="37">dumbmachine.learning.RuleInformedSweepModel.predictionHash</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1aa1ec4face24840ebac3cee4b1498b102" compoundref="_rule_informed_sweep_model_8java" startline="36">dumbmachine.learning.RuleInformedSweepModel.predictionVersion</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a0b4c177d3f34b1846cc5b8c444460839" compoundref="_rule_informed_sweep_model_8java" startline="59">dumbmachine.learning.RuleInformedSweepModel.queriesObserving</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a169bb87d05ab3342ff9744608276dcdf" compoundref="_rule_informed_sweep_model_8java" startline="57">dumbmachine.learning.RuleInformedSweepModel.queryColors</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a978efa5d7d8e42bbb83541c52ec06a1b" compoundref="_rule_informed_sweep_model_8java" startline="145" endline="157">dumbmachine.learning.RuleInformedSweepModel.reach</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Set&lt; Long &gt;</type>
+        <definition>Set&lt; Long &gt; dumbmachine.learning.RuleInformedSweepModel.derivedColors</definition>
+        <argsstring>(long fragmentId)</argsstring>
+        <name>derivedColors</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.derivedColors</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="190" column="17" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="190" bodyend="207"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a3ec5bcaccaf9a0bc0b192eb0df077e87" compoundref="_rule_informed_sweep_model_8java" startline="29">dumbmachine.learning.RuleInformedSweepModel.classifier</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1aed242d4932358e3b5e7a777e8610118c" compoundref="_rule_informed_sweep_model_8java" startline="45">dumbmachine.learning.RuleInformedSweepModel.colorCache</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae1992847512cef330dbdb63ea3a7206f" compoundref="_rule_informed_sweep_model_8java" startline="63">dumbmachine.learning.RuleInformedSweepModel.colorCountedFragments</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abde7b4551f47e4dd44d5c31ccf1c8840" compoundref="_rule_informed_sweep_model_8java" startline="61">dumbmachine.learning.RuleInformedSweepModel.colorFragmentCount</references>
+        <references refid="interfacedumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_color_classifier_1a87cab800a4c471df246803252d18b481">dumbmachine.learning.RuleInformedSweepModel.ColorClassifier.colorsOf</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a0b4c177d3f34b1846cc5b8c444460839" compoundref="_rule_informed_sweep_model_8java" startline="59">dumbmachine.learning.RuleInformedSweepModel.queriesObserving</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a169bb87d05ab3342ff9744608276dcdf" compoundref="_rule_informed_sweep_model_8java" startline="57">dumbmachine.learning.RuleInformedSweepModel.queryColors</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" compoundref="_rule_informed_sweep_model_8java" startline="161" endline="189">dumbmachine.learning.RuleInformedSweepModel.refreshReachIndexes</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="245" endline="257">dumbmachine.learning.RuleInformedSweepModel.compatibility</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt; Long, <ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment" kindref="compound">EvidenceStoreV2.Judgment</ref> &gt;</type>
+        <definition>Map&lt; Long, EvidenceStoreV2.Judgment &gt; dumbmachine.learning.RuleInformedSweepModel.partitionOf</definition>
+        <argsstring>(long queryId)</argsstring>
+        <name>partitionOf</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.partitionOf</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="209" column="17" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="209" bodyend="220"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1accd10ea0207d43394fa7bfdfb4ec2ada" compoundref="_rule_informed_sweep_model_8java" startline="26">dumbmachine.learning.RuleInformedSweepModel.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" compoundref="_rule_informed_sweep_model_8java" startline="27">dumbmachine.learning.RuleInformedSweepModel.contextKey</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a58ad98790b9a6cfb8e7c26afe2f7f740" compoundref="_rule_informed_sweep_model_8java" startline="41">dumbmachine.learning.RuleInformedSweepModel.partitionCache</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l_1a10932e9b07a3fba4d5a7c7882bd9a108" compoundref="_rule_informed_sweep_model_8java" startline="260" endline="260">dumbmachine.learning.RuleInformedSweepModel.UncheckedSQL.UncheckedSQL</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" compoundref="_rule_informed_sweep_model_8java" startline="245" endline="257">dumbmachine.learning.RuleInformedSweepModel.compatibility</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long[]</type>
+        <definition>long[] dumbmachine.learning.RuleInformedSweepModel.queryCounts</definition>
+        <argsstring>(long queryId)</argsstring>
+        <name>queryCounts</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.queryCounts</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="221" column="18" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="221" bodyend="226"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1accd10ea0207d43394fa7bfdfb4ec2ada" compoundref="_rule_informed_sweep_model_8java" startline="26">dumbmachine.learning.RuleInformedSweepModel.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" compoundref="_rule_informed_sweep_model_8java" startline="27">dumbmachine.learning.RuleInformedSweepModel.contextKey</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1aca9eadf02115029a167e61a17527c11f" compoundref="_evidence_store_v2_8java" startline="26" endline="26">dumbmachine.learning.EvidenceStoreV2.EvidenceStoreV2</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9e7f9e34aa2fda1e26ea0e4591ea2823" compoundref="_rule_informed_sweep_model_8java" startline="43">dumbmachine.learning.RuleInformedSweepModel.queryCountsCache</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l_1a10932e9b07a3fba4d5a7c7882bd9a108" compoundref="_rule_informed_sweep_model_8java" startline="260" endline="260">dumbmachine.learning.RuleInformedSweepModel.UncheckedSQL.UncheckedSQL</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ac0f0863506bc5bfc77491b14db1bbb4b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.learning.RuleInformedSweepModel.refreshFragmentBinary</definition>
+        <argsstring>()</argsstring>
+        <name>refreshFragmentBinary</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.refreshFragmentBinary</qualifiedname>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sparse fragment binary counts (GROUP BY, one row per fragment with binary evidence); the observation row count detects new evidence so aggregates stay current between batches. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="229" column="18" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="229" bodyend="242"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1accd10ea0207d43394fa7bfdfb4ec2ada" compoundref="_rule_informed_sweep_model_8java" startline="26">dumbmachine.learning.RuleInformedSweepModel.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" compoundref="_rule_informed_sweep_model_8java" startline="27">dumbmachine.learning.RuleInformedSweepModel.contextKey</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae70eb73acf1c1612046ea801590b18bb" compoundref="_rule_informed_sweep_model_8java" startline="52">dumbmachine.learning.RuleInformedSweepModel.fragmentBinary</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ab6f6946628b1f9e4656b089265e2ffee" compoundref="_rule_informed_sweep_model_8java" startline="53">dumbmachine.learning.RuleInformedSweepModel.fragmentBinaryObsRows</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" compoundref="_rule_informed_sweep_model_8java" startline="83" endline="123">dumbmachine.learning.RuleInformedSweepModel.predict</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long[]</type>
+        <definition>long[] dumbmachine.learning.RuleInformedSweepModel.compatibility</definition>
+        <argsstring>(long queryId, long color)</argsstring>
+        <name>compatibility</name>
+        <qualifiedname>dumbmachine.learning.RuleInformedSweepModel.compatibility</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>color</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Compatibility of a color within a query&apos;s observed population: [valid classified C, observed classified C]. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="245" column="18" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="245" bodyend="257"/>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a2d3549009a219bda16567050cfa60346" compoundref="_rule_informed_sweep_model_8java" startline="47">dumbmachine.learning.RuleInformedSweepModel.compatibilityCache</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" compoundref="_rule_informed_sweep_model_8java" startline="190" endline="207">dumbmachine.learning.RuleInformedSweepModel.derivedColors</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" compoundref="_rule_informed_sweep_model_8java" startline="209" endline="220">dumbmachine.learning.RuleInformedSweepModel.partitionOf</references>
+        <references refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_unchecked_s_q_l_1a10932e9b07a3fba4d5a7c7882bd9a108" compoundref="_rule_informed_sweep_model_8java" startline="260" endline="260">dumbmachine.learning.RuleInformedSweepModel.UncheckedSQL.UncheckedSQL</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1ae875ba498560912d7b5f19517819bc0b" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.VALID</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a23c0bab0c985c6de75d51b1fb72027c4" compoundref="_rule_informed_sweep_model_8java" startline="126" endline="136">dumbmachine.learning.RuleInformedSweepModel.blend</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Plan Section 4.1 prediction model for the sweep: a support-weighted blend of the empirical Beta-smoothed baseline (reference <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator" kindref="compound">BayesianMembershipEstimator</ref></computeroutput>) and a rule-informed component — when the classifier derives a color <javadoccode>C</javadoccode> for the fragment, the measured compatibility of <javadoccode>C</javadoccode> with the query&apos;s observed slot population (<javadoccode>VALID observed in q classified C / observed in q classified C</javadoccode>). The acquisition score is the expected binary information spread over the query&apos;s UNKNOWN mass multiplied by the <javadoccode>color-reach</javadoccode> factor (correction 8): resolving color <javadoccode>C</javadoccode>&apos;s compatibility in <javadoccode>q</javadoccode> propagates to every other query bound to <javadoccode>C</javadoccode> and every other fragment the classifier derives it for. A pair with zero color-reach is never bought on individual uncertainty alone. Color derivation is lazy and prediction-cache-backed (mandate §2: a new fragment inherits predictive properties immediately when a new rule&apos;s predicate applies). </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>dumbmachine.learning.RuleInformedSweepModel</label>
+        <link refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.SweepModel</label>
+        <link refid="interfacedumbmachine_1_1learning_1_1_sweep_model"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.learning.RuleInformedSweepModel</label>
+        <link refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>estimator</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>classifier</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>dumbmachine.learning.BayesianMembershipEstimator</label>
+        <link refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>store</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>dumbmachine.learning.EvidenceStoreV2</label>
+        <link refid="classdumbmachine_1_1learning_1_1_evidence_store_v2"/>
+      </node>
+      <node id="5">
+        <label>dumbmachine.learning.RuleInformedSweepModel.ColorClassifier</label>
+        <link refid="interfacedumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_color_classifier"/>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.SweepModel</label>
+        <link refid="interfacedumbmachine_1_1learning_1_1_sweep_model"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" line="18" column="13" bodyfile="src/main/java/dumbmachine/learning/RuleInformedSweepModel.java" bodystart="18" bodyend="262"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a23c0bab0c985c6de75d51b1fb72027c4" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>blend</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1accd10ea0207d43394fa7bfdfb4ec2ada" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a3ec5bcaccaf9a0bc0b192eb0df077e87" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>classifier</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1aed242d4932358e3b5e7a777e8610118c" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>colorCache</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae1992847512cef330dbdb63ea3a7206f" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>colorCountedFragments</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abde7b4551f47e4dd44d5c31ccf1c8840" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>colorFragmentCount</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a998a51b4c79726f693dd5135cbfcd5ad" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>compatibility</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a2d3549009a219bda16567050cfa60346" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>compatibilityCache</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a4f4d32594bf47155bf7559839cc031c4" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>contextKey</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a00a20331b11f43069d3c4b5d527d0346" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>derivedColors</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ab5446d38115ac1d58570dfc2c7541db3" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>estimator</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae70eb73acf1c1612046ea801590b18bb" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>fragmentBinary</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ab6f6946628b1f9e4656b089265e2ffee" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>fragmentBinaryObsRows</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a58ad98790b9a6cfb8e7c26afe2f7f740" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>partitionCache</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a592ef758ea284c871af23d6ae6cb507b" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>partitionOf</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a89e6103a2cc493cc2b882db59cab10b0" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>populationSize</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a443864f6329980edff55b9b33e3c256f" prot="public" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>predict</name></member>
+      <member refid="interfacedumbmachine_1_1learning_1_1_sweep_model_1a2c1e3aa0f6ecabcd2300bd269347e6c6" prot="public" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>Prediction</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a41b124d3b1c0dbb4c421c56f2c4f6565" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>predictionHash</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1aa1ec4face24840ebac3cee4b1498b102" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>predictionVersion</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a0b4c177d3f34b1846cc5b8c444460839" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>queriesObserving</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a169bb87d05ab3342ff9744608276dcdf" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>queryColors</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ae85a280003c65d43bc72764e4bc3039a" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>queryCounts</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9e7f9e34aa2fda1e26ea0e4591ea2823" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>queryCountsCache</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a978efa5d7d8e42bbb83541c52ec06a1b" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>reach</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1ac0f0863506bc5bfc77491b14db1bbb4b" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>refreshFragmentBinary</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a9ae7c9d8cae27e66a0566c2f96196206" prot="private" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>refreshReachIndexes</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1a55d4de79d9057ce22722391565386c96" prot="public" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>RuleInformedSweepModel</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_rule_informed_sweep_model_1abe2be4ffe04ef9e575eca59563f6aeb4" prot="public" virt="non-virtual"><scope>dumbmachine::learning::RuleInformedSweepModel</scope><name>RuleInformedSweepModel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_fake_oracle_8java" kind="file" language="Java">
+    <compoundname>FakeOracle.java</compoundname>
+    <includes local="no">dumbmachine.learning.EvidenceStore</includes>
+    <includes local="no">java.util.Set</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/oracle/FakeOracle.java</label>
+        <link refid="_fake_oracle_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.EvidenceStore</label>
+      </node>
+      <node id="3">
+        <label>java.util.Set</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1oracle_1_1_fake_oracle" prot="public">dumbmachine::oracle::FakeOracle</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1oracle">dumbmachine::oracle</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.oracle;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.EvidenceStore;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.Set;</highlight></codeline>
+<codeline lineno="5" refid="classdumbmachine_1_1oracle_1_1_fake_oracle" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1oracle_1_1_fake_oracle" kindref="compound">FakeOracle</ref><sp/></highlight><highlight class="keyword">implements</highlight><highlight class="normal"><sp/><ref refid="interfacedumbmachine_1_1oracle_1_1_oracle" kindref="compound">Oracle</ref><sp/>{</highlight></codeline>
+<codeline lineno="6" refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1a2cf2a543a8d6604e4f03d256a9d0e86d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/>Set&lt;String&gt;<sp/><ref refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1a2cf2a543a8d6604e4f03d256a9d0e86d" kindref="member">VALID</ref>=Set.of(</highlight><highlight class="stringliteral">&quot;red<sp/>dogs<sp/>run&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;red<sp/>dogs<sp/>sleep&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;red<sp/>cats<sp/>run&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;red<sp/>cats<sp/>sleep&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;blue<sp/>dogs<sp/>run&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;blue<sp/>dogs<sp/>sleep&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;blue<sp/>cats<sp/>run&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;blue<sp/>cats<sp/>sleep&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="8" refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1a8f4e5cd3851f580915cb445a3173e090" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>String<sp/><ref refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1a8f4e5cd3851f580915cb445a3173e090" kindref="member">version</ref>(){</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;fake/demo-v1&quot;</highlight><highlight class="normal">;}</highlight></codeline>
+<codeline lineno="9" refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1ab365a065168eb97c04dcb497de33dc49" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" kindref="member">EvidenceStore.Observation</ref><sp/><ref refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1ab365a065168eb97c04dcb497de33dc49" kindref="member">judge</ref>(<ref refid="classdumbmachine_1_1learning_1_1_evidence_store" kindref="compound">EvidenceStore</ref>.<ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" kindref="member">Query</ref><sp/>q){</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>j=<ref refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1a2cf2a543a8d6604e4f03d256a9d0e86d" kindref="member">VALID</ref>.contains(q.candidate())?<ref refid="classdumbmachine_1_1learning_1_1_evidence_store" kindref="compound">EvidenceStore</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment" kindref="compound">Judgment</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment_1a8f2a3c45ff9c14c409dc61817d8458bf" kindref="member">VALID</ref>:<ref refid="classdumbmachine_1_1learning_1_1_evidence_store" kindref="compound">EvidenceStore</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment" kindref="compound">Judgment</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment_1a07d61c754e3cdd3433115ef5a4ca4e16" kindref="member">INVALID</ref>;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_evidence_store" kindref="compound">EvidenceStore</ref>.<ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" kindref="member">Observation</ref>(j,j.name(),<ref refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1a8f4e5cd3851f580915cb445a3173e090" kindref="member">version</ref>(),</highlight><highlight class="keyword">null</highlight><highlight class="normal">,0,0,0L,0);</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="13"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/oracle/FakeOracle.java"/>
+  </compounddef>
+</doxygen>

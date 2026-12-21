@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1clips_1_1_native_smoke" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::clips::NativeSmoke</compoundname>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1clips_1_1_native_smoke_1add3104cdfef22d6f99ef79a30ba6da03" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.clips.NativeSmoke.NativeSmoke</definition>
+        <argsstring>()</argsstring>
+        <name>NativeSmoke</name>
+        <qualifiedname>dumbmachine.clips.NativeSmoke.NativeSmoke</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/clips/NativeSmoke.java" line="11" column="13" bodyfile="src/main/java/dumbmachine/clips/NativeSmoke.java" bodystart="11" bodyend="11"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1clips_1_1_native_smoke_1aa5d7b935c2fe538005b7a0787d7bcb47" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.clips.NativeSmoke.run</definition>
+        <argsstring>(Duration timeout)</argsstring>
+        <name>run</name>
+        <qualifiedname>dumbmachine.clips.NativeSmoke.run</qualifiedname>
+        <param>
+          <type>Duration</type>
+          <declname>timeout</declname>
+        </param>
+        <exceptions> throws IOException, InterruptedException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/clips/NativeSmoke.java" line="13" column="26" bodyfile="src/main/java/dumbmachine/clips/NativeSmoke.java" bodystart="13" bodyend="39"/>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1aa4cff22e542c80d97667d4bf464c75ef" compoundref="_dumbmachine_app_8java" startline="122" endline="155">dumbmachine.app.DumbmachineApp.check</referencedby>
+        <referencedby refid="classdumbmachine_1_1_foundation_test_1aca5642bc313553248097bfbc28b68e0c" compoundref="_foundation_test_8java" startline="9" endline="40">dumbmachine.FoundationTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/clips/NativeSmoke.java" line="10" column="13" bodyfile="src/main/java/dumbmachine/clips/NativeSmoke.java" bodystart="10" bodyend="40"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1clips_1_1_native_smoke_1add3104cdfef22d6f99ef79a30ba6da03" prot="private" virt="non-virtual"><scope>dumbmachine::clips::NativeSmoke</scope><name>NativeSmoke</name></member>
+      <member refid="classdumbmachine_1_1clips_1_1_native_smoke_1aa5d7b935c2fe538005b7a0787d7bcb47" prot="public" virt="non-virtual"><scope>dumbmachine::clips::NativeSmoke</scope><name>run</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_ui" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::Ui</compoundname>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_ui_1aa9c7f7ba5b46a23f61f92bfbab3f63de" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.Ui.Ui</definition>
+        <argsstring>()</argsstring>
+        <name>Ui</name>
+        <qualifiedname>dumbmachine.Ui.Ui</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/Ui.java" line="13" column="13" bodyfile="src/testfx/java/dumbmachine/Ui.java" bodystart="13" bodyend="13"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_ui_1ad3a6ee0d09fbdde2d9c5edab4461d51c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.Ui.confirmRenewalIfShowing</definition>
+        <argsstring>()</argsstring>
+        <name>confirmRenewalIfShowing</name>
+        <qualifiedname>dumbmachine.Ui.confirmRenewalIfShowing</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Confirm the budget-renewal dialog if one is showing. Non-blocking; returns true when a dialog was found and confirmed (call again after a beat if more dialogs may queue). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/Ui.java" line="17" column="27" bodyfile="src/testfx/java/dumbmachine/Ui.java" bodystart="17" bodyend="26"/>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a0a8ddfd14e87e9f43b37b826c90a9165" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="43" endline="54">dumbmachine.GateLearnLifecycleUiSmoke.fireStartAndConfirm</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Test-fx helper for the deliberate session-budget renewal confirmation (REAL_CORPUS_ACCEPTANCE P0): changing the persisted session limit at Start opens a modal confirmation. Unattended smokes confirm it like an operator would — the dialog&apos;s nested event loop pumps runLater callbacks, so the dismissal can be driven from the test thread while the Start handler waits. </para>
+    </detaileddescription>
+    <location file="src/testfx/java/dumbmachine/Ui.java" line="12" column="13" bodyfile="src/testfx/java/dumbmachine/Ui.java" bodystart="12" bodyend="27"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_ui_1ad3a6ee0d09fbdde2d9c5edab4461d51c" prot="public" virt="non-virtual"><scope>dumbmachine::Ui</scope><name>confirmRenewalIfShowing</name></member>
+      <member refid="classdumbmachine_1_1_ui_1aa9c7f7ba5b46a23f61f92bfbab3f63de" prot="private" virt="non-virtual"><scope>dumbmachine::Ui</scope><name>Ui</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

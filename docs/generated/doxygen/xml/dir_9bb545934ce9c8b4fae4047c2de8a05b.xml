@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_9bb545934ce9c8b4fae4047c2de8a05b" kind="dir">
+    <compoundname>src/main/java/dumbmachine/improvement</compoundname>
+    <innerfile refid="_promotion_8java">Promotion.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/improvement/"/>
+  </compounddef>
+</doxygen>

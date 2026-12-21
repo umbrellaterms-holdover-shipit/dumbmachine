@@ -1,0 +1,273 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_experiment_store" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::ExperimentStore</compoundname>
+    <innerclass refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game" prot="public">dumbmachine::learning::ExperimentStore::Game</innerclass>
+    <innerclass refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_prediction" prot="public">dumbmachine::learning::ExperimentStore::Prediction</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_experiment_store_1a1b313f6e722e0792fcaa1d6210d00d20" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.ExperimentStore.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="12" column="30" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="12" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_experiment_store_1abbb2d08c6b7c759a8c16373883206a40" compoundref="_experiment_store_8java" startline="14" endline="16">dumbmachine.learning.ExperimentStore.create</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_experiment_store_1aebad21eb86c9b71b30c71990eefa9e71" compoundref="_experiment_store_8java" startline="13" endline="13">dumbmachine.learning.ExperimentStore.ExperimentStore</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_experiment_store_1a5052aa0997f01aa5e33dab80e063ec9c" compoundref="_experiment_store_8java" startline="24" endline="26">dumbmachine.learning.ExperimentStore.hypothesis</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_experiment_store_1a70d2ae10999ed169bad54e0b435059b2" compoundref="_experiment_store_8java" startline="30" endline="37">dumbmachine.learning.ExperimentStore.pending</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_experiment_store_1aa40086d6cb8ba2f76c3fa88851f0db9c" compoundref="_experiment_store_8java" startline="27" endline="29">dumbmachine.learning.ExperimentStore.predict</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_experiment_store_1ae53c2b8225e8b18314bbfdf160017c84" compoundref="_experiment_store_8java" startline="17" endline="23">dumbmachine.learning.ExperimentStore.propose</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_experiment_store_1a779712040b74e5c41513f756dc7663ab" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.ExperimentStore.Candidate</definition>
+        <argsstring>(long id, long query, double information, double reach, double cost, String reason)</argsstring>
+        <name>Candidate</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.Candidate</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>query</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>information</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>reach</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>cost</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>reason</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="11" column="19" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="11" bodyend="11"/>
+        <referencedby refid="interfacedumbmachine_1_1learning_1_1_acquisition_selector_1a16542a69e0a319deb360aebfee899e47" compoundref="_acquisition_selector_8java" startline="22" endline="37">dumbmachine.learning.AcquisitionSelector.diverseImpact</referencedby>
+        <referencedby refid="interfacedumbmachine_1_1learning_1_1_acquisition_selector_1af43f4cd199f9e34f6efa59522109a551" compoundref="_acquisition_selector_8java" startline="16" endline="20">dumbmachine.learning.AcquisitionSelector.impact</referencedby>
+        <referencedby refid="classdumbmachine_1_1_active_learning_test_1a84e551bcbc94ec96f4f3cec5875cbff6" compoundref="_active_learning_test_8java" startline="10" endline="46">dumbmachine.ActiveLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_experiment_store_1a70d2ae10999ed169bad54e0b435059b2" compoundref="_experiment_store_8java" startline="30" endline="37">dumbmachine.learning.ExperimentStore.pending</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1afbd489e4c95693c60c3bd9e27ddd9ea5" compoundref="_oracle_queue_8java" startline="116" endline="166">dumbmachine.oracle.OracleQueue.reserve</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_experiment_store_1aebad21eb86c9b71b30c71990eefa9e71" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.ExperimentStore.ExperimentStore</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>ExperimentStore</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.ExperimentStore</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="13" column="12" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="13" bodyend="13"/>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1a1b313f6e722e0792fcaa1d6210d00d20" compoundref="_experiment_store_8java" startline="12">dumbmachine.learning.ExperimentStore.c</references>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_experiment_store_1abbb2d08c6b7c759a8c16373883206a40" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.learning.ExperimentStore.create</definition>
+        <argsstring>(long version, Game game, long seed, int budget)</argsstring>
+        <name>create</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.create</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game" kindref="compound">Game</ref></type>
+          <declname>game</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>budget</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="14" column="17" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="14" bodyend="16"/>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1a1b313f6e722e0792fcaa1d6210d00d20" compoundref="_experiment_store_8java" startline="12">dumbmachine.learning.ExperimentStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a4dda89cc234d15406ffcad41a1b8353c" compoundref="_sql_8java" startline="70" endline="75">dumbmachine.persistence.Sql.insert</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_experiment_store_1ae53c2b8225e8b18314bbfdf160017c84" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.learning.ExperimentStore.propose</definition>
+        <argsstring>(long experiment, long query, double information, double reach, double cost, String reason)</argsstring>
+        <name>propose</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.propose</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>experiment</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>query</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>information</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>reach</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>cost</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>reason</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="17" column="17" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="17" bodyend="23"/>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1a1b313f6e722e0792fcaa1d6210d00d20" compoundref="_experiment_store_8java" startline="12">dumbmachine.learning.ExperimentStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_experiment_store_1a5052aa0997f01aa5e33dab80e063ec9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.learning.ExperimentStore.hypothesis</definition>
+        <argsstring>(long version, String label, String description)</argsstring>
+        <name>hypothesis</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.hypothesis</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>label</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>description</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="24" column="17" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="24" bodyend="26"/>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1a1b313f6e722e0792fcaa1d6210d00d20" compoundref="_experiment_store_8java" startline="12">dumbmachine.learning.ExperimentStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a4dda89cc234d15406ffcad41a1b8353c" compoundref="_sql_8java" startline="70" endline="75">dumbmachine.persistence.Sql.insert</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_experiment_store_1aa40086d6cb8ba2f76c3fa88851f0db9c" compoundref="_experiment_store_8java" startline="27" endline="29">dumbmachine.learning.ExperimentStore.predict</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_experiment_store_1aa40086d6cb8ba2f76c3fa88851f0db9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.learning.ExperimentStore.predict</definition>
+        <argsstring>(long candidate, long hypothesis, Prediction prediction)</argsstring>
+        <name>predict</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.predict</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>candidate</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>hypothesis</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_prediction" kindref="compound">Prediction</ref></type>
+          <declname>prediction</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="27" column="17" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="27" bodyend="29"/>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1a1b313f6e722e0792fcaa1d6210d00d20" compoundref="_experiment_store_8java" startline="12">dumbmachine.learning.ExperimentStore.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1a5052aa0997f01aa5e33dab80e063ec9c" compoundref="_experiment_store_8java" startline="24" endline="26">dumbmachine.learning.ExperimentStore.hypothesis</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_experiment_store_1a70d2ae10999ed169bad54e0b435059b2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1learning_1_1_experiment_store_1a779712040b74e5c41513f756dc7663ab" kindref="member">Candidate</ref> &gt;</type>
+        <definition>List&lt; Candidate &gt; dumbmachine.learning.ExperimentStore.pending</definition>
+        <argsstring>(long experiment, int limit)</argsstring>
+        <name>pending</name>
+        <qualifiedname>dumbmachine.learning.ExperimentStore.pending</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>experiment</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>limit</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="30" column="17" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="30" bodyend="37"/>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1a1b313f6e722e0792fcaa1d6210d00d20" compoundref="_experiment_store_8java" startline="12">dumbmachine.learning.ExperimentStore.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1a779712040b74e5c41513f756dc7663ab" compoundref="_experiment_store_8java" startline="11" endline="11">dumbmachine.learning.ExperimentStore.Candidate</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Durable candidate pool; dispatch and reservation lifecycle belong to Wave 3. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/ExperimentStore.java" line="8" column="13" bodyfile="src/main/java/dumbmachine/learning/ExperimentStore.java" bodystart="8" bodyend="38"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_experiment_store_1a1b313f6e722e0792fcaa1d6210d00d20" prot="private" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_experiment_store_1a779712040b74e5c41513f756dc7663ab" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore</scope><name>Candidate</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_experiment_store_1abbb2d08c6b7c759a8c16373883206a40" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore</scope><name>create</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_experiment_store_1aebad21eb86c9b71b30c71990eefa9e71" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore</scope><name>ExperimentStore</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_experiment_store_1a5052aa0997f01aa5e33dab80e063ec9c" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore</scope><name>hypothesis</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_experiment_store_1a70d2ae10999ed169bad54e0b435059b2" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore</scope><name>pending</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_experiment_store_1aa40086d6cb8ba2f76c3fa88851f0db9c" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore</scope><name>predict</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_experiment_store_1ae53c2b8225e8b18314bbfdf160017c84" prot="public" virt="non-virtual"><scope>dumbmachine::learning::ExperimentStore</scope><name>propose</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

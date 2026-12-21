@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="interfacedumbmachine_1_1api_1_1_contract_service_1_1_system_work" kind="interface" language="Java" prot="public">
+    <compoundname>dumbmachine::api::ContractService::SystemWork</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="interfacedumbmachine_1_1api_1_1_contract_service_1_1_system_work_1a92941d1678a9291c94702f650a646189" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacedumbmachine_1_1api_1a0cb50fbd1f6edcfa2dc6c03afd757eae" kindref="member">ProductionSystem</ref></type>
+        <definition>ProductionSystem dumbmachine.api.ContractService.SystemWork.run</definition>
+        <argsstring>()</argsstring>
+        <name>run</name>
+        <qualifiedname>dumbmachine.api.ContractService.SystemWork.run</qualifiedname>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/ContractService.java" line="98" column="51"/>
+        <references refid="namespacedumbmachine_1_1api_1a0cb50fbd1f6edcfa2dc6c03afd757eae" compoundref="_production_system_8java" startline="7" endline="44">dumbmachine.api.ProductionSystem</references>
+        <references refid="interfacedumbmachine_1_1api_1_1_contract_service_1_1_system_work_1a92941d1678a9291c94702f650a646189">dumbmachine.api.ContractService.SystemWork.run</references>
+        <referencedby refid="interfacedumbmachine_1_1api_1_1_contract_service_1_1_system_work_1a92941d1678a9291c94702f650a646189">dumbmachine.api.ContractService.SystemWork.run</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/api/ContractService.java" line="98" column="24" bodyfile="src/main/java/dumbmachine/api/ContractService.java" bodystart="98" bodyend="98"/>
+    <listofallmembers>
+      <member refid="interfacedumbmachine_1_1api_1_1_contract_service_1_1_system_work_1a92941d1678a9291c94702f650a646189" prot="public" virt="non-virtual"><scope>dumbmachine::api::ContractService::SystemWork</scope><name>run</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespacedumbmachine_1_1ui" kind="namespace" language="Java">
+    <compoundname>dumbmachine::ui</compoundname>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_chat_view" prot="public">dumbmachine::ui::ChatView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_generate_view" prot="public">dumbmachine::ui::GenerateView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_generator_view" prot="public">dumbmachine::ui::GeneratorView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_learn_view" prot="public">dumbmachine::ui::LearnView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_library_views" prot="public">dumbmachine::ui::LibraryViews</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_model_picker" prot="public">dumbmachine::ui::ModelPicker</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_oracle_view" prot="public">dumbmachine::ui::OracleView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_performance_view" prot="public">dumbmachine::ui::PerformanceView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_settings_view" prot="public">dumbmachine::ui::SettingsView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_sweep_view" prot="public">dumbmachine::ui::SweepView</innerclass>
+    <innerclass refid="classdumbmachine_1_1ui_1_1_telemetry_controls" prot="public">dumbmachine::ui::TelemetryControls</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/ui/ChatView.java" line="1" column="15"/>
+  </compounddef>
+</doxygen>

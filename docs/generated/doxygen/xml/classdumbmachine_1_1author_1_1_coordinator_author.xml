@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1author_1_1_coordinator_author" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::author::CoordinatorAuthor</compoundname>
+    <basecompoundref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" prot="public" virt="non-virtual">dumbmachine.learning.LearningCoordinator.Author</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.author.CoordinatorAuthor.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.author.CoordinatorAuthor.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/author/CoordinatorAuthor.java" line="15" column="30" bodyfile="src/main/java/dumbmachine/author/CoordinatorAuthor.java" bodystart="15" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1author_1_1_coordinator_author_1a530bcec4442c4f683b9ebf1ff25440c3" compoundref="_coordinator_author_8java" startline="19" endline="36">dumbmachine.author.CoordinatorAuthor.call</referencedby>
+        <referencedby refid="classdumbmachine_1_1author_1_1_coordinator_author_1aaed1ff6be4070aaf6f05619c04547b52" compoundref="_coordinator_author_8java" startline="16" endline="16">dumbmachine.author.CoordinatorAuthor.CoordinatorAuthor</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1author_1_1_coordinator_author_1aaed1ff6be4070aaf6f05619c04547b52" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.author.CoordinatorAuthor.CoordinatorAuthor</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>CoordinatorAuthor</name>
+        <qualifiedname>dumbmachine.author.CoordinatorAuthor.CoordinatorAuthor</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/author/CoordinatorAuthor.java" line="16" column="12" bodyfile="src/main/java/dumbmachine/author/CoordinatorAuthor.java" bodystart="16" bodyend="16"/>
+        <references refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" compoundref="_coordinator_author_8java" startline="15">dumbmachine.author.CoordinatorAuthor.c</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1author_1_1_coordinator_author_1a530bcec4442c4f683b9ebf1ff25440c3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>CompositionRule</type>
+        <definition>CompositionRule dumbmachine.author.CoordinatorAuthor.call</definition>
+        <argsstring>(RuleTaskService.Brief brief)</argsstring>
+        <name>call</name>
+        <qualifiedname>dumbmachine.author.CoordinatorAuthor.call</qualifiedname>
+        <reimplements refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author_1a1f0b684d34cb24e9ddb07d61b66a979d">call</reimplements>
+        <param>
+          <type><ref refid="classdumbmachine_1_1constraints_1_1_rule_task_service_1aa287ade0581681f157e20612da5b97b3" kindref="member">RuleTaskService.Brief</ref></type>
+          <declname>brief</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/author/CoordinatorAuthor.java" line="19" column="28" bodyfile="src/main/java/dumbmachine/author/CoordinatorAuthor.java" bodystart="19" bodyend="36"/>
+        <references refid="classdumbmachine_1_1author_1_1_author_store_1a3aa6cd10e2fb99824a4b94f41575a365" compoundref="_author_store_8java" startline="8" endline="8">dumbmachine.author.AuthorStore.AuthorStore</references>
+        <references refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" compoundref="_coordinator_author_8java" startline="15">dumbmachine.author.CoordinatorAuthor.c</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a922e5192fb66f63dcf18f44d2b874ba5" compoundref="_open_router_author_8java" startline="22" endline="22">dumbmachine.author.OpenRouterAuthor.OpenRouterAuthor</references>
+        <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a57b7dac1420171b8ba8cbcd503308c4a" compoundref="_session_budget_8java" startline="92" endline="97">dumbmachine.learning.SessionBudget.tryAcquire</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Production theory-author hook for the <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator" kindref="compound">LearningCoordinator</ref></computeroutput>: calls the configured provider with the machine-defined brief (target color + evidence + capability surface only) and parses the returned canonical CLASSIFY rule. The theory author writes production rule code only — the response is recorded durably against the task&apos;s author run (budgeted, ledgered) before any parsing, so malformed or off-target rules fail honestly at scoring/promotion and never mutate a head. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>dumbmachine.author.CoordinatorAuthor</label>
+        <link refid="classdumbmachine_1_1author_1_1_coordinator_author"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.LearningCoordinator.Author</label>
+        <link refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.author.CoordinatorAuthor</label>
+        <link refid="classdumbmachine_1_1author_1_1_coordinator_author"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.learning.LearningCoordinator.Author</label>
+        <link refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/main/java/dumbmachine/author/CoordinatorAuthor.java" line="14" column="13" bodyfile="src/main/java/dumbmachine/author/CoordinatorAuthor.java" bodystart="14" bodyend="37"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1author_1_1_coordinator_author_1a529e00f80dd47972b958619ed980b2a5" prot="private" virt="non-virtual"><scope>dumbmachine::author::CoordinatorAuthor</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1author_1_1_coordinator_author_1a530bcec4442c4f683b9ebf1ff25440c3" prot="public" virt="non-virtual"><scope>dumbmachine::author::CoordinatorAuthor</scope><name>call</name></member>
+      <member refid="classdumbmachine_1_1author_1_1_coordinator_author_1aaed1ff6be4070aaf6f05619c04547b52" prot="public" virt="non-virtual"><scope>dumbmachine::author::CoordinatorAuthor</scope><name>CoordinatorAuthor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

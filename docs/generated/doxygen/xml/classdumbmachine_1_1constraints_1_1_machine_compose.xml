@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1constraints_1_1_machine_compose" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::constraints::MachineCompose</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1constraints_1_1_machine_compose_1aa293508bf9ad1fc66c8f2d8c5e6ddcc5" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.constraints.MachineCompose.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.constraints.MachineCompose.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/MachineCompose.java" line="25" column="30" bodyfile="src/main/java/dumbmachine/constraints/MachineCompose.java" bodystart="25" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a511af6f17c7a8ba5a933a81239537e0b" compoundref="_machine_compose_8java" startline="30" endline="52">dumbmachine.constraints.MachineCompose.build</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_machine_compose_1aeab81f053b42d6a8d5d769f1731841d5" compoundref="_machine_compose_8java" startline="26" endline="26">dumbmachine.constraints.MachineCompose.MachineCompose</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a147aa999a21fd490935ee94c8d99cb71" compoundref="_machine_compose_8java" startline="55" endline="57">dumbmachine.constraints.MachineCompose.queryId</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_machine_compose_1a25a20e647c612f038a9e9d995692d61e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.constraints.MachineCompose.Built</definition>
+        <argsstring>(long version, long sentenceColor, long queryId, String name, CompositionRule rule)</argsstring>
+        <name>Built</name>
+        <qualifiedname>dumbmachine.constraints.MachineCompose.Built</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>sentenceColor</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>CompositionRule</type>
+          <declname>rule</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/MachineCompose.java" line="23" column="19" bodyfile="src/main/java/dumbmachine/constraints/MachineCompose.java" bodystart="23" bodyend="23"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a147aa999a21fd490935ee94c8d99cb71" compoundref="_machine_compose_8java" startline="55" endline="57">dumbmachine.constraints.MachineCompose.queryId</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a511af6f17c7a8ba5a933a81239537e0b" compoundref="_machine_compose_8java" startline="30" endline="52">dumbmachine.constraints.MachineCompose.build</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_machine_compose_1aeab81f053b42d6a8d5d769f1731841d5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.constraints.MachineCompose.MachineCompose</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>MachineCompose</name>
+        <qualifiedname>dumbmachine.constraints.MachineCompose.MachineCompose</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/MachineCompose.java" line="26" column="12" bodyfile="src/main/java/dumbmachine/constraints/MachineCompose.java" bodystart="26" bodyend="26"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_machine_compose_1aa293508bf9ad1fc66c8f2d8c5e6ddcc5" compoundref="_machine_compose_8java" startline="25">dumbmachine.constraints.MachineCompose.c</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_machine_compose_1a511af6f17c7a8ba5a933a81239537e0b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a25a20e647c612f038a9e9d995692d61e" kindref="member">Built</ref></type>
+        <definition>Built dumbmachine.constraints.MachineCompose.build</definition>
+        <argsstring>(long parent, String contextKey, long queryId, long slotColor)</argsstring>
+        <name>build</name>
+        <qualifiedname>dumbmachine.constraints.MachineCompose.build</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>parent</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>slotColor</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Build the COMPOSE rule for <javadoccode>queryId</javadoccode>&apos;s hole with <javadoccode>slotColor</javadoccode>, fork a sealed version from <javadoccode>parent</javadoccode>, and return the new version + rule. Zero oracle/author calls. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/MachineCompose.java" line="30" column="18" bodyfile="src/main/java/dumbmachine/constraints/MachineCompose.java" bodystart="30" bodyend="52"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a25a20e647c612f038a9e9d995692d61e" compoundref="_machine_compose_8java" startline="23" endline="23">dumbmachine.constraints.MachineCompose.Built</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_machine_compose_1aa293508bf9ad1fc66c8f2d8c5e6ddcc5" compoundref="_machine_compose_8java" startline="25">dumbmachine.constraints.MachineCompose.c</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a147aa999a21fd490935ee94c8d99cb71" compoundref="_machine_compose_8java" startline="55" endline="57">dumbmachine.constraints.MachineCompose.queryId</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a0038bfd479c94d4b6b9f8de8ea2c95e6" compoundref="_query_store_8java" startline="24" endline="24">dumbmachine.learning.QueryStore.QueryStore</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3b7a219eec3d66456d00c7db58f7bb8c" compoundref="_grammar_store_8java" startline="12" endline="12">dumbmachine.production.GrammarStore.Rule</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1constraints_1_1_machine_compose_1a147aa999a21fd490935ee94c8d99cb71" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.constraints.MachineCompose.queryId</definition>
+        <argsstring>(Connection c, long testId)</argsstring>
+        <name>queryId</name>
+        <qualifiedname>dumbmachine.constraints.MachineCompose.queryId</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>testId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The resolved query id recorded on a rule test (the slot&apos;s origin query). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/constraints/MachineCompose.java" line="55" column="24" bodyfile="src/main/java/dumbmachine/constraints/MachineCompose.java" bodystart="55" bodyend="57"/>
+        <references refid="classdumbmachine_1_1constraints_1_1_machine_compose_1aa293508bf9ad1fc66c8f2d8c5e6ddcc5" compoundref="_machine_compose_8java" startline="25">dumbmachine.constraints.MachineCompose.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a511af6f17c7a8ba5a933a81239537e0b" compoundref="_machine_compose_8java" startline="30" endline="52">dumbmachine.constraints.MachineCompose.build</referencedby>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a25a20e647c612f038a9e9d995692d61e" compoundref="_machine_compose_8java" startline="23" endline="23">dumbmachine.constraints.MachineCompose.Built</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1aa476811bfd9ae3a55c5ee231764c2b2c" compoundref="_learning_coordinator_8java" startline="61" endline="218">dumbmachine.learning.LearningCoordinator.runCycle</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Machine-owned COMPOSE construction (INTEGRATION_COMPLETION §2.B defect 6 / mandate Section 6): once a supported open query resolves to a machine-allocated target color, the machine emits the byte-exact canonical COMPOSE production <javadoccode>name :: lit &quot;&lt;left material&gt;&quot;, slot &lt;target color&gt;, lit &quot;&lt;right material&gt;&quot; =&gt; &lt;sentence color&gt;</javadoccode> with NO author grammar input. The left/right material are the exact byte slices of the resolved query&apos;s origin that flank its one-hole substitution slot; the slot color is the learned classification color for that slot population. The rule is validated by a round-trip through <computeroutput><ref refid="" kindref="compound">CompositionRule#parse</ref></computeroutput> and forked into a new sealed grammar version, so a learned classification plus a query-backed composition reach the executable grammar used by generation. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/constraints/MachineCompose.java" line="22" column="13" bodyfile="src/main/java/dumbmachine/constraints/MachineCompose.java" bodystart="22" bodyend="58"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a511af6f17c7a8ba5a933a81239537e0b" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::MachineCompose</scope><name>build</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a25a20e647c612f038a9e9d995692d61e" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::MachineCompose</scope><name>Built</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_machine_compose_1aa293508bf9ad1fc66c8f2d8c5e6ddcc5" prot="private" virt="non-virtual"><scope>dumbmachine::constraints::MachineCompose</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_machine_compose_1aeab81f053b42d6a8d5d769f1731841d5" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::MachineCompose</scope><name>MachineCompose</name></member>
+      <member refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a147aa999a21fd490935ee94c8d99cb71" prot="public" virt="non-virtual"><scope>dumbmachine::constraints::MachineCompose</scope><name>queryId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

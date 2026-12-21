@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_query_selector" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::QuerySelector</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_query_selector_1a04f2dd429181d52950f72232c2f579e6" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.QuerySelector.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.QuerySelector.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QuerySelector.java" line="11" column="30" bodyfile="src/main/java/dumbmachine/learning/QuerySelector.java" bodystart="11" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_selector_1a5154967547b6ced4883233bf246f3417" compoundref="_query_selector_8java" startline="12" endline="12">dumbmachine.learning.QuerySelector.QuerySelector</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_selector_1a5154967547b6ced4883233bf246f3417" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.QuerySelector.QuerySelector</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>QuerySelector</name>
+        <qualifiedname>dumbmachine.learning.QuerySelector.QuerySelector</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QuerySelector.java" line="12" column="12" bodyfile="src/main/java/dumbmachine/learning/QuerySelector.java" bodystart="12" bodyend="12"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_selector_1a04f2dd429181d52950f72232c2f579e6" compoundref="_query_selector_8java" startline="11">dumbmachine.learning.QuerySelector.c</references>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_selector_1a348ba69140b1c3d315f374a294d8a353" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_candidate_population_1acf9ca763ff4db478c982350a1291b19b" kindref="member">CandidatePopulation.QueryScore</ref></type>
+        <definition>CandidatePopulation.QueryScore dumbmachine.learning.QuerySelector.scoreQuery</definition>
+        <argsstring>(long queryId, CandidatePopulation population, BayesianMembershipEstimator estimator)</argsstring>
+        <name>scoreQuery</name>
+        <qualifiedname>dumbmachine.learning.QuerySelector.scoreQuery</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_candidate_population" kindref="compound">CandidatePopulation</ref></type>
+          <declname>population</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator" kindref="compound">BayesianMembershipEstimator</ref></type>
+          <declname>estimator</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QuerySelector.java" line="14" column="42" bodyfile="src/main/java/dumbmachine/learning/QuerySelector.java" bodystart="14" bodyend="27"/>
+        <references refid="classdumbmachine_1_1learning_1_1_information_1a943121d409554d4bfb2520d5f24a1522" compoundref="_information_8java" startline="19" endline="23">dumbmachine.learning.Information.expectedBinaryInformation</references>
+        <references refid="classdumbmachine_1_1learning_1_1_candidate_population_1acf9ca763ff4db478c982350a1291b19b" compoundref="_candidate_population_8java" startline="20" endline="20">dumbmachine.learning.CandidatePopulation.QueryScore</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Query scoring ported at equation parity from the reference <javadoccode>queries/selector.py</javadoccode> (score_query): the expected binary information of a query&apos;s partition spread over the UNKNOWN mass via the estimator&apos;s probabilities for each unknown fragment. <preformatted>valid_mass = |valid| + sum p; invalid_mass = |invalid| + sum (1-p); uncertain = |uncertain|
+     utility = EBI(valid_mass, invalid_mass, uncertain)</preformatted> </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/QuerySelector.java" line="10" column="13" bodyfile="src/main/java/dumbmachine/learning/QuerySelector.java" bodystart="10" bodyend="28"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_query_selector_1a04f2dd429181d52950f72232c2f579e6" prot="private" virt="non-virtual"><scope>dumbmachine::learning::QuerySelector</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_selector_1a5154967547b6ced4883233bf246f3417" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QuerySelector</scope><name>QuerySelector</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_selector_1a348ba69140b1c3d315f374a294d8a353" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QuerySelector</scope><name>scoreQuery</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

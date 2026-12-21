@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_persistence_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::PersistenceTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_persistence_test_1afaeb51f643935e8dcf2d1609343f5ff6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PersistenceTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.PersistenceTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/PersistenceTest.java" line="13" column="25" bodyfile="src/test/java/dumbmachine/PersistenceTest.java" bodystart="13" bodyend="13"/>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PersistenceTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.PersistenceTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/PersistenceTest.java" line="14" column="24" bodyfile="src/test/java/dumbmachine/PersistenceTest.java" bodystart="14" bodyend="70"/>
+        <references refid="classdumbmachine_1_1_persistence_test_1afaeb51f643935e8dcf2d1609343f5ff6" compoundref="_persistence_test_8java" startline="13" endline="13">dumbmachine.PersistenceTest.check</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_experiment_store_1_1_game_1a3767859720973a9471e3badfa1357e04" compoundref="_experiment_store_8java" startline="9">dumbmachine.learning.ExperimentStore.Game.COMPOSITION</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1ac27af1e7091cbe210355552465a45302" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.DEV</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a29c61555daf34da32105fd856e658772" compoundref="_evidence_store_8java" startline="13" endline="13">dumbmachine.learning.EvidenceStore.EvidenceStore</references>
+        <references refid="classdumbmachine_1_1learning_1_1_experiment_store_1aebad21eb86c9b71b30c71990eefa9e71" compoundref="_experiment_store_8java" startline="13" endline="13">dumbmachine.learning.ExperimentStore.ExperimentStore</references>
+        <references refid="classdumbmachine_1_1fragments_1_1_fragments_1ac217f53dfa670f2f1fb1f2622ce1a5b0" compoundref="_fragments_8java" startline="16" endline="16">dumbmachine.fragments.Fragments.Fragments</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="interfacedumbmachine_1_1learning_1_1_acquisition_selector_1af43f4cd199f9e34f6efa59522109a551" compoundref="_acquisition_selector_8java" startline="16" endline="20">dumbmachine.learning.AcquisitionSelector.impact</references>
+        <references refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_basis_1aac2ef84b36e82eabc39ca0ba872545a5" compoundref="_grammar_store_8java" startline="10">dumbmachine.production.GrammarStore.Basis.INFERRED</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1ae9271b756ffccc711beca26acd324f24" compoundref="_grammar_store_8java" startline="11" endline="11">dumbmachine.production.GrammarStore.Membership</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" compoundref="_evidence_store_8java" startline="11" endline="11">dumbmachine.learning.EvidenceStore.Observation</references>
+        <references refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_basis_1a888802eab18680076e54c38b6380bacb" compoundref="_grammar_store_8java" startline="10">dumbmachine.production.GrammarStore.Basis.OBSERVED</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" compoundref="_evidence_store_8java" startline="10" endline="10">dumbmachine.learning.EvidenceStore.Query</references>
+        <references refid="interfacedumbmachine_1_1learning_1_1_acquisition_selector_1ac73fe0dd5989fbb3655b460d49766719" compoundref="_acquisition_selector_8java" startline="8" endline="15">dumbmachine.learning.AcquisitionSelector.random</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3b7a219eec3d66456d00c7db58f7bb8c" compoundref="_grammar_store_8java" startline="12" endline="12">dumbmachine.production.GrammarStore.Rule</references>
+        <references refid="interfacedumbmachine_1_1learning_1_1_acquisition_selector_1a12125924c128ca7af53c266895c74004">dumbmachine.learning.AcquisitionSelector.select</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1ae1be46db97b32c476de57aa2a0783413" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TEST</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a2de29a5630f51e1e77d1332b0073deac" compoundref="_tokenizer_8java" startline="12" endline="12">dumbmachine.corpus.Tokenizer.Token</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1a343856ceca9933c7f22654f8d5a895ba" compoundref="_grammar_store_8java" startline="9">dumbmachine.production.GrammarStore.State.UNCERTAIN</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment_1a8f2a3c45ff9c14c409dc61817d8458bf" compoundref="_evidence_store_8java" startline="9">dumbmachine.learning.EvidenceStore.Judgment.VALID</references>
+        <references refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1aa4d0a49b8717a478ccb2faf6467d0b75" compoundref="_grammar_store_8java" startline="9">dumbmachine.production.GrammarStore.State.VALID</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/PersistenceTest.java" line="12" column="13" bodyfile="src/test/java/dumbmachine/PersistenceTest.java" bodystart="12" bodyend="71"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_persistence_test_1afaeb51f643935e8dcf2d1609343f5ff6" prot="private" virt="non-virtual"><scope>dumbmachine::PersistenceTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" prot="public" virt="non-virtual"><scope>dumbmachine::PersistenceTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

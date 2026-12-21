@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespacedumbmachine_1_1constraints" kind="namespace" language="Java">
+    <compoundname>dumbmachine::constraints</compoundname>
+    <innerclass refid="classdumbmachine_1_1constraints_1_1_grammar_miner" prot="public">dumbmachine::constraints::GrammarMiner</innerclass>
+    <innerclass refid="classdumbmachine_1_1constraints_1_1_machine_compose" prot="public">dumbmachine::constraints::MachineCompose</innerclass>
+    <innerclass refid="classdumbmachine_1_1constraints_1_1_rule_task_service" prot="public">dumbmachine::constraints::RuleTaskService</innerclass>
+    <innerclass refid="classdumbmachine_1_1constraints_1_1_rule_test_factory" prot="public">dumbmachine::constraints::RuleTestFactory</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/constraints/GrammarMiner.java" line="1" column="15"/>
+  </compounddef>
+</doxygen>

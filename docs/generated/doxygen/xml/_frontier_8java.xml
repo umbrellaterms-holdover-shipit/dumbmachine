@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_frontier_8java" kind="file" language="Java">
+    <compoundname>Frontier.java</compoundname>
+    <includes local="no">dumbmachine.corpus.Tokenizer</includes>
+    <includes local="no">java.util.*</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/learning/Frontier.java</label>
+        <link refid="_frontier_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.corpus.Tokenizer</label>
+      </node>
+      <node id="3">
+        <label>java.util.*</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1learning_1_1_frontier" prot="public">dumbmachine::learning::Frontier</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1learning">dumbmachine::learning</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.learning;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.corpus.Tokenizer;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.*;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="classdumbmachine_1_1learning_1_1_frontier" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1learning_1_1_frontier_1a01909fb93df517635df40aa25b229bb4" kindref="member">Frontier</ref><sp/>{</highlight></codeline>
+<codeline lineno="8" refid="classdumbmachine_1_1learning_1_1_frontier_1a01909fb93df517635df40aa25b229bb4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_frontier_1a01909fb93df517635df40aa25b229bb4" kindref="member">Frontier</ref>(){}</highlight></codeline>
+<codeline lineno="9" refid="classdumbmachine_1_1learning_1_1_frontier_1a3d270f726986f4961016af625fd7f81f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>List&lt;String&gt;<sp/><ref refid="classdumbmachine_1_1learning_1_1_frontier_1a3d270f726986f4961016af625fd7f81f" kindref="member">mutations</ref>(Collection&lt;String&gt;<sp/>surfaces,</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>limit,</highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>seed){</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(limit&lt;0||limit&gt;10000)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalArgumentException(</highlight><highlight class="stringliteral">&quot;Mutation<sp/>limit&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Set&lt;String&gt;<sp/>originals=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>HashSet&lt;&gt;(surfaces);</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>sorted=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>ArrayList&lt;&gt;(originals);Collections.sort(sorted);</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>random=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Random(seed);Collections.shuffle(sorted,random);</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>results=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>LinkedHashSet&lt;String&gt;();</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(limit==0)</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>List.of();</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(String<sp/>surface:sorted){</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>tokens=<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer" kindref="compound">Tokenizer</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ad5ca1c9024055cb5e11bc21a307e563b" kindref="member">tokenize</ref>(surface).stream().map(<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer" kindref="compound">Tokenizer</ref>.Token::surface).toList();</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i=0;i&lt;tokens.size()-1;i++){</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>changed=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>ArrayList&lt;&gt;(tokens);Collections.swap(changed,i,i+1);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>value=<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer" kindref="compound">Tokenizer</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ae352d5488ad6ae291ad6d95bed13e603" kindref="member">render</ref>(changed);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(!originals.contains(value))results.add(value);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(results.size()&gt;=limit)</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>List.copyOf(results);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>List.copyOf(results);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/learning/Frontier.java"/>
+  </compounddef>
+</doxygen>

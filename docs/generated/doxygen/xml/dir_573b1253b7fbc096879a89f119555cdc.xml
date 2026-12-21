@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_573b1253b7fbc096879a89f119555cdc" kind="dir">
+    <compoundname>src/main/java/dumbmachine/ui</compoundname>
+    <innerfile refid="_chat_view_8java">ChatView.java</innerfile>
+    <innerfile refid="_generate_view_8java">GenerateView.java</innerfile>
+    <innerfile refid="_generator_view_8java">GeneratorView.java</innerfile>
+    <innerfile refid="_learn_view_8java">LearnView.java</innerfile>
+    <innerfile refid="_library_views_8java">LibraryViews.java</innerfile>
+    <innerfile refid="_model_picker_8java">ModelPicker.java</innerfile>
+    <innerfile refid="_oracle_view_8java">OracleView.java</innerfile>
+    <innerfile refid="_performance_view_8java">PerformanceView.java</innerfile>
+    <innerfile refid="_settings_view_8java">SettingsView.java</innerfile>
+    <innerfile refid="_sweep_view_8java">SweepView.java</innerfile>
+    <innerfile refid="_telemetry_controls_8java">TelemetryControls.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/ui/"/>
+  </compounddef>
+</doxygen>

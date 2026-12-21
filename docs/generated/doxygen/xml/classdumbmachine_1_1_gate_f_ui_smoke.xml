@@ -1,0 +1,479 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_gate_f_ui_smoke" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GateFUiSmoke</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_gate_f_ui_smoke_1a8a53ac2ab5037c37f0591da8fe832f1e" prot="private" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.GateFUiSmoke.FOLLOW</definition>
+        <argsstring></argsstring>
+        <name>FOLLOW</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.FOLLOW</qualifiedname>
+        <initializer>=&quot;Follow latest&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="27" column="33" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="27" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a92dd6d62de9bc04a56b83fb2c78f848d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateFUiSmoke.check</definition>
+        <argsstring>(boolean b, String s)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="28" column="25" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="28" bodyend="28"/>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a1040830ed04eb2660a26f517eee1ef21" compoundref="_gate_f_ui_smoke_8java" startline="115" endline="124">dumbmachine.GateFUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a4d6a4acc8f67ddafa1b4c32bf941d660" compoundref="_gate_f_ui_smoke_8java" startline="127" endline="134">dumbmachine.GateFUiSmoke.onFx</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateFUiSmoke.main2</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>main2</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.main2</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="36" column="25" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="36" bodyend="111"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a1040830ed04eb2660a26f517eee1ef21" compoundref="_gate_f_ui_smoke_8java" startline="115" endline="124">dumbmachine.GateFUiSmoke.buildFixture</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a7b2c1ac90bad017f361166c125f61ddb" compoundref="_gate_f_ui_smoke_8java" startline="174" endline="177">dumbmachine.GateFUiSmoke.button</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a92dd6d62de9bc04a56b83fb2c78f848d" compoundref="_gate_f_ui_smoke_8java" startline="28" endline="28">dumbmachine.GateFUiSmoke.check</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a1288d1765d943cc6f6e242f93ac4eb52" compoundref="_gate_f_ui_smoke_8java" startline="162" endline="165">dumbmachine.GateFUiSmoke.checkbox</references>
+        <references refid="classdumbmachine_1_1generation_1_1_chat_store_1a8476a23c062aaa66748a7e097ef8b5bc" compoundref="_chat_store_8java" startline="34" endline="44">dumbmachine.generation.ChatStore.conversations</references>
+        <references refid="classdumbmachine_1_1generation_1_1_chat_store_1ad3266a6522ec5190ba76ecc1c445987d" compoundref="_chat_store_8java" startline="230" endline="240">dumbmachine.generation.ChatStore.feedbackEvidence</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1aa17e7671967e3582d3852b89a84b8fe6" compoundref="_gate_f_ui_smoke_8java" startline="182" endline="185">dumbmachine.GateFUiSmoke.feedbackStatus</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a8a53ac2ab5037c37f0591da8fe832f1e" compoundref="_gate_f_ui_smoke_8java" startline="27">dumbmachine.GateFUiSmoke.FOLLOW</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a6d353698b0591ea003f4420ddfbb2008" compoundref="_gate_f_ui_smoke_8java" startline="138" endline="140">dumbmachine.GateFUiSmoke.fxBool</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1ac8ef3f97078a201a30dff4b5dcce659f" compoundref="_gate_f_ui_smoke_8java" startline="166" endline="169">dumbmachine.GateFUiSmoke.input</references>
+        <references refid="classdumbmachine_1_1generation_1_1_chat_store_1ae1a64016b5011499eff8895a5d4ea46a" compoundref="_chat_store_8java" startline="100" endline="114">dumbmachine.generation.ChatStore.messages</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a4d6a4acc8f67ddafa1b4c32bf941d660" compoundref="_gate_f_ui_smoke_8java" startline="127" endline="134">dumbmachine.GateFUiSmoke.onFx</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1ae65fd8ad8b67c99af2fd0a2b75268e09" compoundref="_gate_f_ui_smoke_8java" startline="135" endline="137">dumbmachine.GateFUiSmoke.onFxQuietly</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1ui_1_1_chat_view_1a672368b623c25ce2797da4d38bd58e80" compoundref="_chat_view_8java" startline="82" endline="386">dumbmachine.ui.ChatView.open</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a2cfe05a03ecaa960dc15c6b17b27f137" compoundref="_gate_f_ui_smoke_8java" startline="158" endline="161">dumbmachine.GateFUiSmoke.pinField</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a709dbf8127445887c4ceed29477a5ed7" compoundref="_gate_f_ui_smoke_8java" startline="178" endline="181">dumbmachine.GateFUiSmoke.status</references>
+        <references refid="classdumbmachine_1_1generation_1_1_mechanics_1a7687430eef48229095dda846b20f13f2" compoundref="_mechanics_8java" startline="52">dumbmachine.generation.Mechanics.STATUS_NONE</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1ab601ac99b09a03f646df4742856fdd9b" compoundref="_gate_f_ui_smoke_8java" startline="170" endline="173">dumbmachine.GateFUiSmoke.transcript</references>
+        <references refid="classdumbmachine_1_1generation_1_1_chat_store_1a76a1281d717ec85cd4da6da63c364ad3" compoundref="_chat_store_8java" startline="242" endline="249">dumbmachine.generation.ChatStore.transcriptMaterial</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1aceadf568b6c4eb268c2c55f0ed1e2416" compoundref="_gate_f_ui_smoke_8java" startline="141" endline="148">dumbmachine.GateFUiSmoke.waitUntil</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a5e334ffe4ab6c3ce7253ea7311915a1b" compoundref="_gate_f_ui_smoke_8java" startline="30" endline="34">dumbmachine.GateFUiSmoke.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a1040830ed04eb2660a26f517eee1ef21" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.GateFUiSmoke.buildFixture</definition>
+        <argsstring>(Path dir, Path db)</argsstring>
+        <name>buildFixture</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.buildFixture</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Headless fixture on core APIs: import a tiny conversation corpus and install the labeled chat fixture grammar; return its sealed version id (used only as a pinned demo version here). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="115" column="25" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="115" bodyend="124"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a92dd6d62de9bc04a56b83fb2c78f848d" compoundref="_gate_f_ui_smoke_8java" startline="28" endline="28">dumbmachine.GateFUiSmoke.check</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a33a4c7bc2bcfd3cb55b5a2639d439169" compoundref="_transcript_importer_8java" startline="56" endline="58">dumbmachine.corpus.TranscriptImporter.importFile</references>
+        <references refid="classdumbmachine_1_1generation_1_1_chat_fixture_1a480dfd73655fa51ec0c916b8b61523b4" compoundref="_chat_fixture_8java" startline="22" endline="44">dumbmachine.generation.ChatFixture.install</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a4d6a4acc8f67ddafa1b4c32bf941d660" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>static&lt; T &gt; T</type>
+        <definition>static&lt; T &gt; T dumbmachine.GateFUiSmoke.onFx</definition>
+        <argsstring>(Callable&lt; T &gt; work)</argsstring>
+        <name>onFx</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.onFx</qualifiedname>
+        <param>
+          <type>Callable&lt; T &gt;</type>
+          <declname>work</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="127" column="23" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="127" bodyend="134"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a92dd6d62de9bc04a56b83fb2c78f848d" compoundref="_gate_f_ui_smoke_8java" startline="28" endline="28">dumbmachine.GateFUiSmoke.check</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a6d353698b0591ea003f4420ddfbb2008" compoundref="_gate_f_ui_smoke_8java" startline="138" endline="140">dumbmachine.GateFUiSmoke.fxBool</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ae65fd8ad8b67c99af2fd0a2b75268e09" compoundref="_gate_f_ui_smoke_8java" startline="135" endline="137">dumbmachine.GateFUiSmoke.onFxQuietly</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1ae65fd8ad8b67c99af2fd0a2b75268e09" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateFUiSmoke.onFxQuietly</definition>
+        <argsstring>(Runnable work)</argsstring>
+        <name>onFxQuietly</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.onFxQuietly</qualifiedname>
+        <param>
+          <type>Runnable</type>
+          <declname>work</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="135" column="25" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="135" bodyend="137"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a4d6a4acc8f67ddafa1b4c32bf941d660" compoundref="_gate_f_ui_smoke_8java" startline="127" endline="134">dumbmachine.GateFUiSmoke.onFx</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a6d353698b0591ea003f4420ddfbb2008" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateFUiSmoke.fxBool</definition>
+        <argsstring>(Callable&lt; Boolean &gt; work)</argsstring>
+        <name>fxBool</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.fxBool</qualifiedname>
+        <param>
+          <type>Callable&lt; Boolean &gt;</type>
+          <declname>work</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="138" column="28" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="138" bodyend="140"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a4d6a4acc8f67ddafa1b4c32bf941d660" compoundref="_gate_f_ui_smoke_8java" startline="127" endline="134">dumbmachine.GateFUiSmoke.onFx</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1aceadf568b6c4eb268c2c55f0ed1e2416" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateFUiSmoke.waitUntil</definition>
+        <argsstring>(Supplier&lt; Boolean &gt; cond, int timeoutSec)</argsstring>
+        <name>waitUntil</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.waitUntil</qualifiedname>
+        <param>
+          <type>Supplier&lt; Boolean &gt;</type>
+          <declname>cond</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>timeoutSec</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="141" column="28" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="141" bodyend="148"/>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Node &gt;</type>
+        <definition>static List&lt; Node &gt; dumbmachine.GateFUiSmoke.nodes</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>nodes</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.nodes</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="149" column="25" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="149" bodyend="153"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1ae83d83cc78e762bcc9cbe7d2713a3ba1" compoundref="_gate_f_ui_smoke_8java" startline="154" endline="157">dumbmachine.GateFUiSmoke.collect</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a7b2c1ac90bad017f361166c125f61ddb" compoundref="_gate_f_ui_smoke_8java" startline="174" endline="177">dumbmachine.GateFUiSmoke.button</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a1288d1765d943cc6f6e242f93ac4eb52" compoundref="_gate_f_ui_smoke_8java" startline="162" endline="165">dumbmachine.GateFUiSmoke.checkbox</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1aa17e7671967e3582d3852b89a84b8fe6" compoundref="_gate_f_ui_smoke_8java" startline="182" endline="185">dumbmachine.GateFUiSmoke.feedbackStatus</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ac8ef3f97078a201a30dff4b5dcce659f" compoundref="_gate_f_ui_smoke_8java" startline="166" endline="169">dumbmachine.GateFUiSmoke.input</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a2cfe05a03ecaa960dc15c6b17b27f137" compoundref="_gate_f_ui_smoke_8java" startline="158" endline="161">dumbmachine.GateFUiSmoke.pinField</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a709dbf8127445887c4ceed29477a5ed7" compoundref="_gate_f_ui_smoke_8java" startline="178" endline="181">dumbmachine.GateFUiSmoke.status</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ab601ac99b09a03f646df4742856fdd9b" compoundref="_gate_f_ui_smoke_8java" startline="170" endline="173">dumbmachine.GateFUiSmoke.transcript</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1ae83d83cc78e762bcc9cbe7d2713a3ba1" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateFUiSmoke.collect</definition>
+        <argsstring>(Node n, List&lt; Node &gt; out)</argsstring>
+        <name>collect</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.collect</qualifiedname>
+        <param>
+          <type>Node</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>List&lt; Node &gt;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="154" column="25" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="154" bodyend="157"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1ae83d83cc78e762bcc9cbe7d2713a3ba1" compoundref="_gate_f_ui_smoke_8java" startline="154" endline="157">dumbmachine.GateFUiSmoke.collect</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ae83d83cc78e762bcc9cbe7d2713a3ba1" compoundref="_gate_f_ui_smoke_8java" startline="154" endline="157">dumbmachine.GateFUiSmoke.collect</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" compoundref="_gate_f_ui_smoke_8java" startline="149" endline="153">dumbmachine.GateFUiSmoke.nodes</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a2cfe05a03ecaa960dc15c6b17b27f137" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>TextField</type>
+        <definition>static TextField dumbmachine.GateFUiSmoke.pinField</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>pinField</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.pinField</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="158" column="30" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="158" bodyend="161"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" compoundref="_gate_f_ui_smoke_8java" startline="149" endline="153">dumbmachine.GateFUiSmoke.nodes</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a1288d1765d943cc6f6e242f93ac4eb52" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>CheckBox</type>
+        <definition>static CheckBox dumbmachine.GateFUiSmoke.checkbox</definition>
+        <argsstring>(Stage stage, String text)</argsstring>
+        <name>checkbox</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.checkbox</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="162" column="29" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="162" bodyend="165"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" compoundref="_gate_f_ui_smoke_8java" startline="149" endline="153">dumbmachine.GateFUiSmoke.nodes</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1ac8ef3f97078a201a30dff4b5dcce659f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>TextArea</type>
+        <definition>static TextArea dumbmachine.GateFUiSmoke.input</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>input</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.input</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="166" column="29" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="166" bodyend="169"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" compoundref="_gate_f_ui_smoke_8java" startline="149" endline="153">dumbmachine.GateFUiSmoke.nodes</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1ab601ac99b09a03f646df4742856fdd9b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>TextArea</type>
+        <definition>static TextArea dumbmachine.GateFUiSmoke.transcript</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>transcript</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.transcript</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="170" column="29" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="170" bodyend="173"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" compoundref="_gate_f_ui_smoke_8java" startline="149" endline="153">dumbmachine.GateFUiSmoke.nodes</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a7b2c1ac90bad017f361166c125f61ddb" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Button</type>
+        <definition>static Button dumbmachine.GateFUiSmoke.button</definition>
+        <argsstring>(Stage stage, String text)</argsstring>
+        <name>button</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.button</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="174" column="27" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="174" bodyend="177"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" compoundref="_gate_f_ui_smoke_8java" startline="149" endline="153">dumbmachine.GateFUiSmoke.nodes</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a709dbf8127445887c4ceed29477a5ed7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.GateFUiSmoke.status</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>status</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.status</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="178" column="27" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="178" bodyend="181"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" compoundref="_gate_f_ui_smoke_8java" startline="149" endline="153">dumbmachine.GateFUiSmoke.nodes</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1aa17e7671967e3582d3852b89a84b8fe6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.GateFUiSmoke.feedbackStatus</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>feedbackStatus</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.feedbackStatus</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="182" column="27" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="182" bodyend="185"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" compoundref="_gate_f_ui_smoke_8java" startline="149" endline="153">dumbmachine.GateFUiSmoke.nodes</references>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a072519aad005d2c6b40d545f809f200d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateFUiSmoke.deleteBestEffort</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>deleteBestEffort</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.deleteBestEffort</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Windows keeps WAL handles briefly after the last close; deleting is best-effort here. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="188" column="25" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="188" bodyend="199"/>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a5e334ffe4ab6c3ce7253ea7311915a1b" compoundref="_gate_f_ui_smoke_8java" startline="30" endline="34">dumbmachine.GateFUiSmoke.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_f_ui_smoke_1a5e334ffe4ab6c3ce7253ea7311915a1b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateFUiSmoke.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GateFUiSmoke.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="30" column="24" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="30" bodyend="34"/>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1a072519aad005d2c6b40d545f809f200d" compoundref="_gate_f_ui_smoke_8java" startline="188" endline="199">dumbmachine.GateFUiSmoke.deleteBestEffort</references>
+        <references refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" compoundref="_gate_f_ui_smoke_8java" startline="36" endline="111">dumbmachine.GateFUiSmoke.main2</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Gate F2 UX exercise on a REAL JavaFX toolkit: the actual <ref refid="classdumbmachine_1_1ui_1_1_chat_view" kindref="compound">ChatView</ref> in a real off-screen Stage. The normal workflow requires no fixture install — the user pins a sealed version, types, and every contribution is persisted and the multi-turn transcript is reconstructed from the durable conversation. Real glass/event-loop/layout/skins; no mocks; no provider requests. </para>
+    </detaileddescription>
+    <location file="src/testfx/java/dumbmachine/GateFUiSmoke.java" line="26" column="13" bodyfile="src/testfx/java/dumbmachine/GateFUiSmoke.java" bodystart="26" bodyend="200"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a1040830ed04eb2660a26f517eee1ef21" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>buildFixture</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a7b2c1ac90bad017f361166c125f61ddb" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>button</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a92dd6d62de9bc04a56b83fb2c78f848d" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a1288d1765d943cc6f6e242f93ac4eb52" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>checkbox</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1ae83d83cc78e762bcc9cbe7d2713a3ba1" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>collect</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a072519aad005d2c6b40d545f809f200d" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>deleteBestEffort</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1aa17e7671967e3582d3852b89a84b8fe6" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>feedbackStatus</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a8a53ac2ab5037c37f0591da8fe832f1e" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>FOLLOW</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a6d353698b0591ea003f4420ddfbb2008" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>fxBool</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1ac8ef3f97078a201a30dff4b5dcce659f" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>input</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a5e334ffe4ab6c3ce7253ea7311915a1b" prot="public" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1ad728b5f782552b2681a78059fe06f7ad" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>main2</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1af799f06dfd3158cce1ea945a60b35116" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>nodes</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a4d6a4acc8f67ddafa1b4c32bf941d660" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>onFx</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1ae65fd8ad8b67c99af2fd0a2b75268e09" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>onFxQuietly</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a2cfe05a03ecaa960dc15c6b17b27f137" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>pinField</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1a709dbf8127445887c4ceed29477a5ed7" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>status</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1ab601ac99b09a03f646df4742856fdd9b" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>transcript</name></member>
+      <member refid="classdumbmachine_1_1_gate_f_ui_smoke_1aceadf568b6c4eb268c2c55f0ed1e2416" prot="private" virt="non-virtual"><scope>dumbmachine::GateFUiSmoke</scope><name>waitUntil</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

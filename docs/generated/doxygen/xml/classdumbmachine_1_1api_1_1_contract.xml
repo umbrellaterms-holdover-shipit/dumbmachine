@@ -1,0 +1,284 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1api_1_1_contract" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::api::Contract</compoundname>
+    <innerclass refid="classdumbmachine_1_1api_1_1_contract_1_1_states" prot="public">dumbmachine::api::Contract::States</innerclass>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1ae00f785122a4e7f2c906b56881ddae22" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.api.Contract.VERSION</definition>
+        <argsstring></argsstring>
+        <name>VERSION</name>
+        <qualifiedname>dumbmachine.api.Contract.VERSION</qualifiedname>
+        <initializer>=&quot;production/1.0&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="9" column="32" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="9" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a157412c13c5d84f82b172be221e02951" compoundref="_contract_service_8java" startline="80" endline="95">dumbmachine.api.ContractService.capabilities</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a8bb2f36d27ccaf1f379105530300bc98" compoundref="_contract_service_8java" startline="120" endline="136">dumbmachine.api.ContractService.mutateConclusion</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a8fcf5d73cc742e09ff3d465315185227" compoundref="_contract_service_8java" startline="103" endline="119">dumbmachine.api.ContractService.mutateSystem</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1ae38d2d9ed8269a31cbcd2d46d5b739e5" prot="public" static="yes" mutable="no">
+        <type>final int</type>
+        <definition>final int dumbmachine.api.Contract.MAJOR_VERSION</definition>
+        <argsstring></argsstring>
+        <name>MAJOR_VERSION</name>
+        <qualifiedname>dumbmachine.api.Contract.MAJOR_VERSION</qualifiedname>
+        <initializer>=1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="10" column="29" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="10" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a157412c13c5d84f82b172be221e02951" compoundref="_contract_service_8java" startline="80" endline="95">dumbmachine.api.ContractService.capabilities</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1aa0cec9b4b5bd00ede8c7858ff838f0cb" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.api.Contract.DOMAIN_GRAMMAR_ENGLISH</definition>
+        <argsstring></argsstring>
+        <name>DOMAIN_GRAMMAR_ENGLISH</name>
+        <qualifiedname>dumbmachine.api.Contract.DOMAIN_GRAMMAR_ENGLISH</qualifiedname>
+        <initializer>=&quot;dumbmachine/grammar-english&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="11" column="32" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="11" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a157412c13c5d84f82b172be221e02951" compoundref="_contract_service_8java" startline="80" endline="95">dumbmachine.api.ContractService.capabilities</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1a00c543afd9b11d387efbb9ed59209583" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.api.Contract.SCHEMA_TOKEN_SURFACE</definition>
+        <argsstring></argsstring>
+        <name>SCHEMA_TOKEN_SURFACE</name>
+        <qualifiedname>dumbmachine.api.Contract.SCHEMA_TOKEN_SURFACE</qualifiedname>
+        <initializer>=&quot;dumbmachine/token-surface&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="12" column="32" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="12" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a157412c13c5d84f82b172be221e02951" compoundref="_contract_service_8java" startline="80" endline="95">dumbmachine.api.ContractService.capabilities</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a81b6f89ec820d5a8466884b701e699e5" compoundref="_contract_service_8java" startline="225" endline="249">dumbmachine.api.ContractService.execute</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1aa0855943b0610c5872a0b9106c9736ee" compoundref="_contract_service_8java" startline="299" endline="350">dumbmachine.api.ContractService.executeLegacy</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a3d0837e5a1aa1f2840f02f3435304fe4" compoundref="_contract_service_8java" startline="209" endline="221">dumbmachine.api.ContractService.system</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1a1d9107ebebf8b60b0cc92bf503fad29b" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.api.Contract.SCHEMA_SCENE_CLAIMS</definition>
+        <argsstring></argsstring>
+        <name>SCHEMA_SCENE_CLAIMS</name>
+        <qualifiedname>dumbmachine.api.Contract.SCHEMA_SCENE_CLAIMS</qualifiedname>
+        <initializer>=&quot;dumbmachine/scene-claims&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="13" column="32" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="13" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a157412c13c5d84f82b172be221e02951" compoundref="_contract_service_8java" startline="80" endline="95">dumbmachine.api.ContractService.capabilities</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1ad6a1ae533b278d81ad3e719d3df9b0ad" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.api.Contract.SCHEMA_SOFTWARE_SOURCE</definition>
+        <argsstring></argsstring>
+        <name>SCHEMA_SOFTWARE_SOURCE</name>
+        <qualifiedname>dumbmachine.api.Contract.SCHEMA_SOFTWARE_SOURCE</qualifiedname>
+        <initializer>=&quot;dumbmachine/software-source&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="14" column="32" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="14" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a157412c13c5d84f82b172be221e02951" compoundref="_contract_service_8java" startline="80" endline="95">dumbmachine.api.ContractService.capabilities</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1a672961d6607bdd21e1b7594ebf534606" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.api.Contract.NAMESPACE_ARTIFACTS</definition>
+        <argsstring></argsstring>
+        <name>NAMESPACE_ARTIFACTS</name>
+        <qualifiedname>dumbmachine.api.Contract.NAMESPACE_ARTIFACTS</qualifiedname>
+        <initializer>=&quot;dumbmachine.artifact&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="15" column="32" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="15" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a1811935a9183b108b496feb9ff8fe6c2" compoundref="_contract_service_8java" startline="433" endline="445">dumbmachine.api.ContractService.findArtifact</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ab8e8a00b5f47a5d2474b8b23e6f713f5" compoundref="_contract_service_8java" startline="289" endline="298">dumbmachine.api.ContractService.findArtifactName</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ac21ec5e69d812c779b73a1269870509f" compoundref="_contract_service_8java" startline="362" endline="370">dumbmachine.api.ContractService.storeArtifactNamed</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1a3c3c25693597cba50f13476c3b34486e" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.api.Contract.NAMESPACE_SYSTEMS</definition>
+        <argsstring></argsstring>
+        <name>NAMESPACE_SYSTEMS</name>
+        <qualifiedname>dumbmachine.api.Contract.NAMESPACE_SYSTEMS</qualifiedname>
+        <initializer>=&quot;dumbmachine.system&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="16" column="32" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1api_1_1_contract_1a2cefe5dff63bc37d512f03f4ada94acc" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.api.Contract.NAMESPACE_EVIDENCE</definition>
+        <argsstring></argsstring>
+        <name>NAMESPACE_EVIDENCE</name>
+        <qualifiedname>dumbmachine.api.Contract.NAMESPACE_EVIDENCE</qualifiedname>
+        <initializer>=&quot;dumbmachine.evidence&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="17" column="32" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="17" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_contract_1a8ceae61edc2754fc4dcde12e4aa698d6" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.api.Contract.Contract</definition>
+        <argsstring>()</argsstring>
+        <name>Contract</name>
+        <qualifiedname>dumbmachine.api.Contract.Contract</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="18" column="13" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="18" bodyend="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_contract_1a4d3d31e8f881fb3170637f561fd95d4c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.api.Contract.hash</definition>
+        <argsstring>(String canonicalJson)</argsstring>
+        <name>hash</name>
+        <qualifiedname>dumbmachine.api.Contract.hash</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>canonicalJson</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>SHA-256 hex of canonical bytes. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="20" column="26" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="20" bodyend="28"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a1811935a9183b108b496feb9ff8fe6c2" compoundref="_contract_service_8java" startline="433" endline="445">dumbmachine.api.ContractService.findArtifact</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_1a8f7921d03aa282bdde72ace4c52f56cc" compoundref="_contract_8java" startline="29" endline="29">dumbmachine.api.Contract.hashOf</referencedby>
+        <referencedby refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ac21ec5e69d812c779b73a1269870509f" compoundref="_contract_service_8java" startline="362" endline="370">dumbmachine.api.ContractService.storeArtifactNamed</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ac08ecbb4cea92536fe2baa65f4a77d6d" compoundref="_contract_service_8java" startline="153" endline="171">dumbmachine.api.ContractService.systemHash</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_contract_1a8f7921d03aa282bdde72ace4c52f56cc" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.api.Contract.hashOf</definition>
+        <argsstring>(Object value)</argsstring>
+        <name>hashOf</name>
+        <qualifiedname>dumbmachine.api.Contract.hashOf</qualifiedname>
+        <param>
+          <type>Object</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="29" column="26" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="29" bodyend="29"/>
+        <references refid="classdumbmachine_1_1api_1_1_contract_1a4d3d31e8f881fb3170637f561fd95d4c" compoundref="_contract_8java" startline="20" endline="28">dumbmachine.api.Contract.hash</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_operation_journal_1a1718f49d200cd142539f43a239e20481" compoundref="_operation_journal_8java" startline="16" endline="33">dumbmachine.api.OperationJournal.record</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a64b11a2cb57edad46d315e131d51e123" compoundref="_evidence_service_8java" startline="56" endline="72">dumbmachine.api.EvidenceService.recordEvent</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_contract_1a6fe1c37d9236658593dd8e7744143db0" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.api.Contract.randomId</definition>
+        <argsstring>(String prefix)</argsstring>
+        <name>randomId</name>
+        <qualifiedname>dumbmachine.api.Contract.randomId</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>prefix</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="30" column="26" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="30" bodyend="32"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a1351706ae6314050b3a821872032303c" compoundref="_contract_service_8java" startline="100" endline="102">dumbmachine.api.ContractService.opId</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ab6e0502a5268f4284c88938de8cbc570" compoundref="_contract_service_8java" startline="389" endline="409">dumbmachine.api.ContractService.selectPromote</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ac21ec5e69d812c779b73a1269870509f" compoundref="_contract_service_8java" startline="362" endline="370">dumbmachine.api.ContractService.storeArtifactNamed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1api_1_1_contract_1a8bce76d9ccb70041d78f262df0f43d86" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.api.Contract.requireVersion</definition>
+        <argsstring>(String contractVersion)</argsstring>
+        <name>requireVersion</name>
+        <qualifiedname>dumbmachine.api.Contract.requireVersion</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contractVersion</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Contract.java" line="33" column="24" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="33" bodyend="37"/>
+        <referencedby refid="classdumbmachine_1_1api_1_1_operation_journal_1a1718f49d200cd142539f43a239e20481" compoundref="_operation_journal_8java" startline="16" endline="33">dumbmachine.api.OperationJournal.record</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Shared contract constants and canonical content hashing. Identifiers are strings, never DB row ids. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/api/Contract.java" line="8" column="13" bodyfile="src/main/java/dumbmachine/api/Contract.java" bodystart="8" bodyend="46"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a8ceae61edc2754fc4dcde12e4aa698d6" prot="private" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>Contract</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1aa0cec9b4b5bd00ede8c7858ff838f0cb" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>DOMAIN_GRAMMAR_ENGLISH</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a4d3d31e8f881fb3170637f561fd95d4c" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>hash</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a8f7921d03aa282bdde72ace4c52f56cc" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>hashOf</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1ae38d2d9ed8269a31cbcd2d46d5b739e5" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>MAJOR_VERSION</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a672961d6607bdd21e1b7594ebf534606" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>NAMESPACE_ARTIFACTS</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a2cefe5dff63bc37d512f03f4ada94acc" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>NAMESPACE_EVIDENCE</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a3c3c25693597cba50f13476c3b34486e" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>NAMESPACE_SYSTEMS</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a6fe1c37d9236658593dd8e7744143db0" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>randomId</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a8bce76d9ccb70041d78f262df0f43d86" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>requireVersion</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a1d9107ebebf8b60b0cc92bf503fad29b" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>SCHEMA_SCENE_CLAIMS</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1ad6a1ae533b278d81ad3e719d3df9b0ad" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>SCHEMA_SOFTWARE_SOURCE</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1a00c543afd9b11d387efbb9ed59209583" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>SCHEMA_TOKEN_SURFACE</name></member>
+      <member refid="classdumbmachine_1_1api_1_1_contract_1ae00f785122a4e7f2c906b56881ddae22" prot="public" virt="non-virtual"><scope>dumbmachine::api::Contract</scope><name>VERSION</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

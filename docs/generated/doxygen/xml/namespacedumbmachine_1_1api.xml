@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespacedumbmachine_1_1api" kind="namespace" language="Java">
+    <compoundname>dumbmachine::api</compoundname>
+    <innerclass refid="classdumbmachine_1_1api_1_1_canonical" prot="public">dumbmachine::api::Canonical</innerclass>
+    <innerclass refid="classdumbmachine_1_1api_1_1_contract" prot="public">dumbmachine::api::Contract</innerclass>
+    <innerclass refid="classdumbmachine_1_1api_1_1_contract_service" prot="public">dumbmachine::api::ContractService</innerclass>
+    <innerclass refid="classdumbmachine_1_1api_1_1_evidence_service" prot="public">dumbmachine::api::EvidenceService</innerclass>
+    <innerclass refid="classdumbmachine_1_1api_1_1_operation_journal" prot="public">dumbmachine::api::OperationJournal</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacedumbmachine_1_1api_1a9df10c8a6ad22255e49df8e86efdf2ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.Artifact</definition>
+        <argsstring>(Ref ref, String schemaRef, String mediaType, String content, List&lt; Ref &gt; children, List&lt; Link &gt; links, Map&lt; String, Object &gt; metadata)</argsstring>
+        <name>Artifact</name>
+        <qualifiedname>dumbmachine.api.Artifact</qualifiedname>
+        <param>
+          <type><ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref></type>
+          <declname>ref</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>schemaRef</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>mediaType</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>content</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+          <declname>children</declname>
+        </param>
+        <param>
+          <type>List&lt; Link &gt;</type>
+          <declname>links</declname>
+        </param>
+        <param>
+          <type>Map&lt; String, Object &gt;</type>
+          <declname>metadata</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Typed artifact: content may be text, structured values, a linked object graph, or a file manifest. Ordered children and labeled links are part of canonical structure. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Artifact.java" line="7" column="15" bodyfile="src/main/java/dumbmachine/api/Artifact.java" bodystart="7" bodyend="42"/>
+        <references refid="namespacedumbmachine_1_1api_1a9df10c8a6ad22255e49df8e86efdf2ba" compoundref="_artifact_8java" startline="7" endline="42">dumbmachine.api.Artifact</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <referencedby refid="namespacedumbmachine_1_1api_1a9df10c8a6ad22255e49df8e86efdf2ba" compoundref="_artifact_8java" startline="7" endline="42">dumbmachine.api.Artifact</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="namespacedumbmachine_1_1api_1ab55720fea0abc1500b573ab7f1ed63c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.Port</definition>
+        <argsstring>(String name, Ref schemaRef, int minCardinality, int maxCardinality)</argsstring>
+        <name>Port</name>
+        <qualifiedname>dumbmachine.api.Port</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref></type>
+          <declname>schemaRef</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>minCardinality</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxCardinality</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Named schema/cardinality requirement on a production system. Zero or multiple inputs/outputs allowed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Port.java" line="6" column="15" bodyfile="src/main/java/dumbmachine/api/Port.java" bodystart="6" bodyend="25"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a87b29f4c299f6fd69b24453b17b63182" compoundref="_json_8java" startline="60" endline="60">dumbmachine.oracle.Json.number</references>
+        <references refid="namespacedumbmachine_1_1api_1ab55720fea0abc1500b573ab7f1ed63c2" compoundref="_port_8java" startline="6" endline="25">dumbmachine.api.Port</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a3fd7d0349f718fa9657b38c502a96f7b" compoundref="_json_8java" startline="59" endline="59">dumbmachine.oracle.Json.text</references>
+        <referencedby refid="namespacedumbmachine_1_1api_1ab55720fea0abc1500b573ab7f1ed63c2" compoundref="_port_8java" startline="6" endline="25">dumbmachine.api.Port</referencedby>
+        <referencedby refid="namespacedumbmachine_1_1api_1a0cb50fbd1f6edcfa2dc6c03afd757eae" compoundref="_production_system_8java" startline="7" endline="44">dumbmachine.api.ProductionSystem</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a3d0837e5a1aa1f2840f02f3435304fe4" compoundref="_contract_service_8java" startline="209" endline="221">dumbmachine.api.ContractService.system</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="namespacedumbmachine_1_1api_1a0cb50fbd1f6edcfa2dc6c03afd757eae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.ProductionSystem</definition>
+        <argsstring>(Ref ref, List&lt; Ref &gt; parents, List&lt; Ref &gt; donors, List&lt; Port &gt; inputPorts, List&lt; Port &gt; outputPorts, List&lt; Ref &gt; domainSchemaRefs, long grammarVersionId)</argsstring>
+        <name>ProductionSystem</name>
+        <qualifiedname>dumbmachine.api.ProductionSystem</qualifiedname>
+        <param>
+          <type><ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref></type>
+          <declname>ref</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+          <declname>parents</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+          <declname>donors</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1ab55720fea0abc1500b573ab7f1ed63c2" kindref="member">Port</ref> &gt;</type>
+          <declname>inputPorts</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1ab55720fea0abc1500b573ab7f1ed63c2" kindref="member">Port</ref> &gt;</type>
+          <declname>outputPorts</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" kindref="member">Ref</ref> &gt;</type>
+          <declname>domainSchemaRefs</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>grammarVersionId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Wraps an immutable grammar version as an ownable, composable production system. DumbMachine owns exact rule/version identity and lineage. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/ProductionSystem.java" line="7" column="15" bodyfile="src/main/java/dumbmachine/api/ProductionSystem.java" bodystart="7" bodyend="44"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a87b29f4c299f6fd69b24453b17b63182" compoundref="_json_8java" startline="60" endline="60">dumbmachine.oracle.Json.number</references>
+        <references refid="namespacedumbmachine_1_1api_1ab55720fea0abc1500b573ab7f1ed63c2" compoundref="_port_8java" startline="6" endline="25">dumbmachine.api.Port</references>
+        <references refid="namespacedumbmachine_1_1api_1a0cb50fbd1f6edcfa2dc6c03afd757eae" compoundref="_production_system_8java" startline="7" endline="44">dumbmachine.api.ProductionSystem</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ac2321cbd5451dc93c279f549c4ca700d" compoundref="_contract_service_8java" startline="172" endline="174">dumbmachine.api.ContractService.createSystem</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a56893d2e85a7a00c02abc202260034df" compoundref="_contract_service_8java" startline="175" endline="190">dumbmachine.api.ContractService.createSystem</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a7095071e6fbb83220dc319536d50e819" compoundref="_contract_service_8java" startline="191" endline="193">dumbmachine.api.ContractService.fork</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a052158d56d211c4b52626f97b63ac273" compoundref="_contract_service_8java" startline="194" endline="198">dumbmachine.api.ContractService.fork</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a8fcf5d73cc742e09ff3d465315185227" compoundref="_contract_service_8java" startline="103" endline="119">dumbmachine.api.ContractService.mutateSystem</referencedby>
+        <referencedby refid="namespacedumbmachine_1_1api_1a0cb50fbd1f6edcfa2dc6c03afd757eae" compoundref="_production_system_8java" startline="7" endline="44">dumbmachine.api.ProductionSystem</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a6c24be25293ca28992cb834db29f98de" compoundref="_contract_service_8java" startline="199" endline="202">dumbmachine.api.ContractService.recombine</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a68af171bb17a96b5322c95c021e886b7" compoundref="_contract_service_8java" startline="203" endline="208">dumbmachine.api.ContractService.recombine</referencedby>
+        <referencedby refid="interfacedumbmachine_1_1api_1_1_contract_service_1_1_system_work_1a92941d1678a9291c94702f650a646189">dumbmachine.api.ContractService.SystemWork.run</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a3d0837e5a1aa1f2840f02f3435304fe4" compoundref="_contract_service_8java" startline="209" endline="221">dumbmachine.api.ContractService.system</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ad8e9549a9112db52099869dcb3336860" compoundref="_contract_service_8java" startline="222" endline="222">dumbmachine.api.ContractService.system</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.api.Ref</definition>
+        <argsstring>(String namespace, String id, String version, String contentHash)</argsstring>
+        <name>Ref</name>
+        <qualifiedname>dumbmachine.api.Ref</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>namespace</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contentHash</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Exact immutable content reference. Version denotes exact immutable content when used for execution, evidence or publication; stable/head references resolve before admission. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/api/Ref.java" line="7" column="15" bodyfile="src/main/java/dumbmachine/api/Ref.java" bodystart="7" bodyend="23"/>
+        <references refid="classdumbmachine_1_1api_1_1_contract_1a4d3d31e8f881fb3170637f561fd95d4c" compoundref="_contract_8java" startline="20" endline="28">dumbmachine.api.Contract.hash</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a9061bc750760df3dae0bad983e394571" compoundref="_canonical_8java" startline="48" endline="55">dumbmachine.api.Canonical.refMap</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a3fd7d0349f718fa9657b38c502a96f7b" compoundref="_json_8java" startline="59" endline="59">dumbmachine.oracle.Json.text</references>
+        <references refid="classdumbmachine_1_1api_1_1_canonical_1a36c2c1f29f0a1cb08a0c057d17e77264" compoundref="_canonical_8java" startline="9" endline="13">dumbmachine.api.Canonical.write</references>
+        <referencedby refid="classdumbmachine_1_1api_1_1_canonical_1a452a7efcea36fa33c5d321c69a323c0e" compoundref="_canonical_8java" startline="14" endline="46">dumbmachine.api.Canonical.append</referencedby>
+        <referencedby refid="namespacedumbmachine_1_1api_1a9df10c8a6ad22255e49df8e86efdf2ba" compoundref="_artifact_8java" startline="7" endline="42">dumbmachine.api.Artifact</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ad8a3be7cba021cd2ad09f32fa46fdf95" compoundref="_contract_service_8java" startline="418" endline="426">dumbmachine.api.ContractService.artifacts</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a08035eefae15e67f1d5f9a5166336906" compoundref="_evidence_service_8java" startline="122" endline="129">dumbmachine.api.EvidenceService.conclusionsFor</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ac2321cbd5451dc93c279f549c4ca700d" compoundref="_contract_service_8java" startline="172" endline="174">dumbmachine.api.ContractService.createSystem</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a56893d2e85a7a00c02abc202260034df" compoundref="_contract_service_8java" startline="175" endline="190">dumbmachine.api.ContractService.createSystem</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a0c32498bed4e6a25a9a8eb7bb9a1a4fd" compoundref="_contract_service_8java" startline="373" endline="383">dumbmachine.api.ContractService.evaluate</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a3fe3e0d621d4b90753d176bf55510283" compoundref="_contract_test_8java" startline="133" endline="143">dumbmachine.ContractTest.EventFromFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1aa0855943b0610c5872a0b9106c9736ee" compoundref="_contract_service_8java" startline="299" endline="350">dumbmachine.api.ContractService.executeLegacy</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a1811935a9183b108b496feb9ff8fe6c2" compoundref="_contract_service_8java" startline="433" endline="445">dumbmachine.api.ContractService.findArtifact</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ab8e8a00b5f47a5d2474b8b23e6f713f5" compoundref="_contract_service_8java" startline="289" endline="298">dumbmachine.api.ContractService.findArtifactName</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a7095071e6fbb83220dc319536d50e819" compoundref="_contract_service_8java" startline="191" endline="193">dumbmachine.api.ContractService.fork</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a052158d56d211c4b52626f97b63ac273" compoundref="_contract_service_8java" startline="194" endline="198">dumbmachine.api.ContractService.fork</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a87379b687062aeea58cbd99a13e58cb9" compoundref="_contract_service_8java" startline="21" endline="39">dumbmachine.api.ContractService.GenerationRequest</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1af6ddd4e687038ccac7071fa9794c07f1" compoundref="_contract_service_8java" startline="43" endline="78">dumbmachine.api.ContractService.GenerationResult</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a8837e3819de04e9b329c19370e25424d" compoundref="_contract_service_8java" startline="137" endline="147">dumbmachine.api.ContractService.grammarVersionId</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1aee4bae8e86a7fe4759c9bc1d539818ae" compoundref="_contract_service_8java" startline="281" endline="283">dumbmachine.api.ContractService.ingestArtifact</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ad95e323a57e923d4fd361f5fc0ba3bcf" compoundref="_contract_service_8java" startline="285" endline="287">dumbmachine.api.ContractService.ingestArtifact</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1a980eb6d3d368151d396a4c0e27d8118f" compoundref="_evidence_service_8java" startline="105" endline="112">dumbmachine.api.EvidenceService.judgmentsFor</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_headless_smoke_1a814d3bdf13d08deabcef77df0b773f35" compoundref="_headless_smoke_8java" startline="12" endline="38">dumbmachine.HeadlessSmoke.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a66b9aced053fdad195f98246c6716a36" compoundref="_contract_service_8java" startline="40" endline="42">dumbmachine.api.ContractService.OutputRef</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_evidence_service_1ace432be7cf38360ffb46b442eedae6cf" compoundref="_evidence_service_8java" startline="132" endline="137">dumbmachine.api.EvidenceService.parseRefs</referencedby>
+        <referencedby refid="namespacedumbmachine_1_1api_1ab55720fea0abc1500b573ab7f1ed63c2" compoundref="_port_8java" startline="6" endline="25">dumbmachine.api.Port</referencedby>
+        <referencedby refid="namespacedumbmachine_1_1api_1a0cb50fbd1f6edcfa2dc6c03afd757eae" compoundref="_production_system_8java" startline="7" endline="44">dumbmachine.api.ProductionSystem</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a6c24be25293ca28992cb834db29f98de" compoundref="_contract_service_8java" startline="199" endline="202">dumbmachine.api.ContractService.recombine</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a68af171bb17a96b5322c95c021e886b7" compoundref="_contract_service_8java" startline="203" endline="208">dumbmachine.api.ContractService.recombine</referencedby>
+        <referencedby refid="namespacedumbmachine_1_1api_1a7526ace88a26a9b098d77e1d2410df83" compoundref="_ref_8java" startline="7" endline="23">dumbmachine.api.Ref</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1aef27c01d79a032abe7c7b04dd1ca6bd8" compoundref="_contract_test_8java" startline="132" endline="132">dumbmachine.ContractTest.ref</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a38dbde1498611ff89970565cbc1afa53" compoundref="_contract_service_8java" startline="385" endline="388">dumbmachine.api.ContractService.selectPromote</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ab6e0502a5268f4284c88938de8cbc570" compoundref="_contract_service_8java" startline="389" endline="409">dumbmachine.api.ContractService.selectPromote</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a3ecbd1e9f754389032695f697d406fc9" compoundref="_contract_service_8java" startline="359" endline="361">dumbmachine.api.ContractService.storeArtifact</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ac21ec5e69d812c779b73a1269870509f" compoundref="_contract_service_8java" startline="362" endline="370">dumbmachine.api.ContractService.storeArtifactNamed</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a3d0837e5a1aa1f2840f02f3435304fe4" compoundref="_contract_service_8java" startline="209" endline="221">dumbmachine.api.ContractService.system</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1ad8e9549a9112db52099869dcb3336860" compoundref="_contract_service_8java" startline="222" endline="222">dumbmachine.api.ContractService.system</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1aaa67e682bb2286fde6636a0389931d48" compoundref="_contract_service_8java" startline="149" endline="151">dumbmachine.api.ContractService.systemRef</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1a8f255c72856a65103e490f849ad0e0df" compoundref="_contract_service_8java" startline="410" endline="417">dumbmachine.api.ContractService.systems</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/api/Artifact.java" line="1" column="15"/>
+  </compounddef>
+</doxygen>

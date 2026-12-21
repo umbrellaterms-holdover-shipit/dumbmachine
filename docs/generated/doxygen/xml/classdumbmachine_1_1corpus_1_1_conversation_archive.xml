@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1corpus_1_1_conversation_archive" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::corpus::ConversationArchive</compoundname>
+    <innerclass refid="interfacedumbmachine_1_1corpus_1_1_conversation_archive_1_1_sink" prot="public">dumbmachine::corpus::ConversationArchive::Sink</innerclass>
+    <innerclass refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1_1_bounded_input" prot="private">dumbmachine::corpus::ConversationArchive::BoundedInput</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1a6d9d32090f55c843f5c1587489dc91f4" prot="private" static="yes" mutable="no">
+        <type>final int</type>
+        <definition>final int dumbmachine.corpus.ConversationArchive.MAX_RECORD</definition>
+        <argsstring></argsstring>
+        <name>MAX_RECORD</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.MAX_RECORD</qualifiedname>
+        <initializer>=16*1024*1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="14" column="30" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="14" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1ab965ae00387539a3360c0e1de8f05b35" compoundref="_conversation_archive_8java" startline="95" endline="106">dumbmachine.corpus.ConversationArchive.readObject</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1adeaba1707db09dffa36b46d2ee172979" prot="private" static="yes" mutable="no">
+        <type>final long</type>
+        <definition>final long dumbmachine.corpus.ConversationArchive.MAX_ENTRY</definition>
+        <argsstring></argsstring>
+        <name>MAX_ENTRY</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.MAX_ENTRY</qualifiedname>
+        <initializer>=256L*1024*1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="15" column="31" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="15" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1a6e899054f6e70041472a63fcea1d7e84" prot="private" static="yes" mutable="no">
+        <type>final long</type>
+        <definition>final long dumbmachine.corpus.ConversationArchive.MAX_TOTAL</definition>
+        <argsstring></argsstring>
+        <name>MAX_TOTAL</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.MAX_TOTAL</qualifiedname>
+        <initializer>=1024L*1024*1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="15" column="41" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="15" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.corpus.ConversationArchive.Message</definition>
+        <argsstring>(String entry, String conversation, String id, String role, String text)</argsstring>
+        <name>Message</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.Message</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>entry</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>conversation</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>role</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="12" column="19" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="12" bodyend="12"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a2e2e9724b8d186090b2639248af34d3b" compoundref="_conversation_archive_8java" startline="89" endline="89">dumbmachine.corpus.ConversationArchive.text</references>
+        <referencedby refid="interfacedumbmachine_1_1corpus_1_1_conversation_archive_1_1_sink_1aaacbb651544c038ccf533c48b0cf695d">dumbmachine.corpus.ConversationArchive.Sink.accept</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1adbd15dade8febb7c9e7189281d45297d" compoundref="_archive_importer_8java" startline="21" endline="31">dumbmachine.corpus.ArchiveImporter.importFile</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1a1feef8a6165ed4c8c1a32ad57768357e" compoundref="_transcript_importer_8java" startline="59" endline="64">dumbmachine.corpus.TranscriptImporter.importFile</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_transcript_importer_1aa628749f300471ba49c30fe4c36fd4ba" compoundref="_transcript_importer_8java" startline="23" endline="53">dumbmachine.corpus.TranscriptImporter.parse</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1a87c6bb5d125dce719f718e64ada448e5" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.corpus.ConversationArchive.ConversationArchive</definition>
+        <argsstring>()</argsstring>
+        <name>ConversationArchive</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.ConversationArchive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="16" column="13" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="16" bodyend="16"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.corpus.ConversationArchive.read</definition>
+        <argsstring>(Path archive, Sink sink)</argsstring>
+        <name>read</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.read</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>archive</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1corpus_1_1_conversation_archive_1_1_sink" kindref="compound">Sink</ref></type>
+          <declname>sink</declname>
+        </param>
+        <exceptions> throws IOException,java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="17" column="24" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="17" bodyend="81"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1_1_bounded_input_1ac9c1bdf77bb6bc04abb58df9cded6835" compoundref="_conversation_archive_8java" startline="109" endline="109">dumbmachine.corpus.ConversationArchive.BoundedInput.BoundedInput</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1aa9c95ace33c747e7b0d7d51200612b7f" compoundref="_conversation_archive_8java" startline="90" endline="90">dumbmachine.corpus.ConversationArchive.interrupt</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1adeaba1707db09dffa36b46d2ee172979" compoundref="_conversation_archive_8java" startline="15">dumbmachine.corpus.ConversationArchive.MAX_ENTRY</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a6d9d32090f55c843f5c1587489dc91f4" compoundref="_conversation_archive_8java" startline="14">dumbmachine.corpus.ConversationArchive.MAX_RECORD</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a6e899054f6e70041472a63fcea1d7e84" compoundref="_conversation_archive_8java" startline="15">dumbmachine.corpus.ConversationArchive.MAX_TOTAL</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" compoundref="_conversation_archive_8java" startline="12" endline="12">dumbmachine.corpus.ConversationArchive.Message</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1ae2ada52839c257b29b8aa492e33d4255" compoundref="_conversation_archive_8java" startline="91" endline="93">dumbmachine.corpus.ConversationArchive.nonspace</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1ae000266f42d031829938115a18ed8a02" compoundref="_conversation_archive_8java" startline="88" endline="88">dumbmachine.corpus.ConversationArchive.object</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1ab965ae00387539a3360c0e1de8f05b35" compoundref="_conversation_archive_8java" startline="95" endline="106">dumbmachine.corpus.ConversationArchive.readObject</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a3cc6f782627125de6050dd38b3747268" compoundref="_conversation_archive_8java" startline="82" endline="86">dumbmachine.corpus.ConversationArchive.recognized</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a2e2e9724b8d186090b2639248af34d3b" compoundref="_conversation_archive_8java" startline="89" endline="89">dumbmachine.corpus.ConversationArchive.text</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a151c967650b30bd760b47a3e98c60615" compoundref="_conversation_archive_8java" startline="87" endline="87">dumbmachine.corpus.ConversationArchive.visible</references>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1adbd15dade8febb7c9e7189281d45297d" compoundref="_archive_importer_8java" startline="21" endline="31">dumbmachine.corpus.ArchiveImporter.importFile</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1a3cc6f782627125de6050dd38b3747268" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.corpus.ConversationArchive.recognized</definition>
+        <argsstring>(String path)</argsstring>
+        <name>recognized</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.recognized</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="82" column="28" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="82" bodyend="86"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1a151c967650b30bd760b47a3e98c60615" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.corpus.ConversationArchive.visible</definition>
+        <argsstring>(String role)</argsstring>
+        <name>visible</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.visible</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>role</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="87" column="28" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="87" bodyend="87"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1ae000266f42d031829938115a18ed8a02" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt;?,?&gt;</type>
+        <definition>static Map&lt;?,?&gt; dumbmachine.corpus.ConversationArchive.object</definition>
+        <argsstring>(Object value)</argsstring>
+        <name>object</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.object</qualifiedname>
+        <param>
+          <type>Object</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="88" column="24" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="88" bodyend="88"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1a2e2e9724b8d186090b2639248af34d3b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.corpus.ConversationArchive.text</definition>
+        <argsstring>(Object value)</argsstring>
+        <name>text</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.text</qualifiedname>
+        <param>
+          <type>Object</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="89" column="27" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="89" bodyend="89"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" compoundref="_conversation_archive_8java" startline="12" endline="12">dumbmachine.corpus.ConversationArchive.Message</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1aa9c95ace33c747e7b0d7d51200612b7f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.corpus.ConversationArchive.interrupt</definition>
+        <argsstring>()</argsstring>
+        <name>interrupt</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.interrupt</qualifiedname>
+        <exceptions> throws IOException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="90" column="25" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="90" bodyend="90"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1ae2ada52839c257b29b8aa492e33d4255" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int dumbmachine.corpus.ConversationArchive.nonspace</definition>
+        <argsstring>(Reader r)</argsstring>
+        <name>nonspace</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.nonspace</qualifiedname>
+        <param>
+          <type>Reader</type>
+          <declname>r</declname>
+        </param>
+        <exceptions> throws IOException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="91" column="24" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="91" bodyend="93"/>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_conversation_archive_1ab965ae00387539a3360c0e1de8f05b35" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.corpus.ConversationArchive.readObject</definition>
+        <argsstring>(Reader r)</argsstring>
+        <name>readObject</name>
+        <qualifiedname>dumbmachine.corpus.ConversationArchive.readObject</qualifiedname>
+        <param>
+          <type>Reader</type>
+          <declname>r</declname>
+        </param>
+        <exceptions> throws IOException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Stream one top-level object at a time (opening brace already consumed). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="95" column="27" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="95" bodyend="106"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a6d9d32090f55c843f5c1587489dc91f4" compoundref="_conversation_archive_8java" startline="14">dumbmachine.corpus.ConversationArchive.MAX_RECORD</references>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" compoundref="_conversation_archive_8java" startline="17" endline="81">dumbmachine.corpus.ConversationArchive.read</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Read only visible chat text from supported exports, never extract entries onto disk. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/corpus/ConversationArchive.java" line="11" column="13" bodyfile="src/main/java/dumbmachine/corpus/ConversationArchive.java" bodystart="11" bodyend="117"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a87c6bb5d125dce719f718e64ada448e5" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>ConversationArchive</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1aa9c95ace33c747e7b0d7d51200612b7f" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>interrupt</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1adeaba1707db09dffa36b46d2ee172979" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>MAX_ENTRY</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a6d9d32090f55c843f5c1587489dc91f4" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>MAX_RECORD</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a6e899054f6e70041472a63fcea1d7e84" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>MAX_TOTAL</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a31a91d8ef06955cd836fd40a7227fb2e" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>Message</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1ae2ada52839c257b29b8aa492e33d4255" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>nonspace</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1ae000266f42d031829938115a18ed8a02" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>object</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a8d5c4d28dcedeea6fda9b1ec6a01bafb" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>read</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1ab965ae00387539a3360c0e1de8f05b35" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>readObject</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a3cc6f782627125de6050dd38b3747268" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>recognized</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a2e2e9724b8d186090b2639248af34d3b" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>text</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_conversation_archive_1a151c967650b30bd760b47a3e98c60615" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::ConversationArchive</scope><name>visible</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

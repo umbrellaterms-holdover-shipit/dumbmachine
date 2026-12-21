@@ -1,0 +1,250 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_evidence_store" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::EvidenceStore</compoundname>
+    <innerclass refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment" prot="public">dumbmachine::learning::EvidenceStore::Judgment</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_evidence_store_1a22e9eff68ee17f0c98c688437830e3b8" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.EvidenceStore.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.EvidenceStore.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/EvidenceStore.java" line="12" column="30" bodyfile="src/main/java/dumbmachine/learning/EvidenceStore.java" bodystart="12" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a29c61555daf34da32105fd856e658772" compoundref="_evidence_store_8java" startline="13" endline="13">dumbmachine.learning.EvidenceStore.EvidenceStore</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4653e3cc11ed075cf6e1eb35c24a7591" compoundref="_evidence_store_8java" startline="27" endline="31">dumbmachine.learning.EvidenceStore.judgment</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a0f1c10e083328c1746f12897445a03ef" compoundref="_evidence_store_8java" startline="14" endline="19">dumbmachine.learning.EvidenceStore.query</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" compoundref="_evidence_store_8java" startline="20" endline="26">dumbmachine.learning.EvidenceStore.record</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" kindref="member">record</ref></type>
+        <definition>record dumbmachine.learning.EvidenceStore.Query</definition>
+        <argsstring>(String kind, String candidate, String context, String criterion, String oracleVersion)</argsstring>
+        <name>Query</name>
+        <qualifiedname>dumbmachine.learning.EvidenceStore.Query</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>kind</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>candidate</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>criterion</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/EvidenceStore.java" line="10" column="19" bodyfile="src/main/java/dumbmachine/learning/EvidenceStore.java" bodystart="10" bodyend="10"/>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" compoundref="_evidence_store_8java" startline="20" endline="26">dumbmachine.learning.EvidenceStore.record</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1ae32128b3621dd406709d8714d1a40248" compoundref="_population_ledger_test_8java" startline="106" endline="132">dumbmachine.PopulationLedgerTest.ambiguousOwnerDoesNotDuplicate</referencedby>
+        <referencedby refid="classdumbmachine_1_1_benchmark_test_1a353e62df2916cd623a8267d86dcc8e68" compoundref="_benchmark_test_8java" startline="14" endline="79">dumbmachine.BenchmarkTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d2_scope_test_1a934634ee5ed8fb758a27412d35497a63" compoundref="_gate_d2_scope_test_8java" startline="33" endline="103">dumbmachine.GateD2ScopeTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a0f1c10e083328c1746f12897445a03ef" compoundref="_evidence_store_8java" startline="14" endline="19">dumbmachine.learning.EvidenceStore.query</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1afbd489e4c95693c60c3bd9e27ddd9ea5" compoundref="_oracle_queue_8java" startline="116" endline="166">dumbmachine.oracle.OracleQueue.reserve</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" compoundref="_coordinator_runtime_8java" startline="54" endline="86">dumbmachine.learning.CoordinatorRuntime.spec</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" kindref="member">record</ref></type>
+        <definition>record dumbmachine.learning.EvidenceStore.Observation</definition>
+        <argsstring>(Judgment judgment, String raw, String provenance, String requestId, int inputTokens, int outputTokens, Long costMicros, long elapsedMs)</argsstring>
+        <name>Observation</name>
+        <qualifiedname>dumbmachine.learning.EvidenceStore.Observation</qualifiedname>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment" kindref="compound">Judgment</ref></type>
+          <declname>judgment</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>raw</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>provenance</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>inputTokens</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>outputTokens</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>costMicros</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>elapsedMs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/EvidenceStore.java" line="11" column="19" bodyfile="src/main/java/dumbmachine/learning/EvidenceStore.java" bodystart="11" bodyend="11"/>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4653e3cc11ed075cf6e1eb35c24a7591" compoundref="_evidence_store_8java" startline="27" endline="31">dumbmachine.learning.EvidenceStore.judgment</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" compoundref="_evidence_store_8java" startline="20" endline="26">dumbmachine.learning.EvidenceStore.record</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1ae32128b3621dd406709d8714d1a40248" compoundref="_population_ledger_test_8java" startline="106" endline="132">dumbmachine.PopulationLedgerTest.ambiguousOwnerDoesNotDuplicate</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a04753ec57e9b235a869fe1f89956682e" compoundref="_open_router_oracle_8java" startline="90" endline="105">dumbmachine.oracle.OpenRouterOracle.decode</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d2_scope_test_1_1_permissive_oracle_1a2525d9ef83bfde3d95037da452c976ed" compoundref="_gate_d2_scope_test_8java" startline="27" endline="30">dumbmachine.GateD2ScopeTest.PermissiveOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a0da0e76e9d7a4c9075c5b1aa98db7ff1" compoundref="_gate_d_learning_test_8java" startline="34" endline="37">dumbmachine.GateDLearningTest.GateOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_e_source_test_1_1_permissive_oracle_1a388e220d5b20204a4b3f0a8ac5ff0055" compoundref="_gate_e_source_test_8java" startline="30" endline="33">dumbmachine.GateESourceTest.PermissiveOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_h_online_learning_test_1_1_permissive_oracle_1a84da0d192a558273d2818006271160bd" compoundref="_gate_h_online_learning_test_8java" startline="33" endline="36">dumbmachine.GateHOnlineLearningTest.PermissiveOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1ab365a065168eb97c04dcb497de33dc49" compoundref="_fake_oracle_8java" startline="9" endline="12">dumbmachine.oracle.FakeOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a0d65e7c73eb06be102d546fa3e00b756" compoundref="_open_router_oracle_8java" startline="52" endline="89">dumbmachine.oracle.OpenRouterOracle.judge</referencedby>
+        <referencedby refid="interfacedumbmachine_1_1oracle_1_1_oracle_1a735ca2898b80b0867d95457e270f09de">dumbmachine.oracle.Oracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1_1_costed_oracle_1aa896c977e5a88cd574c8f36a22c54f15" compoundref="_population_ledger_test_8java" startline="33" endline="35">dumbmachine.PopulationLedgerTest.CostedOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1_1_counting_oracle_1a586643b83652cf34f0ae2a3c4596bbc8" compoundref="_population_ledger_test_8java" startline="23" endline="28">dumbmachine.PopulationLedgerTest.CountingOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1_benchmark_test_1a353e62df2916cd623a8267d86dcc8e68" compoundref="_benchmark_test_8java" startline="14" endline="79">dumbmachine.BenchmarkTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d2_scope_test_1a934634ee5ed8fb758a27412d35497a63" compoundref="_gate_d2_scope_test_8java" startline="33" endline="103">dumbmachine.GateD2ScopeTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" compoundref="_evidence_store_8java" startline="20" endline="26">dumbmachine.learning.EvidenceStore.record</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_evidence_store_1a29c61555daf34da32105fd856e658772" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.EvidenceStore.EvidenceStore</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>EvidenceStore</name>
+        <qualifiedname>dumbmachine.learning.EvidenceStore.EvidenceStore</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/EvidenceStore.java" line="13" column="12" bodyfile="src/main/java/dumbmachine/learning/EvidenceStore.java" bodystart="13" bodyend="13"/>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a22e9eff68ee17f0c98c688437830e3b8" compoundref="_evidence_store_8java" startline="12">dumbmachine.learning.EvidenceStore.c</references>
+        <referencedby refid="classdumbmachine_1_1_gate_d2_scope_test_1a934634ee5ed8fb758a27412d35497a63" compoundref="_gate_d2_scope_test_8java" startline="33" endline="103">dumbmachine.GateD2ScopeTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_evidence_store_1a0f1c10e083328c1746f12897445a03ef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.learning.EvidenceStore.query</definition>
+        <argsstring>(Query q)</argsstring>
+        <name>query</name>
+        <qualifiedname>dumbmachine.learning.EvidenceStore.query</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" kindref="member">Query</ref></type>
+          <declname>q</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/EvidenceStore.java" line="14" column="17" bodyfile="src/main/java/dumbmachine/learning/EvidenceStore.java" bodystart="14" bodyend="19"/>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a22e9eff68ee17f0c98c688437830e3b8" compoundref="_evidence_store_8java" startline="12">dumbmachine.learning.EvidenceStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" compoundref="_evidence_store_8java" startline="10" endline="10">dumbmachine.learning.EvidenceStore.Query</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4653e3cc11ed075cf6e1eb35c24a7591" compoundref="_evidence_store_8java" startline="27" endline="31">dumbmachine.learning.EvidenceStore.judgment</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" compoundref="_evidence_store_8java" startline="20" endline="26">dumbmachine.learning.EvidenceStore.record</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>boolean dumbmachine.learning.EvidenceStore.record</definition>
+        <argsstring>(long query, Observation o)</argsstring>
+        <name>record</name>
+        <qualifiedname>dumbmachine.learning.EvidenceStore.record</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>query</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" kindref="member">Observation</ref></type>
+          <declname>o</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/EvidenceStore.java" line="20" column="20" bodyfile="src/main/java/dumbmachine/learning/EvidenceStore.java" bodystart="20" bodyend="26"/>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a22e9eff68ee17f0c98c688437830e3b8" compoundref="_evidence_store_8java" startline="12">dumbmachine.learning.EvidenceStore.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" compoundref="_evidence_store_8java" startline="11" endline="11">dumbmachine.learning.EvidenceStore.Observation</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a0f1c10e083328c1746f12897445a03ef" compoundref="_evidence_store_8java" startline="14" endline="19">dumbmachine.learning.EvidenceStore.query</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" compoundref="_evidence_store_8java" startline="11" endline="11">dumbmachine.learning.EvidenceStore.Observation</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" compoundref="_evidence_store_8java" startline="10" endline="10">dumbmachine.learning.EvidenceStore.Query</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_evidence_store_1a4653e3cc11ed075cf6e1eb35c24a7591" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Optional&lt; <ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment" kindref="compound">Judgment</ref> &gt;</type>
+        <definition>Optional&lt; Judgment &gt; dumbmachine.learning.EvidenceStore.judgment</definition>
+        <argsstring>(long query)</argsstring>
+        <name>judgment</name>
+        <qualifiedname>dumbmachine.learning.EvidenceStore.judgment</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>query</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/EvidenceStore.java" line="27" column="21" bodyfile="src/main/java/dumbmachine/learning/EvidenceStore.java" bodystart="27" bodyend="31"/>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a22e9eff68ee17f0c98c688437830e3b8" compoundref="_evidence_store_8java" startline="12">dumbmachine.learning.EvidenceStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1a0f1c10e083328c1746f12897445a03ef" compoundref="_evidence_store_8java" startline="14" endline="19">dumbmachine.learning.EvidenceStore.query</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" compoundref="_evidence_store_8java" startline="11" endline="11">dumbmachine.learning.EvidenceStore.Observation</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Observation cache: UNKNOWN is absent, UNCERTAIN is an actual acquired answer. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/EvidenceStore.java" line="8" column="13" bodyfile="src/main/java/dumbmachine/learning/EvidenceStore.java" bodystart="8" bodyend="32"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_evidence_store_1a22e9eff68ee17f0c98c688437830e3b8" prot="private" virt="non-virtual"><scope>dumbmachine::learning::EvidenceStore</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_evidence_store_1a29c61555daf34da32105fd856e658772" prot="public" virt="non-virtual"><scope>dumbmachine::learning::EvidenceStore</scope><name>EvidenceStore</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4653e3cc11ed075cf6e1eb35c24a7591" prot="public" virt="non-virtual"><scope>dumbmachine::learning::EvidenceStore</scope><name>judgment</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" prot="public" virt="non-virtual"><scope>dumbmachine::learning::EvidenceStore</scope><name>Observation</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" prot="public" virt="non-virtual"><scope>dumbmachine::learning::EvidenceStore</scope><name>Query</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_evidence_store_1a0f1c10e083328c1746f12897445a03ef" prot="public" virt="non-virtual"><scope>dumbmachine::learning::EvidenceStore</scope><name>query</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_evidence_store_1a4177ea0deb53b6382d7e3a96b6ffc07c" prot="public" virt="non-virtual"><scope>dumbmachine::learning::EvidenceStore</scope><name>record</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

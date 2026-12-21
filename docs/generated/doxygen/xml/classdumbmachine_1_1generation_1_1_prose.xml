@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1generation_1_1_prose" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::generation::Prose</compoundname>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1generation_1_1_prose_1a55f1ec1223a90504812487857aedc825" prot="public" static="yes" mutable="no">
+        <type>final int</type>
+        <definition>final int dumbmachine.generation.Prose.MIN_PARAGRAPH</definition>
+        <argsstring></argsstring>
+        <name>MIN_PARAGRAPH</name>
+        <qualifiedname>dumbmachine.generation.Prose.MIN_PARAGRAPH</qualifiedname>
+        <initializer>=5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Prose.java" line="13" column="29" bodyfile="src/main/java/dumbmachine/generation/Prose.java" bodystart="13" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_generate_prose_test_1a188a059c90ed31efeee5361f60eeaa74" compoundref="_generate_prose_test_8java" startline="12" endline="48">dumbmachine.GenerateProseTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_prose_1a0e6e0bb118b9001403ee6da911210aa7" compoundref="_prose_8java" startline="18" endline="31">dumbmachine.generation.Prose.paragraphSizes</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1generation_1_1_prose_1a08246d61c28905db80017b37d517c702" prot="public" static="yes" mutable="no">
+        <type>final int</type>
+        <definition>final int dumbmachine.generation.Prose.MAX_PARAGRAPH</definition>
+        <argsstring></argsstring>
+        <name>MAX_PARAGRAPH</name>
+        <qualifiedname>dumbmachine.generation.Prose.MAX_PARAGRAPH</qualifiedname>
+        <initializer>=9</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Prose.java" line="13" column="43" bodyfile="src/main/java/dumbmachine/generation/Prose.java" bodystart="13" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_generate_prose_test_1a188a059c90ed31efeee5361f60eeaa74" compoundref="_generate_prose_test_8java" startline="12" endline="48">dumbmachine.GenerateProseTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_prose_1a0e6e0bb118b9001403ee6da911210aa7" compoundref="_prose_8java" startline="18" endline="31">dumbmachine.generation.Prose.paragraphSizes</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_prose_1a2aac0be35373f0e1bcf40f452781cb72" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.generation.Prose.Prose</definition>
+        <argsstring>()</argsstring>
+        <name>Prose</name>
+        <qualifiedname>dumbmachine.generation.Prose.Prose</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Prose.java" line="12" column="13" bodyfile="src/main/java/dumbmachine/generation/Prose.java" bodystart="12" bodyend="12"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_prose_1a0e6e0bb118b9001403ee6da911210aa7" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Integer &gt;</type>
+        <definition>static List&lt; Integer &gt; dumbmachine.generation.Prose.paragraphSizes</definition>
+        <argsstring>(int total, Random rnd)</argsstring>
+        <name>paragraphSizes</name>
+        <qualifiedname>dumbmachine.generation.Prose.paragraphSizes</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>total</declname>
+        </param>
+        <param>
+          <type>Random</type>
+          <declname>rnd</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Random paragraph sizes summing exactly to <javadoccode>total</javadoccode>, each in [5,9]. Every total &gt;= 5 is expressible as parts in [5,9] (5 and 6 are coprime), so this never leaves a 1–4 sentence tail unless the whole request itself is &lt; 5. Deterministic for a given seed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Prose.java" line="18" column="24" bodyfile="src/main/java/dumbmachine/generation/Prose.java" bodystart="18" bodyend="31"/>
+        <references refid="classdumbmachine_1_1generation_1_1_prose_1a08246d61c28905db80017b37d517c702" compoundref="_prose_8java" startline="13">dumbmachine.generation.Prose.MAX_PARAGRAPH</references>
+        <references refid="classdumbmachine_1_1generation_1_1_prose_1a55f1ec1223a90504812487857aedc825" compoundref="_prose_8java" startline="13">dumbmachine.generation.Prose.MIN_PARAGRAPH</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_prose_1ac1a256ea03c63c7ac7efe4b28abd489e" compoundref="_prose_8java" startline="36" endline="50">dumbmachine.generation.Prose.layout</referencedby>
+        <referencedby refid="classdumbmachine_1_1_generate_prose_test_1a188a059c90ed31efeee5361f60eeaa74" compoundref="_generate_prose_test_8java" startline="12" endline="48">dumbmachine.GenerateProseTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_prose_1ac1a256ea03c63c7ac7efe4b28abd489e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.generation.Prose.layout</definition>
+        <argsstring>(List&lt; String &gt; sentences, Random rnd)</argsstring>
+        <name>layout</name>
+        <qualifiedname>dumbmachine.generation.Prose.layout</qualifiedname>
+        <param>
+          <type>List&lt; String &gt;</type>
+          <declname>sentences</declname>
+        </param>
+        <param>
+          <type>Random</type>
+          <declname>rnd</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Assemble sentences into paragraph-formatted prose: within a paragraph sentences are joined by a single space; paragraphs are separated by a blank line. Consumes exactly <javadoccode>sentences.size()</javadoccode> surfaces, one per paragraph slot, in order. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Prose.java" line="36" column="26" bodyfile="src/main/java/dumbmachine/generation/Prose.java" bodystart="36" bodyend="50"/>
+        <references refid="classdumbmachine_1_1generation_1_1_prose_1a0e6e0bb118b9001403ee6da911210aa7" compoundref="_prose_8java" startline="18" endline="31">dumbmachine.generation.Prose.paragraphSizes</references>
+        <referencedby refid="classdumbmachine_1_1_generate_prose_test_1a188a059c90ed31efeee5361f60eeaa74" compoundref="_generate_prose_test_8java" startline="12" endline="48">dumbmachine.GenerateProseTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_generate_view_1a8b40ae9f00db7519247f60f1548d1d1a" compoundref="_generate_view_8java" startline="38" endline="120">dumbmachine.ui.GenerateView.open</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><ref refid="classdumbmachine_1_1generation_1_1_prose" kindref="compound">Prose</ref> layout for the simple Generate screen: the machine&apos;s generated surfaces (one &quot;sentence&quot; each) are divided into paragraphs of 5–9 sentences separated by blank lines, producing exactly the requested number of sentences and avoiding undersized trailing paragraphs when possible. Pure string logic (no JavaFX) so it is fully testable headlessly on the core classpath. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/generation/Prose.java" line="11" column="13" bodyfile="src/main/java/dumbmachine/generation/Prose.java" bodystart="11" bodyend="51"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1generation_1_1_prose_1ac1a256ea03c63c7ac7efe4b28abd489e" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Prose</scope><name>layout</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_prose_1a08246d61c28905db80017b37d517c702" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Prose</scope><name>MAX_PARAGRAPH</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_prose_1a55f1ec1223a90504812487857aedc825" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Prose</scope><name>MIN_PARAGRAPH</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_prose_1a0e6e0bb118b9001403ee6da911210aa7" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Prose</scope><name>paragraphSizes</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_prose_1a2aac0be35373f0e1bcf40f452781cb72" prot="private" virt="non-virtual"><scope>dumbmachine::generation::Prose</scope><name>Prose</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

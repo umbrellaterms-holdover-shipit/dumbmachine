@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_query_substrate_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::QuerySubstrateTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_query_substrate_test_1aa2dac2a674231b63e03ac087036561c7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.QuerySubstrateTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.QuerySubstrateTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/QuerySubstrateTest.java" line="18" column="25" bodyfile="src/test/java/dumbmachine/QuerySubstrateTest.java" bodystart="18" bodyend="18"/>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a2f52db93596cc9c266828632b3fc5946" compoundref="_query_substrate_test_8java" startline="19" endline="19">dumbmachine.QuerySubstrateTest.close</referencedby>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_query_substrate_test_1a2f52db93596cc9c266828632b3fc5946" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.QuerySubstrateTest.close</definition>
+        <argsstring>(double a, double b, double eps, String what)</argsstring>
+        <name>close</name>
+        <qualifiedname>dumbmachine.QuerySubstrateTest.close</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>eps</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>what</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/QuerySubstrateTest.java" line="19" column="25" bodyfile="src/test/java/dumbmachine/QuerySubstrateTest.java" bodystart="19" bodyend="19"/>
+        <references refid="classdumbmachine_1_1_query_substrate_test_1aa2dac2a674231b63e03ac087036561c7" compoundref="_query_substrate_test_8java" startline="18" endline="18">dumbmachine.QuerySubstrateTest.check</references>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.QuerySubstrateTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.QuerySubstrateTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/QuerySubstrateTest.java" line="21" column="24" bodyfile="src/test/java/dumbmachine/QuerySubstrateTest.java" bodystart="21" bodyend="165"/>
+        <references refid="classdumbmachine_1_1learning_1_1_bayesian_membership_estimator_1a438332731e5c7a44a5762451945bf7e9" compoundref="_bayesian_membership_estimator_8java" startline="18" endline="18">dumbmachine.learning.BayesianMembershipEstimator.BayesianMembershipEstimator</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_kind_1af1bcd068caa9ad8ea5496c59d4dd5af2" compoundref="_query_store_8java" startline="17">dumbmachine.learning.QueryStore.Kind.CANDIDATE</references>
+        <references refid="classdumbmachine_1_1learning_1_1_candidate_population_1a8b15ca6ea563624cbcf757c6b546273a" compoundref="_candidate_population_8java" startline="27" endline="31">dumbmachine.learning.CandidatePopulation.CandidatePopulation</references>
+        <references refid="classdumbmachine_1_1_query_substrate_test_1aa2dac2a674231b63e03ac087036561c7" compoundref="_query_substrate_test_8java" startline="18" endline="18">dumbmachine.QuerySubstrateTest.check</references>
+        <references refid="classdumbmachine_1_1_query_substrate_test_1a2f52db93596cc9c266828632b3fc5946" compoundref="_query_substrate_test_8java" startline="19" endline="19">dumbmachine.QuerySubstrateTest.close</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1learning_1_1_information_1a0778f64b50d9593d417011e07f77d3ac" compoundref="_information_8java" startline="10" endline="16">dumbmachine.learning.Information.entropy</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1aca9eadf02115029a167e61a17527c11f" compoundref="_evidence_store_v2_8java" startline="26" endline="26">dumbmachine.learning.EvidenceStoreV2.EvidenceStoreV2</references>
+        <references refid="classdumbmachine_1_1learning_1_1_information_1a943121d409554d4bfb2520d5f24a1522" compoundref="_information_8java" startline="19" endline="23">dumbmachine.learning.Information.expectedBinaryInformation</references>
+        <references refid="classdumbmachine_1_1fragments_1_1_fragments_1ac217f53dfa670f2f1fb1f2622ce1a5b0" compoundref="_fragments_8java" startline="16" endline="16">dumbmachine.fragments.Fragments.Fragments</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1aee7bdb062494feee76a0f453893cd703" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.INVALID</references>
+        <references refid="classdumbmachine_1_1learning_1_1_information_1a380ed77c65a086372f35abe6973b88c9" compoundref="_information_8java" startline="26" endline="31">dumbmachine.learning.Information.knownPartitionUtility</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a53b3c384743d64784d7a88bfc45cfd73" compoundref="_learning_context_8java" startline="24" endline="24">dumbmachine.learning.LearningContext.LearningContext</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_v2_1a3e2a6bb3bce743d64153357348196ee8" compoundref="_evidence_store_v2_8java" startline="16" endline="23">dumbmachine.learning.EvidenceStoreV2.Observation</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_source_1a44422aec58e2c751e292e248896d96fe" compoundref="_evidence_store_v2_8java" startline="15">dumbmachine.learning.EvidenceStoreV2.Source.ORACLE</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_source_1ac7e344437c0175b6c37028e017d21c09" compoundref="_evidence_store_v2_8java" startline="15">dumbmachine.learning.EvidenceStoreV2.Source.PROVENANCE</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_selector_1a5154967547b6ced4883233bf246f3417" compoundref="_query_selector_8java" startline="12" endline="12">dumbmachine.learning.QuerySelector.QuerySelector</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a0038bfd479c94d4b6b9f8de8ea2c95e6" compoundref="_query_store_8java" startline="24" endline="24">dumbmachine.learning.QueryStore.QueryStore</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type_1a9dcf7b3c31f04d2dcb6909518a1e12bc" compoundref="_query_store_8java" startline="18">dumbmachine.learning.QueryStore.OriginType.SENTENCE</references>
+        <references refid="classdumbmachine_1_1learning_1_1_information_1a49b2a08f280125026f640da52120a7f8" compoundref="_information_8java" startline="34" endline="38">dumbmachine.learning.Information.sparseExplorationValue</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a8fe378b2d07f613b032683a9e2329ad2" compoundref="_query_store_8java" startline="107" endline="112">dumbmachine.learning.QueryStore.tokenByteSpan</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1ae875ba498560912d7b5f19517819bc0b" compoundref="_evidence_store_v2_8java" startline="14">dumbmachine.learning.EvidenceStoreV2.Judgment.VALID</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Phase 2 acceptance (offline, in-memory): fragment/query substrate + sparse observation store. Byte-exact offset substitution (never tokenizer render), provenance observations, UNKNOWN for unobserved pairs, idempotent cache hits with no reservation, information-gain equations at reference parity on hand-held partitions, the Beta-smoothed membership estimator, and context-scoped isolation (same pair reacquirable in a fresh context). </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/QuerySubstrateTest.java" line="17" column="13" bodyfile="src/test/java/dumbmachine/QuerySubstrateTest.java" bodystart="17" bodyend="166"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_query_substrate_test_1aa2dac2a674231b63e03ac087036561c7" prot="private" virt="non-virtual"><scope>dumbmachine::QuerySubstrateTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_query_substrate_test_1a2f52db93596cc9c266828632b3fc5946" prot="private" virt="non-virtual"><scope>dumbmachine::QuerySubstrateTest</scope><name>close</name></member>
+      <member refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" prot="public" virt="non-virtual"><scope>dumbmachine::QuerySubstrateTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

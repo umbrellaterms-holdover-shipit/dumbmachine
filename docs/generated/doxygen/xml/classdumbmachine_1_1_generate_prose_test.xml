@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_generate_prose_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GenerateProseTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_generate_prose_test_1a97eba402f9785f69ec23bb0e2b96a490" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GenerateProseTest.check</definition>
+        <argsstring>(boolean condition, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GenerateProseTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>condition</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GenerateProseTest.java" line="10" column="25" bodyfile="src/test/java/dumbmachine/GenerateProseTest.java" bodystart="10" bodyend="10"/>
+        <referencedby refid="classdumbmachine_1_1_generate_prose_test_1a188a059c90ed31efeee5361f60eeaa74" compoundref="_generate_prose_test_8java" startline="12" endline="48">dumbmachine.GenerateProseTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_generate_prose_test_1a188a059c90ed31efeee5361f60eeaa74" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GenerateProseTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GenerateProseTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/GenerateProseTest.java" line="12" column="24" bodyfile="src/test/java/dumbmachine/GenerateProseTest.java" bodystart="12" bodyend="48"/>
+        <references refid="classdumbmachine_1_1_generate_prose_test_1a97eba402f9785f69ec23bb0e2b96a490" compoundref="_generate_prose_test_8java" startline="10" endline="10">dumbmachine.GenerateProseTest.check</references>
+        <references refid="classdumbmachine_1_1generation_1_1_prose_1ac1a256ea03c63c7ac7efe4b28abd489e" compoundref="_prose_8java" startline="36" endline="50">dumbmachine.generation.Prose.layout</references>
+        <references refid="classdumbmachine_1_1generation_1_1_prose_1a08246d61c28905db80017b37d517c702" compoundref="_prose_8java" startline="13">dumbmachine.generation.Prose.MAX_PARAGRAPH</references>
+        <references refid="classdumbmachine_1_1generation_1_1_prose_1a55f1ec1223a90504812487857aedc825" compoundref="_prose_8java" startline="13">dumbmachine.generation.Prose.MIN_PARAGRAPH</references>
+        <references refid="classdumbmachine_1_1generation_1_1_prose_1a0e6e0bb118b9001403ee6da911210aa7" compoundref="_prose_8java" startline="18" endline="31">dumbmachine.generation.Prose.paragraphSizes</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Headless tests for the simple Generate screen&apos;s paragraph-division helper (<computeroutput><ref refid="classdumbmachine_1_1generation_1_1_prose" kindref="compound">Prose</ref></computeroutput>). </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/GenerateProseTest.java" line="9" column="13" bodyfile="src/test/java/dumbmachine/GenerateProseTest.java" bodystart="9" bodyend="49"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_generate_prose_test_1a97eba402f9785f69ec23bb0e2b96a490" prot="private" virt="non-virtual"><scope>dumbmachine::GenerateProseTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_generate_prose_test_1a188a059c90ed31efeee5361f60eeaa74" prot="public" virt="non-virtual"><scope>dumbmachine::GenerateProseTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

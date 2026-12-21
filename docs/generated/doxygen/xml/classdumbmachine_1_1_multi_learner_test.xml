@@ -1,0 +1,488 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_multi_learner_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::MultiLearnerTest</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_multi_learner_test_1af7164002fe2ab2f555e3df92e4bb4e7d" prot="private" static="yes" mutable="no">
+        <type>final <ref refid="classdumbmachine_1_1oracle_1_1_fake_oracle" kindref="compound">FakeOracle</ref></type>
+        <definition>final FakeOracle dumbmachine.MultiLearnerTest.FAKE</definition>
+        <argsstring></argsstring>
+        <name>FAKE</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.FAKE</qualifiedname>
+        <initializer>=new <ref refid="classdumbmachine_1_1oracle_1_1_fake_oracle" kindref="compound">FakeOracle</ref>()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="19" column="37" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="19" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" compoundref="_multi_learner_test_8java" startline="34" endline="75">dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1afdb492c49ff91ecf11295ac1da103ab7" compoundref="_multi_learner_test_8java" startline="28" endline="30">dumbmachine.MultiLearnerTest.config</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a40292eaea75f7e65a1d265410046a957" compoundref="_multi_learner_test_8java" startline="76" endline="79">dumbmachine.MultiLearnerTest.configBudget</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1abc446a887fc76f9ae4138712b51a3277" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.MultiLearnerTest.check</definition>
+        <argsstring>(boolean value, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="18" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="18" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a8dd6fb1b7c3c6e59355b1795d802e41a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.MultiLearnerTest.proposal</definition>
+        <argsstring>(long a, long b)</argsstring>
+        <name>proposal</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.proposal</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="20" column="27" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="20" bodyend="27"/>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" compoundref="_multi_learner_test_8java" startline="34" endline="75">dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a6ba1c01f61993008f76feabed6b1e9e3" compoundref="_multi_learner_test_8java" startline="169" endline="220">dumbmachine.MultiLearnerTest.fourLearners</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a1640f4bd2101f627d59bc658e53b3dd9" compoundref="_multi_learner_test_8java" startline="222" endline="252">dumbmachine.MultiLearnerTest.latchesAndLimits</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a121fa7f2a8eb05d2b77e054510a30de3" compoundref="_multi_learner_test_8java" startline="254" endline="289">dumbmachine.MultiLearnerTest.pauseOneWhileOthersProgress</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1afdb492c49ff91ecf11295ac1da103ab7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Improvement.Config</type>
+        <definition>static Improvement.Config dumbmachine.MultiLearnerTest.config</definition>
+        <argsstring>(PopulationStore.Learner l)</argsstring>
+        <name>config</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.config</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" kindref="member">PopulationStore.Learner</ref></type>
+          <declname>l</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="28" column="38" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="28" bodyend="30"/>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af7164002fe2ab2f555e3df92e4bb4e7d" compoundref="_multi_learner_test_8java" startline="19">dumbmachine.MultiLearnerTest.FAKE</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_fake_oracle_1a8f4e5cd3851f580915cb445a3173e090" compoundref="_fake_oracle_8java" startline="8" endline="8">dumbmachine.oracle.FakeOracle.version</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>budgetExhaustionPausesNotBlocks</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>P0 regression: normal budget exhaustion pauses learners in a clearly identified, resumable budget-limited state (never BLOCKED); raising the shared budget continues the same checkpoints without repeating paid work. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="34" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="34" bodyend="75"/>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a40292eaea75f7e65a1d265410046a957" compoundref="_multi_learner_test_8java" startline="76" endline="79">dumbmachine.MultiLearnerTest.configBudget</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a9f8e99e7c0e2eed7aadcff9499f83234" compoundref="_multi_learner_test_8java" startline="80" endline="84">dumbmachine.MultiLearnerTest.corpus</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af7164002fe2ab2f555e3df92e4bb4e7d" compoundref="_multi_learner_test_8java" startline="19">dumbmachine.MultiLearnerTest.FAKE</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a0c7e6bb0f9e69746ebe7be5c854810c2" compoundref="_multi_learner_test_8java" startline="85" endline="88">dumbmachine.MultiLearnerTest.ids</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a8dd6fb1b7c3c6e59355b1795d802e41a" compoundref="_multi_learner_test_8java" startline="20" endline="27">dumbmachine.MultiLearnerTest.proposal</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af08500da3545063e162cebc53ca4e64a" compoundref="_multi_learner_test_8java" startline="90" endline="93">dumbmachine.MultiLearnerTest.setLearnerCycles</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a890882d4c5b2abe3a118a53f9965f978" compoundref="_multi_learner_test_8java" startline="103" endline="113">dumbmachine.MultiLearnerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a40292eaea75f7e65a1d265410046a957" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Improvement.Config</type>
+        <definition>static Improvement.Config dumbmachine.MultiLearnerTest.configBudget</definition>
+        <argsstring>(PopulationStore.Learner l)</argsstring>
+        <name>configBudget</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.configBudget</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" kindref="member">PopulationStore.Learner</ref></type>
+          <declname>l</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="76" column="38" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="76" bodyend="79"/>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af7164002fe2ab2f555e3df92e4bb4e7d" compoundref="_multi_learner_test_8java" startline="19">dumbmachine.MultiLearnerTest.FAKE</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" compoundref="_multi_learner_test_8java" startline="34" endline="75">dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a9f8e99e7c0e2eed7aadcff9499f83234" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Path</type>
+        <definition>static Path dumbmachine.MultiLearnerTest.corpus</definition>
+        <argsstring>(Path dir, Connection c)</argsstring>
+        <name>corpus</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.corpus</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="80" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="80" bodyend="84"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a7347d294acdbbb67eac08ece7bb9e2d7" compoundref="_corpus_importer_8java" startline="18" endline="71">dumbmachine.corpus.CorpusImporter.importFile</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" compoundref="_multi_learner_test_8java" startline="34" endline="75">dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a6ba1c01f61993008f76feabed6b1e9e3" compoundref="_multi_learner_test_8java" startline="169" endline="220">dumbmachine.MultiLearnerTest.fourLearners</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a1640f4bd2101f627d59bc658e53b3dd9" compoundref="_multi_learner_test_8java" startline="222" endline="252">dumbmachine.MultiLearnerTest.latchesAndLimits</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a121fa7f2a8eb05d2b77e054510a30de3" compoundref="_multi_learner_test_8java" startline="254" endline="289">dumbmachine.MultiLearnerTest.pauseOneWhileOthersProgress</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a0c7e6bb0f9e69746ebe7be5c854810c2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long[]</type>
+        <definition>static long[] dumbmachine.MultiLearnerTest.ids</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>ids</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.ids</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="85" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="85" bodyend="88"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" compoundref="_multi_learner_test_8java" startline="34" endline="75">dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a6ba1c01f61993008f76feabed6b1e9e3" compoundref="_multi_learner_test_8java" startline="169" endline="220">dumbmachine.MultiLearnerTest.fourLearners</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a1640f4bd2101f627d59bc658e53b3dd9" compoundref="_multi_learner_test_8java" startline="222" endline="252">dumbmachine.MultiLearnerTest.latchesAndLimits</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a121fa7f2a8eb05d2b77e054510a30de3" compoundref="_multi_learner_test_8java" startline="254" endline="289">dumbmachine.MultiLearnerTest.pauseOneWhileOthersProgress</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1af08500da3545063e162cebc53ca4e64a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.MultiLearnerTest.setLearnerCycles</definition>
+        <argsstring>(Connection c, int limit)</argsstring>
+        <name>setLearnerCycles</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.setLearnerCycles</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>limit</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Learners default to unlimited cycles; tests need finite per-learner limits so sessions terminate. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="90" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="90" bodyend="93"/>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" compoundref="_multi_learner_test_8java" startline="34" endline="75">dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a6ba1c01f61993008f76feabed6b1e9e3" compoundref="_multi_learner_test_8java" startline="169" endline="220">dumbmachine.MultiLearnerTest.fourLearners</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a1640f4bd2101f627d59bc658e53b3dd9" compoundref="_multi_learner_test_8java" startline="222" endline="252">dumbmachine.MultiLearnerTest.latchesAndLimits</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a121fa7f2a8eb05d2b77e054510a30de3" compoundref="_multi_learner_test_8java" startline="254" endline="289">dumbmachine.MultiLearnerTest.pauseOneWhileOthersProgress</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1aeb9ea4cce4570c5aa8bf5d284c478874" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.MultiLearnerTest.waitUntil</definition>
+        <argsstring>(long millis, java.util.function.BooleanSupplier condition)</argsstring>
+        <name>waitUntil</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.waitUntil</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>millis</declname>
+        </param>
+        <param>
+          <type>java.util.function.BooleanSupplier</type>
+          <declname>condition</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="94" column="28" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="94" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.MultiLearnerTest.concurrentNamespaces</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>concurrentNamespaces</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.concurrentNamespaces</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>P0 regression: concurrent author contexts must never share a proposal namespace (exp-r&lt;runId&gt;-), so identical local aliases with different definitions stage independently under real SQLite + native CLIPS. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="117" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="117" bodyend="151"/>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1afdb492c49ff91ecf11295ac1da103ab7" compoundref="_multi_learner_test_8java" startline="28" endline="30">dumbmachine.MultiLearnerTest.config</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a9f8e99e7c0e2eed7aadcff9499f83234" compoundref="_multi_learner_test_8java" startline="80" endline="84">dumbmachine.MultiLearnerTest.corpus</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af7164002fe2ab2f555e3df92e4bb4e7d" compoundref="_multi_learner_test_8java" startline="19">dumbmachine.MultiLearnerTest.FAKE</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a0c7e6bb0f9e69746ebe7be5c854810c2" compoundref="_multi_learner_test_8java" startline="85" endline="88">dumbmachine.MultiLearnerTest.ids</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a204fcc8b2d094711b535afafc99bb74b" compoundref="_multi_learner_test_8java" startline="152" endline="155">dumbmachine.MultiLearnerTest.namespaceOf</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1ad71b1dce1f9bc7ec59535c742a62c803" compoundref="_multi_learner_test_8java" startline="156" endline="167">dumbmachine.MultiLearnerTest.namespaceProposal</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af08500da3545063e162cebc53ca4e64a" compoundref="_multi_learner_test_8java" startline="90" endline="93">dumbmachine.MultiLearnerTest.setLearnerCycles</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a890882d4c5b2abe3a118a53f9965f978" compoundref="_multi_learner_test_8java" startline="103" endline="113">dumbmachine.MultiLearnerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a204fcc8b2d094711b535afafc99bb74b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.MultiLearnerTest.namespaceOf</definition>
+        <argsstring>(String prompt)</argsstring>
+        <name>namespaceOf</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.namespaceOf</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>prompt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="152" column="27" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="152" bodyend="155"/>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1ad71b1dce1f9bc7ec59535c742a62c803" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.MultiLearnerTest.namespaceProposal</definition>
+        <argsstring>(String ns, String description, long a, long b)</argsstring>
+        <name>namespaceProposal</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.namespaceProposal</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>ns</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>description</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="156" column="27" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="156" bodyend="167"/>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a6ba1c01f61993008f76feabed6b1e9e3" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.MultiLearnerTest.fourLearners</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>fourLearners</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.fourLearners</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="169" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="169" bodyend="220"/>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a9f8e99e7c0e2eed7aadcff9499f83234" compoundref="_multi_learner_test_8java" startline="80" endline="84">dumbmachine.MultiLearnerTest.corpus</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a0c7e6bb0f9e69746ebe7be5c854810c2" compoundref="_multi_learner_test_8java" startline="85" endline="88">dumbmachine.MultiLearnerTest.ids</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a8dd6fb1b7c3c6e59355b1795d802e41a" compoundref="_multi_learner_test_8java" startline="20" endline="27">dumbmachine.MultiLearnerTest.proposal</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af08500da3545063e162cebc53ca4e64a" compoundref="_multi_learner_test_8java" startline="90" endline="93">dumbmachine.MultiLearnerTest.setLearnerCycles</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a890882d4c5b2abe3a118a53f9965f978" compoundref="_multi_learner_test_8java" startline="103" endline="113">dumbmachine.MultiLearnerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a1640f4bd2101f627d59bc658e53b3dd9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.MultiLearnerTest.latchesAndLimits</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>latchesAndLimits</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.latchesAndLimits</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="222" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="222" bodyend="252"/>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a9f8e99e7c0e2eed7aadcff9499f83234" compoundref="_multi_learner_test_8java" startline="80" endline="84">dumbmachine.MultiLearnerTest.corpus</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a0c7e6bb0f9e69746ebe7be5c854810c2" compoundref="_multi_learner_test_8java" startline="85" endline="88">dumbmachine.MultiLearnerTest.ids</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a8dd6fb1b7c3c6e59355b1795d802e41a" compoundref="_multi_learner_test_8java" startline="20" endline="27">dumbmachine.MultiLearnerTest.proposal</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af08500da3545063e162cebc53ca4e64a" compoundref="_multi_learner_test_8java" startline="90" endline="93">dumbmachine.MultiLearnerTest.setLearnerCycles</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a890882d4c5b2abe3a118a53f9965f978" compoundref="_multi_learner_test_8java" startline="103" endline="113">dumbmachine.MultiLearnerTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a121fa7f2a8eb05d2b77e054510a30de3" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.MultiLearnerTest.pauseOneWhileOthersProgress</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>pauseOneWhileOthersProgress</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.pauseOneWhileOthersProgress</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="254" column="25" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="254" bodyend="289"/>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a9f8e99e7c0e2eed7aadcff9499f83234" compoundref="_multi_learner_test_8java" startline="80" endline="84">dumbmachine.MultiLearnerTest.corpus</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a0c7e6bb0f9e69746ebe7be5c854810c2" compoundref="_multi_learner_test_8java" startline="85" endline="88">dumbmachine.MultiLearnerTest.ids</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a8dd6fb1b7c3c6e59355b1795d802e41a" compoundref="_multi_learner_test_8java" startline="20" endline="27">dumbmachine.MultiLearnerTest.proposal</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1af08500da3545063e162cebc53ca4e64a" compoundref="_multi_learner_test_8java" startline="90" endline="93">dumbmachine.MultiLearnerTest.setLearnerCycles</references>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a890882d4c5b2abe3a118a53f9965f978" compoundref="_multi_learner_test_8java" startline="103" endline="113">dumbmachine.MultiLearnerTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_multi_learner_test_1a890882d4c5b2abe3a118a53f9965f978" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.MultiLearnerTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.MultiLearnerTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="103" column="24" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="103" bodyend="113"/>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" compoundref="_multi_learner_test_8java" startline="34" endline="75">dumbmachine.MultiLearnerTest.budgetExhaustionPausesNotBlocks</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" compoundref="_multi_learner_test_8java" startline="117" endline="151">dumbmachine.MultiLearnerTest.concurrentNamespaces</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a6ba1c01f61993008f76feabed6b1e9e3" compoundref="_multi_learner_test_8java" startline="169" endline="220">dumbmachine.MultiLearnerTest.fourLearners</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a1640f4bd2101f627d59bc658e53b3dd9" compoundref="_multi_learner_test_8java" startline="222" endline="252">dumbmachine.MultiLearnerTest.latchesAndLimits</references>
+        <references refid="classdumbmachine_1_1_multi_learner_test_1a121fa7f2a8eb05d2b77e054510a30de3" compoundref="_multi_learner_test_8java" startline="254" endline="289">dumbmachine.MultiLearnerTest.pauseOneWhileOthersProgress</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Wave B: population coordinator isolation, overlap and global concurrency limits. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.MultiLearnerTest</label>
+        <link refid="classdumbmachine_1_1_multi_learner_test"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>FAKE</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.oracle.FakeOracle</label>
+        <link refid="classdumbmachine_1_1oracle_1_1_fake_oracle"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>dumbmachine.oracle.Oracle</label>
+        <link refid="interfacedumbmachine_1_1oracle_1_1_oracle"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/test-retired/java/dumbmachine/MultiLearnerTest.java" line="17" column="13" bodyfile="src/test-retired/java/dumbmachine/MultiLearnerTest.java" bodystart="17" bodyend="290"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1ab2886fd5243c7ad8e5854081f4260b72" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>budgetExhaustionPausesNotBlocks</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1abc446a887fc76f9ae4138712b51a3277" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a4c0a6ea7e4da0f28a85233666102ef89" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>concurrentNamespaces</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1afdb492c49ff91ecf11295ac1da103ab7" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>config</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a40292eaea75f7e65a1d265410046a957" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>configBudget</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a9f8e99e7c0e2eed7aadcff9499f83234" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>corpus</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1af7164002fe2ab2f555e3df92e4bb4e7d" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>FAKE</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a6ba1c01f61993008f76feabed6b1e9e3" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>fourLearners</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a0c7e6bb0f9e69746ebe7be5c854810c2" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>ids</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a1640f4bd2101f627d59bc658e53b3dd9" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>latchesAndLimits</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a890882d4c5b2abe3a118a53f9965f978" prot="public" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a204fcc8b2d094711b535afafc99bb74b" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>namespaceOf</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1ad71b1dce1f9bc7ec59535c742a62c803" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>namespaceProposal</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a121fa7f2a8eb05d2b77e054510a30de3" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>pauseOneWhileOthersProgress</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1a8dd6fb1b7c3c6e59355b1795d802e41a" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>proposal</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1af08500da3545063e162cebc53ca4e64a" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>setLearnerCycles</name></member>
+      <member refid="classdumbmachine_1_1_multi_learner_test_1aeb9ea4cce4570c5aa8bf5d284c478874" prot="private" virt="non-virtual"><scope>dumbmachine::MultiLearnerTest</scope><name>waitUntil</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_utterances_8java" kind="file" language="Java">
+    <compoundname>Utterances.java</compoundname>
+    <includes local="no">java.text.BreakIterator</includes>
+    <includes local="no">java.util.*</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/corpus/Utterances.java</label>
+        <link refid="_utterances_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>java.text.BreakIterator</label>
+      </node>
+      <node id="3">
+        <label>java.util.*</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1corpus_1_1_utterances" prot="public">dumbmachine::corpus::Utterances</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1corpus">dumbmachine::corpus</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.corpus;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.text.BreakIterator;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.*;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="classdumbmachine_1_1corpus_1_1_utterances" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1corpus_1_1_utterances_1a0fabddd38507e14479bdbef3f0aae9f1" kindref="member">Utterances</ref><sp/>{</highlight></codeline>
+<codeline lineno="8" refid="classdumbmachine_1_1corpus_1_1_utterances_1a0fabddd38507e14479bdbef3f0aae9f1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_utterances_1a0fabddd38507e14479bdbef3f0aae9f1" kindref="member">Utterances</ref>(){}</highlight></codeline>
+<codeline lineno="9" refid="classdumbmachine_1_1corpus_1_1_utterances_1a25ce54886de777afb866409f3457426d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>List&lt;String&gt;<sp/><ref refid="classdumbmachine_1_1corpus_1_1_utterances_1a25ce54886de777afb866409f3457426d" kindref="member">fromMessage</ref>(String<sp/>text){</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>result=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>ArrayList&lt;String&gt;();</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>fence=</highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>breaker=BreakIterator.getSentenceInstance(Locale.ENGLISH);</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(String<sp/>raw:text.split(</highlight><highlight class="stringliteral">&quot;\\R&quot;</highlight><highlight class="normal">)){</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>line=raw.strip();</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(fence!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(line.startsWith(fence))fence=</highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(line.startsWith(</highlight><highlight class="stringliteral">&quot;\u0060\u0060\u0060&quot;</highlight><highlight class="normal">)){fence=</highlight><highlight class="stringliteral">&quot;\u0060\u0060\u0060&quot;</highlight><highlight class="normal">;</highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;}</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(line.startsWith(</highlight><highlight class="stringliteral">&quot;~~~&quot;</highlight><highlight class="normal">)){fence=</highlight><highlight class="stringliteral">&quot;~~~&quot;</highlight><highlight class="normal">;</highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;}</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(line.isEmpty()||line.startsWith(</highlight><highlight class="stringliteral">&quot;|&quot;</highlight><highlight class="normal">)||line.matches(</highlight><highlight class="stringliteral">&quot;[-*_]{3,}&quot;</highlight><highlight class="normal">)||line.matches(</highlight><highlight class="stringliteral">&quot;https?://\\S+&quot;</highlight><highlight class="normal">))</highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>line=line.replaceFirst(</highlight><highlight class="stringliteral">&quot;^#{1,6}\\s+&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">).replaceFirst(</highlight><highlight class="stringliteral">&quot;^&gt;\\s*&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">).replaceFirst(</highlight><highlight class="stringliteral">&quot;^(?:[-*+]\\s+|\\d+[.)]\\s+)&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>breaker.setText(line);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>start=breaker.first(),end=breaker.next();end!=BreakIterator.DONE;start=end,end=breaker.next()){</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>surface=<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer" kindref="compound">Tokenizer</ref>.<ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a962b9fe7e192c3b49e62d2407ec3a975" kindref="member">normalize</ref>(line.substring(start,end));</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(surface.isEmpty()||surface.length()&gt;4096||surface.codePoints().noneMatch(Character::isLetter))</highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result.add(surface);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>List.copyOf(result);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/corpus/Utterances.java"/>
+  </compounddef>
+</doxygen>

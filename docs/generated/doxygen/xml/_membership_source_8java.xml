@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_membership_source_8java" kind="file" language="Java">
+    <compoundname>MembershipSource.java</compoundname>
+    <innerclass refid="enumdumbmachine_1_1learning_1_1_membership_source" prot="public">dumbmachine::learning::MembershipSource</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1learning">dumbmachine::learning</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.learning;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="enumdumbmachine_1_1learning_1_1_membership_source" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="enumdumbmachine_1_1learning_1_1_membership_source" kindref="compound">MembershipSource</ref><sp/>{</highlight></codeline>
+<codeline lineno="8" refid="enumdumbmachine_1_1learning_1_1_membership_source_1aae36ba4950144029d00e33ed173a0d5a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="enumdumbmachine_1_1learning_1_1_membership_source_1aae36ba4950144029d00e33ed173a0d5a" kindref="member">OBSERVED</ref>,</highlight></codeline>
+<codeline lineno="10" refid="enumdumbmachine_1_1learning_1_1_membership_source_1a024bb91772039c38c2db1760b2c63870" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="enumdumbmachine_1_1learning_1_1_membership_source_1a024bb91772039c38c2db1760b2c63870" kindref="member">PROVENANCE</ref>,</highlight></codeline>
+<codeline lineno="12" refid="enumdumbmachine_1_1learning_1_1_membership_source_1a279926d16c6d8451ab763a1e2e32bf2e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="enumdumbmachine_1_1learning_1_1_membership_source_1a279926d16c6d8451ab763a1e2e32bf2e" kindref="member">INFERRED</ref>,</highlight></codeline>
+<codeline lineno="14" refid="enumdumbmachine_1_1learning_1_1_membership_source_1a24437a152c06d6a619f683e8ded63f78" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="enumdumbmachine_1_1learning_1_1_membership_source_1a24437a152c06d6a619f683e8ded63f78" kindref="member">UNKNOWN</ref></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/learning/MembershipSource.java"/>
+  </compounddef>
+</doxygen>

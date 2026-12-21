@@ -1,0 +1,444 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_prediction_cache" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::PredictionCache</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.PredictionCache.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="25" column="30" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="25" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a7355106101958800ee83d50b86245e42" compoundref="_prediction_cache_8java" startline="86" endline="88">dumbmachine.learning.PredictionCache.invalidate</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a7d03ef1028f00baac20d16c8db67c066" compoundref="_prediction_cache_8java" startline="90" endline="92">dumbmachine.learning.PredictionCache.invalidateAll</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a8f2d31048c6e68d6f156e99872d47daa" compoundref="_prediction_cache_8java" startline="119" endline="121">dumbmachine.learning.PredictionCache.isObservedInvalid</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a22e91490cbed4676959a83aa03fa2111" compoundref="_prediction_cache_8java" startline="112" endline="118">dumbmachine.learning.PredictionCache.observedFacts</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1af4945f2eb88866338bd2876fe6092fb8" compoundref="_prediction_cache_8java" startline="26" endline="26">dumbmachine.learning.PredictionCache.PredictionCache</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a405622e8a19d6a34499cccdf9ae45a46" compoundref="_prediction_cache_8java" startline="74" endline="80">dumbmachine.learning.PredictionCache.predictions</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1afd3b01bccabca507df1b6f12a2ab8961" compoundref="_prediction_cache_8java" startline="94" endline="110">dumbmachine.learning.PredictionCache.store</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a82266318dc1e086a2d343c117b14ed68" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.PredictionCache.Derived</definition>
+        <argsstring>(long fragmentId, long colorId, long productionId, CompositionRunner.Basis basis, double confidence)</argsstring>
+        <name>Derived</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.Derived</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>colorId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>productionId</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1clips_1_1_composition_runner_1_1_basis" kindref="compound">CompositionRunner.Basis</ref></type>
+          <declname>basis</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>confidence</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="22" column="19" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="22" bodyend="22"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a01adc6a93e9564cdda43f3d13fa59b98" compoundref="_prediction_cache_8java" startline="51" endline="70">dumbmachine.learning.PredictionCache.classify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a022a2cf975b3bba7f35f2acc081669f2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.PredictionCache.Prediction</definition>
+        <argsstring>(long fragmentId, long colorId, CompositionRunner.Basis basis, double confidence)</argsstring>
+        <name>Prediction</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.Prediction</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>colorId</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1clips_1_1_composition_runner_1_1_basis" kindref="compound">CompositionRunner.Basis</ref></type>
+          <declname>basis</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>confidence</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="23" column="19" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="23" bodyend="23"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" compoundref="_learning_coordinator_8java" startline="303" endline="334">dumbmachine.learning.LearningCoordinator.buildModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a6e3ea7f83ce1bcae92498d5c7d4d3f60" compoundref="_coordinator_runtime_8java" startline="88" endline="120">dumbmachine.learning.CoordinatorRuntime.model</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a405622e8a19d6a34499cccdf9ae45a46" compoundref="_prediction_cache_8java" startline="74" endline="80">dumbmachine.learning.PredictionCache.predictions</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1af4945f2eb88866338bd2876fe6092fb8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.PredictionCache.PredictionCache</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>PredictionCache</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.PredictionCache</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="26" column="12" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="26" bodyend="26"/>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" compoundref="_prediction_cache_8java" startline="25">dumbmachine.learning.PredictionCache.c</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" compoundref="_learning_coordinator_8java" startline="303" endline="334">dumbmachine.learning.LearningCoordinator.buildModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+        <referencedby refid="classdumbmachine_1_1_classification_test_1aa31aa2d095df4928565c54c654a2f8ff" compoundref="_classification_test_8java" startline="25" endline="164">dumbmachine.ClassificationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a6e3ea7f83ce1bcae92498d5c7d4d3f60" compoundref="_coordinator_runtime_8java" startline="88" endline="120">dumbmachine.learning.CoordinatorRuntime.model</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a01adc6a93e9564cdda43f3d13fa59b98" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a82266318dc1e086a2d343c117b14ed68" kindref="member">Derived</ref> &gt;</type>
+        <definition>List&lt; Derived &gt; dumbmachine.learning.PredictionCache.classify</definition>
+        <argsstring>(String contextKey, long versionId, String rulesHash, List&lt; CompositionRule &gt; rules, long fragmentId, String material, Map&lt; Long, Double &gt; ruleConfidence, Map&lt; Long, List&lt; Long &gt; &gt; derivedBy, int cap, Duration timeout)</argsstring>
+        <name>classify</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.classify</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>rulesHash</declname>
+        </param>
+        <param>
+          <type>List&lt; CompositionRule &gt;</type>
+          <declname>rules</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>material</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, Double &gt;</type>
+          <declname>ruleConfidence</declname>
+        </param>
+        <param>
+          <type>Map&lt; Long, List&lt; Long &gt; &gt;</type>
+          <declname>derivedBy</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>cap</declname>
+        </param>
+        <param>
+          <type>Duration</type>
+          <declname>timeout</declname>
+        </param>
+        <exceptions> throws SQLException,IOException,InterruptedException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Lazily classify one fragment under the given rule set and version, then store the derived facts in the cache. Observed (non-INVALID) memberships of the fragment under the version are supplied as color facts; observed INVALID evidence for a derived pair overrides the basis to EVIDENCE_CONFLICT (routes that pair to acquisition/recheck). Returns the derived facts; empty when the fragment matches no rule (UNKNOWN). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="51" column="17" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="51" bodyend="70"/>
+        <references refid="classdumbmachine_1_1clips_1_1_composition_runner_1a87719558f33ce89ed7567bd73bd29965" compoundref="_composition_runner_8java" startline="42" endline="45">dumbmachine.clips.CompositionRunner.classify</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a82266318dc1e086a2d343c117b14ed68" compoundref="_prediction_cache_8java" startline="22" endline="22">dumbmachine.learning.PredictionCache.Derived</references>
+        <references refid="enumdumbmachine_1_1clips_1_1_composition_runner_1_1_basis_1a4c13376bad8c35c845e523a2e81265a1" compoundref="_composition_runner_8java" startline="20">dumbmachine.clips.CompositionRunner.Basis.EVIDENCE_CONFLICT</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a8f2d31048c6e68d6f156e99872d47daa" compoundref="_prediction_cache_8java" startline="119" endline="121">dumbmachine.learning.PredictionCache.isObservedInvalid</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a22e91490cbed4676959a83aa03fa2111" compoundref="_prediction_cache_8java" startline="112" endline="118">dumbmachine.learning.PredictionCache.observedFacts</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a83074c14a9db8ad6082adcbca8538379" compoundref="_prediction_cache_8java" startline="30" endline="38">dumbmachine.learning.PredictionCache.rulesHash</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1afd3b01bccabca507df1b6f12a2ab8961" compoundref="_prediction_cache_8java" startline="94" endline="110">dumbmachine.learning.PredictionCache.store</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a405622e8a19d6a34499cccdf9ae45a46" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a022a2cf975b3bba7f35f2acc081669f2" kindref="member">Prediction</ref> &gt;</type>
+        <definition>List&lt; Prediction &gt; dumbmachine.learning.PredictionCache.predictions</definition>
+        <argsstring>(String contextKey, long versionId, String rulesHash, long fragmentId)</argsstring>
+        <name>predictions</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.predictions</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>rulesHash</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Cached derived facts for one fragment under an exact context+version+rules_hash key. Rows under any other hash (stale rule set) are never served. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="74" column="17" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="74" bodyend="80"/>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" compoundref="_prediction_cache_8java" startline="25">dumbmachine.learning.PredictionCache.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a022a2cf975b3bba7f35f2acc081669f2" compoundref="_prediction_cache_8java" startline="23" endline="23">dumbmachine.learning.PredictionCache.Prediction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a83074c14a9db8ad6082adcbca8538379" compoundref="_prediction_cache_8java" startline="30" endline="38">dumbmachine.learning.PredictionCache.rulesHash</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a7355106101958800ee83d50b86245e42" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int dumbmachine.learning.PredictionCache.invalidate</definition>
+        <argsstring>(String contextKey, long versionId, String currentHash)</argsstring>
+        <name>invalidate</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.invalidate</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>currentHash</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Invalidate cached predictions for a context+version whose rules set changed: purge rows derived under any hash other than the current one. Old rows stay in quarantine-equivalent history only if re-hashed; here they are removed so a changed rule set can never be confused with its predecessor. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="86" column="16" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="86" bodyend="88"/>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" compoundref="_prediction_cache_8java" startline="25">dumbmachine.learning.PredictionCache.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a7d03ef1028f00baac20d16c8db67c066" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int dumbmachine.learning.PredictionCache.invalidateAll</definition>
+        <argsstring>(String contextKey, long versionId)</argsstring>
+        <name>invalidateAll</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.invalidateAll</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Invalidate every cached prediction of a context+version (context reset / version change). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="90" column="16" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="90" bodyend="92"/>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" compoundref="_prediction_cache_8java" startline="25">dumbmachine.learning.PredictionCache.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a83074c14a9db8ad6082adcbca8538379" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.learning.PredictionCache.rulesHash</definition>
+        <argsstring>(List&lt; CompositionRule &gt; rules)</argsstring>
+        <name>rulesHash</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.rulesHash</qualifiedname>
+        <param>
+          <type>List&lt; CompositionRule &gt;</type>
+          <declname>rules</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Exact immutable identity of a rule set, in deterministic rule-id order. Any change to the rule set (accepted/competing/refined rule) changes the hash and invalidates the cache. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="30" column="26" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="30" bodyend="38"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a286a4f624af2ba8e7735c609e167808e" compoundref="_learning_coordinator_8java" startline="303" endline="334">dumbmachine.learning.LearningCoordinator.buildModel</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a01adc6a93e9564cdda43f3d13fa59b98" compoundref="_prediction_cache_8java" startline="51" endline="70">dumbmachine.learning.PredictionCache.classify</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+        <referencedby refid="classdumbmachine_1_1_classification_test_1aa31aa2d095df4928565c54c654a2f8ff" compoundref="_classification_test_8java" startline="25" endline="164">dumbmachine.ClassificationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a6e3ea7f83ce1bcae92498d5c7d4d3f60" compoundref="_coordinator_runtime_8java" startline="88" endline="120">dumbmachine.learning.CoordinatorRuntime.model</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a405622e8a19d6a34499cccdf9ae45a46" compoundref="_prediction_cache_8java" startline="74" endline="80">dumbmachine.learning.PredictionCache.predictions</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1afd3b01bccabca507df1b6f12a2ab8961" compoundref="_prediction_cache_8java" startline="94" endline="110">dumbmachine.learning.PredictionCache.store</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1aab83c5d550762ffc5a203fd57169aac7" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="enumdumbmachine_1_1learning_1_1_membership_source" kindref="compound">MembershipSource</ref></type>
+        <definition>static MembershipSource dumbmachine.learning.PredictionCache.statusOf</definition>
+        <argsstring>(List&lt; Prediction &gt; rows)</argsstring>
+        <name>statusOf</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.statusOf</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a022a2cf975b3bba7f35f2acc081669f2" kindref="member">Prediction</ref> &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Prediction status for a (fragment,color) pair from cached/derived rows. Empty = UNKNOWN: a missing derivation is not nonmembership (confirmed by the status enum). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="42" column="36" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="42" bodyend="44"/>
+        <references refid="enumdumbmachine_1_1learning_1_1_membership_source_1a279926d16c6d8451ab763a1e2e32bf2e" compoundref="_membership_source_8java" startline="12">dumbmachine.learning.MembershipSource.INFERRED</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_membership_source_1a24437a152c06d6a619f683e8ded63f78" compoundref="_membership_source_8java" startline="14">dumbmachine.learning.MembershipSource.UNKNOWN</references>
+        <referencedby refid="classdumbmachine_1_1_classification_test_1aa31aa2d095df4928565c54c654a2f8ff" compoundref="_classification_test_8java" startline="25" endline="164">dumbmachine.ClassificationTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1afd3b01bccabca507df1b6f12a2ab8961" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.learning.PredictionCache.store</definition>
+        <argsstring>(String contextKey, long versionId, String rulesHash, List&lt; Derived &gt; derived)</argsstring>
+        <name>store</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.store</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>rulesHash</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a82266318dc1e086a2d343c117b14ed68" kindref="member">Derived</ref> &gt;</type>
+          <declname>derived</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="94" column="18" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="94" bodyend="110"/>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" compoundref="_prediction_cache_8java" startline="25">dumbmachine.learning.PredictionCache.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a83074c14a9db8ad6082adcbca8538379" compoundref="_prediction_cache_8java" startline="30" endline="38">dumbmachine.learning.PredictionCache.rulesHash</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a01adc6a93e9564cdda43f3d13fa59b98" compoundref="_prediction_cache_8java" startline="51" endline="70">dumbmachine.learning.PredictionCache.classify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a22e91490cbed4676959a83aa03fa2111" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="classdumbmachine_1_1clips_1_1_composition_runner_1ac1c9ea56c832dda8dee500352434f1e5" kindref="member">CompositionRunner.Fact</ref> &gt;</type>
+        <definition>List&lt; CompositionRunner.Fact &gt; dumbmachine.learning.PredictionCache.observedFacts</definition>
+        <argsstring>(long versionId, long fragmentId)</argsstring>
+        <name>observedFacts</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.observedFacts</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="112" column="18" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="112" bodyend="118"/>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" compoundref="_prediction_cache_8java" startline="25">dumbmachine.learning.PredictionCache.c</references>
+        <references refid="classdumbmachine_1_1clips_1_1_composition_runner_1ac1c9ea56c832dda8dee500352434f1e5" compoundref="_composition_runner_8java" startline="22" endline="22">dumbmachine.clips.CompositionRunner.Fact</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a01adc6a93e9564cdda43f3d13fa59b98" compoundref="_prediction_cache_8java" startline="51" endline="70">dumbmachine.learning.PredictionCache.classify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_prediction_cache_1a8f2d31048c6e68d6f156e99872d47daa" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>boolean dumbmachine.learning.PredictionCache.isObservedInvalid</definition>
+        <argsstring>(long versionId, long fragmentId, long colorId)</argsstring>
+        <name>isObservedInvalid</name>
+        <qualifiedname>dumbmachine.learning.PredictionCache.isObservedInvalid</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>versionId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>colorId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="119" column="21" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="119" bodyend="121"/>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" compoundref="_prediction_cache_8java" startline="25">dumbmachine.learning.PredictionCache.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a01adc6a93e9564cdda43f3d13fa59b98" compoundref="_prediction_cache_8java" startline="51" endline="70">dumbmachine.learning.PredictionCache.classify</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Lazy cache of derived color facts from executable CLASSIFY rules (plan Section 2.4). Predictions are INFERRED, never evidence: absent rows are UNKNOWN (never a label), and a rule-derived prediction is an experimentation candidate, never an expected label. Every read is keyed by context_key + version_id + rules_hash (the exact immutable rule-set identity the facts were derived under); a rules_hash change therefore never serves stale predictions, and <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a7355106101958800ee83d50b86245e42" kindref="member">invalidate</ref></computeroutput> purges stale-hash rows explicitly. No eager classification: facts are derived only for the fragment candidates requested here. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/PredictionCache.java" line="21" column="13" bodyfile="src/main/java/dumbmachine/learning/PredictionCache.java" bodystart="21" bodyend="122"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a76599d5e6627cb7c21a7145f716cde1b" prot="private" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a01adc6a93e9564cdda43f3d13fa59b98" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>classify</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a82266318dc1e086a2d343c117b14ed68" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>Derived</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a7355106101958800ee83d50b86245e42" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>invalidate</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a7d03ef1028f00baac20d16c8db67c066" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>invalidateAll</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a8f2d31048c6e68d6f156e99872d47daa" prot="private" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>isObservedInvalid</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a22e91490cbed4676959a83aa03fa2111" prot="private" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>observedFacts</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a022a2cf975b3bba7f35f2acc081669f2" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>Prediction</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1af4945f2eb88866338bd2876fe6092fb8" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>PredictionCache</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a405622e8a19d6a34499cccdf9ae45a46" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>predictions</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a83074c14a9db8ad6082adcbca8538379" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>rulesHash</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1aab83c5d550762ffc5a203fd57169aac7" prot="public" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>statusOf</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_prediction_cache_1afd3b01bccabca507df1b6f12a2ab8961" prot="private" virt="non-virtual"><scope>dumbmachine::learning::PredictionCache</scope><name>store</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

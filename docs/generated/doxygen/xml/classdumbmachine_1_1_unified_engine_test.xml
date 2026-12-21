@@ -1,0 +1,530 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_unified_engine_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::UnifiedEngineTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1abf24261655e14dad21e7caa166a4edfb" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.UnifiedEngineTest.check</definition>
+        <argsstring>(boolean value, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="28" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="28" bodyend="28"/>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a38cd6307643598626437350ee90f56e9" compoundref="_unified_engine_test_8java" startline="86" endline="124">dumbmachine.UnifiedEngineTest.legacyIdentityAndReplay</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" compoundref="_unified_engine_test_8java" startline="126" endline="150">dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" compoundref="_unified_engine_test_8java" startline="173" endline="184">dumbmachine.UnifiedEngineTest.recursionAndReuse</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" compoundref="_unified_engine_test_8java" startline="152" endline="171">dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a51f0a9abd7f1d84b9f3cb677ad399c4d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a2de29a5630f51e1e77d1332b0073deac" kindref="member">Tokenizer.Token</ref></type>
+        <definition>static Tokenizer.Token dumbmachine.UnifiedEngineTest.token</definition>
+        <argsstring>(String s)</argsstring>
+        <name>token</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.token</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="29" column="35" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="29" bodyend="29"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a2de29a5630f51e1e77d1332b0073deac" compoundref="_tokenizer_8java" startline="12" endline="12">dumbmachine.corpus.Tokenizer.Token</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a78578a76ddba46bdba928b7f69156353" compoundref="_unified_engine_test_8java" startline="77" endline="82">dumbmachine.UnifiedEngineTest.recursion</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1abad7e9b9d711d98f44c5193530d7636b" compoundref="_unified_engine_test_8java" startline="71" endline="76">dumbmachine.UnifiedEngineTest.repeat</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1ad067f09602e33b5a8be01a119469eba0" compoundref="_unified_engine_test_8java" startline="55" endline="70">dumbmachine.UnifiedEngineTest.unify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a2e0c5091c03b3e51dce92fb0a947c811" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1production_1_1_grammar_store_1ae9271b756ffccc711beca26acd324f24" kindref="member">GrammarStore.Membership</ref></type>
+        <definition>static GrammarStore.Membership dumbmachine.UnifiedEngineTest.member</definition>
+        <argsstring>(long fragment, long color)</argsstring>
+        <name>member</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.member</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>fragment</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="31" column="43" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="31" bodyend="33"/>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1ae9271b756ffccc711beca26acd324f24" compoundref="_grammar_store_8java" startline="11" endline="11">dumbmachine.production.GrammarStore.Membership</references>
+        <references refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_basis_1a888802eab18680076e54c38b6380bacb" compoundref="_grammar_store_8java" startline="10">dumbmachine.production.GrammarStore.Basis.OBSERVED</references>
+        <references refid="enumdumbmachine_1_1production_1_1_grammar_store_1_1_state_1aa4d0a49b8717a478ccb2faf6467d0b75" compoundref="_grammar_store_8java" startline="9">dumbmachine.production.GrammarStore.State.VALID</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a78578a76ddba46bdba928b7f69156353" compoundref="_unified_engine_test_8java" startline="77" endline="82">dumbmachine.UnifiedEngineTest.recursion</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1abad7e9b9d711d98f44c5193530d7636b" compoundref="_unified_engine_test_8java" startline="71" endline="76">dumbmachine.UnifiedEngineTest.repeat</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1ad067f09602e33b5a8be01a119469eba0" compoundref="_unified_engine_test_8java" startline="55" endline="70">dumbmachine.UnifiedEngineTest.unify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a188a1f2362c73eb2240129c89366957d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1production_1_1_grammar_store_1a3b7a219eec3d66456d00c7db58f7bb8c" kindref="member">GrammarStore.Rule</ref></type>
+        <definition>static GrammarStore.Rule dumbmachine.UnifiedEngineTest.rule</definition>
+        <argsstring>(String name, long left, long right, long output)</argsstring>
+        <name>rule</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.rule</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>left</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>right</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="34" column="37" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="34" bodyend="36"/>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3b7a219eec3d66456d00c7db58f7bb8c" compoundref="_grammar_store_8java" startline="12" endline="12">dumbmachine.production.GrammarStore.Rule</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a78578a76ddba46bdba928b7f69156353" compoundref="_unified_engine_test_8java" startline="77" endline="82">dumbmachine.UnifiedEngineTest.recursion</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1abad7e9b9d711d98f44c5193530d7636b" compoundref="_unified_engine_test_8java" startline="71" endline="76">dumbmachine.UnifiedEngineTest.repeat</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1ad067f09602e33b5a8be01a119469eba0" compoundref="_unified_engine_test_8java" startline="55" endline="70">dumbmachine.UnifiedEngineTest.unify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a3bdc6e57898f9b25f21306382c9c35ab" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" kindref="member">Colors</ref></type>
+        <definition>static Colors dumbmachine.UnifiedEngineTest.colors</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>colors</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.colors</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="39" column="27" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="39" bodyend="53"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" compoundref="_unified_engine_test_8java" startline="37" endline="38">dumbmachine.UnifiedEngineTest.Colors</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a924f65aabfc49e9d2a271b9b9067a459" compoundref="_unified_engine_test_8java" startline="212" endline="221">dumbmachine.UnifiedEngineTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1ad067f09602e33b5a8be01a119469eba0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.UnifiedEngineTest.unify</definition>
+        <argsstring>(Connection c, Colors k)</argsstring>
+        <name>unify</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.unify</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" kindref="member">Colors</ref></type>
+          <declname>k</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Overlapping memberships (red,blue in adjective AND warm) plus a second disjoint rule device. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="55" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="55" bodyend="70"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" compoundref="_unified_engine_test_8java" startline="37" endline="38">dumbmachine.UnifiedEngineTest.Colors</references>
+        <references refid="classdumbmachine_1_1fragments_1_1_fragments_1ac217f53dfa670f2f1fb1f2622ce1a5b0" compoundref="_fragments_8java" startline="16" endline="16">dumbmachine.fragments.Fragments.Fragments</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a2e0c5091c03b3e51dce92fb0a947c811" compoundref="_unified_engine_test_8java" startline="31" endline="33">dumbmachine.UnifiedEngineTest.member</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1ae9271b756ffccc711beca26acd324f24" compoundref="_grammar_store_8java" startline="11" endline="11">dumbmachine.production.GrammarStore.Membership</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a188a1f2362c73eb2240129c89366957d" compoundref="_unified_engine_test_8java" startline="34" endline="36">dumbmachine.UnifiedEngineTest.rule</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a51f0a9abd7f1d84b9f3cb677ad399c4d" compoundref="_unified_engine_test_8java" startline="29" endline="29">dumbmachine.UnifiedEngineTest.token</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" compoundref="_unified_engine_test_8java" startline="126" endline="150">dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1abad7e9b9d711d98f44c5193530d7636b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.UnifiedEngineTest.repeat</definition>
+        <argsstring>(Connection c, Colors k)</argsstring>
+        <name>repeat</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.repeat</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" kindref="member">Colors</ref></type>
+          <declname>k</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="71" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="71" bodyend="76"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" compoundref="_unified_engine_test_8java" startline="37" endline="38">dumbmachine.UnifiedEngineTest.Colors</references>
+        <references refid="classdumbmachine_1_1fragments_1_1_fragments_1ac217f53dfa670f2f1fb1f2622ce1a5b0" compoundref="_fragments_8java" startline="16" endline="16">dumbmachine.fragments.Fragments.Fragments</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a2e0c5091c03b3e51dce92fb0a947c811" compoundref="_unified_engine_test_8java" startline="31" endline="33">dumbmachine.UnifiedEngineTest.member</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1ae9271b756ffccc711beca26acd324f24" compoundref="_grammar_store_8java" startline="11" endline="11">dumbmachine.production.GrammarStore.Membership</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a188a1f2362c73eb2240129c89366957d" compoundref="_unified_engine_test_8java" startline="34" endline="36">dumbmachine.UnifiedEngineTest.rule</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a51f0a9abd7f1d84b9f3cb677ad399c4d" compoundref="_unified_engine_test_8java" startline="29" endline="29">dumbmachine.UnifiedEngineTest.token</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" compoundref="_unified_engine_test_8java" startline="152" endline="171">dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a78578a76ddba46bdba928b7f69156353" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.UnifiedEngineTest.recursion</definition>
+        <argsstring>(Connection c, Colors k)</argsstring>
+        <name>recursion</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.recursion</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" kindref="member">Colors</ref></type>
+          <declname>k</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="77" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="77" bodyend="82"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" compoundref="_unified_engine_test_8java" startline="37" endline="38">dumbmachine.UnifiedEngineTest.Colors</references>
+        <references refid="classdumbmachine_1_1fragments_1_1_fragments_1ac217f53dfa670f2f1fb1f2622ce1a5b0" compoundref="_fragments_8java" startline="16" endline="16">dumbmachine.fragments.Fragments.Fragments</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a3983386c296009e17858ffda82131453" compoundref="_grammar_store_8java" startline="15" endline="15">dumbmachine.production.GrammarStore.GrammarStore</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a2e0c5091c03b3e51dce92fb0a947c811" compoundref="_unified_engine_test_8java" startline="31" endline="33">dumbmachine.UnifiedEngineTest.member</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a188a1f2362c73eb2240129c89366957d" compoundref="_unified_engine_test_8java" startline="34" endline="36">dumbmachine.UnifiedEngineTest.rule</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a51f0a9abd7f1d84b9f3cb677ad399c4d" compoundref="_unified_engine_test_8java" startline="29" endline="29">dumbmachine.UnifiedEngineTest.token</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" compoundref="_unified_engine_test_8java" startline="173" endline="184">dumbmachine.UnifiedEngineTest.recursionAndReuse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a38cd6307643598626437350ee90f56e9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.UnifiedEngineTest.legacyIdentityAndReplay</definition>
+        <argsstring>()</argsstring>
+        <name>legacyIdentityAndReplay</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.legacyIdentityAndReplay</qualifiedname>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Older database fixture: demo grammar + learner head + contract execute; then reopen and verify nothing moved: version hash identical, learner ownership identical, journal replay stored. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="86" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="86" bodyend="124"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1abf24261655e14dad21e7caa166a4edfb" compoundref="_unified_engine_test_8java" startline="28" endline="28">dumbmachine.UnifiedEngineTest.check</references>
+        <references refid="classdumbmachine_1_1api_1_1_contract_service_1adb19dd22db66d5ad158637ae244e05d4" compoundref="_contract_service_8java" startline="19" endline="19">dumbmachine.api.ContractService.ContractService</references>
+        <references refid="classdumbmachine_1_1api_1_1_contract_service_1a87379b687062aeea58cbd99a13e58cb9" compoundref="_contract_service_8java" startline="21" endline="39">dumbmachine.api.ContractService.GenerationRequest</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</references>
+        <references refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" compoundref="_demo_grammar_8java" startline="14" endline="29">dumbmachine.generation.DemoGrammar.install</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1api_1_1_contract_service_1a66b9aced053fdad195f98246c6716a36" compoundref="_contract_service_8java" startline="40" endline="42">dumbmachine.api.ContractService.OutputRef</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a924f65aabfc49e9d2a271b9b9067a459" compoundref="_unified_engine_test_8java" startline="212" endline="221">dumbmachine.UnifiedEngineTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</definition>
+        <argsstring>(Connection c, Colors k)</argsstring>
+        <name>overlappingAndLearnedColor</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" kindref="member">Colors</ref></type>
+          <declname>k</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="126" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="126" bodyend="150"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1abf24261655e14dad21e7caa166a4edfb" compoundref="_unified_engine_test_8java" startline="28" endline="28">dumbmachine.UnifiedEngineTest.check</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac1a4e1ae06c40011baf6e58709e6ddc2" compoundref="_unified_engine_test_8java" startline="187" endline="200">dumbmachine.UnifiedEngineTest.collectLeaves</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" compoundref="_unified_engine_test_8java" startline="37" endline="38">dumbmachine.UnifiedEngineTest.Colors</references>
+        <references refid="classdumbmachine_1_1fragments_1_1_fragments_1ac217f53dfa670f2f1fb1f2622ce1a5b0" compoundref="_fragments_8java" startline="16" endline="16">dumbmachine.fragments.Fragments.Fragments</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ad067f09602e33b5a8be01a119469eba0" compoundref="_unified_engine_test_8java" startline="55" endline="70">dumbmachine.UnifiedEngineTest.unify</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a924f65aabfc49e9d2a271b9b9067a459" compoundref="_unified_engine_test_8java" startline="212" endline="221">dumbmachine.UnifiedEngineTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</definition>
+        <argsstring>(Connection c, Colors k)</argsstring>
+        <name>repetitionInDistinctPositions</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" kindref="member">Colors</ref></type>
+          <declname>k</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="152" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="152" bodyend="171"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1abf24261655e14dad21e7caa166a4edfb" compoundref="_unified_engine_test_8java" startline="28" endline="28">dumbmachine.UnifiedEngineTest.check</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac1a4e1ae06c40011baf6e58709e6ddc2" compoundref="_unified_engine_test_8java" startline="187" endline="200">dumbmachine.UnifiedEngineTest.collectLeaves</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" compoundref="_unified_engine_test_8java" startline="37" endline="38">dumbmachine.UnifiedEngineTest.Colors</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1abad7e9b9d711d98f44c5193530d7636b" compoundref="_unified_engine_test_8java" startline="71" endline="76">dumbmachine.UnifiedEngineTest.repeat</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a924f65aabfc49e9d2a271b9b9067a459" compoundref="_unified_engine_test_8java" startline="212" endline="221">dumbmachine.UnifiedEngineTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.UnifiedEngineTest.recursionAndReuse</definition>
+        <argsstring>(Connection c, Colors k)</argsstring>
+        <name>recursionAndReuse</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.recursionAndReuse</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" kindref="member">Colors</ref></type>
+          <declname>k</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="173" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="173" bodyend="184"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1abf24261655e14dad21e7caa166a4edfb" compoundref="_unified_engine_test_8java" startline="28" endline="28">dumbmachine.UnifiedEngineTest.check</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" compoundref="_unified_engine_test_8java" startline="37" endline="38">dumbmachine.UnifiedEngineTest.Colors</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a591a9c0ac4c6bf477b5585782ce52a34" compoundref="_unified_engine_test_8java" startline="201" endline="210">dumbmachine.UnifiedEngineTest.derivationDepth</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a78578a76ddba46bdba928b7f69156353" compoundref="_unified_engine_test_8java" startline="77" endline="82">dumbmachine.UnifiedEngineTest.recursion</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a924f65aabfc49e9d2a271b9b9067a459" compoundref="_unified_engine_test_8java" startline="212" endline="221">dumbmachine.UnifiedEngineTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1ac1a4e1ae06c40011baf6e58709e6ddc2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.UnifiedEngineTest.collectLeaves</definition>
+        <argsstring>(Connection c, long derivation, List&lt; String &gt; out)</argsstring>
+        <name>collectLeaves</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.collectLeaves</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>derivation</declname>
+        </param>
+        <param>
+          <type>List&lt; String &gt;</type>
+          <declname>out</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="187" column="25" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="187" bodyend="200"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1ac1a4e1ae06c40011baf6e58709e6ddc2" compoundref="_unified_engine_test_8java" startline="187" endline="200">dumbmachine.UnifiedEngineTest.collectLeaves</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1ac1a4e1ae06c40011baf6e58709e6ddc2" compoundref="_unified_engine_test_8java" startline="187" endline="200">dumbmachine.UnifiedEngineTest.collectLeaves</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" compoundref="_unified_engine_test_8java" startline="126" endline="150">dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" compoundref="_unified_engine_test_8java" startline="152" endline="171">dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a591a9c0ac4c6bf477b5585782ce52a34" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int dumbmachine.UnifiedEngineTest.derivationDepth</definition>
+        <argsstring>(Connection c, long derivation)</argsstring>
+        <name>derivationDepth</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.derivationDepth</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>derivation</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="201" column="24" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="201" bodyend="210"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a591a9c0ac4c6bf477b5585782ce52a34" compoundref="_unified_engine_test_8java" startline="201" endline="210">dumbmachine.UnifiedEngineTest.derivationDepth</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a591a9c0ac4c6bf477b5585782ce52a34" compoundref="_unified_engine_test_8java" startline="201" endline="210">dumbmachine.UnifiedEngineTest.derivationDepth</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" compoundref="_unified_engine_test_8java" startline="173" endline="184">dumbmachine.UnifiedEngineTest.recursionAndReuse</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.UnifiedEngineTest.Colors</definition>
+        <argsstring>(long adjective, long warm, long noun, long verb, long phrase, long sentence, long warmPhrase, long warmSentence, long noun2, long duo, long rec)</argsstring>
+        <name>Colors</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.Colors</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>adjective</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>warm</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>noun</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>verb</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>phrase</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>sentence</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>warmPhrase</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>warmSentence</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>noun2</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>duo</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>rec</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="37" column="20" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="37" bodyend="38"/>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a3bdc6e57898f9b25f21306382c9c35ab" compoundref="_unified_engine_test_8java" startline="39" endline="53">dumbmachine.UnifiedEngineTest.colors</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" compoundref="_unified_engine_test_8java" startline="126" endline="150">dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a78578a76ddba46bdba928b7f69156353" compoundref="_unified_engine_test_8java" startline="77" endline="82">dumbmachine.UnifiedEngineTest.recursion</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" compoundref="_unified_engine_test_8java" startline="173" endline="184">dumbmachine.UnifiedEngineTest.recursionAndReuse</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1abad7e9b9d711d98f44c5193530d7636b" compoundref="_unified_engine_test_8java" startline="71" endline="76">dumbmachine.UnifiedEngineTest.repeat</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" compoundref="_unified_engine_test_8java" startline="152" endline="171">dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1ad067f09602e33b5a8be01a119469eba0" compoundref="_unified_engine_test_8java" startline="55" endline="70">dumbmachine.UnifiedEngineTest.unify</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_unified_engine_test_1a924f65aabfc49e9d2a271b9b9067a459" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.UnifiedEngineTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.UnifiedEngineTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="212" column="24" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="212" bodyend="221"/>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a3bdc6e57898f9b25f21306382c9c35ab" compoundref="_unified_engine_test_8java" startline="39" endline="53">dumbmachine.UnifiedEngineTest.colors</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a38cd6307643598626437350ee90f56e9" compoundref="_unified_engine_test_8java" startline="86" endline="124">dumbmachine.UnifiedEngineTest.legacyIdentityAndReplay</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" compoundref="_unified_engine_test_8java" startline="126" endline="150">dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" compoundref="_unified_engine_test_8java" startline="173" endline="184">dumbmachine.UnifiedEngineTest.recursionAndReuse</references>
+        <references refid="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" compoundref="_unified_engine_test_8java" startline="152" endline="171">dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Gate A — the ONE fragment/color/rule machine over real CLIPS (CompositionRunner/CompositionWorker). The retired typed engine is gone; there is no kind field, no typed worker, no renderer, no output-count fitness. Covers: old-database fixture opens with unchanged learner ownership and version hash identities; the English reference fixture still produces its combinations; overlapping color membership; recursive intermediates and their reuse; output by learned color; repeated same fragment twice in distinct positions (output and derivation); exact round-trip derivation reconstruction; deterministic repeat with no duplicate derivations; journal replay of the unified execute. </para>
+    </detaileddescription>
+    <location file="src/test/java/dumbmachine/UnifiedEngineTest.java" line="27" column="13" bodyfile="src/test/java/dumbmachine/UnifiedEngineTest.java" bodystart="27" bodyend="222"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1abf24261655e14dad21e7caa166a4edfb" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1ac1a4e1ae06c40011baf6e58709e6ddc2" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>collectLeaves</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1ac60c235f9b03a1fc96205f2dc12ae788" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>Colors</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a3bdc6e57898f9b25f21306382c9c35ab" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>colors</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a591a9c0ac4c6bf477b5585782ce52a34" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>derivationDepth</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a38cd6307643598626437350ee90f56e9" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>legacyIdentityAndReplay</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a924f65aabfc49e9d2a271b9b9067a459" prot="public" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a2e0c5091c03b3e51dce92fb0a947c811" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>member</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>overlappingAndLearnedColor</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a78578a76ddba46bdba928b7f69156353" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>recursion</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>recursionAndReuse</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1abad7e9b9d711d98f44c5193530d7636b" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>repeat</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>repetitionInDistinctPositions</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a188a1f2362c73eb2240129c89366957d" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>rule</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1a51f0a9abd7f1d84b9f3cb677ad399c4d" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>token</name></member>
+      <member refid="classdumbmachine_1_1_unified_engine_test_1ad067f09602e33b5a8be01a119469eba0" prot="private" virt="non-virtual"><scope>dumbmachine::UnifiedEngineTest</scope><name>unify</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

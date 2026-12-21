@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_19daa7a0146b5911199f9461a73da1c1" kind="dir">
+    <compoundname>src/main/java/dumbmachine/generation</compoundname>
+    <innerfile refid="_chat_fixture_8java">ChatFixture.java</innerfile>
+    <innerfile refid="_chat_store_8java">ChatStore.java</innerfile>
+    <innerfile refid="_demo_grammar_8java">DemoGrammar.java</innerfile>
+    <innerfile refid="_generator_8java">Generator.java</innerfile>
+    <innerfile refid="_mechanics_8java">Mechanics.java</innerfile>
+    <innerfile refid="_prose_8java">Prose.java</innerfile>
+    <innerfile refid="_rule_bank_8java">RuleBank.java</innerfile>
+    <innerfile refid="_sentence_generator_8java">SentenceGenerator.java</innerfile>
+    <innerfile refid="_source_export_8java">SourceExport.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/generation/"/>
+  </compounddef>
+</doxygen>

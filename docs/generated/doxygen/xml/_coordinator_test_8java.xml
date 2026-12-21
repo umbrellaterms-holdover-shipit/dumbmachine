@@ -1,0 +1,196 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_coordinator_test_8java" kind="file" language="Java">
+    <compoundname>CoordinatorTest.java</compoundname>
+    <includes local="no">dumbmachine.clips.CompositionRule</includes>
+    <includes local="no">dumbmachine.constraints.*</includes>
+    <includes local="no">dumbmachine.corpus.CorpusImporter</includes>
+    <includes local="no">dumbmachine.fragments.Fragments</includes>
+    <includes local="no">dumbmachine.generation.DemoGrammar</includes>
+    <includes local="no">dumbmachine.learning.*</includes>
+    <includes local="no">dumbmachine.persistence.*</includes>
+    <includes local="no">dumbmachine.population.PopulationStore</includes>
+    <includes local="no">java.nio.file.*</includes>
+    <includes local="no">java.sql.*</includes>
+    <includes local="no">java.util.*</includes>
+    <includes local="no">java.util.concurrent.*</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/test/java/dumbmachine/CoordinatorTest.java</label>
+        <link refid="_coordinator_test_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.clips.CompositionRule</label>
+      </node>
+      <node id="3">
+        <label>dumbmachine.constraints.*</label>
+      </node>
+      <node id="4">
+        <label>dumbmachine.corpus.CorpusImporter</label>
+      </node>
+      <node id="5">
+        <label>dumbmachine.fragments.Fragments</label>
+      </node>
+      <node id="6">
+        <label>dumbmachine.generation.DemoGrammar</label>
+      </node>
+      <node id="7">
+        <label>dumbmachine.learning.*</label>
+      </node>
+      <node id="8">
+        <label>dumbmachine.persistence.*</label>
+      </node>
+      <node id="9">
+        <label>dumbmachine.population.PopulationStore</label>
+      </node>
+      <node id="10">
+        <label>java.nio.file.*</label>
+      </node>
+      <node id="11">
+        <label>java.sql.*</label>
+      </node>
+      <node id="12">
+        <label>java.util.*</label>
+      </node>
+      <node id="13">
+        <label>java.util.concurrent.*</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1_coordinator_test" prot="public">dumbmachine::CoordinatorTest</innerclass>
+    <innernamespace refid="namespacedumbmachine">dumbmachine</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.clips.CompositionRule;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.constraints.*;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.corpus.CorpusImporter;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.fragments.Fragments;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.generation.DemoGrammar;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.*;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.persistence.*;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.population.PopulationStore;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.file.*;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.sql.*;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.*;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.concurrent.*;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="classdumbmachine_1_1_coordinator_test" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1_coordinator_test" kindref="compound">CoordinatorTest</ref><sp/>{</highlight></codeline>
+<codeline lineno="24" refid="classdumbmachine_1_1_coordinator_test_1a817041154f5a3495a2de402851c42296" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_coordinator_test_1a817041154f5a3495a2de402851c42296" kindref="member">check</ref>(</highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/>ok,String<sp/>message){</highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(!ok)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AssertionError(message);}</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="classdumbmachine_1_1_coordinator_test_1ab8eb528044a835eb2bd7a65373f73585" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_coordinator_test_1ab8eb528044a835eb2bd7a65373f73585" kindref="member">main</ref>(String[]<sp/>args)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>c=<ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" kindref="member">memory</ref>()){</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Path<sp/>dir=Files.createTempDirectory(</highlight><highlight class="stringliteral">&quot;dm-coordinator-&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Path<sp/>train=dir.resolve(</highlight><highlight class="stringliteral">&quot;train.txt&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.writeString(train,</highlight><highlight class="stringliteral">&quot;red<sp/>dogs<sp/>run\nred<sp/>cats<sp/>sleep\ngreen<sp/>birds<sp/>fly\ngreen<sp/>cats<sp/>sing\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" kindref="member">CorpusImporter</ref>(c).importFile(train,<ref refid="classdumbmachine_1_1corpus_1_1_corpus_importer" kindref="compound">CorpusImporter</ref>.<ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split" kindref="compound">Split</ref>.<ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" kindref="member">TRAIN</ref>);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Sealed<sp/>baseline<sp/>head<sp/>for<sp/>the<sp/>learner<sp/>(the<sp/>loop<sp/>must<sp/>fork<sp/>strictly<sp/>from<sp/>here).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>baseline=<ref refid="classdumbmachine_1_1generation_1_1_demo_grammar" kindref="compound">DemoGrammar</ref>.<ref refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" kindref="member">install</ref>(c).version();</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>ps=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" kindref="member">PopulationStore</ref>(c);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>learner=ps.defaultLearner();</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ps.setHead(learner.id(),baseline);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Set&lt;String&gt;<sp/>animals=Set.of(</highlight><highlight class="stringliteral">&quot;dogs&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;cats&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;birds&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Scripted<sp/>oracle<sp/>(external<sp/>inference<sp/>boundary):<sp/>an<sp/>animal<sp/>filler<sp/>is<sp/>VALID<sp/>anywhere,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>any<sp/>other<sp/>filler<sp/>is<sp/>INVALID.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle" kindref="compound">ActiveSweep.Oracle</ref><sp/><ref refid="namespacedumbmachine_1_1oracle" kindref="compound">oracle</ref>=surface-&gt;{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(String<sp/>a:animals)</highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(surface.contains(a))</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_v2" kindref="compound">EvidenceStoreV2</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment" kindref="compound">Judgment</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1ae875ba498560912d7b5f19517819bc0b" kindref="member">VALID</ref>;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_v2" kindref="compound">EvidenceStoreV2</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment" kindref="compound">Judgment</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1aee7bdb062494feee76a0f453893cd703" kindref="member">INVALID</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Scripted<sp/>author<sp/>(external<sp/>inference<sp/>boundary):<sp/>emits<sp/>a<sp/>CLASSIFY<sp/>rule<sp/>recognizing</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>animal<sp/>slot<sp/>population,<sp/>targeting<sp/>ONLY<sp/>the<sp/>machine-allocated<sp/>color.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" kindref="compound">LearningCoordinator.Author</ref><sp/><ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>=brief-&gt;{</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>CompositionRule.parse(9000,</highlight><highlight class="stringliteral">&quot;animals&quot;</highlight><highlight class="normal">+brief.testId(),CompositionRule.classifySource(</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;animals&quot;</highlight><highlight class="normal">+brief.testId(),</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>CompositionRule.Or(List.of(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>CompositionRule.HasToken(</highlight><highlight class="stringliteral">&quot;dogs&quot;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>CompositionRule.HasToken(</highlight><highlight class="stringliteral">&quot;cats&quot;</highlight><highlight class="normal">),</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>CompositionRule.HasToken(</highlight><highlight class="stringliteral">&quot;birds&quot;</highlight><highlight class="normal">))),</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>brief.targetColor()));</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>coordinator=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a4282d785b6541cbfca9c91a951af67bf" kindref="member">LearningCoordinator</ref>(c);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>spec=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator" kindref="compound">LearningCoordinator</ref>.<ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1af540779751f3a198a23e8f99d555f631" kindref="member">Spec</ref>(</highlight><highlight class="stringliteral">&quot;ctx-0&quot;</highlight><highlight class="normal">,learner.id(),48,4,0.8,96,3,</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;fake/test&quot;</highlight><highlight class="normal">,<ref refid="namespacedumbmachine_1_1oracle" kindref="compound">oracle</ref>,<ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>whole<sp/>cycle<sp/>is<sp/>wall-clock<sp/>bounded:<sp/>a<sp/>stall<sp/>fails<sp/>the<sp/>gate<sp/>in<sp/>seconds,<sp/>not</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>after<sp/>minutes.<sp/>Stages<sp/>stream<sp/>to<sp/>stdout<sp/>so<sp/>the<sp/>failing<sp/>stage<sp/>is<sp/>always<sp/>named.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>t0=System.nanoTime();</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal">[]<sp/>last={t0};</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ExecutorService<sp/>exec=Executors.newSingleThreadExecutor(r-&gt;{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Thread<sp/>t=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Thread(r,</highlight><highlight class="stringliteral">&quot;coordinator-test&quot;</highlight><highlight class="normal">);t.setDaemon(</highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>t;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a96d7213228720ce18f36f4d9ad3484ec" kindref="member">LearningCoordinator.Cycle</ref><sp/>cycle;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cycle=exec.submit(()-&gt;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>coordinator.runCycle(spec,(name,detail)-&gt;{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>now=System.nanoTime();</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.printf(</highlight><highlight class="stringliteral">&quot;[%8.2fs]<sp/>%-14s<sp/>(+%6.2fs)<sp/>%s%n&quot;</highlight><highlight class="normal">,(now-t0)/1e9,</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,(now-last[0])/1e9,detail==</highlight><highlight class="keyword">null</highlight><highlight class="normal">?</highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">:detail);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.flush();</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last[0]=now;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>})).get(240,TimeUnit.SECONDS);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(TimeoutException<sp/>stall){</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AssertionError(</highlight><highlight class="stringliteral">&quot;coordinated<sp/>cycle<sp/>exceeded<sp/>240s<sp/>—<sp/>the<sp/>loop<sp/>stalled&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">finally</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>exec.shutdownNow();</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;cycle:<sp/>sweep=&quot;</highlight><highlight class="normal">+cycle.sweepJudgments()+</highlight><highlight class="stringliteral">&quot;<sp/>examined=&quot;</highlight><highlight class="normal">+cycle.queriesExamined()</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+</highlight><highlight class="stringliteral">&quot;<sp/>open=&quot;</highlight><highlight class="normal">+cycle.queriesOpen()+</highlight><highlight class="stringliteral">&quot;<sp/>tasks=&quot;</highlight><highlight class="normal">+cycle.tasksOpened()+</highlight><highlight class="stringliteral">&quot;<sp/>promoted=&quot;</highlight><highlight class="normal">+cycle.promoted()</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+</highlight><highlight class="stringliteral">&quot;<sp/>rejected=&quot;</highlight><highlight class="normal">+cycle.rejected()+</highlight><highlight class="stringliteral">&quot;<sp/>composed=&quot;</highlight><highlight class="normal">+cycle.composed()+</highlight><highlight class="stringliteral">&quot;<sp/>head=&quot;</highlight><highlight class="normal">+cycle.head());</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>loop<sp/>actually<sp/>moved:<sp/>judged,<sp/>mined,<sp/>authored,<sp/>promoted<sp/>and<sp/>composed.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(cycle.sweepJudgments()&gt;0,</highlight><highlight class="stringliteral">&quot;coordinator<sp/>made<sp/>no<sp/>sweep<sp/>judgments&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(cycle.tasksOpened()&gt;=1,</highlight><highlight class="stringliteral">&quot;no<sp/>rule<sp/>task<sp/>was<sp/>opened&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(cycle.promoted()&gt;=1,</highlight><highlight class="stringliteral">&quot;no<sp/>rule<sp/>was<sp/>promoted&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(cycle.composed()&gt;=1,</highlight><highlight class="stringliteral">&quot;no<sp/>machine<sp/>COMPOSE<sp/>rule<sp/>was<sp/>built&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(cycle.head()&gt;baseline,</highlight><highlight class="stringliteral">&quot;head<sp/>did<sp/>not<sp/>advance<sp/>past<sp/>the<sp/>baseline&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Promotion<sp/>reparented<sp/>the<sp/>learner<sp/>head.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(ps.getLearner(learner.id()).currentVersion()==cycle.head(),</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;learner<sp/>head<sp/>does<sp/>not<sp/>reflect<sp/>the<sp/>coordinated<sp/>head&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>final<sp/>head<sp/>carries<sp/>both<sp/>the<sp/>promoted<sp/>CLASSIFY<sp/>rule<sp/>and<sp/>the<sp/>machine<sp/>COMPOSE<sp/>rule.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(<ref refid="classdumbmachine_1_1persistence_1_1_sql" kindref="compound">Sql</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" kindref="member">number</ref>(c,</highlight><highlight class="stringliteral">&quot;SELECT<sp/>COUNT(*)<sp/>FROM<sp/>version_productions<sp/>v<sp/>JOIN<sp/>productions<sp/>p<sp/>ON<sp/>p.id=v.production_id<sp/>WHERE<sp/>v.version_id=?<sp/>AND<sp/>p.name<sp/>LIKE<sp/>&apos;compose-q%&apos;&quot;</highlight><highlight class="normal">,cycle.head())&gt;=1,</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;final<sp/>head<sp/>lacks<sp/>a<sp/>machine<sp/>COMPOSE<sp/>production&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(<ref refid="classdumbmachine_1_1persistence_1_1_sql" kindref="compound">Sql</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" kindref="member">number</ref>(c,</highlight><highlight class="stringliteral">&quot;SELECT<sp/>COUNT(*)<sp/>FROM<sp/>version_productions<sp/>v<sp/>JOIN<sp/>productions<sp/>p<sp/>ON<sp/>p.id=v.production_id<sp/>WHERE<sp/>v.version_id=?<sp/>AND<sp/>p.name<sp/>LIKE<sp/>&apos;animals%&apos;&quot;</highlight><highlight class="normal">,cycle.head())&gt;=1,</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;final<sp/>head<sp/>lacks<sp/>the<sp/>promoted<sp/>CLASSIFY<sp/>production&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>A<sp/>promoted<sp/>task<sp/>is<sp/>durably<sp/>recorded<sp/>as<sp/>promoted,<sp/>not<sp/>authoring/scored.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>check(<ref refid="classdumbmachine_1_1persistence_1_1_sql" kindref="compound">Sql</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" kindref="member">number</ref>(c,</highlight><highlight class="stringliteral">&quot;SELECT<sp/>COUNT(*)<sp/>FROM<sp/>dm_v2_rule_task_authors<sp/>WHERE<sp/>state=&apos;promoted&apos;&quot;</highlight><highlight class="normal">)&gt;=1,</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;no<sp/>task<sp/>recorded<sp/>as<sp/>promoted&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;PASS:<sp/>coordinated<sp/>loop<sp/>cold-starts,<sp/>sweeps,<sp/>mines,<sp/>authors,<sp/>scores,<sp/>promotes<sp/>and<sp/>composes<sp/>into<sp/>a<sp/>new<sp/>sealed<sp/>head&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">finally</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>paths=Files.walk(dir)){</highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(var<sp/>p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}</highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(Exception<sp/>ignored){}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/test/java/dumbmachine/CoordinatorTest.java"/>
+  </compounddef>
+</doxygen>

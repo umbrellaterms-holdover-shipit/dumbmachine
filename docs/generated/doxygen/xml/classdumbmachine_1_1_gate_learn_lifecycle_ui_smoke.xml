@@ -1,0 +1,471 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::GateLearnLifecycleUiSmoke</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a2cb2eeb6ad7727a9a12c789b97188a21" prot="private" static="yes" mutable="no">
+        <type>final Set&lt; String &gt;</type>
+        <definition>final Set&lt;String&gt; dumbmachine.GateLearnLifecycleUiSmoke.animals</definition>
+        <argsstring></argsstring>
+        <name>animals</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.animals</qualifiedname>
+        <initializer>=Set.of(&quot;dogs&quot;,&quot;cats&quot;,&quot;birds&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="55" column="30" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="55" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1aa4f62f527dc24b66d6aab4f38e9bc12a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnLifecycleUiSmoke.check</definition>
+        <argsstring>(boolean b, String s)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="31" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="31" bodyend="31"/>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a0a8ddfd14e87e9f43b37b826c90a9165" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="43" endline="54">dumbmachine.GateLearnLifecycleUiSmoke.fireStartAndConfirm</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ad38a6a151a21b9b646aacbd5b80c2996" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="287" endline="294">dumbmachine.GateLearnLifecycleUiSmoke.onFx</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a589200e9875832323d148099c7f168c0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateLearnLifecycleUiSmoke.anyDialogShowing</definition>
+        <argsstring>()</argsstring>
+        <name>anyDialogShowing</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.anyDialogShowing</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Any modal confirmation (DialogPane stage) currently showing? </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="33" column="28" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="33" bodyend="38"/>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a0a8ddfd14e87e9f43b37b826c90a9165" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="43" endline="54">dumbmachine.GateLearnLifecycleUiSmoke.fireStartAndConfirm</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a0a8ddfd14e87e9f43b37b826c90a9165" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnLifecycleUiSmoke.fireStartAndConfirm</definition>
+        <argsstring>(AtomicReference&lt; Stage &gt; stageRef, String buttonText, boolean expectRenewal)</argsstring>
+        <name>fireStartAndConfirm</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.fireStartAndConfirm</qualifiedname>
+        <param>
+          <type>AtomicReference&lt; Stage &gt;</type>
+          <declname>stageRef</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>buttonText</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>expectRenewal</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Fire Start and answer the deliberate budget-renewal confirmation when the spinner differs from the persisted limit (operator behavior: confirm the dialog). When <javadoccode>expectRenewal</javadoccode> is false the dialog must not appear; either way the wait continues until no dialog has been visible for ~3 s, so the post-fire assertions observe a started run, not a modal pump. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="43" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="43" bodyend="54"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a589200e9875832323d148099c7f168c0" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="33" endline="38">dumbmachine.GateLearnLifecycleUiSmoke.anyDialogShowing</references>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a75ddd00755ffe2d32d1e328d10c72db7" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="305" endline="308">dumbmachine.GateLearnLifecycleUiSmoke.button</references>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1aa4f62f527dc24b66d6aab4f38e9bc12a" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="31" endline="31">dumbmachine.GateLearnLifecycleUiSmoke.check</references>
+        <references refid="classdumbmachine_1_1_ui_1ad3a6ee0d09fbdde2d9c5edab4461d51c" compoundref="_ui_8java" startline="17" endline="26">dumbmachine.Ui.confirmRenewalIfShowing</references>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a4cae642e99412bce75ed1b931baba86b" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="296" endline="296">dumbmachine.GateLearnLifecycleUiSmoke.fxBool</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a8d3fd6291261b08ca002a031004b7362" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnLifecycleUiSmoke.main2</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>main2</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.main2</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="63" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="63" bodyend="264"/>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a401322b807545189a1aa16e503ac3020" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="57" endline="61">dumbmachine.GateLearnLifecycleUiSmoke.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a203bc6fa5a358b5d873d527f9b41bfe0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.GateLearnLifecycleUiSmoke.buildFixture</definition>
+        <argsstring>(Path db)</argsstring>
+        <name>buildFixture</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.buildFixture</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="266" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="266" bodyend="281"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a7347d294acdbbb67eac08ece7bb9e2d7" compoundref="_corpus_importer_8java" startline="18" endline="71">dumbmachine.corpus.CorpusImporter.importFile</references>
+        <references refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" compoundref="_demo_grammar_8java" startline="14" endline="29">dumbmachine.generation.DemoGrammar.install</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a25275193917f45fa843947eead48d10c" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnLifecycleUiSmoke.close</definition>
+        <argsstring>(AtomicReference&lt; Stage &gt; stage)</argsstring>
+        <name>close</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.close</qualifiedname>
+        <param>
+          <type>AtomicReference&lt; Stage &gt;</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="283" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="283" bodyend="286"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1aa87b040a4473f3f67e183708f17dba85" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="295" endline="295">dumbmachine.GateLearnLifecycleUiSmoke.onFxQuietly</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ad38a6a151a21b9b646aacbd5b80c2996" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>static&lt; T &gt; T</type>
+        <definition>static&lt; T &gt; T dumbmachine.GateLearnLifecycleUiSmoke.onFx</definition>
+        <argsstring>(Callable&lt; T &gt; work)</argsstring>
+        <name>onFx</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.onFx</qualifiedname>
+        <param>
+          <type>Callable&lt; T &gt;</type>
+          <declname>work</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="287" column="23" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="287" bodyend="294"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1aa4f62f527dc24b66d6aab4f38e9bc12a" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="31" endline="31">dumbmachine.GateLearnLifecycleUiSmoke.check</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a4cae642e99412bce75ed1b931baba86b" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="296" endline="296">dumbmachine.GateLearnLifecycleUiSmoke.fxBool</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1aa87b040a4473f3f67e183708f17dba85" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="295" endline="295">dumbmachine.GateLearnLifecycleUiSmoke.onFxQuietly</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1aa87b040a4473f3f67e183708f17dba85" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnLifecycleUiSmoke.onFxQuietly</definition>
+        <argsstring>(Runnable work)</argsstring>
+        <name>onFxQuietly</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.onFxQuietly</qualifiedname>
+        <param>
+          <type>Runnable</type>
+          <declname>work</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="295" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="295" bodyend="295"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ad38a6a151a21b9b646aacbd5b80c2996" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="287" endline="294">dumbmachine.GateLearnLifecycleUiSmoke.onFx</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a25275193917f45fa843947eead48d10c" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="283" endline="286">dumbmachine.GateLearnLifecycleUiSmoke.close</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a4cae642e99412bce75ed1b931baba86b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateLearnLifecycleUiSmoke.fxBool</definition>
+        <argsstring>(Callable&lt; Boolean &gt; work)</argsstring>
+        <name>fxBool</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.fxBool</qualifiedname>
+        <param>
+          <type>Callable&lt; Boolean &gt;</type>
+          <declname>work</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="296" column="28" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="296" bodyend="296"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ad38a6a151a21b9b646aacbd5b80c2996" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="287" endline="294">dumbmachine.GateLearnLifecycleUiSmoke.onFx</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a0a8ddfd14e87e9f43b37b826c90a9165" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="43" endline="54">dumbmachine.GateLearnLifecycleUiSmoke.fireStartAndConfirm</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a25752ef2815ef074f8f9ff85f457c06a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateLearnLifecycleUiSmoke.waitUntil</definition>
+        <argsstring>(Supplier&lt; Boolean &gt; cond, int timeoutSec)</argsstring>
+        <name>waitUntil</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.waitUntil</qualifiedname>
+        <param>
+          <type>Supplier&lt; Boolean &gt;</type>
+          <declname>cond</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>timeoutSec</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="297" column="28" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="297" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ac63c52eb33688968fec8153ed880f998" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Node &gt;</type>
+        <definition>static List&lt; Node &gt; dumbmachine.GateLearnLifecycleUiSmoke.nodes</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>nodes</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.nodes</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="302" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="302" bodyend="302"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ae12028498e7b25a0395a166b4515b53f" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="303" endline="303">dumbmachine.GateLearnLifecycleUiSmoke.collect</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a75ddd00755ffe2d32d1e328d10c72db7" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="305" endline="308">dumbmachine.GateLearnLifecycleUiSmoke.button</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ae8e5f9cc19394ccf78a642932ac127e9" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="304" endline="304">dumbmachine.GateLearnLifecycleUiSmoke.hasButton</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a83f53fbd8952ed2ab53bc6cee6e52fe6" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="310" endline="314">dumbmachine.GateLearnLifecycleUiSmoke.spinners</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ab54768df2c464de8d9b4ec8ac56dd08f" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="315" endline="318">dumbmachine.GateLearnLifecycleUiSmoke.status</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a191f66e24b8722eb8ccb14336a1a5371" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="319" endline="323">dumbmachine.GateLearnLifecycleUiSmoke.sweepStatus</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ae12028498e7b25a0395a166b4515b53f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnLifecycleUiSmoke.collect</definition>
+        <argsstring>(Node n, List&lt; Node &gt; out)</argsstring>
+        <name>collect</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.collect</qualifiedname>
+        <param>
+          <type>Node</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>List&lt; Node &gt;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="303" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="303" bodyend="303"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ae12028498e7b25a0395a166b4515b53f" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="303" endline="303">dumbmachine.GateLearnLifecycleUiSmoke.collect</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ae12028498e7b25a0395a166b4515b53f" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="303" endline="303">dumbmachine.GateLearnLifecycleUiSmoke.collect</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ac63c52eb33688968fec8153ed880f998" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="302" endline="302">dumbmachine.GateLearnLifecycleUiSmoke.nodes</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ae8e5f9cc19394ccf78a642932ac127e9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.GateLearnLifecycleUiSmoke.hasButton</definition>
+        <argsstring>(Stage stage, String text)</argsstring>
+        <name>hasButton</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.hasButton</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="304" column="28" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="304" bodyend="304"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ac63c52eb33688968fec8153ed880f998" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="302" endline="302">dumbmachine.GateLearnLifecycleUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a75ddd00755ffe2d32d1e328d10c72db7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Button</type>
+        <definition>static Button dumbmachine.GateLearnLifecycleUiSmoke.button</definition>
+        <argsstring>(Stage stage, String text)</argsstring>
+        <name>button</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.button</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="305" column="27" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="305" bodyend="308"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ac63c52eb33688968fec8153ed880f998" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="302" endline="302">dumbmachine.GateLearnLifecycleUiSmoke.nodes</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a0a8ddfd14e87e9f43b37b826c90a9165" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="43" endline="54">dumbmachine.GateLearnLifecycleUiSmoke.fireStartAndConfirm</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a83f53fbd8952ed2ab53bc6cee6e52fe6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Spinner &gt;</type>
+        <definition>static List&lt; Spinner &gt; dumbmachine.GateLearnLifecycleUiSmoke.spinners</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>spinners</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.spinners</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="310" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="310" bodyend="314"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ac63c52eb33688968fec8153ed880f998" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="302" endline="302">dumbmachine.GateLearnLifecycleUiSmoke.nodes</references>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a83f53fbd8952ed2ab53bc6cee6e52fe6" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="310" endline="314">dumbmachine.GateLearnLifecycleUiSmoke.spinners</references>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a83f53fbd8952ed2ab53bc6cee6e52fe6" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="310" endline="314">dumbmachine.GateLearnLifecycleUiSmoke.spinners</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ab54768df2c464de8d9b4ec8ac56dd08f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.GateLearnLifecycleUiSmoke.status</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>status</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.status</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="315" column="27" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="315" bodyend="318"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ac63c52eb33688968fec8153ed880f998" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="302" endline="302">dumbmachine.GateLearnLifecycleUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a191f66e24b8722eb8ccb14336a1a5371" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.GateLearnLifecycleUiSmoke.sweepStatus</definition>
+        <argsstring>(Stage stage)</argsstring>
+        <name>sweepStatus</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.sweepStatus</qualifiedname>
+        <param>
+          <type>Stage</type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="319" column="27" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="319" bodyend="323"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ac63c52eb33688968fec8153ed880f998" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="302" endline="302">dumbmachine.GateLearnLifecycleUiSmoke.nodes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a1ce5df31e4366117b211bbd02149f2dd" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnLifecycleUiSmoke.deleteBestEffort</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>deleteBestEffort</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.deleteBestEffort</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="324" column="25" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="324" bodyend="332"/>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a401322b807545189a1aa16e503ac3020" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="57" endline="61">dumbmachine.GateLearnLifecycleUiSmoke.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a401322b807545189a1aa16e503ac3020" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.GateLearnLifecycleUiSmoke.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.GateLearnLifecycleUiSmoke.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="57" column="24" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="57" bodyend="61"/>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a1ce5df31e4366117b211bbd02149f2dd" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="324" endline="332">dumbmachine.GateLearnLifecycleUiSmoke.deleteBestEffort</references>
+        <references refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a8d3fd6291261b08ca002a031004b7362" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="63" endline="264">dumbmachine.GateLearnLifecycleUiSmoke.main2</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>STANDALONE P1 regression on a REAL JavaFX toolkit — the Learn control lifecycle and operational safety gates. Exercises the actual primary <ref refid="classdumbmachine_1_1ui_1_1_learn_view" kindref="compound">LearnView</ref> controls: Start -&gt; Pause -&gt; Resume -&gt; Stop, the disabling rules per state, session-budget exhaustion under concurrent workers (with durable no-replenish on resume), rejection of a second simultaneous coordinator (Learn + Sweep), and pause-on-navigate-away so no inaccessible background paid run is left behind. Scripted providers ONLY at the external inference boundary; real coordinator, real controls, no paid inference. </para>
+    </detaileddescription>
+    <location file="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" line="30" column="13" bodyfile="src/testfx/java/dumbmachine/GateLearnLifecycleUiSmoke.java" bodystart="30" bodyend="333"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a2cb2eeb6ad7727a9a12c789b97188a21" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>animals</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a589200e9875832323d148099c7f168c0" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>anyDialogShowing</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a203bc6fa5a358b5d873d527f9b41bfe0" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>buildFixture</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a75ddd00755ffe2d32d1e328d10c72db7" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>button</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1aa4f62f527dc24b66d6aab4f38e9bc12a" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a25275193917f45fa843947eead48d10c" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>close</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ae12028498e7b25a0395a166b4515b53f" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>collect</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a1ce5df31e4366117b211bbd02149f2dd" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>deleteBestEffort</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a0a8ddfd14e87e9f43b37b826c90a9165" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>fireStartAndConfirm</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a4cae642e99412bce75ed1b931baba86b" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>fxBool</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ae8e5f9cc19394ccf78a642932ac127e9" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>hasButton</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a401322b807545189a1aa16e503ac3020" prot="public" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a8d3fd6291261b08ca002a031004b7362" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>main2</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ac63c52eb33688968fec8153ed880f998" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>nodes</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ad38a6a151a21b9b646aacbd5b80c2996" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>onFx</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1aa87b040a4473f3f67e183708f17dba85" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>onFxQuietly</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a83f53fbd8952ed2ab53bc6cee6e52fe6" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>spinners</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1ab54768df2c464de8d9b4ec8ac56dd08f" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>status</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a191f66e24b8722eb8ccb14336a1a5371" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>sweepStatus</name></member>
+      <member refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a25752ef2815ef074f8f9ff85f457c06a" prot="private" virt="non-virtual"><scope>dumbmachine::GateLearnLifecycleUiSmoke</scope><name>waitUntil</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

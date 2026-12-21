@@ -1,0 +1,336 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1oracle_1_1_provider_diagnostics" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::oracle::ProviderDiagnostics</compoundname>
+    <innerclass refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure" prot="public">dumbmachine::oracle::ProviderDiagnostics::Failure</innerclass>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1ad5f9cc3bcafc55d7d5bd597cdd35e51e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.oracle.ProviderDiagnostics.ProviderDiagnostics</definition>
+        <argsstring>()</argsstring>
+        <name>ProviderDiagnostics</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.ProviderDiagnostics</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="8" column="13" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="8" bodyend="8"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.oracle.ProviderDiagnostics.Usage</definition>
+        <argsstring>(Integer input, Integer output, Long cost, String requestId)</argsstring>
+        <name>Usage</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.Usage</qualifiedname>
+        <param>
+          <type>Integer</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>Integer</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>cost</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>requestId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="9" column="19" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="9" bodyend="9"/>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a924ea8de48da6e58c2917baf785cbc66" compoundref="_provider_diagnostics_8java" startline="12" endline="12">dumbmachine.oracle.ProviderDiagnostics.Failure.Failure</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a4fef4843ca9d0098e02c51c552edfe6f" compoundref="_provider_diagnostics_8java" startline="13" endline="13">dumbmachine.oracle.ProviderDiagnostics.Failure.usage</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a0e637a40906c5bd6fcc97f98165c9409" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt;?,?&gt;</type>
+        <definition>static Map&lt;?,?&gt; dumbmachine.oracle.ProviderDiagnostics.map</definition>
+        <argsstring>(Object x)</argsstring>
+        <name>map</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.map</qualifiedname>
+        <param>
+          <type>Object</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="15" column="24" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="15" bodyend="15"/>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1aed3d81b1f241d04256bec5ac5b6a024d" compoundref="_provider_diagnostics_8java" startline="50" endline="62">dumbmachine.oracle.ProviderDiagnostics.invalid</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4d9c60ed448a8ceb3511c902e3118819" compoundref="_provider_diagnostics_8java" startline="16" endline="18">dumbmachine.oracle.ProviderDiagnostics.parse</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a1313971792ad513222dfdabfc2959b01" compoundref="_provider_diagnostics_8java" startline="34" endline="48">dumbmachine.oracle.ProviderDiagnostics.response</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4d9c60ed448a8ceb3511c902e3118819" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt;?,?&gt;</type>
+        <definition>static Map&lt;?,?&gt; dumbmachine.oracle.ProviderDiagnostics.parse</definition>
+        <argsstring>(String body)</argsstring>
+        <name>parse</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.parse</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="16" column="24" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="16" bodyend="18"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a0e637a40906c5bd6fcc97f98165c9409" compoundref="_provider_diagnostics_8java" startline="15" endline="15">dumbmachine.oracle.ProviderDiagnostics.map</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a25f8665a0423def80659746ea4a4c61e" compoundref="_json_8java" startline="8" endline="8">dumbmachine.oracle.Json.parse</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1aed3d81b1f241d04256bec5ac5b6a024d" compoundref="_provider_diagnostics_8java" startline="50" endline="62">dumbmachine.oracle.ProviderDiagnostics.invalid</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a1313971792ad513222dfdabfc2959b01" compoundref="_provider_diagnostics_8java" startline="34" endline="48">dumbmachine.oracle.ProviderDiagnostics.response</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a5973abb8ecfd58ace4603c161edd37a2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Integer</type>
+        <definition>static Integer dumbmachine.oracle.ProviderDiagnostics.count</definition>
+        <argsstring>(Object x)</argsstring>
+        <name>count</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.count</qualifiedname>
+        <param>
+          <type>Object</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="19" column="28" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="19" bodyend="21"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a87b29f4c299f6fd69b24453b17b63182" compoundref="_json_8java" startline="60" endline="60">dumbmachine.oracle.Json.number</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a1313971792ad513222dfdabfc2959b01" compoundref="_provider_diagnostics_8java" startline="34" endline="48">dumbmachine.oracle.ProviderDiagnostics.response</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a028720ca8c9765dd01c6ed6fd711e01c" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Long</type>
+        <definition>static Long dumbmachine.oracle.ProviderDiagnostics.micros</definition>
+        <argsstring>(Object x)</argsstring>
+        <name>micros</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.micros</qualifiedname>
+        <param>
+          <type>Object</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="22" column="25" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="22" bodyend="24"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_json_1a87b29f4c299f6fd69b24453b17b63182" compoundref="_json_8java" startline="60" endline="60">dumbmachine.oracle.Json.number</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a9163eab3fc70001e9cf7011178fbb32a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.oracle.ProviderDiagnostics.safeCode</definition>
+        <argsstring>(Object x)</argsstring>
+        <name>safeCode</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.safeCode</qualifiedname>
+        <param>
+          <type>Object</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="25" column="27" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="25" bodyend="28"/>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1aed3d81b1f241d04256bec5ac5b6a024d" compoundref="_provider_diagnostics_8java" startline="50" endline="62">dumbmachine.oracle.ProviderDiagnostics.invalid</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a1313971792ad513222dfdabfc2959b01" compoundref="_provider_diagnostics_8java" startline="34" endline="48">dumbmachine.oracle.ProviderDiagnostics.response</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" kindref="member">Usage</ref></type>
+        <definition>static Usage dumbmachine.oracle.ProviderDiagnostics.usage</definition>
+        <argsstring>(String body)</argsstring>
+        <name>usage</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.usage</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="29" column="25" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="29" bodyend="33"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a5973abb8ecfd58ace4603c161edd37a2" compoundref="_provider_diagnostics_8java" startline="19" endline="21">dumbmachine.oracle.ProviderDiagnostics.count</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a0e637a40906c5bd6fcc97f98165c9409" compoundref="_provider_diagnostics_8java" startline="15" endline="15">dumbmachine.oracle.ProviderDiagnostics.map</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a028720ca8c9765dd01c6ed6fd711e01c" compoundref="_provider_diagnostics_8java" startline="22" endline="24">dumbmachine.oracle.ProviderDiagnostics.micros</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4d9c60ed448a8ceb3511c902e3118819" compoundref="_provider_diagnostics_8java" startline="16" endline="18">dumbmachine.oracle.ProviderDiagnostics.parse</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" compoundref="_provider_diagnostics_8java" startline="9" endline="9">dumbmachine.oracle.ProviderDiagnostics.Usage</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1ab5551d9e9d172b4bfde2b32f07bb2425" compoundref="_provider_diagnostics_8java" startline="49" endline="49">dumbmachine.oracle.ProviderDiagnostics.http</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1aed3d81b1f241d04256bec5ac5b6a024d" compoundref="_provider_diagnostics_8java" startline="50" endline="62">dumbmachine.oracle.ProviderDiagnostics.invalid</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a1313971792ad513222dfdabfc2959b01" compoundref="_provider_diagnostics_8java" startline="34" endline="48">dumbmachine.oracle.ProviderDiagnostics.response</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a1313971792ad513222dfdabfc2959b01" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.oracle.ProviderDiagnostics.response</definition>
+        <argsstring>(String actor, String ticket, int status, String body, long elapsedMs)</argsstring>
+        <name>response</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.response</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>actor</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>ticket</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>body</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>elapsedMs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="34" column="24" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="34" bodyend="48"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a5973abb8ecfd58ace4603c161edd37a2" compoundref="_provider_diagnostics_8java" startline="19" endline="21">dumbmachine.oracle.ProviderDiagnostics.count</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a0e637a40906c5bd6fcc97f98165c9409" compoundref="_provider_diagnostics_8java" startline="15" endline="15">dumbmachine.oracle.ProviderDiagnostics.map</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4d9c60ed448a8ceb3511c902e3118819" compoundref="_provider_diagnostics_8java" startline="16" endline="18">dumbmachine.oracle.ProviderDiagnostics.parse</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a9163eab3fc70001e9cf7011178fbb32a" compoundref="_provider_diagnostics_8java" startline="25" endline="28">dumbmachine.oracle.ProviderDiagnostics.safeCode</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a0d65e7c73eb06be102d546fa3e00b756" compoundref="_open_router_oracle_8java" startline="52" endline="89">dumbmachine.oracle.OpenRouterOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1author_1_1_open_router_author_1a323cf053807c542e9a79a3cfcd27e3fa" compoundref="_open_router_author_8java" startline="35" endline="64">dumbmachine.author.OpenRouterAuthor.propose</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1ab5551d9e9d172b4bfde2b32f07bb2425" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure" kindref="compound">Failure</ref></type>
+        <definition>static Failure dumbmachine.oracle.ProviderDiagnostics.http</definition>
+        <argsstring>(int code, String body)</argsstring>
+        <name>http</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.http</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="49" column="27" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="49" bodyend="49"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a924ea8de48da6e58c2917baf785cbc66" compoundref="_provider_diagnostics_8java" startline="12" endline="12">dumbmachine.oracle.ProviderDiagnostics.Failure.Failure</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a0d65e7c73eb06be102d546fa3e00b756" compoundref="_open_router_oracle_8java" startline="52" endline="89">dumbmachine.oracle.OpenRouterOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1author_1_1_open_router_author_1a323cf053807c542e9a79a3cfcd27e3fa" compoundref="_open_router_author_8java" startline="35" endline="64">dumbmachine.author.OpenRouterAuthor.propose</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1aed3d81b1f241d04256bec5ac5b6a024d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure" kindref="compound">Failure</ref></type>
+        <definition>static Failure dumbmachine.oracle.ProviderDiagnostics.invalid</definition>
+        <argsstring>(String actor, String body)</argsstring>
+        <name>invalid</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.invalid</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>actor</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="50" column="27" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="50" bodyend="62"/>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1_1_failure_1a924ea8de48da6e58c2917baf785cbc66" compoundref="_provider_diagnostics_8java" startline="12" endline="12">dumbmachine.oracle.ProviderDiagnostics.Failure.Failure</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a0e637a40906c5bd6fcc97f98165c9409" compoundref="_provider_diagnostics_8java" startline="15" endline="15">dumbmachine.oracle.ProviderDiagnostics.map</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4d9c60ed448a8ceb3511c902e3118819" compoundref="_provider_diagnostics_8java" startline="16" endline="18">dumbmachine.oracle.ProviderDiagnostics.parse</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a9163eab3fc70001e9cf7011178fbb32a" compoundref="_provider_diagnostics_8java" startline="25" endline="28">dumbmachine.oracle.ProviderDiagnostics.safeCode</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" compoundref="_provider_diagnostics_8java" startline="29" endline="33">dumbmachine.oracle.ProviderDiagnostics.usage</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1addfe90b913811778e2c6744383d0cf86" compoundref="_population_ledger_test_8java" startline="267" endline="305">dumbmachine.PopulationLedgerTest.exhaustedAuthorSettlesLedger</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a0d65e7c73eb06be102d546fa3e00b756" compoundref="_open_router_oracle_8java" startline="52" endline="89">dumbmachine.oracle.OpenRouterOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1_quick_learning_test_1abcc0d62ccdcfbd3177580423b434be80" compoundref="_quick_learning_test_8java" startline="12" endline="83">dumbmachine.QuickLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_telemetry_test_1a79184e90b1f55894532cf206034e9652" compoundref="_telemetry_test_8java" startline="10" endline="44">dumbmachine.TelemetryTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1author_1_1_open_router_author_1a323cf053807c542e9a79a3cfcd27e3fa" compoundref="_open_router_author_8java" startline="35" endline="64">dumbmachine.author.OpenRouterAuthor.propose</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a0f2fa61aedeecfe33f805b6bcd17ceab" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.oracle.ProviderDiagnostics.describe</definition>
+        <argsstring>(Exception e)</argsstring>
+        <name>describe</name>
+        <qualifiedname>dumbmachine.oracle.ProviderDiagnostics.describe</qualifiedname>
+        <param>
+          <type>Exception</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="63" column="26" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="63" bodyend="70"/>
+        <referencedby refid="classdumbmachine_1_1author_1_1_author_store_1afe66a19abfba04d17cda11db07c78d9f" compoundref="_author_store_8java" startline="26" endline="32">dumbmachine.author.AuthorStore.fail</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a0d65e7c73eb06be102d546fa3e00b756" compoundref="_open_router_oracle_8java" startline="52" endline="89">dumbmachine.oracle.OpenRouterOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1author_1_1_open_router_author_1a323cf053807c542e9a79a3cfcd27e3fa" compoundref="_open_router_author_8java" startline="35" endline="64">dumbmachine.author.OpenRouterAuthor.propose</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" line="7" column="13" bodyfile="src/main/java/dumbmachine/oracle/ProviderDiagnostics.java" bodystart="7" bodyend="71"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a5973abb8ecfd58ace4603c161edd37a2" prot="private" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>count</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a0f2fa61aedeecfe33f805b6bcd17ceab" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>describe</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1ab5551d9e9d172b4bfde2b32f07bb2425" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>http</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1aed3d81b1f241d04256bec5ac5b6a024d" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>invalid</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a0e637a40906c5bd6fcc97f98165c9409" prot="private" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>map</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a028720ca8c9765dd01c6ed6fd711e01c" prot="private" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>micros</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4d9c60ed448a8ceb3511c902e3118819" prot="private" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>parse</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1ad5f9cc3bcafc55d7d5bd597cdd35e51e" prot="private" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>ProviderDiagnostics</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a1313971792ad513222dfdabfc2959b01" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>response</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a9163eab3fc70001e9cf7011178fbb32a" prot="private" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>safeCode</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ff4b5e6d165dd2cd2bfafa591e97bdb" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>Usage</name></member>
+      <member refid="classdumbmachine_1_1oracle_1_1_provider_diagnostics_1a4ddcb2b782e33e8127d3e47b04ff60b5" prot="public" virt="non-virtual"><scope>dumbmachine::oracle::ProviderDiagnostics</scope><name>usage</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

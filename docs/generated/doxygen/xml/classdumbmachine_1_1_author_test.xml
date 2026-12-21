@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_author_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::AuthorTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_author_test_1af7ecb405ffd0dfaaaa8492310403b9b5" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.AuthorTest.check</definition>
+        <argsstring>(boolean ok, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.AuthorTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>ok</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/AuthorTest.java" line="12" column="25" bodyfile="src/test-retired/java/dumbmachine/AuthorTest.java" bodystart="12" bodyend="12"/>
+        <referencedby refid="classdumbmachine_1_1_author_test_1a95a45053e346ea599cb42996e374160c" compoundref="_author_test_8java" startline="76" endline="102">dumbmachine.AuthorTest.independentSampling</referencedby>
+        <referencedby refid="classdumbmachine_1_1_author_test_1a556f1d533ed7966451c9d2b911ce8074" compoundref="_author_test_8java" startline="13" endline="74">dumbmachine.AuthorTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_author_test_1a95a45053e346ea599cb42996e374160c" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.AuthorTest.independentSampling</definition>
+        <argsstring>(Path dir, Connection c)</argsstring>
+        <name>independentSampling</name>
+        <qualifiedname>dumbmachine.AuthorTest.independentSampling</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>P1: seed-aware independent TRAIN sampling — deterministic, divisible, progressing, isolated from TEST. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/AuthorTest.java" line="76" column="25" bodyfile="src/test-retired/java/dumbmachine/AuthorTest.java" bodystart="76" bodyend="102"/>
+        <references refid="classdumbmachine_1_1_author_test_1af7ecb405ffd0dfaaaa8492310403b9b5" compoundref="_author_test_8java" startline="12" endline="12">dumbmachine.AuthorTest.check</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1ae1be46db97b32c476de57aa2a0783413" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TEST</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <referencedby refid="classdumbmachine_1_1_author_test_1a556f1d533ed7966451c9d2b911ce8074" compoundref="_author_test_8java" startline="13" endline="74">dumbmachine.AuthorTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_author_test_1a556f1d533ed7966451c9d2b911ce8074" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.AuthorTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.AuthorTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/AuthorTest.java" line="13" column="24" bodyfile="src/test-retired/java/dumbmachine/AuthorTest.java" bodystart="13" bodyend="74"/>
+        <references refid="classdumbmachine_1_1author_1_1_author_store_1a3aa6cd10e2fb99824a4b94f41575a365" compoundref="_author_store_8java" startline="8" endline="8">dumbmachine.author.AuthorStore.AuthorStore</references>
+        <references refid="classdumbmachine_1_1_author_test_1af7ecb405ffd0dfaaaa8492310403b9b5" compoundref="_author_test_8java" startline="12" endline="12">dumbmachine.AuthorTest.check</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1a29adb460dfbc701e0a291cf2ada0e1f9" compoundref="_grammar_store_8java" startline="17" endline="19">dumbmachine.production.GrammarStore.color</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a9bed91eb49dc08fbdb80516b574636d2" compoundref="_oracle_queue_8java" startline="14" endline="27">dumbmachine.oracle.OracleQueue.Config</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1_author_test_1a95a45053e346ea599cb42996e374160c" compoundref="_author_test_8java" startline="76" endline="102">dumbmachine.AuthorTest.independentSampling</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1a6948f900ec570970231d16b7c92f6fe1" compoundref="_oracle_queue_8java" startline="32" endline="32">dumbmachine.oracle.OracleQueue.OracleQueue</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1ae1be46db97b32c476de57aa2a0783413" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TEST</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test-retired/java/dumbmachine/AuthorTest.java" line="11" column="13" bodyfile="src/test-retired/java/dumbmachine/AuthorTest.java" bodystart="11" bodyend="103"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_author_test_1af7ecb405ffd0dfaaaa8492310403b9b5" prot="private" virt="non-virtual"><scope>dumbmachine::AuthorTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_author_test_1a95a45053e346ea599cb42996e374160c" prot="private" virt="non-virtual"><scope>dumbmachine::AuthorTest</scope><name>independentSampling</name></member>
+      <member refid="classdumbmachine_1_1_author_test_1a556f1d533ed7966451c9d2b911ce8074" prot="public" virt="non-virtual"><scope>dumbmachine::AuthorTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1corpus_1_1_utterances" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::corpus::Utterances</compoundname>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_utterances_1a0fabddd38507e14479bdbef3f0aae9f1" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.corpus.Utterances.Utterances</definition>
+        <argsstring>()</argsstring>
+        <name>Utterances</name>
+        <qualifiedname>dumbmachine.corpus.Utterances.Utterances</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Utterances.java" line="8" column="13" bodyfile="src/main/java/dumbmachine/corpus/Utterances.java" bodystart="8" bodyend="8"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1corpus_1_1_utterances_1a25ce54886de777afb866409f3457426d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; String &gt;</type>
+        <definition>static List&lt; String &gt; dumbmachine.corpus.Utterances.fromMessage</definition>
+        <argsstring>(String text)</argsstring>
+        <name>fromMessage</name>
+        <qualifiedname>dumbmachine.corpus.Utterances.fromMessage</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/Utterances.java" line="9" column="24" bodyfile="src/main/java/dumbmachine/corpus/Utterances.java" bodystart="9" bodyend="31"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_tokenizer_1a962b9fe7e192c3b49e62d2407ec3a975" compoundref="_tokenizer_8java" startline="14" endline="16">dumbmachine.corpus.Tokenizer.normalize</references>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_state_1aae4e817b712edef3c2bdb0908d8a015a" compoundref="_archive_importer_8java" startline="58" endline="85">dumbmachine.corpus.ArchiveImporter.State.message</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Heuristic English sentence segmentation, preserving case and punctuation. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/corpus/Utterances.java" line="7" column="13" bodyfile="src/main/java/dumbmachine/corpus/Utterances.java" bodystart="7" bodyend="32"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1corpus_1_1_utterances_1a25ce54886de777afb866409f3457426d" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::Utterances</scope><name>fromMessage</name></member>
+      <member refid="classdumbmachine_1_1corpus_1_1_utterances_1a0fabddd38507e14479bdbef3f0aae9f1" prot="private" virt="non-virtual"><scope>dumbmachine::corpus::Utterances</scope><name>Utterances</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_population_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::PopulationTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_population_test_1a464a3498dbfb457e5c91f07f481bb54f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationTest.check</definition>
+        <argsstring>(boolean value, String message)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.PopulationTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationTest.java" line="15" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationTest.java" bodystart="15" bodyend="15"/>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a25d1cbbb0419310302c4eed6b6034e3d" compoundref="_population_test_8java" startline="89" endline="132">dumbmachine.PopulationTest.adoptionOrderingRecoveryAndSampling</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a3989d42e55dab59aff3bdb769f723e7b" compoundref="_population_test_8java" startline="16" endline="85">dumbmachine.PopulationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a44b827b67c9eef138cf60112e454329b" compoundref="_population_test_8java" startline="135" endline="160">dumbmachine.PopulationTest.staleAdoptionComparesOwningLineage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_test_1a25d1cbbb0419310302c4eed6b6034e3d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationTest.adoptionOrderingRecoveryAndSampling</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>adoptionOrderingRecoveryAndSampling</name>
+        <qualifiedname>dumbmachine.PopulationTest.adoptionOrderingRecoveryAndSampling</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>P0 regression: legacy adoption completes before additional learners fork, stale snapshots are re-read, recovery is explicit and non-destructive, and a fresh database still starts at the legitimate root. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationTest.java" line="89" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationTest.java" bodystart="89" bodyend="132"/>
+        <references refid="classdumbmachine_1_1_population_test_1a464a3498dbfb457e5c91f07f481bb54f" compoundref="_population_test_8java" startline="15" endline="15">dumbmachine.PopulationTest.check</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1abb30d5d9bb61561b71d085f7aa4601e9" compoundref="_grammar_store_8java" startline="35" endline="37">dumbmachine.production.GrammarStore.fork</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a7347d294acdbbb67eac08ece7bb9e2d7" compoundref="_corpus_importer_8java" startline="18" endline="71">dumbmachine.corpus.CorpusImporter.importFile</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" compoundref="_population_store_8java" startline="17" endline="18">dumbmachine.population.PopulationStore.Learner</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a3989d42e55dab59aff3bdb769f723e7b" compoundref="_population_test_8java" startline="16" endline="85">dumbmachine.PopulationTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_test_1a44b827b67c9eef138cf60112e454329b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationTest.staleAdoptionComparesOwningLineage</definition>
+        <argsstring>(Path dir)</argsstring>
+        <name>staleAdoptionComparesOwningLineage</name>
+        <qualifiedname>dumbmachine.PopulationTest.staleAdoptionComparesOwningLineage</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>dir</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>P1 regression: population.staleAdoption must compare durable adoption provenance with the session&apos;s OWNING learner, never unrelated current heads. Different learners legitimately hold different heads. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationTest.java" line="135" column="25" bodyfile="src/test-retired/java/dumbmachine/PopulationTest.java" bodystart="135" bodyend="160"/>
+        <references refid="classdumbmachine_1_1_population_test_1a464a3498dbfb457e5c91f07f481bb54f" compoundref="_population_test_8java" startline="15" endline="15">dumbmachine.PopulationTest.check</references>
+        <references refid="classdumbmachine_1_1production_1_1_grammar_store_1abb30d5d9bb61561b71d085f7aa4601e9" compoundref="_grammar_store_8java" startline="35" endline="37">dumbmachine.production.GrammarStore.fork</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a7347d294acdbbb67eac08ece7bb9e2d7" compoundref="_corpus_importer_8java" startline="18" endline="71">dumbmachine.corpus.CorpusImporter.importFile</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1aa483d3078cf748817fc892c9065359bf" compoundref="_session_telemetry_8java" startline="34" endline="50">dumbmachine.telemetry.SessionTelemetry.start</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a06e6cfbe0e8d43d985e461a3807dc800" compoundref="_session_telemetry_8java" startline="204" endline="214">dumbmachine.telemetry.SessionTelemetry.stop</references>
+        <references refid="classdumbmachine_1_1_population_test_1aada39130762225110e67cdfa405329be" compoundref="_population_test_8java" startline="161" endline="165">dumbmachine.PopulationTest.telemetryHas</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a3989d42e55dab59aff3bdb769f723e7b" compoundref="_population_test_8java" startline="16" endline="85">dumbmachine.PopulationTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_population_test_1aada39130762225110e67cdfa405329be" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.PopulationTest.telemetryHas</definition>
+        <argsstring>(String event, Path telemetry)</argsstring>
+        <name>telemetryHas</name>
+        <qualifiedname>dumbmachine.PopulationTest.telemetryHas</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>telemetry</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationTest.java" line="161" column="28" bodyfile="src/test-retired/java/dumbmachine/PopulationTest.java" bodystart="161" bodyend="165"/>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1aba18cfc7893a9970ffdf9970a1cf4065" compoundref="_session_telemetry_8java" startline="184" endline="203">dumbmachine.telemetry.SessionTelemetry.snapshot</references>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a44b827b67c9eef138cf60112e454329b" compoundref="_population_test_8java" startline="135" endline="160">dumbmachine.PopulationTest.staleAdoptionComparesOwningLineage</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_population_test_1a3989d42e55dab59aff3bdb769f723e7b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.PopulationTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.PopulationTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/PopulationTest.java" line="16" column="24" bodyfile="src/test-retired/java/dumbmachine/PopulationTest.java" bodystart="16" bodyend="85"/>
+        <references refid="classdumbmachine_1_1_population_test_1a25d1cbbb0419310302c4eed6b6034e3d" compoundref="_population_test_8java" startline="89" endline="132">dumbmachine.PopulationTest.adoptionOrderingRecoveryAndSampling</references>
+        <references refid="classdumbmachine_1_1_population_test_1a464a3498dbfb457e5c91f07f481bb54f" compoundref="_population_test_8java" startline="15" endline="15">dumbmachine.PopulationTest.check</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1a38616304efc2da6246772cd4cb2c747a" compoundref="_database_8java" startline="25" endline="27">dumbmachine.persistence.Database.memory</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1aefdcf9a49772f1ce21535da55fb99c38" compoundref="_database_8java" startline="10">dumbmachine.persistence.Database.SCHEMA_VERSION</references>
+        <references refid="classdumbmachine_1_1_population_test_1a44b827b67c9eef138cf60112e454329b" compoundref="_population_test_8java" startline="135" endline="160">dumbmachine.PopulationTest.staleAdoptionComparesOwningLineage</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Wave A: persistent population schema, learner ownership and legacy lineage adoption. </para>
+    </detaileddescription>
+    <location file="src/test-retired/java/dumbmachine/PopulationTest.java" line="14" column="13" bodyfile="src/test-retired/java/dumbmachine/PopulationTest.java" bodystart="14" bodyend="166"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_population_test_1a25d1cbbb0419310302c4eed6b6034e3d" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationTest</scope><name>adoptionOrderingRecoveryAndSampling</name></member>
+      <member refid="classdumbmachine_1_1_population_test_1a464a3498dbfb457e5c91f07f481bb54f" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_population_test_1a3989d42e55dab59aff3bdb769f723e7b" prot="public" virt="non-virtual"><scope>dumbmachine::PopulationTest</scope><name>main</name></member>
+      <member refid="classdumbmachine_1_1_population_test_1a44b827b67c9eef138cf60112e454329b" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationTest</scope><name>staleAdoptionComparesOwningLineage</name></member>
+      <member refid="classdumbmachine_1_1_population_test_1aada39130762225110e67cdfa405329be" prot="private" virt="non-virtual"><scope>dumbmachine::PopulationTest</scope><name>telemetryHas</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

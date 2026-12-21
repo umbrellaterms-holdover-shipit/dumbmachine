@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle" kind="class" language="Java" prot="private">
+    <compoundname>dumbmachine::GateDLearningTest::GateOracle</compoundname>
+    <basecompoundref refid="interfacedumbmachine_1_1oracle_1_1_oracle" prot="public" virt="non-virtual">dumbmachine.oracle.Oracle</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a3e2949163df09fd7bdb9b196207d8818" prot="private" static="no" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.GateDLearningTest.GateOracle.version</definition>
+        <argsstring></argsstring>
+        <name>version</name>
+        <qualifiedname>dumbmachine.GateDLearningTest.GateOracle.version</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="30" column="30" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="30" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a0da0e76e9d7a4c9075c5b1aa98db7ff1" compoundref="_gate_d_learning_test_8java" startline="34" endline="37">dumbmachine.GateDLearningTest.GateOracle.judge</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a7b15c2f840eb2b5e734b6ce626c14550" compoundref="_gate_d_learning_test_8java" startline="33" endline="33">dumbmachine.GateDLearningTest.GateOracle.version</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a350e691a1f30953f015cd7f9538565a3" prot="private" static="no" mutable="no">
+        <type>final Set&lt; String &gt;</type>
+        <definition>final Set&lt;String&gt; dumbmachine.GateDLearningTest.GateOracle.valid</definition>
+        <argsstring></argsstring>
+        <name>valid</name>
+        <qualifiedname>dumbmachine.GateDLearningTest.GateOracle.valid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="31" column="27" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="31" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1ae829d182ce81aa6a3605f7810fc10a73" compoundref="_gate_d_learning_test_8java" startline="32" endline="32">dumbmachine.GateDLearningTest.GateOracle.GateOracle</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a0da0e76e9d7a4c9075c5b1aa98db7ff1" compoundref="_gate_d_learning_test_8java" startline="34" endline="37">dumbmachine.GateDLearningTest.GateOracle.judge</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="package-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1ae829d182ce81aa6a3605f7810fc10a73" prot="package" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.GateDLearningTest.GateOracle.GateOracle</definition>
+        <argsstring>(Set&lt; String &gt; valid)</argsstring>
+        <name>GateOracle</name>
+        <qualifiedname>dumbmachine.GateDLearningTest.GateOracle.GateOracle</qualifiedname>
+        <param>
+          <type>Set&lt; String &gt;</type>
+          <declname>valid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="32" column="9" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="32" bodyend="32"/>
+        <references refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a350e691a1f30953f015cd7f9538565a3" compoundref="_gate_d_learning_test_8java" startline="31">dumbmachine.GateDLearningTest.GateOracle.valid</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a7b15c2f840eb2b5e734b6ce626c14550" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.GateDLearningTest.GateOracle.version</definition>
+        <argsstring>()</argsstring>
+        <name>version</name>
+        <qualifiedname>dumbmachine.GateDLearningTest.GateOracle.version</qualifiedname>
+        <reimplements refid="interfacedumbmachine_1_1oracle_1_1_oracle_1aa9e1662066d5ba65bc2cd2affca60c35">version</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="33" column="23" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="33" bodyend="33"/>
+        <references refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a3e2949163df09fd7bdb9b196207d8818" compoundref="_gate_d_learning_test_8java" startline="30">dumbmachine.GateDLearningTest.GateOracle.version</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a0da0e76e9d7a4c9075c5b1aa98db7ff1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" kindref="member">EvidenceStore.Observation</ref></type>
+        <definition>EvidenceStore.Observation dumbmachine.GateDLearningTest.GateOracle.judge</definition>
+        <argsstring>(EvidenceStore.Query q)</argsstring>
+        <name>judge</name>
+        <qualifiedname>dumbmachine.GateDLearningTest.GateOracle.judge</qualifiedname>
+        <reimplements refid="interfacedumbmachine_1_1oracle_1_1_oracle_1a735ca2898b80b0867d95457e270f09de">judge</reimplements>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_1a68ca0350d86eec2b60345fb622b83c95" kindref="member">EvidenceStore.Query</ref></type>
+          <declname>q</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="34" column="41" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="34" bodyend="37"/>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment_1a07d61c754e3cdd3433115ef5a4ca4e16" compoundref="_evidence_store_8java" startline="9">dumbmachine.learning.EvidenceStore.Judgment.INVALID</references>
+        <references refid="classdumbmachine_1_1learning_1_1_evidence_store_1ab23ee647f5db3853f788bc4322ebefd3" compoundref="_evidence_store_8java" startline="11" endline="11">dumbmachine.learning.EvidenceStore.Observation</references>
+        <references refid="enumdumbmachine_1_1learning_1_1_evidence_store_1_1_judgment_1a8f2a3c45ff9c14c409dc61817d8458bf" compoundref="_evidence_store_8java" startline="9">dumbmachine.learning.EvidenceStore.Judgment.VALID</references>
+        <references refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a350e691a1f30953f015cd7f9538565a3" compoundref="_gate_d_learning_test_8java" startline="31">dumbmachine.GateDLearningTest.GateOracle.valid</references>
+        <references refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a3e2949163df09fd7bdb9b196207d8818" compoundref="_gate_d_learning_test_8java" startline="30">dumbmachine.GateDLearningTest.GateOracle.version</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Deterministic fixture oracle: a fixed promise set, no paid inference. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>dumbmachine.GateDLearningTest.GateOracle</label>
+        <link refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.oracle.Oracle</label>
+        <link refid="interfacedumbmachine_1_1oracle_1_1_oracle"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>dumbmachine.GateDLearningTest.GateOracle</label>
+        <link refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.oracle.Oracle</label>
+        <link refid="interfacedumbmachine_1_1oracle_1_1_oracle"/>
+      </node>
+    </collaborationgraph>
+    <location file="src/test-retired/java/dumbmachine/GateDLearningTest.java" line="29" column="25" bodyfile="src/test-retired/java/dumbmachine/GateDLearningTest.java" bodystart="29" bodyend="38"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1ae829d182ce81aa6a3605f7810fc10a73" prot="package" virt="non-virtual"><scope>dumbmachine::GateDLearningTest::GateOracle</scope><name>GateOracle</name></member>
+      <member refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a0da0e76e9d7a4c9075c5b1aa98db7ff1" prot="public" virt="non-virtual"><scope>dumbmachine::GateDLearningTest::GateOracle</scope><name>judge</name></member>
+      <member refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a350e691a1f30953f015cd7f9538565a3" prot="private" virt="non-virtual"><scope>dumbmachine::GateDLearningTest::GateOracle</scope><name>valid</name></member>
+      <member refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a3e2949163df09fd7bdb9b196207d8818" prot="private" virt="non-virtual"><scope>dumbmachine::GateDLearningTest::GateOracle</scope><name>version</name></member>
+      <member refid="classdumbmachine_1_1_gate_d_learning_test_1_1_gate_oracle_1a7b15c2f840eb2b5e734b6ce626c14550" prot="public" virt="non-virtual"><scope>dumbmachine::GateDLearningTest::GateOracle</scope><name>version</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

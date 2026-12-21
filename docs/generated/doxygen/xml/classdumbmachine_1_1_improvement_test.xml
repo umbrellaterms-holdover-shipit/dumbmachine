@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1_improvement_test" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ImprovementTest</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_improvement_test_1af15e75dca0a4d9768f7693d13638eaf1" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ImprovementTest.check</definition>
+        <argsstring>(boolean b, String s)</argsstring>
+        <name>check</name>
+        <qualifiedname>dumbmachine.ImprovementTest.check</qualifiedname>
+        <param>
+          <type>boolean</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/ImprovementTest.java" line="13" column="25" bodyfile="src/test-retired/java/dumbmachine/ImprovementTest.java" bodystart="13" bodyend="13"/>
+        <referencedby refid="classdumbmachine_1_1_improvement_test_1aa9c980f3134188a0d2a5f540b61cdfb4" compoundref="_improvement_test_8java" startline="14" endline="49">dumbmachine.ImprovementTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1_improvement_test_1aa9c980f3134188a0d2a5f540b61cdfb4" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ImprovementTest.main</definition>
+        <argsstring>(String[] args)</argsstring>
+        <name>main</name>
+        <qualifiedname>dumbmachine.ImprovementTest.main</qualifiedname>
+        <param>
+          <type>String[]</type>
+          <declname>args</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/test-retired/java/dumbmachine/ImprovementTest.java" line="14" column="24" bodyfile="src/test-retired/java/dumbmachine/ImprovementTest.java" bodystart="14" bodyend="49"/>
+        <references refid="classdumbmachine_1_1_improvement_test_1af15e75dca0a4d9768f7693d13638eaf1" compoundref="_improvement_test_8java" startline="13" endline="13">dumbmachine.ImprovementTest.check</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" compoundref="_corpus_importer_8java" startline="17" endline="17">dumbmachine.corpus.CorpusImporter.CorpusImporter</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1author_1_1_open_router_author_1a082b358a94f03e12712842056681e317" compoundref="_open_router_author_8java" startline="13" endline="13">dumbmachine.author.OpenRouterAuthor.Reply</references>
+        <references refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" compoundref="_corpus_importer_8java" startline="14">dumbmachine.corpus.CorpusImporter.Split.TRAIN</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test-retired/java/dumbmachine/ImprovementTest.java" line="12" column="13" bodyfile="src/test-retired/java/dumbmachine/ImprovementTest.java" bodystart="12" bodyend="50"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1_improvement_test_1af15e75dca0a4d9768f7693d13638eaf1" prot="private" virt="non-virtual"><scope>dumbmachine::ImprovementTest</scope><name>check</name></member>
+      <member refid="classdumbmachine_1_1_improvement_test_1aa9c980f3134188a0d2a5f540b61cdfb4" prot="public" virt="non-virtual"><scope>dumbmachine::ImprovementTest</scope><name>main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

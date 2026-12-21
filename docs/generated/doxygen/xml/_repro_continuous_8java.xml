@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_repro_continuous_8java" kind="file" language="Java">
+    <compoundname>ReproContinuous.java</compoundname>
+    <includes local="no">dumbmachine.clips.CompositionRule</includes>
+    <includes local="no">dumbmachine.corpus.CorpusImporter</includes>
+    <includes local="no">dumbmachine.generation.DemoGrammar</includes>
+    <includes local="no">dumbmachine.learning.*</includes>
+    <includes local="no">dumbmachine.oracle.OpenRouterOracle</includes>
+    <includes local="no">dumbmachine.persistence.Database</includes>
+    <includes local="no">dumbmachine.population.PopulationStore</includes>
+    <includes local="no">dumbmachine.settings.ModelSettings</includes>
+    <includes local="no">java.nio.file.*</includes>
+    <includes local="no">java.util.concurrent.atomic.AtomicReference</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/testfx/java/dumbmachine/ReproContinuous.java</label>
+        <link refid="_repro_continuous_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.clips.CompositionRule</label>
+      </node>
+      <node id="3">
+        <label>dumbmachine.corpus.CorpusImporter</label>
+      </node>
+      <node id="4">
+        <label>dumbmachine.generation.DemoGrammar</label>
+      </node>
+      <node id="5">
+        <label>dumbmachine.learning.*</label>
+      </node>
+      <node id="6">
+        <label>dumbmachine.oracle.OpenRouterOracle</label>
+      </node>
+      <node id="7">
+        <label>dumbmachine.persistence.Database</label>
+      </node>
+      <node id="8">
+        <label>dumbmachine.population.PopulationStore</label>
+      </node>
+      <node id="9">
+        <label>dumbmachine.settings.ModelSettings</label>
+      </node>
+      <node id="10">
+        <label>java.nio.file.*</label>
+      </node>
+      <node id="11">
+        <label>java.util.concurrent.atomic.AtomicReference</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1_repro_continuous" prot="public">dumbmachine::ReproContinuous</innerclass>
+    <innernamespace refid="namespacedumbmachine">dumbmachine</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.clips.CompositionRule;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.corpus.CorpusImporter;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.generation.DemoGrammar;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.learning.*;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.oracle.OpenRouterOracle;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.persistence.Database;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.population.PopulationStore;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.settings.ModelSettings;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.file.*;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.concurrent.atomic.AtomicReference;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="classdumbmachine_1_1_repro_continuous" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1_repro_continuous" kindref="compound">ReproContinuous</ref><sp/>{</highlight></codeline>
+<codeline lineno="18" refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" kindref="member">main</ref>(String[]<sp/>args)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>Exception{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Path<sp/>dir=Files.createTempDirectory(</highlight><highlight class="stringliteral">&quot;dm-repro-cont-&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Path<sp/>db=dir.resolve(</highlight><highlight class="stringliteral">&quot;repro.db&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>baseline;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>c=<ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" kindref="member">open</ref>(db)){</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>baseline=<ref refid="classdumbmachine_1_1generation_1_1_demo_grammar" kindref="compound">DemoGrammar</ref>.<ref refid="classdumbmachine_1_1generation_1_1_demo_grammar_1ac2a4d12628f4b41efb648d603ff99171" kindref="member">install</ref>(c).version();</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>ps=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" kindref="member">PopulationStore</ref>(c);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>pop=ps.defaultPopulation();</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>learner=ps.defaultLearner();</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ps.addLearner(pop.id(),</highlight><highlight class="stringliteral">&quot;Repro<sp/>Learner&quot;</highlight><highlight class="normal">,baseline,42,5);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ps.setHead(learner.id(),baseline);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>p=Files.createTempFile(</highlight><highlight class="stringliteral">&quot;dm-repro-corpus-&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;.txt&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.writeString(p,</highlight><highlight class="stringliteral">&quot;red<sp/>dogs<sp/>run\nred<sp/>cats<sp/>sleep\ngreen<sp/>birds<sp/>fly\ngreen<sp/>cats<sp/>sing\nred<sp/>dogs<sp/>bark\nred<sp/>cats<sp/>leap\ngreen<sp/>birds<sp/>chirp\nblue<sp/>dogs<sp/>sprint\nyellow<sp/>cats<sp/>prowl\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1corpus_1_1_corpus_importer_1a2d7d4d40cbba552e8fd3a5308131831f" kindref="member">CorpusImporter</ref>(c).importFile(p,<ref refid="classdumbmachine_1_1corpus_1_1_corpus_importer" kindref="compound">CorpusImporter</ref>.<ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split" kindref="compound">Split</ref>.<ref refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" kindref="member">TRAIN</ref>);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">finally</highlight><highlight class="normal">{Files.deleteIfExists(p);}</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle" kindref="compound">ActiveSweep.Oracle</ref><sp/><ref refid="namespacedumbmachine_1_1oracle" kindref="compound">oracle</ref>=surface-&gt;{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(String<sp/>a:</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>String[]{</highlight><highlight class="stringliteral">&quot;dogs&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;cats&quot;</highlight><highlight class="normal">,</highlight><highlight class="stringliteral">&quot;birds&quot;</highlight><highlight class="normal">})</highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(surface.contains(a))</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_v2" kindref="compound">EvidenceStoreV2</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment" kindref="compound">Judgment</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1ae875ba498560912d7b5f19517819bc0b" kindref="member">VALID</ref>;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_evidence_store_v2" kindref="compound">EvidenceStoreV2</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment" kindref="compound">Judgment</ref>.<ref refid="enumdumbmachine_1_1learning_1_1_evidence_store_v2_1_1_judgment_1aee7bdb062494feee76a0f453893cd703" kindref="member">INVALID</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" kindref="compound">LearningCoordinator.Author</ref><sp/><ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>=brief-&gt;CompositionRule.parse(9000,</highlight><highlight class="stringliteral">&quot;animals&quot;</highlight><highlight class="normal">+brief.testId(),</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CompositionRule.classifySource(</highlight><highlight class="stringliteral">&quot;animals&quot;</highlight><highlight class="normal">+brief.testId(),</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>CompositionRule.Or(java.util.List.of(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>CompositionRule.HasToken(</highlight><highlight class="stringliteral">&quot;dogs&quot;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>CompositionRule.HasToken(</highlight><highlight class="stringliteral">&quot;cats&quot;</highlight><highlight class="normal">),</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>CompositionRule.HasToken(</highlight><highlight class="stringliteral">&quot;birds&quot;</highlight><highlight class="normal">))),</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>brief.targetColor()));</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1learning_1_1_coordinator_runtime" kindref="compound">CoordinatorRuntime</ref>.<ref refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aae2aa391bd4b9c4917521708363717cf" kindref="member">injectScriptedProviders</ref>(<ref refid="namespacedumbmachine_1_1oracle" kindref="compound">oracle</ref>,<ref refid="namespacedumbmachine_1_1author" kindref="compound">author</ref>,</highlight><highlight class="stringliteral">&quot;fixture/test&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>sessionLimitValue=100000;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>c=<ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" kindref="member">open</ref>(db)){</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(sessionLimitValue!=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_session_budget_1a2e5cb2aa96933df11384d8b760c1a46a" kindref="member">SessionBudget</ref>(c).limit())</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_session_budget_1a2e5cb2aa96933df11384d8b760c1a46a" kindref="member">SessionBudget</ref>(c).renew(sessionLimitValue,</highlight><highlight class="stringliteral">&quot;Learn<sp/>start/restart<sp/>confirmation&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>coordinator=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1learning_1_1_learning_coordinator_1a4282d785b6541cbfca9c91a951af67bf" kindref="member">LearningCoordinator</ref>(c);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>spec=<ref refid="classdumbmachine_1_1learning_1_1_coordinator_runtime" kindref="compound">CoordinatorRuntime</ref>.<ref refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a9c285d6bf6433ab33e3764d89656fb0b" kindref="member">spec</ref>(c,40,4,0.5,5,2,</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1oracle_1_1_open_router_oracle" kindref="compound">OpenRouterOracle</ref>.<ref refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a8fbc18dce039b783277873dc9197ffd6" kindref="member">versionFor</ref>(ModelSettings.current().oracleModel()));</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(spec==</highlight><highlight class="keyword">null</highlight><highlight class="normal">)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalStateException(</highlight><highlight class="stringliteral">&quot;No<sp/>active<sp/>learner/context.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdumbmachine_1_1learning_1_1_coordinator_runtime" kindref="compound">CoordinatorRuntime</ref>.<ref refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a15e2fc46c6a877405f84760830c518bc" kindref="member">clearScriptedProviders</ref>();</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>con=coordinator.runContinuous(spec,</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(name,detail)-&gt;System.out.println(</highlight><highlight class="stringliteral">&quot;[&quot;</highlight><highlight class="normal">+name+</highlight><highlight class="stringliteral">&quot;]<sp/>&quot;</highlight><highlight class="normal">+(detail==</highlight><highlight class="keyword">null</highlight><highlight class="normal">?</highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">:detail)),</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>()-&gt;false,()-&gt;false,4096);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;SUMMARY:<sp/>&quot;</highlight><highlight class="normal">+con.summary());</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">catch</highlight><highlight class="normal">(Throwable<sp/>t){</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;REPRO<sp/>FAILED:&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>t.printStackTrace(System.out);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">finally</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CoordinatorRuntime.clearScriptedProviders();</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>keep<sp/>the<sp/>temp<sp/>dir<sp/>for<sp/>inspection</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.out.println(</highlight><highlight class="stringliteral">&quot;DB<sp/>at<sp/>&quot;</highlight><highlight class="normal">+db);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AtomicReference&lt;String&gt;<sp/>keep=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>AtomicReference&lt;&gt;(db.toString());</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>System.exit(0);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="71"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/testfx/java/dumbmachine/ReproContinuous.java"/>
+  </compounddef>
+</doxygen>

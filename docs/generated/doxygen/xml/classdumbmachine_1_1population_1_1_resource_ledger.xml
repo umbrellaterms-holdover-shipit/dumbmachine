@@ -1,0 +1,489 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1population_1_1_resource_ledger" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::population::ResourceLedger</compoundname>
+    <innerclass refid="classdumbmachine_1_1population_1_1_resource_ledger_1_1_budget_exceeded" prot="public">dumbmachine::population::ResourceLedger::BudgetExceeded</innerclass>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1population_1_1_resource_ledger_1a42fcdc5119ecc951befea362b01a043d" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.population.ResourceLedger.AUTHOR</definition>
+        <argsstring></argsstring>
+        <name>AUTHOR</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.AUTHOR</qualifiedname>
+        <initializer>=&quot;AUTHOR&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="16" column="32" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="16" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9f50aa9f3b60ea8c88595190aac745ba" compoundref="_resource_ledger_8java" startline="30" endline="52">dumbmachine.population.ResourceLedger.reserveInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" compoundref="_population_ledger_test_8java" startline="217" endline="263">dumbmachine.PopulationLedgerTest.settledAccountingSemantics</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1population_1_1_resource_ledger_1abb79a76840eb8fa72e609b1982554819" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.population.ResourceLedger.ORACLE</definition>
+        <argsstring></argsstring>
+        <name>ORACLE</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.ORACLE</qualifiedname>
+        <initializer>=&quot;ORACLE&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="16" column="39" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="16" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1afbd489e4c95693c60c3bd9e27ddd9ea5" compoundref="_oracle_queue_8java" startline="116" endline="166">dumbmachine.oracle.OracleQueue.reserve</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" compoundref="_population_ledger_test_8java" startline="217" endline="263">dumbmachine.PopulationLedgerTest.settledAccountingSemantics</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1population_1_1_resource_ledger_1a9e919afc7aa8cbf618727846ebfafc7f" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.population.ResourceLedger.AUTHOR_RUN</definition>
+        <argsstring></argsstring>
+        <name>AUTHOR_RUN</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.AUTHOR_RUN</qualifiedname>
+        <initializer>=&quot;AUTHOR_RUN&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="17" column="32" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="17" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a2dc0620315823e382e8a945934fa9681" compoundref="_resource_ledger_8java" startline="73" endline="77">dumbmachine.population.ResourceLedger.reconcileExhaustedInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" compoundref="_population_ledger_test_8java" startline="217" endline="263">dumbmachine.PopulationLedgerTest.settledAccountingSemantics</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdumbmachine_1_1population_1_1_resource_ledger_1a3db28b0914af03ed0117a662e0386539" prot="public" static="yes" mutable="no">
+        <type>final String</type>
+        <definition>final String dumbmachine.population.ResourceLedger.ORACLE_ATTEMPT</definition>
+        <argsstring></argsstring>
+        <name>ORACLE_ATTEMPT</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.ORACLE_ATTEMPT</qualifiedname>
+        <initializer>=&quot;ORACLE_ATTEMPT&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="17" column="43" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="17" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1af08b77dfd8af05d4d5b4299d40befe7d" compoundref="_oracle_queue_8java" startline="167" endline="187">dumbmachine.oracle.OracleQueue.finish</referencedby>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1afbd489e4c95693c60c3bd9e27ddd9ea5" compoundref="_oracle_queue_8java" startline="116" endline="166">dumbmachine.oracle.OracleQueue.reserve</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" compoundref="_population_ledger_test_8java" startline="217" endline="263">dumbmachine.PopulationLedgerTest.settledAccountingSemantics</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.population.ResourceLedger.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="27" column="30" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="27" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1aa809f36c2a386aad5b046c839f1c5cb0" compoundref="_resource_ledger_8java" startline="92" endline="94">dumbmachine.population.ResourceLedger.accountedMicros</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a8f180b2099d1fb7f971f23844b953da4" compoundref="_resource_ledger_8java" startline="84" endline="89">dumbmachine.population.ResourceLedger.cap</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1acf986701d1f268f8f30c81eae6a6f019" compoundref="_resource_ledger_8java" startline="79" endline="83">dumbmachine.population.ResourceLedger.populationOf</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a2dc0620315823e382e8a945934fa9681" compoundref="_resource_ledger_8java" startline="73" endline="77">dumbmachine.population.ResourceLedger.reconcileExhaustedInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1ada3e7922478acd51db4e5825f4ff5a90" compoundref="_resource_ledger_8java" startline="109" endline="111">dumbmachine.population.ResourceLedger.releasedMicros</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a986ece6a1b99ff13cf52b57bd12e0e93" compoundref="_resource_ledger_8java" startline="62" endline="66">dumbmachine.population.ResourceLedger.releaseInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9f50aa9f3b60ea8c88595190aac745ba" compoundref="_resource_ledger_8java" startline="30" endline="52">dumbmachine.population.ResourceLedger.reserveInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a5eee6cf8874eed7aaae2607d64f18836" compoundref="_resource_ledger_8java" startline="28" endline="28">dumbmachine.population.ResourceLedger.ResourceLedger</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a0e7966ce11effe9fe041e1e3a1df9d84" compoundref="_resource_ledger_8java" startline="54" endline="60">dumbmachine.population.ResourceLedger.settleInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a29997b3f224b01c106f64bdf2f53fd37" compoundref="_resource_ledger_8java" startline="95" endline="97">dumbmachine.population.ResourceLedger.stageMicros</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1af35649f0a4714dfc91ebc797937140b4" compoundref="_resource_ledger_8java" startline="98" endline="107">dumbmachine.population.ResourceLedger.summary</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1a9aeb12a8fba194a560fe98f602eba2b6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.population.ResourceLedger.Summary</definition>
+        <argsstring>(long population, long reservedMicros, long knownMicros, long accountedMicros, long availableMicros, boolean overrun)</argsstring>
+        <name>Summary</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.Summary</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>reservedMicros</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>knownMicros</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>accountedMicros</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>availableMicros</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>overrun</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="23" column="19" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="23" bodyend="26"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1aa809f36c2a386aad5b046c839f1c5cb0" compoundref="_resource_ledger_8java" startline="92" endline="94">dumbmachine.population.ResourceLedger.accountedMicros</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9aeb12a8fba194a560fe98f602eba2b6" compoundref="_resource_ledger_8java" startline="23" endline="26">dumbmachine.population.ResourceLedger.Summary</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9aeb12a8fba194a560fe98f602eba2b6" compoundref="_resource_ledger_8java" startline="23" endline="26">dumbmachine.population.ResourceLedger.Summary</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1af35649f0a4714dfc91ebc797937140b4" compoundref="_resource_ledger_8java" startline="98" endline="107">dumbmachine.population.ResourceLedger.summary</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1a5eee6cf8874eed7aaae2607d64f18836" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.population.ResourceLedger.ResourceLedger</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>ResourceLedger</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.ResourceLedger</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="28" column="12" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="28" bodyend="28"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a65426e8d18068425b29ba360d21236db" compoundref="_population_ledger_test_8java" startline="217" endline="263">dumbmachine.PopulationLedgerTest.settledAccountingSemantics</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a3004c42bc4f6dc745893a3567f97a9a4" compoundref="_population_ledger_test_8java" startline="71" endline="91">dumbmachine.PopulationLedgerTest.sharedQueryOneDispatchTwoConsumers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1a9f50aa9f3b60ea8c88595190aac745ba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.population.ResourceLedger.reserveInTransaction</definition>
+        <argsstring>(long population, String kind, String refKind, long refId, long amount)</argsstring>
+        <name>reserveInTransaction</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.reserveInTransaction</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>kind</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>refKind</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>refId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>amount</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="30" column="17" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="30" bodyend="52"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1aa809f36c2a386aad5b046c839f1c5cb0" compoundref="_resource_ledger_8java" startline="92" endline="94">dumbmachine.population.ResourceLedger.accountedMicros</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a42fcdc5119ecc951befea362b01a043d" compoundref="_resource_ledger_8java" startline="16">dumbmachine.population.ResourceLedger.AUTHOR</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1_1_budget_exceeded_1a575ba574038cc348ad73406d977e33b5" compoundref="_resource_ledger_8java" startline="21" endline="21">dumbmachine.population.ResourceLedger.BudgetExceeded.BudgetExceeded</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a8f180b2099d1fb7f971f23844b953da4" compoundref="_resource_ledger_8java" startline="84" endline="89">dumbmachine.population.ResourceLedger.cap</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a4dda89cc234d15406ffcad41a1b8353c" compoundref="_sql_8java" startline="70" endline="75">dumbmachine.persistence.Sql.insert</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a29997b3f224b01c106f64bdf2f53fd37" compoundref="_resource_ledger_8java" startline="95" endline="97">dumbmachine.population.ResourceLedger.stageMicros</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1afbd489e4c95693c60c3bd9e27ddd9ea5" compoundref="_oracle_queue_8java" startline="116" endline="166">dumbmachine.oracle.OracleQueue.reserve</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1a0e7966ce11effe9fe041e1e3a1df9d84" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.population.ResourceLedger.settleInTransaction</definition>
+        <argsstring>(String refKind, long refId, Long actualMicros)</argsstring>
+        <name>settleInTransaction</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.settleInTransaction</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>refKind</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>refId</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>actualMicros</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Settle a completed attempt with its reported cost; unknown cost keeps the reservation. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="54" column="17" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="54" bodyend="60"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1af08b77dfd8af05d4d5b4299d40befe7d" compoundref="_oracle_queue_8java" startline="167" endline="187">dumbmachine.oracle.OracleQueue.finish</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1a986ece6a1b99ff13cf52b57bd12e0e93" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.population.ResourceLedger.releaseInTransaction</definition>
+        <argsstring>(String refKind, long refId)</argsstring>
+        <name>releaseInTransaction</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.releaseInTransaction</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>refKind</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>refId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Return an unused reservation (a definitely pre-delivery failure that cannot have been charged). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="62" column="17" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="62" bodyend="66"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1oracle_1_1_oracle_queue_1af08b77dfd8af05d4d5b4299d40befe7d" compoundref="_oracle_queue_8java" startline="167" endline="187">dumbmachine.oracle.OracleQueue.finish</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1a2dc0620315823e382e8a945934fa9681" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void dumbmachine.population.ResourceLedger.reconcileExhaustedInTransaction</definition>
+        <argsstring>(long population)</argsstring>
+        <name>reconcileExhaustedInTransaction</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.reconcileExhaustedInTransaction</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>A provider terminal finish=length author reply is a <emphasis>completed paid request</emphasis>, not an ambiguous delivery failure: the author run row already stores the reported usage cost. Settle any still-pending reservation with that recorded cost, so exhausted rounds neither hold budget headroom nor show as unknown. Idempotent; uses only recorded costs, never estimates. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="73" column="17" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="73" bodyend="77"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9e919afc7aa8cbf618727846ebfafc7f" compoundref="_resource_ledger_8java" startline="17">dumbmachine.population.ResourceLedger.AUTHOR_RUN</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1af35649f0a4714dfc91ebc797937140b4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9aeb12a8fba194a560fe98f602eba2b6" kindref="member">Summary</ref></type>
+        <definition>Summary dumbmachine.population.ResourceLedger.summary</definition>
+        <argsstring>(long population)</argsstring>
+        <name>summary</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.summary</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="98" column="20" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="98" bodyend="107"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a8f180b2099d1fb7f971f23844b953da4" compoundref="_resource_ledger_8java" startline="84" endline="89">dumbmachine.population.ResourceLedger.cap</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9aeb12a8fba194a560fe98f602eba2b6" compoundref="_resource_ledger_8java" startline="23" endline="26">dumbmachine.population.ResourceLedger.Summary</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1ada3e7922478acd51db4e5825f4ff5a90" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.population.ResourceLedger.releasedMicros</definition>
+        <argsstring>(long population)</argsstring>
+        <name>releasedMicros</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.releasedMicros</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sum of currently-released reservations for reporting; unused budget is spendable again. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="109" column="17" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="109" bodyend="111"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1acf986701d1f268f8f30c81eae6a6f019" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.population.ResourceLedger.populationOf</definition>
+        <argsstring>(Connection c, long sessionId)</argsstring>
+        <name>populationOf</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.populationOf</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>sessionId</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Population owning the session, 0 when the session is unowned (legacy/manual accounting is unchanged). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="79" column="24" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="79" bodyend="83"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1a8f180b2099d1fb7f971f23844b953da4" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.population.ResourceLedger.cap</definition>
+        <argsstring>(Connection c, long population, String column)</argsstring>
+        <name>cap</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.cap</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>column</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="84" column="25" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="84" bodyend="89"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9f50aa9f3b60ea8c88595190aac745ba" compoundref="_resource_ledger_8java" startline="30" endline="52">dumbmachine.population.ResourceLedger.reserveInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1af35649f0a4714dfc91ebc797937140b4" compoundref="_resource_ledger_8java" startline="98" endline="107">dumbmachine.population.ResourceLedger.summary</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1aa809f36c2a386aad5b046c839f1c5cb0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.population.ResourceLedger.accountedMicros</definition>
+        <argsstring>(Connection c, long population)</argsstring>
+        <name>accountedMicros</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.accountedMicros</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Committed spend base for cap admission: settled rows count their known actual charge (overruns included), pending rows count their reservation. Released rows spend nothing. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="92" column="25" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="92" bodyend="94"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9f50aa9f3b60ea8c88595190aac745ba" compoundref="_resource_ledger_8java" startline="30" endline="52">dumbmachine.population.ResourceLedger.reserveInTransaction</referencedby>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9aeb12a8fba194a560fe98f602eba2b6" compoundref="_resource_ledger_8java" startline="23" endline="26">dumbmachine.population.ResourceLedger.Summary</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1population_1_1_resource_ledger_1a29997b3f224b01c106f64bdf2f53fd37" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.population.ResourceLedger.stageMicros</definition>
+        <argsstring>(Connection c, long population, String kind)</argsstring>
+        <name>stageMicros</name>
+        <qualifiedname>dumbmachine.population.ResourceLedger.stageMicros</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>population</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>kind</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="95" column="25" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="95" bodyend="97"/>
+        <references refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" compoundref="_resource_ledger_8java" startline="27">dumbmachine.population.ResourceLedger.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <referencedby refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9f50aa9f3b60ea8c88595190aac745ba" compoundref="_resource_ledger_8java" startline="30" endline="52">dumbmachine.population.ResourceLedger.reserveInTransaction</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Population-wide durable reservation ledger. Every physical paid attempt (author run or oracle attempt) is reserved once under the SQLite writer lock, checked against global and per-stage caps in the same transaction, settled with the reported cost or kept as an unknown reservation. No double counting. </para>
+<para>Settled attempts count their <emphasis>known actual charge</emphasis>; only pending (RESERVED) attempts count their reservation. Actual overruns still count, so settled entries never lose money that was really spent, and unnecessary headroom held by settled reservations is returned to the available balance without deleting history or fabricating costs. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/population/ResourceLedger.java" line="15" column="13" bodyfile="src/main/java/dumbmachine/population/ResourceLedger.java" bodystart="15" bodyend="112"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1aa809f36c2a386aad5b046c839f1c5cb0" prot="private" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>accountedMicros</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a42fcdc5119ecc951befea362b01a043d" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>AUTHOR</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9e919afc7aa8cbf618727846ebfafc7f" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>AUTHOR_RUN</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3b25e705b5100dd85b4654fc5d67a816" prot="private" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a8f180b2099d1fb7f971f23844b953da4" prot="private" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>cap</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1abb79a76840eb8fa72e609b1982554819" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>ORACLE</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a3db28b0914af03ed0117a662e0386539" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>ORACLE_ATTEMPT</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1acf986701d1f268f8f30c81eae6a6f019" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>populationOf</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a2dc0620315823e382e8a945934fa9681" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>reconcileExhaustedInTransaction</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1ada3e7922478acd51db4e5825f4ff5a90" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>releasedMicros</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a986ece6a1b99ff13cf52b57bd12e0e93" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>releaseInTransaction</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9f50aa9f3b60ea8c88595190aac745ba" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>reserveInTransaction</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a5eee6cf8874eed7aaae2607d64f18836" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>ResourceLedger</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a0e7966ce11effe9fe041e1e3a1df9d84" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>settleInTransaction</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a29997b3f224b01c106f64bdf2f53fd37" prot="private" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>stageMicros</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1a9aeb12a8fba194a560fe98f602eba2b6" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>Summary</name></member>
+      <member refid="classdumbmachine_1_1population_1_1_resource_ledger_1af35649f0a4714dfc91ebc797937140b4" prot="public" virt="non-virtual"><scope>dumbmachine::population::ResourceLedger</scope><name>summary</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

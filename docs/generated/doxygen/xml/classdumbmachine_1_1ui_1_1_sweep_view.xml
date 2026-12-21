@@ -1,0 +1,495 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1ui_1_1_sweep_view" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::ui::SweepView</compoundname>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1aac37d81167dba1e2ad13b5170e40ee70" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.ui.SweepView.SweepView</definition>
+        <argsstring>()</argsstring>
+        <name>SweepView</name>
+        <qualifiedname>dumbmachine.ui.SweepView.SweepView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="32" column="13" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1a81596e2b65f9caddc23c82a776db8470" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.ui.SweepView.Metadata</definition>
+        <argsstring>(String contextKey, long epoch, long version, String oracleVersion)</argsstring>
+        <name>Metadata</name>
+        <qualifiedname>dumbmachine.ui.SweepView.Metadata</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>epoch</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="322" column="20" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="322" bodyend="322"/>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1ae6915a77d542f8b6a07a61d4d86867a2" compoundref="_sweep_view_8java" startline="226" endline="238">dumbmachine.ui.SweepView.metadata</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1afc94ae67f2fbcd5dc556c8352c8de6b5" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.ui.SweepView.ContextConfig</definition>
+        <argsstring>(String contextKey, long epoch, long version, long learnerId, int materializeLimit, List&lt; Long &gt; fragments, List&lt; Long &gt; queries, RuleInformedSweepModel.ColorClassifier classifier, ActiveSweep.Oracle oracle, String oracleVersion)</argsstring>
+        <name>ContextConfig</name>
+        <qualifiedname>dumbmachine.ui.SweepView.ContextConfig</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>epoch</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>learnerId</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>materializeLimit</declname>
+        </param>
+        <param>
+          <type>List&lt; Long &gt;</type>
+          <declname>fragments</declname>
+        </param>
+        <param>
+          <type>List&lt; Long &gt;</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_rule_informed_sweep_model_1_1_color_classifier" kindref="compound">RuleInformedSweepModel.ColorClassifier</ref></type>
+          <declname>classifier</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle" kindref="compound">ActiveSweep.Oracle</ref></type>
+          <declname>oracle</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="323" column="20" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="323" bodyend="325"/>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a76ce5f3357e91f166fb9bcf10f172ece" compoundref="_sweep_view_8java" startline="215" endline="220">dumbmachine.ui.SweepView.openRun</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1aa8f5a0ea7d190893b55cc3c7b52a7acb" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ui.SweepView.injectScriptedProviders</definition>
+        <argsstring>(ActiveSweep.Oracle oracle, LearningCoordinator.Author author, String oracleVersion)</argsstring>
+        <name>injectScriptedProviders</name>
+        <qualifiedname>dumbmachine.ui.SweepView.injectScriptedProviders</qualifiedname>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_active_sweep_1_1_oracle" kindref="compound">ActiveSweep.Oracle</ref></type>
+          <declname>oracle</declname>
+        </param>
+        <param>
+          <type><ref refid="interfacedumbmachine_1_1learning_1_1_learning_coordinator_1_1_author" kindref="compound">LearningCoordinator.Author</ref></type>
+          <declname>author</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Offline acceptance seam: shared with the primary Learn workflow via <computeroutput><ref refid="" kindref="compound">CoordinatorRuntime</ref></computeroutput>. Never a metric/mock on the live path. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="36" column="24" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="36" bodyend="38"/>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1aae2aa391bd4b9c4917521708363717cf" compoundref="_coordinator_runtime_8java" startline="32" endline="34">dumbmachine.learning.CoordinatorRuntime.injectScriptedProviders</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1aa70ce06d66b5c70c0200a6546f9834c2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ui.SweepView.clearScriptedProviders</definition>
+        <argsstring>()</argsstring>
+        <name>clearScriptedProviders</name>
+        <qualifiedname>dumbmachine.ui.SweepView.clearScriptedProviders</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="39" column="24" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="39" bodyend="41"/>
+        <references refid="classdumbmachine_1_1learning_1_1_coordinator_runtime_1a15e2fc46c6a877405f84760830c518bc" compoundref="_coordinator_runtime_8java" startline="35" endline="37">dumbmachine.learning.CoordinatorRuntime.clearScriptedProviders</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1a6a6f6027d3971c48f009172fa9919b90" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>VBox</type>
+        <definition>static VBox dumbmachine.ui.SweepView.open</definition>
+        <argsstring>(Executor worker, Path db)</argsstring>
+        <name>open</name>
+        <qualifiedname>dumbmachine.ui.SweepView.open</qualifiedname>
+        <param>
+          <type>Executor</type>
+          <declname>worker</declname>
+        </param>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="43" column="24" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="43" bodyend="197"/>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1ae6915a77d542f8b6a07a61d4d86867a2" compoundref="_sweep_view_8java" startline="226" endline="238">dumbmachine.ui.SweepView.metadata</references>
+        <referencedby refid="classdumbmachine_1_1app_1_1_dumbmachine_app_1a8493224884961f798e8517a6708ed80e" compoundref="_dumbmachine_app_8java" startline="36" endline="120">dumbmachine.app.DumbmachineApp.start</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1aa7f00649e823371e6909cc4f352240b4" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.ui.SweepView.refreshSessionBudgetLabel</definition>
+        <argsstring>(Path db, Label label, Executor worker)</argsstring>
+        <name>refreshSessionBudgetLabel</name>
+        <qualifiedname>dumbmachine.ui.SweepView.refreshSessionBudgetLabel</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <param>
+          <type>Label</type>
+          <declname>label</declname>
+        </param>
+        <param>
+          <type>Executor</type>
+          <declname>worker</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="198" column="25" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="198" bodyend="207"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1learning_1_1_session_budget_1a2e5cb2aa96933df11384d8b760c1a46a" compoundref="_session_budget_8java" startline="46" endline="46">dumbmachine.learning.SessionBudget.SessionBudget</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1af172764b8d48d9386dfccdee1e05a95a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.ui.SweepView.renderCounts</definition>
+        <argsstring>(ActiveSweep.Counts c)</argsstring>
+        <name>renderCounts</name>
+        <qualifiedname>dumbmachine.ui.SweepView.renderCounts</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_active_sweep_1a6e58bf467c9adf6c989d62f27912607b" kindref="member">ActiveSweep.Counts</ref></type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="209" column="27" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="209" bodyend="212"/>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1a76ce5f3357e91f166fb9bcf10f172ece" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.ui.SweepView.openRun</definition>
+        <argsstring>(Connection c, ActiveSweep sweep, ContextConfig cfg, int budget, int workers, int pool, double exploration, String oracleVersion)</argsstring>
+        <name>openRun</name>
+        <qualifiedname>dumbmachine.ui.SweepView.openRun</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1learning_1_1_active_sweep" kindref="compound">ActiveSweep</ref></type>
+          <declname>sweep</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1ui_1_1_sweep_view_1afc94ae67f2fbcd5dc556c8352c8de6b5" kindref="member">ContextConfig</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>budget</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>workers</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>pool</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>exploration</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Resume the newest incomplete run in the context, else create a fresh one. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="215" column="25" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="215" bodyend="220"/>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1afc94ae67f2fbcd5dc556c8352c8de6b5" compoundref="_sweep_view_8java" startline="323" endline="325">dumbmachine.ui.SweepView.ContextConfig</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1a6b81fc3e6111a0cc45e789d0889804cb" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>static boolean dumbmachine.ui.SweepView.resumed</definition>
+        <argsstring>(Connection c, long runId)</argsstring>
+        <name>resumed</name>
+        <qualifiedname>dumbmachine.ui.SweepView.resumed</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>runId</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="221" column="28" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="221" bodyend="223"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1ae6915a77d542f8b6a07a61d4d86867a2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1ui_1_1_sweep_view_1a81596e2b65f9caddc23c82a776db8470" kindref="member">Metadata</ref></type>
+        <definition>static Metadata dumbmachine.ui.SweepView.metadata</definition>
+        <argsstring>(Path db)</argsstring>
+        <name>metadata</name>
+        <qualifiedname>dumbmachine.ui.SweepView.metadata</qualifiedname>
+        <param>
+          <type>Path</type>
+          <declname>db</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>FX-thread metadata only (no connection-bound classifier/oracle). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="226" column="29" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="226" bodyend="238"/>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa65cc5662ea5d4fb44ee9ed252cf6d5d" compoundref="_sweep_view_8java" startline="299" endline="301">dumbmachine.ui.SweepView.configuredHead</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a53b3c384743d64784d7a88bfc45cfd73" compoundref="_learning_context_8java" startline="24" endline="24">dumbmachine.learning.LearningContext.LearningContext</references>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1a81596e2b65f9caddc23c82a776db8470" compoundref="_sweep_view_8java" startline="322" endline="322">dumbmachine.ui.SweepView.Metadata</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_database_1ace032761115b9e335c400e38a3db7670" compoundref="_database_8java" startline="13" endline="17">dumbmachine.persistence.Database.open</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a8fbc18dce039b783277873dc9197ffd6" compoundref="_open_router_oracle_8java" startline="32" endline="32">dumbmachine.oracle.OpenRouterOracle.versionFor</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a6a6f6027d3971c48f009172fa9919b90" compoundref="_sweep_view_8java" startline="43" endline="197">dumbmachine.ui.SweepView.open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1ui_1_1_sweep_view_1afc94ae67f2fbcd5dc556c8352c8de6b5" kindref="member">ContextConfig</ref></type>
+        <definition>static ContextConfig dumbmachine.ui.SweepView.contextConfig</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>contextConfig</name>
+        <qualifiedname>dumbmachine.ui.SweepView.contextConfig</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Build the full worker config on a live connection that stays open for the run. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="241" column="34" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="241" bodyend="289"/>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1a9047a220560926931b97472f752abc53" compoundref="_sweep_view_8java" startline="302" endline="306">dumbmachine.ui.SweepView.confidences</references>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1ac5115a1cfd22065f7adf63417b1e9ba3" compoundref="_sweep_view_8java" startline="290" endline="298">dumbmachine.ui.SweepView.configuredLearner</references>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1afc94ae67f2fbcd5dc556c8352c8de6b5" compoundref="_sweep_view_8java" startline="323" endline="325">dumbmachine.ui.SweepView.ContextConfig</references>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1a6818b67d36107ffd7a5b1d5c8e26c83b" compoundref="_sweep_view_8java" startline="307" endline="316">dumbmachine.ui.SweepView.fragmentIds</references>
+        <references refid="classdumbmachine_1_1learning_1_1_learning_context_1a53b3c384743d64784d7a88bfc45cfd73" compoundref="_learning_context_8java" startline="24" endline="24">dumbmachine.learning.LearningContext.LearningContext</references>
+        <references refid="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" compoundref="_rule_bank_8java" startline="17" endline="38">dumbmachine.generation.RuleBank.load</references>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1ab91ae118672cab83e88ab9e1f7f00116" compoundref="_population_store_8java" startline="20" endline="20">dumbmachine.population.PopulationStore.PopulationStore</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a022a2cf975b3bba7f35f2acc081669f2" compoundref="_prediction_cache_8java" startline="23" endline="23">dumbmachine.learning.PredictionCache.Prediction</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1af4945f2eb88866338bd2876fe6092fb8" compoundref="_prediction_cache_8java" startline="26" endline="26">dumbmachine.learning.PredictionCache.PredictionCache</references>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1abd9d7fafe3a02d149c64d5543deebf3f" compoundref="_sweep_view_8java" startline="317" endline="321">dumbmachine.ui.SweepView.queryIds</references>
+        <references refid="classdumbmachine_1_1learning_1_1_prediction_cache_1a83074c14a9db8ad6082adcbca8538379" compoundref="_prediction_cache_8java" startline="30" endline="38">dumbmachine.learning.PredictionCache.rulesHash</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" compoundref="_sql_8java" startline="58" endline="63">dumbmachine.persistence.Sql.string</references>
+        <references refid="classdumbmachine_1_1oracle_1_1_open_router_oracle_1a8fbc18dce039b783277873dc9197ffd6" compoundref="_open_router_oracle_8java" startline="32" endline="32">dumbmachine.oracle.OpenRouterOracle.versionFor</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1ac5115a1cfd22065f7adf63417b1e9ba3" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" kindref="member">PopulationStore.Learner</ref></type>
+        <definition>static PopulationStore.Learner dumbmachine.ui.SweepView.configuredLearner</definition>
+        <argsstring>(List&lt; PopulationStore.Learner &gt; learners)</argsstring>
+        <name>configuredLearner</name>
+        <qualifiedname>dumbmachine.ui.SweepView.configuredLearner</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" kindref="member">PopulationStore.Learner</ref> &gt;</type>
+          <declname>learners</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="290" column="43" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="290" bodyend="298"/>
+        <references refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" compoundref="_population_store_8java" startline="17" endline="18">dumbmachine.population.PopulationStore.Learner</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa65cc5662ea5d4fb44ee9ed252cf6d5d" compoundref="_sweep_view_8java" startline="299" endline="301">dumbmachine.ui.SweepView.configuredHead</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1aa65cc5662ea5d4fb44ee9ed252cf6d5d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>static long dumbmachine.ui.SweepView.configuredHead</definition>
+        <argsstring>(List&lt; PopulationStore.Learner &gt; learners)</argsstring>
+        <name>configuredHead</name>
+        <qualifiedname>dumbmachine.ui.SweepView.configuredHead</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1population_1_1_population_store_1adfa70c9e4e12d614c24e70d4fb42d3fa" kindref="member">PopulationStore.Learner</ref> &gt;</type>
+          <declname>learners</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="299" column="25" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="299" bodyend="301"/>
+        <references refid="classdumbmachine_1_1ui_1_1_sweep_view_1ac5115a1cfd22065f7adf63417b1e9ba3" compoundref="_sweep_view_8java" startline="290" endline="298">dumbmachine.ui.SweepView.configuredLearner</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1ae6915a77d542f8b6a07a61d4d86867a2" compoundref="_sweep_view_8java" startline="226" endline="238">dumbmachine.ui.SweepView.metadata</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1a9047a220560926931b97472f752abc53" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Map&lt; Long, Double &gt;</type>
+        <definition>static Map&lt; Long, Double &gt; dumbmachine.ui.SweepView.confidences</definition>
+        <argsstring>(RuleBank.Bank bank)</argsstring>
+        <name>confidences</name>
+        <qualifiedname>dumbmachine.ui.SweepView.confidences</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_rule_bank_1a56709bb17f5e4986ea80c63f0a377e15" kindref="member">RuleBank.Bank</ref></type>
+          <declname>bank</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="302" column="24" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="302" bodyend="306"/>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1a6818b67d36107ffd7a5b1d5c8e26c83b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Long &gt;</type>
+        <definition>static List&lt; Long &gt; dumbmachine.ui.SweepView.fragmentIds</definition>
+        <argsstring>(Connection c, String contextKey)</argsstring>
+        <name>fragmentIds</name>
+        <qualifiedname>dumbmachine.ui.SweepView.fragmentIds</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="307" column="25" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="307" bodyend="316"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1ui_1_1_sweep_view_1abd9d7fafe3a02d149c64d5543deebf3f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; Long &gt;</type>
+        <definition>static List&lt; Long &gt; dumbmachine.ui.SweepView.queryIds</definition>
+        <argsstring>(Connection c, String contextKey)</argsstring>
+        <name>queryIds</name>
+        <qualifiedname>dumbmachine.ui.SweepView.queryIds</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <exceptions> throws java.sql.SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/ui/SweepView.java" line="317" column="25" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="317" bodyend="321"/>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" compoundref="_sweep_view_8java" startline="241" endline="289">dumbmachine.ui.SweepView.contextConfig</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Machine-owned active sweep (Phase 4): pick a budget and the sweep selects the experiments, judges them through the configured oracle, grows the frontier and records every pair. <ref refid="classdumbmachine_1_1persistence_1_1_database" kindref="compound">Database</ref> and CLIPS work stay off the FX thread; counts stream into the batch log and a rendered report lands on completion. Honest states (active/paused/complete/failed) are shown throughout. </para>
+<para>Worker-owned context (INTEGRATION_COMPLETION §2.B defect 3): the classifier/oracle are built inside the worker task on a connection that stays open for the whole run, never on a connection closed when <javadoccode>metadata</javadoccode> returns. The context is cold-started from imported TRAIN corpus material (<ref refid="classdumbmachine_1_1learning_1_1_corpus_bootstrap" kindref="compound">CorpusBootstrap</ref>) before the pools are populated, the configured learner is selected (not silently the first), and an existing incomplete run in the context is resumed rather than always starting a fresh one. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/ui/SweepView.java" line="31" column="13" bodyfile="src/main/java/dumbmachine/ui/SweepView.java" bodystart="31" bodyend="326"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa70ce06d66b5c70c0200a6546f9834c2" prot="public" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>clearScriptedProviders</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1a9047a220560926931b97472f752abc53" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>confidences</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa65cc5662ea5d4fb44ee9ed252cf6d5d" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>configuredHead</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1ac5115a1cfd22065f7adf63417b1e9ba3" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>configuredLearner</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1afc94ae67f2fbcd5dc556c8352c8de6b5" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>ContextConfig</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1a39c9b147b5facc145a319e452338dbf4" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>contextConfig</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1a6818b67d36107ffd7a5b1d5c8e26c83b" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>fragmentIds</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa8f5a0ea7d190893b55cc3c7b52a7acb" prot="public" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>injectScriptedProviders</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1a81596e2b65f9caddc23c82a776db8470" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>Metadata</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1ae6915a77d542f8b6a07a61d4d86867a2" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>metadata</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1a6a6f6027d3971c48f009172fa9919b90" prot="public" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>open</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1a76ce5f3357e91f166fb9bcf10f172ece" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>openRun</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1abd9d7fafe3a02d149c64d5543deebf3f" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>queryIds</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1aa7f00649e823371e6909cc4f352240b4" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>refreshSessionBudgetLabel</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1af172764b8d48d9386dfccdee1e05a95a" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>renderCounts</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1a6b81fc3e6111a0cc45e789d0889804cb" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>resumed</name></member>
+      <member refid="classdumbmachine_1_1ui_1_1_sweep_view_1aac37d81167dba1e2ad13b5170e40ee70" prot="private" virt="non-virtual"><scope>dumbmachine::ui::SweepView</scope><name>SweepView</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

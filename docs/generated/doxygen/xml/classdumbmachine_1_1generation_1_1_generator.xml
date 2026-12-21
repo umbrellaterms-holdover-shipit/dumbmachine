@@ -1,0 +1,465 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1generation_1_1_generator" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::generation::Generator</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1generation_1_1_generator_1afd80da092694892a9b31334ef15688a0" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.generation.Generator.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.generation.Generator.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="35" column="30" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="35" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" compoundref="_generator_8java" startline="41" endline="200">dumbmachine.generation.Generator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" compoundref="_generator_8java" startline="36" endline="36">dumbmachine.generation.Generator.Generator</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1a881594f056920bb1052b7e9162f0154e" compoundref="_generator_8java" startline="211" endline="221">dumbmachine.generation.Generator.recordRaw</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.Generator.Request</definition>
+        <argsstring>(long version, long seed, int pool, int depth, int minTokens, int maxTokens, int firingCap, int resultCap, long color, List&lt; String &gt; required, Map&lt; Integer, String &gt; positions, Duration timeout)</argsstring>
+        <name>Request</name>
+        <qualifiedname>dumbmachine.generation.Generator.Request</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>pool</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>depth</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>minTokens</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxTokens</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>firingCap</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>resultCap</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>color</declname>
+        </param>
+        <param>
+          <type>List&lt; String &gt;</type>
+          <declname>required</declname>
+        </param>
+        <param>
+          <type>Map&lt; Integer, String &gt;</type>
+          <declname>positions</declname>
+        </param>
+        <param>
+          <type>Duration</type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="13" column="19" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="13" bodyend="22"/>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <referencedby refid="classdumbmachine_1_1_gate_e_ui_smoke_1a32fcd0c69d7d9ce3dccdb72dcacd3ce1" compoundref="_gate_e_ui_smoke_8java" startline="128" endline="180">dumbmachine.GateEUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1aae9a38159067962a77587f3613de6786" compoundref="_generator_8java" startline="201" endline="209">dumbmachine.generation.Generator.collect</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1a0ddb7071582a3d8977163a0e7210ec2b" compoundref="_benchmark_8java" startline="12" endline="21">dumbmachine.evaluation.Benchmark.Config</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1aa0855943b0610c5872a0b9106c9736ee" compoundref="_contract_service_8java" startline="299" endline="350">dumbmachine.api.ContractService.executeLegacy</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1a0f4d52a4b0c771531eb9f507c2ac8c78" compoundref="_generator_8java" startline="37" endline="39">dumbmachine.generation.Generator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" compoundref="_generator_8java" startline="41" endline="200">dumbmachine.generation.Generator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1_discovery_test_1aeb8fa40c06766f3a17fabc023fa1660c" compoundref="_discovery_test_8java" startline="92" endline="136">dumbmachine.DiscoveryTest.generationAndRecursion</referencedby>
+        <referencedby refid="classdumbmachine_1_1discovery_1_1_discovery_main_1a13f910cb4252990b7868a07b90ee307d" compoundref="_discovery_main_8java" startline="41" endline="184">dumbmachine.discovery.DiscoveryMain.handleLine</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a38cd6307643598626437350ee90f56e9" compoundref="_unified_engine_test_8java" startline="86" endline="124">dumbmachine.UnifiedEngineTest.legacyIdentityAndReplay</referencedby>
+        <referencedby refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" compoundref="_cold_start_acceptance_test_8java" startline="30" endline="149">dumbmachine.ColdStartAcceptanceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_generation_test_1ac3f4d77ea9921433d24d82e0259e9314" compoundref="_generation_test_8java" startline="11" endline="30">dumbmachine.GenerationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" compoundref="_unified_engine_test_8java" startline="126" endline="150">dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_c_mechanics_test_1a12aede746b5150600ee313bffb084fe0" compoundref="_gate_c_mechanics_test_8java" startline="80" endline="92">dumbmachine.GateCMechanicsTest.produce</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" compoundref="_unified_engine_test_8java" startline="173" endline="184">dumbmachine.UnifiedEngineTest.recursionAndReuse</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" compoundref="_unified_engine_test_8java" startline="152" endline="171">dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1ab1e4530a02005dfbefa15131298f3fbe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.Generator.Output</definition>
+        <argsstring>(long fragment, Long derivation, String surface, List&lt; String &gt; tokens, long color, String trace, int observedSlots, int predictedSlots)</argsstring>
+        <name>Output</name>
+        <qualifiedname>dumbmachine.generation.Generator.Output</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>fragment</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>derivation</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>surface</declname>
+        </param>
+        <param>
+          <type>List&lt; String &gt;</type>
+          <declname>tokens</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>color</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>trace</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>observedSlots</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>predictedSlots</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><javadoccode>observedSlots</javadoccode>/<javadoccode>predictedSlots</javadoccode> count the immediate slot bindings of the output&apos;s top composition that are filled by a seed (verified/provenance membership, basis OBSERVED/ PROVENANCE) versus by a composed child (derived color, basis INFERRED — predicted compatibility from an executable color). A sentence output is admitted even when every slot is predicted; the basis is carried honestly (plan Section 7). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="28" column="19" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="28" bodyend="29"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1aae9a38159067962a77587f3613de6786" compoundref="_generator_8java" startline="201" endline="209">dumbmachine.generation.Generator.collect</referencedby>
+        <referencedby refid="classdumbmachine_1_1ui_1_1_generator_view_1aaa285802a74ea4b1c2655ac282f3feee" compoundref="_generator_view_8java" startline="21" endline="151">dumbmachine.ui.GeneratorView.open</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_e_ui_smoke_1ad6067b4b4e70ba78331ca3fe4152ec5f" compoundref="_gate_e_ui_smoke_8java" startline="222" endline="226">dumbmachine.GateEUiSmoke.outputs</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1aa18ac255151d558c0efa95281dc5d3ae" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.Generator.Result</definition>
+        <argsstring>(List&lt; Output &gt; outputs, long firings, int candidates, int uniqueSurfaces, long intermediateFragments, long reusedIntermediates, boolean truncated, String status)</argsstring>
+        <name>Result</name>
+        <qualifiedname>dumbmachine.generation.Generator.Result</qualifiedname>
+        <param>
+          <type>List&lt; <ref refid="classdumbmachine_1_1generation_1_1_generator_1ab1e4530a02005dfbefa15131298f3fbe" kindref="member">Output</ref> &gt;</type>
+          <declname>outputs</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>firings</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>candidates</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>uniqueSurfaces</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>intermediateFragments</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>reusedIntermediates</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>truncated</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>status</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="30" column="19" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="30" bodyend="31"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1a0f4d52a4b0c771531eb9f507c2ac8c78" compoundref="_generator_8java" startline="37" endline="39">dumbmachine.generation.Generator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" compoundref="_generator_8java" startline="41" endline="200">dumbmachine.generation.Generator.generate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.generation.Generator.Generator</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>Generator</name>
+        <qualifiedname>dumbmachine.generation.Generator.Generator</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="36" column="12" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="36" bodyend="36"/>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1afd80da092694892a9b31334ef15688a0" compoundref="_generator_8java" startline="35">dumbmachine.generation.Generator.c</references>
+        <referencedby refid="classdumbmachine_1_1_gate_e_ui_smoke_1a32fcd0c69d7d9ce3dccdb72dcacd3ce1" compoundref="_gate_e_ui_smoke_8java" startline="128" endline="180">dumbmachine.GateEUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1api_1_1_contract_service_1aa0855943b0610c5872a0b9106c9736ee" compoundref="_contract_service_8java" startline="299" endline="350">dumbmachine.api.ContractService.executeLegacy</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_sentence_generator_1a49e5a0c50e4712a2233bfc700db4d50f" compoundref="_sentence_generator_8java" startline="84" endline="111">dumbmachine.generation.SentenceGenerator.generate</referencedby>
+        <referencedby refid="classdumbmachine_1_1discovery_1_1_discovery_1a93586f9bde4b2b523c722c26dbb52df4" compoundref="_discovery_8java" startline="230" endline="244">dumbmachine.discovery.Discovery.generationBranches</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a38cd6307643598626437350ee90f56e9" compoundref="_unified_engine_test_8java" startline="86" endline="124">dumbmachine.UnifiedEngineTest.legacyIdentityAndReplay</referencedby>
+        <referencedby refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" compoundref="_cold_start_acceptance_test_8java" startline="30" endline="149">dumbmachine.ColdStartAcceptanceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_generation_test_1ac3f4d77ea9921433d24d82e0259e9314" compoundref="_generation_test_8java" startline="11" endline="30">dumbmachine.GenerationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a7494b78e18697b36b97136466886b342" compoundref="_unified_engine_test_8java" startline="126" endline="150">dumbmachine.UnifiedEngineTest.overlappingAndLearnedColor</referencedby>
+        <referencedby refid="classdumbmachine_1_1evaluation_1_1_benchmark_1aa7c4ba493f4beb8a560153b072da5f5d" compoundref="_benchmark_8java" startline="39" endline="47">dumbmachine.evaluation.Benchmark.prepare</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_c_mechanics_test_1a12aede746b5150600ee313bffb084fe0" compoundref="_gate_c_mechanics_test_8java" startline="80" endline="92">dumbmachine.GateCMechanicsTest.produce</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1a3adeda3c9ec4f508ae4eb20665bf98b9" compoundref="_unified_engine_test_8java" startline="173" endline="184">dumbmachine.UnifiedEngineTest.recursionAndReuse</referencedby>
+        <referencedby refid="classdumbmachine_1_1_unified_engine_test_1aa736553968a192699bb576fd1d34accb" compoundref="_unified_engine_test_8java" startline="152" endline="171">dumbmachine.UnifiedEngineTest.repetitionInDistinctPositions</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1a0f4d52a4b0c771531eb9f507c2ac8c78" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1generation_1_1_generator_1aa18ac255151d558c0efa95281dc5d3ae" kindref="member">Result</ref></type>
+        <definition>Result dumbmachine.generation.Generator.generate</definition>
+        <argsstring>(Request r)</argsstring>
+        <name>generate</name>
+        <qualifiedname>dumbmachine.generation.Generator.generate</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" kindref="member">Request</ref></type>
+          <declname>r</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="37" column="19" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="37" bodyend="39"/>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a0f4d52a4b0c771531eb9f507c2ac8c78" compoundref="_generator_8java" startline="37" endline="39">dumbmachine.generation.Generator.generate</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1aa18ac255151d558c0efa95281dc5d3ae" compoundref="_generator_8java" startline="30" endline="31">dumbmachine.generation.Generator.Result</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1a0f4d52a4b0c771531eb9f507c2ac8c78" compoundref="_generator_8java" startline="37" endline="39">dumbmachine.generation.Generator.generate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1generation_1_1_generator_1aa18ac255151d558c0efa95281dc5d3ae" kindref="member">Result</ref></type>
+        <definition>Result dumbmachine.generation.Generator.generate</definition>
+        <argsstring>(Request r, Set&lt; Long &gt; excludedRules, boolean composedOnly)</argsstring>
+        <name>generate</name>
+        <qualifiedname>dumbmachine.generation.Generator.generate</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" kindref="member">Request</ref></type>
+          <declname>r</declname>
+        </param>
+        <param>
+          <type>Set&lt; Long &gt;</type>
+          <declname>excludedRules</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>composedOnly</declname>
+        </param>
+        <exceptions> throws Exception</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Ablation excludes rules without changing the sealed source version. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="41" column="19" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="41" bodyend="200"/>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1afd80da092694892a9b31334ef15688a0" compoundref="_generator_8java" startline="35">dumbmachine.generation.Generator.c</references>
+        <references refid="classdumbmachine_1_1clips_1_1_composition_runner_1a87719558f33ce89ed7567bd73bd29965" compoundref="_composition_runner_8java" startline="42" endline="45">dumbmachine.clips.CompositionRunner.classify</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1aae9a38159067962a77587f3613de6786" compoundref="_generator_8java" startline="201" endline="209">dumbmachine.generation.Generator.collect</references>
+        <references refid="namespacedumbmachine_1_1clips_1a396c0cec248d65df3d11b6119bb7d26d" compoundref="_composition_rule_8java" startline="45" endline="451">dumbmachine.clips.CompositionRule</references>
+        <references refid="classdumbmachine_1_1telemetry_1_1_session_telemetry_1a5436b4b32c5680bdcaf4eb4e0730e550" compoundref="_session_telemetry_8java" startline="86" endline="89">dumbmachine.telemetry.SessionTelemetry.event</references>
+        <references refid="classdumbmachine_1_1clips_1_1_composition_runner_1ac1c9ea56c832dda8dee500352434f1e5" compoundref="_composition_runner_8java" startline="22" endline="22">dumbmachine.clips.CompositionRunner.Fact</references>
+        <references refid="classdumbmachine_1_1fragments_1_1_fragments_1ac217f53dfa670f2f1fb1f2622ce1a5b0" compoundref="_fragments_8java" startline="16" endline="16">dumbmachine.fragments.Fragments.Fragments</references>
+        <references refid="classdumbmachine_1_1generation_1_1_rule_bank_1a7e1662007c455fb2665cd0b0ba5ecc3d" compoundref="_rule_bank_8java" startline="17" endline="38">dumbmachine.generation.RuleBank.load</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a00bde45388f77a0d2a48dc5c01856fb1" compoundref="_generator_8java" startline="34" endline="34">dumbmachine.generation.Generator.Node</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a881594f056920bb1052b7e9162f0154e" compoundref="_generator_8java" startline="211" endline="221">dumbmachine.generation.Generator.recordRaw</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ae352d5488ad6ae291ad6d95bed13e603" compoundref="_tokenizer_8java" startline="26" endline="35">dumbmachine.corpus.Tokenizer.render</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1aa18ac255151d558c0efa95281dc5d3ae" compoundref="_generator_8java" startline="30" endline="31">dumbmachine.generation.Generator.Result</references>
+        <references refid="classdumbmachine_1_1clips_1_1_composition_runner_1a7ec984196596dc0eb1b218a55e00b42a" compoundref="_composition_runner_8java" startline="33" endline="36">dumbmachine.clips.CompositionRunner.run</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1a00bde45388f77a0d2a48dc5c01856fb1" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.generation.Generator.Node</definition>
+        <argsstring>(long handle, long fragment, Long derivation, List&lt; String &gt; tokens, int depth, Set&lt; Long &gt; colors, String trace, String material, int observedSlots, int predictedSlots, boolean inferredColor)</argsstring>
+        <name>Node</name>
+        <qualifiedname>dumbmachine.generation.Generator.Node</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragment</declname>
+        </param>
+        <param>
+          <type>Long</type>
+          <declname>derivation</declname>
+        </param>
+        <param>
+          <type>List&lt; String &gt;</type>
+          <declname>tokens</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>depth</declname>
+        </param>
+        <param>
+          <type>Set&lt; Long &gt;</type>
+          <declname>colors</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>trace</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>material</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>observedSlots</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>predictedSlots</declname>
+        </param>
+        <param>
+          <type>boolean</type>
+          <declname>inferredColor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>material: exact output material for canonical sequence rules (literals concatenated byte-for-byte); null on legacy token-surface fragments whose surface renders from tokens. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="34" column="20" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="34" bodyend="34"/>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1aae9a38159067962a77587f3613de6786" compoundref="_generator_8java" startline="201" endline="209">dumbmachine.generation.Generator.collect</referencedby>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" compoundref="_generator_8java" startline="41" endline="200">dumbmachine.generation.Generator.generate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1a881594f056920bb1052b7e9162f0154e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.generation.Generator.recordRaw</definition>
+        <argsstring>(long version, long rule, long fragment, String signature, java.util.List&lt; Long &gt; childFragments, java.util.List&lt; Long &gt; childDerivations)</argsstring>
+        <name>recordRaw</name>
+        <qualifiedname>dumbmachine.generation.Generator.recordRaw</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>rule</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragment</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>signature</declname>
+        </param>
+        <param>
+          <type>java.util.List&lt; Long &gt;</type>
+          <declname>childFragments</declname>
+        </param>
+        <param>
+          <type>java.util.List&lt; Long &gt;</type>
+          <declname>childDerivations</declname>
+        </param>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Persist one derivation with position-keyed element children (literal fragments as leaves). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="211" column="18" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="211" bodyend="221"/>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1afd80da092694892a9b31334ef15688a0" compoundref="_generator_8java" startline="35">dumbmachine.generation.Generator.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" compoundref="_generator_8java" startline="41" endline="200">dumbmachine.generation.Generator.generate</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1generation_1_1_generator_1aae9a38159067962a77587f3613de6786" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void dumbmachine.generation.Generator.collect</definition>
+        <argsstring>(Node n, Request r, Map&lt; String, Output &gt; results, Set&lt; String &gt; surfaces)</argsstring>
+        <name>collect</name>
+        <qualifiedname>dumbmachine.generation.Generator.collect</qualifiedname>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_generator_1a00bde45388f77a0d2a48dc5c01856fb1" kindref="member">Node</ref></type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type><ref refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" kindref="member">Request</ref></type>
+          <declname>r</declname>
+        </param>
+        <param>
+          <type>Map&lt; String, <ref refid="classdumbmachine_1_1generation_1_1_generator_1ab1e4530a02005dfbefa15131298f3fbe" kindref="member">Output</ref> &gt;</type>
+          <declname>results</declname>
+        </param>
+        <param>
+          <type>Set&lt; String &gt;</type>
+          <declname>surfaces</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/generation/Generator.java" line="201" column="25" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="201" bodyend="209"/>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a00bde45388f77a0d2a48dc5c01856fb1" compoundref="_generator_8java" startline="34" endline="34">dumbmachine.generation.Generator.Node</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1ab1e4530a02005dfbefa15131298f3fbe" compoundref="_generator_8java" startline="28" endline="29">dumbmachine.generation.Generator.Output</references>
+        <references refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ae352d5488ad6ae291ad6d95bed13e603" compoundref="_tokenizer_8java" startline="26" endline="35">dumbmachine.corpus.Tokenizer.render</references>
+        <references refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" compoundref="_generator_8java" startline="13" endline="22">dumbmachine.generation.Generator.Request</references>
+        <referencedby refid="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" compoundref="_generator_8java" startline="41" endline="200">dumbmachine.generation.Generator.generate</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/generation/Generator.java" line="12" column="13" bodyfile="src/main/java/dumbmachine/generation/Generator.java" bodystart="12" bodyend="222"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1afd80da092694892a9b31334ef15688a0" prot="private" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1aae9a38159067962a77587f3613de6786" prot="private" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>collect</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1a0f4d52a4b0c771531eb9f507c2ac8c78" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>generate</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1ad35a48ae0f8ee0865664bdbf17c8dfb6" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>generate</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1a8077d8db0fe9e1d1ad6158af587f2810" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>Generator</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1a00bde45388f77a0d2a48dc5c01856fb1" prot="private" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>Node</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1ab1e4530a02005dfbefa15131298f3fbe" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>Output</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1a881594f056920bb1052b7e9162f0154e" prot="private" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>recordRaw</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1a65dcca4c37c80b36de37b82723744089" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>Request</name></member>
+      <member refid="classdumbmachine_1_1generation_1_1_generator_1aa18ac255151d558c0efa95281dc5d3ae" prot="public" virt="non-virtual"><scope>dumbmachine::generation::Generator</scope><name>Result</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

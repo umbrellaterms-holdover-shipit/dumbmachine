@@ -1,0 +1,25 @@
+var classdumbmachine_1_1corpus_1_1_source_files =
+[
+    [ "SourceFiles", "classdumbmachine_1_1corpus_1_1_source_files.html#a6c2533db2bc8ad38ae5e13a93cde63ad", null ],
+    [ "bytes", "classdumbmachine_1_1corpus_1_1_source_files.html#ac842f1146ae30bb6fe0f2c5df3442d6b", null ],
+    [ "decode", "classdumbmachine_1_1corpus_1_1_source_files.html#a9cc28614d83d98586714fd7b74fde77c", null ],
+    [ "Decoded", "classdumbmachine_1_1corpus_1_1_source_files.html#aa238e2f6a8d7ca8ea33e3c25f1821e44", null ],
+    [ "decodeStrictOr", "classdumbmachine_1_1corpus_1_1_source_files.html#af6b73c391df91e27d1f844ca012ecd35", null ],
+    [ "decodeText", "classdumbmachine_1_1corpus_1_1_source_files.html#a7207017d284dac533f2d12b4169ec957", null ],
+    [ "file", "classdumbmachine_1_1corpus_1_1_source_files.html#ae7afbc54695c867681a21c48c62f66e7", null ],
+    [ "FileRow", "classdumbmachine_1_1corpus_1_1_source_files.html#aea022e34264babb4eb8f25834f7dd6b2", null ],
+    [ "files", "classdumbmachine_1_1corpus_1_1_source_files.html#ab81ed32a6046eb5755603075be8676b0", null ],
+    [ "len", "classdumbmachine_1_1corpus_1_1_source_files.html#a7133a8e258bf1e3819b83e85e4304acb", null ],
+    [ "lineRanges", "classdumbmachine_1_1corpus_1_1_source_files.html#a50be65ad8e68f29b8fa4070e6e091958", null ],
+    [ "registerSpan", "classdumbmachine_1_1corpus_1_1_source_files.html#aa7fa8401af4732d98c8e7ba7536ef2e8", null ],
+    [ "registerSpan", "classdumbmachine_1_1corpus_1_1_source_files.html#abafed5e56d1a3a00233b4b7ded0455e3", null ],
+    [ "registerSpanInTransaction", "classdumbmachine_1_1corpus_1_1_source_files.html#afb18de3396d4451e6fa39b6b76457fb4", null ],
+    [ "segments", "classdumbmachine_1_1corpus_1_1_source_files.html#ab259967a1a93640a6ad39ad664ac1cd9", null ],
+    [ "sha256", "classdumbmachine_1_1corpus_1_1_source_files.html#a35898642b683533e59abc821533c3bbf", null ],
+    [ "sliceBytes", "classdumbmachine_1_1corpus_1_1_source_files.html#a3c7e1348ce2ac16f8a9876a4ad33455b", null ],
+    [ "sliceText", "classdumbmachine_1_1corpus_1_1_source_files.html#a2c78bde5f10ebe416cd407756163724b", null ],
+    [ "Span", "classdumbmachine_1_1corpus_1_1_source_files.html#abeaa202c8fada16c114f5fb8fc122294", null ],
+    [ "span", "classdumbmachine_1_1corpus_1_1_source_files.html#af80bde70cee1833ea09c7d97d72c318a", null ],
+    [ "text", "classdumbmachine_1_1corpus_1_1_source_files.html#a23ed08552658f3c7f2aec2b7f69e96e0", null ],
+    [ "c", "classdumbmachine_1_1corpus_1_1_source_files.html#a84f8366dd612c2aa1a6edd8815885ebe", null ]
+];

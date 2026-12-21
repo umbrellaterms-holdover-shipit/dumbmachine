@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="interfacedumbmachine_1_1persistence_1_1_sql_1_1_work" kind="interface" language="Java" prot="public">
+    <compoundname>dumbmachine::persistence::Sql::Work</compoundname>
+    <templateparamlist>
+      <param>
+        <type>T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="interfacedumbmachine_1_1persistence_1_1_sql_1_1_work_1accd1122e2d2b8b24f2ce87d1614f5206" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>T</type>
+        <definition>T dumbmachine.persistence.Sql.Work&lt; T &gt;.run</definition>
+        <argsstring>()</argsstring>
+        <name>run</name>
+        <qualifiedname>dumbmachine.persistence.Sql.Work.run</qualifiedname>
+        <exceptions> throws SQLException</exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/persistence/Sql.java" line="8" column="30"/>
+        <references refid="interfacedumbmachine_1_1persistence_1_1_sql_1_1_work_1accd1122e2d2b8b24f2ce87d1614f5206">dumbmachine.persistence.Sql.Work&lt; T &gt;.run</references>
+        <referencedby refid="interfacedumbmachine_1_1persistence_1_1_sql_1_1_work_1accd1122e2d2b8b24f2ce87d1614f5206">dumbmachine.persistence.Sql.Work&lt; T &gt;.run</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/persistence/Sql.java" line="8" column="23" bodyfile="src/main/java/dumbmachine/persistence/Sql.java" bodystart="8" bodyend="8"/>
+    <listofallmembers>
+      <member refid="interfacedumbmachine_1_1persistence_1_1_sql_1_1_work_1accd1122e2d2b8b24f2ce87d1614f5206" prot="public" virt="non-virtual"><scope>dumbmachine::persistence::Sql::Work</scope><name>run</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

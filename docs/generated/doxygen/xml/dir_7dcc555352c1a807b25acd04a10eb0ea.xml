@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_7dcc555352c1a807b25acd04a10eb0ea" kind="dir">
+    <compoundname>src/test-retired/java/dumbmachine</compoundname>
+    <innerfile refid="_author_test_8java">AuthorTest.java</innerfile>
+    <innerfile refid="_gate_d2_scope_test_8java">GateD2ScopeTest.java</innerfile>
+    <innerfile refid="_gate_d_learning_test_8java">GateDLearningTest.java</innerfile>
+    <innerfile refid="_gate_e_source_test_8java">GateESourceTest.java</innerfile>
+    <innerfile refid="_gate_h_online_learning_test_8java">GateHOnlineLearningTest.java</innerfile>
+    <innerfile refid="_improvement_test_8java">ImprovementTest.java</innerfile>
+    <innerfile refid="_multi_learner_test_8java">MultiLearnerTest.java</innerfile>
+    <innerfile refid="_population_ledger_test_8java">PopulationLedgerTest.java</innerfile>
+    <innerfile refid="_population_test_8java">PopulationTest.java</innerfile>
+    <innerfile refid="_quick_learning_test_8java">QuickLearningTest.java</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/test-retired/java/dumbmachine/"/>
+  </compounddef>
+</doxygen>

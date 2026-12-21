@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split" kind="enum" language="Java" prot="public">
+    <compoundname>dumbmachine::corpus::CorpusImporter::Split</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.corpus.CorpusImporter.Split.TRAIN</definition>
+        <argsstring></argsstring>
+        <name>TRAIN</name>
+        <qualifiedname>dumbmachine.corpus.CorpusImporter.Split.TRAIN</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/CorpusImporter.java" line="14" column="22" bodyfile="src/main/java/dumbmachine/corpus/CorpusImporter.java" bodystart="14" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a25d1cbbb0419310302c4eed6b6034e3d" compoundref="_population_test_8java" startline="89" endline="132">dumbmachine.PopulationTest.adoptionOrderingRecoveryAndSampling</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_e_ui_smoke_1a32fcd0c69d7d9ce3dccdb72dcacd3ce1" compoundref="_gate_e_ui_smoke_8java" startline="128" endline="180">dumbmachine.GateEUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_ui_smoke_1a1040830ed04eb2660a26f517eee1ef21" compoundref="_gate_f_ui_smoke_8java" startline="115" endline="124">dumbmachine.GateFUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_continuous_ui_smoke_1aaaf875cc30bb13581e49cdad8ef38812" compoundref="_gate_learn_continuous_ui_smoke_8java" startline="123" endline="138">dumbmachine.GateLearnContinuousUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_lifecycle_ui_smoke_1a203bc6fa5a358b5d873d527f9b41bfe0" compoundref="_gate_learn_lifecycle_ui_smoke_8java" startline="266" endline="281">dumbmachine.GateLearnLifecycleUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_learn_ui_smoke_1a33a00df64f3ac2656fa3e665acd7bfd8" compoundref="_gate_learn_ui_smoke_8java" startline="93" endline="108">dumbmachine.GateLearnUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_sweep_ui_smoke_1a4e5b2e0cd89cfd7d219f753f3a862560" compoundref="_gate_sweep_ui_smoke_8java" startline="107" endline="122">dumbmachine.GateSweepUiSmoke.buildFixture</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_walk_1a0386c9e4f446f04728654b5016427337" compoundref="_coordinator_walk_8java" startline="110" endline="119">dumbmachine.CoordinatorWalk.coldStart</referencedby>
+        <referencedby refid="classdumbmachine_1_1_multi_learner_test_1a9f8e99e7c0e2eed7aadcff9499f83234" compoundref="_multi_learner_test_8java" startline="80" endline="84">dumbmachine.MultiLearnerTest.corpus</referencedby>
+        <referencedby refid="classdumbmachine_1_1_source_corpus_test_1a5e599953c1c02056fdc984f102f533cd" compoundref="_source_corpus_test_8java" startline="178" endline="196">dumbmachine.SourceCorpusTest.englishLinesAndSplits</referencedby>
+        <referencedby refid="classdumbmachine_1_1_author_test_1a95a45053e346ea599cb42996e374160c" compoundref="_author_test_8java" startline="76" endline="102">dumbmachine.AuthorTest.independentSampling</referencedby>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_scale_test_1a53725210fe0cb39a4978a91df4e75e8b" compoundref="_active_sweep_scale_test_8java" startline="27" endline="117">dumbmachine.ActiveSweepScaleTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_test_1aac18b7c107ff729e7ebb7cdc7a368378" compoundref="_active_sweep_test_8java" startline="19" endline="107">dumbmachine.ActiveSweepTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_archive_test_1a17d6b23388cd03a8097aa5be9c300644" compoundref="_archive_test_8java" startline="21" endline="73">dumbmachine.ArchiveTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_author_test_1a556f1d533ed7966451c9d2b911ce8074" compoundref="_author_test_8java" startline="13" endline="74">dumbmachine.AuthorTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_benchmark_test_1a353e62df2916cd623a8267d86dcc8e68" compoundref="_benchmark_test_8java" startline="14" endline="79">dumbmachine.BenchmarkTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_cold_start_acceptance_test_1a89f16b53c312b14794d4f84dbaca3a30" compoundref="_cold_start_acceptance_test_8java" startline="30" endline="149">dumbmachine.ColdStartAcceptanceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_contract_test_1a48a85eea1f827dc898f8023742e6b898" compoundref="_contract_test_8java" startline="22" endline="131">dumbmachine.ContractTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_continuous_test_1aa74d510d2b3d2688d58b8f72269dd5f2" compoundref="_coordinator_continuous_test_8java" startline="27" endline="96">dumbmachine.CoordinatorContinuousTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_coordinator_test_1ab8eb528044a835eb2bd7a65373f73585" compoundref="_coordinator_test_8java" startline="26" endline="109">dumbmachine.CoordinatorTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" compoundref="_corpus_bootstrap_test_8java" startline="18" endline="71">dumbmachine.CorpusBootstrapTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d2_scope_test_1a934634ee5ed8fb758a27412d35497a63" compoundref="_gate_d2_scope_test_8java" startline="33" endline="103">dumbmachine.GateD2ScopeTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_d_learning_test_1a28cb54f5e5ffe3155efc7fb2df38984a" compoundref="_gate_d_learning_test_8java" startline="40">dumbmachine.GateDLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_e_source_test_1aced9edc9116491a8d029b68bc9d3da5c" compoundref="_gate_e_source_test_8java" startline="36" endline="148">dumbmachine.GateESourceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f2_chat_test_1a9ea2fa679423ebc4c3e8a660725d49e4" compoundref="_gate_f2_chat_test_8java" startline="27" endline="138">dumbmachine.GateF2ChatTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_gate_f_chat_test_1ab488cf940ee8df97cb0857559987ca4b" compoundref="_gate_f_chat_test_8java" startline="23" endline="123">dumbmachine.GateFChatTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_improvement_test_1aa9c980f3134188a0d2a5f540b61cdfb4" compoundref="_improvement_test_8java" startline="14" endline="49">dumbmachine.ImprovementTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_learning_context_test_1a6838caf52ad2f5156184194b3edc34fb" compoundref="_learning_context_test_8java" startline="15" endline="83">dumbmachine.LearningContextTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_compare_test_1a18034394dda9fa715046a1a9b8eb1574" compoundref="_population_compare_test_8java" startline="17" endline="72">dumbmachine.PopulationCompareTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a3989d42e55dab59aff3bdb769f723e7b" compoundref="_population_test_8java" startline="16" endline="85">dumbmachine.PopulationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_quick_learning_test_1abcc0d62ccdcfbd3177580423b434be80" compoundref="_quick_learning_test_8java" startline="12" endline="83">dumbmachine.QuickLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_recombination_test_1a97b1e547a96358e09ffaf4afdf0e73eb" compoundref="_recombination_test_8java" startline="15" endline="119">dumbmachine.RecombinationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_repro_continuous_1aadecfa9a54f5de106d3ab7517dfefa3e" compoundref="_repro_continuous_8java" startline="18" endline="70">dumbmachine.ReproContinuous.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_sentence_generation_test_1a4b430bca49b0ee270f6b4d1d3925d07e" compoundref="_sentence_generation_test_8java" startline="21" endline="84">dumbmachine.SentenceGenerationTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_test_1a44b827b67c9eef138cf60112e454329b" compoundref="_population_test_8java" startline="135" endline="160">dumbmachine.PopulationTest.staleAdoptionComparesOwningLineage</referencedby>
+        <referencedby refid="classdumbmachine_1_1_population_ledger_test_1a7c926c1da9569e40c146024cc0041557" compoundref="_population_ledger_test_8java" startline="306" endline="310">dumbmachine.PopulationLedgerTest.train</referencedby>
+        <referencedby refid="classdumbmachine_1_1_source_corpus_test_1ae4e8299b094cadcd9b7d90c9c1f8b8a6" compoundref="_source_corpus_test_8java" startline="124" endline="169">dumbmachine.SourceCorpusTest.transcriptOrderingAndRoles</referencedby>
+        <referencedby refid="classdumbmachine_1_1corpus_1_1_archive_importer_1_1_sentence_writer_1aa894e34908c44f314ea2fe8150253698" compoundref="_archive_importer_8java" startline="104" endline="123">dumbmachine.corpus.ArchiveImporter.SentenceWriter.write</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1ac27af1e7091cbe210355552465a45302" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.corpus.CorpusImporter.Split.DEV</definition>
+        <argsstring></argsstring>
+        <name>DEV</name>
+        <qualifiedname>dumbmachine.corpus.CorpusImporter.Split.DEV</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/CorpusImporter.java" line="14" column="22" bodyfile="src/main/java/dumbmachine/corpus/CorpusImporter.java" bodystart="14" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1ae1be46db97b32c476de57aa2a0783413" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>dumbmachine.corpus.CorpusImporter.Split.TEST</definition>
+        <argsstring></argsstring>
+        <name>TEST</name>
+        <qualifiedname>dumbmachine.corpus.CorpusImporter.Split.TEST</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/corpus/CorpusImporter.java" line="14" column="22" bodyfile="src/main/java/dumbmachine/corpus/CorpusImporter.java" bodystart="14" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1_source_corpus_test_1a5e599953c1c02056fdc984f102f533cd" compoundref="_source_corpus_test_8java" startline="178" endline="196">dumbmachine.SourceCorpusTest.englishLinesAndSplits</referencedby>
+        <referencedby refid="classdumbmachine_1_1_author_test_1a95a45053e346ea599cb42996e374160c" compoundref="_author_test_8java" startline="76" endline="102">dumbmachine.AuthorTest.independentSampling</referencedby>
+        <referencedby refid="classdumbmachine_1_1_author_test_1a556f1d533ed7966451c9d2b911ce8074" compoundref="_author_test_8java" startline="13" endline="74">dumbmachine.AuthorTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_benchmark_test_1a353e62df2916cd623a8267d86dcc8e68" compoundref="_benchmark_test_8java" startline="14" endline="79">dumbmachine.BenchmarkTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_persistence_test_1ae7a25552e4d0e9da8b047f68930dd32c" compoundref="_persistence_test_8java" startline="14" endline="70">dumbmachine.PersistenceTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_source_corpus_test_1ae4e8299b094cadcd9b7d90c9c1f8b8a6" compoundref="_source_corpus_test_8java" startline="124" endline="169">dumbmachine.SourceCorpusTest.transcriptOrderingAndRoles</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/corpus/CorpusImporter.java" line="14" column="11" bodyfile="src/main/java/dumbmachine/corpus/CorpusImporter.java" bodystart="14" bodyend="14"/>
+    <listofallmembers>
+      <member refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1ac27af1e7091cbe210355552465a45302" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::CorpusImporter::Split</scope><name>DEV</name></member>
+      <member refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1ae1be46db97b32c476de57aa2a0783413" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::CorpusImporter::Split</scope><name>TEST</name></member>
+      <member refid="enumdumbmachine_1_1corpus_1_1_corpus_importer_1_1_split_1a1d3ebd51bb124de4a6459cfbef9b54d3" prot="public" virt="non-virtual"><scope>dumbmachine::corpus::CorpusImporter::Split</scope><name>TRAIN</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,550 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="classdumbmachine_1_1learning_1_1_query_store" kind="class" language="Java" prot="public">
+    <compoundname>dumbmachine::learning::QueryStore</compoundname>
+    <innerclass refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_kind" prot="public">dumbmachine::learning::QueryStore::Kind</innerclass>
+    <innerclass refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type" prot="public">dumbmachine::learning::QueryStore::OriginType</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classdumbmachine_1_1learning_1_1_query_store_1a80041f53fe33fcdfd1dbc70336f48646" prot="private" static="no" mutable="no">
+        <type>final Connection</type>
+        <definition>final Connection dumbmachine.learning.QueryStore.c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="23" column="30" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="23" bodyend="-1"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a3fa58a9f7d8af3ce93faf9d70cb14cc5" compoundref="_query_store_8java" startline="134" endline="141">dumbmachine.learning.QueryStore.applicable</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a15b356e10f5ea16c8111b26c85c0956f" compoundref="_query_store_8java" startline="66" endline="84">dumbmachine.learning.QueryStore.create</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1af7c5d159003d46399aaac20576ecbbae" compoundref="_query_store_8java" startline="115" endline="120">dumbmachine.learning.QueryStore.fragmentMaterial</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a1f6d3b54bc6eba81f987feccadf0cd89" compoundref="_query_store_8java" startline="45" endline="51">dumbmachine.learning.QueryStore.get</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1ac12ca3667347f7430530946d25ab3841" compoundref="_query_store_8java" startline="27" endline="35">dumbmachine.learning.QueryStore.originMaterial</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a0038bfd479c94d4b6b9f8de8ea2c95e6" compoundref="_query_store_8java" startline="24" endline="24">dumbmachine.learning.QueryStore.QueryStore</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record dumbmachine.learning.QueryStore.Query</definition>
+        <argsstring>(long id, String contextKey, Kind kind, OriginType originType, long originId, Integer holeStart, Integer holeEnd, int slotMin, int slotMax, String criterion, String oracleVersion)</argsstring>
+        <name>Query</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.Query</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_kind" kindref="compound">Kind</ref></type>
+          <declname>kind</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type" kindref="compound">OriginType</ref></type>
+          <declname>originType</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>originId</declname>
+        </param>
+        <param>
+          <type>Integer</type>
+          <declname>holeStart</declname>
+        </param>
+        <param>
+          <type>Integer</type>
+          <declname>holeEnd</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slotMin</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slotMax</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>criterion</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="19" column="19" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="19" bodyend="21"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a3fa58a9f7d8af3ce93faf9d70cb14cc5" compoundref="_query_store_8java" startline="134" endline="141">dumbmachine.learning.QueryStore.applicable</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a1f6d3b54bc6eba81f987feccadf0cd89" compoundref="_query_store_8java" startline="45" endline="51">dumbmachine.learning.QueryStore.get</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1af23bc0c33808327e5579cf7177122259" compoundref="_query_store_8java" startline="124" endline="131">dumbmachine.learning.QueryStore.isProvenance</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1ab872b9cc82ce161e9f3ad5f73704d664" compoundref="_query_store_8java" startline="143" endline="147">dumbmachine.learning.QueryStore.row</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a5fb008b278703ec1e947d6269ae6744e" compoundref="_query_store_8java" startline="90" endline="104">dumbmachine.learning.QueryStore.substituteBytes</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a0038bfd479c94d4b6b9f8de8ea2c95e6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>dumbmachine.learning.QueryStore.QueryStore</definition>
+        <argsstring>(Connection c)</argsstring>
+        <name>QueryStore</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.QueryStore</qualifiedname>
+        <param>
+          <type>Connection</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="24" column="12" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="24" bodyend="24"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a80041f53fe33fcdfd1dbc70336f48646" compoundref="_query_store_8java" startline="23">dumbmachine.learning.QueryStore.c</references>
+        <referencedby refid="classdumbmachine_1_1constraints_1_1_machine_compose_1a511af6f17c7a8ba5a933a81239537e0b" compoundref="_machine_compose_8java" startline="30" endline="52">dumbmachine.constraints.MachineCompose.build</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_active_sweep_1a54f4b42b2de5e0dd09d54666bdc21b6d" compoundref="_active_sweep_8java" startline="164" endline="198">dumbmachine.learning.ActiveSweep.dispatchBatch</referencedby>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_scale_test_1a53725210fe0cb39a4978a91df4e75e8b" compoundref="_active_sweep_scale_test_8java" startline="27" endline="117">dumbmachine.ActiveSweepScaleTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_test_1aac18b7c107ff729e7ebb7cdc7a368378" compoundref="_active_sweep_test_8java" startline="19" endline="107">dumbmachine.ActiveSweepTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_corpus_bootstrap_test_1a9c465afdbff608b72688f3bd584807a4" compoundref="_corpus_bootstrap_test_8java" startline="18" endline="71">dumbmachine.CorpusBootstrapTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_online_learning_test_1aba942e0fa1ab38d90573ebde6c692c6a" compoundref="_online_learning_test_8java" startline="36" endline="124">dumbmachine.OnlineLearningTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_online_materializer_1afbd29f0d15e1a6f7c9d690059f37fd6d" compoundref="_online_materializer_8java" startline="27" endline="27">dumbmachine.learning.OnlineMaterializer.OnlineMaterializer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1ac12ca3667347f7430530946d25ab3841" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.learning.QueryStore.originMaterial</definition>
+        <argsstring>(OriginType type, long originId)</argsstring>
+        <name>originMaterial</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.originMaterial</qualifiedname>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type" kindref="compound">OriginType</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>originId</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Authoritative exact material of an origin structure (the byte-exact source of truth for holes). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="27" column="19" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="27" bodyend="35"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a80041f53fe33fcdfd1dbc70336f48646" compoundref="_query_store_8java" startline="23">dumbmachine.learning.QueryStore.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a68c1c7704ebb93c7cef72b4a7695fa77" compoundref="_query_store_8java" startline="36" endline="43">dumbmachine.learning.QueryStore.originSql</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1af23bc0c33808327e5579cf7177122259" compoundref="_query_store_8java" startline="124" endline="131">dumbmachine.learning.QueryStore.isProvenance</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_online_materializer_1a8cbe7d94a9e7e492dfe70ddd58692773" compoundref="_online_materializer_8java" startline="33" endline="64">dumbmachine.learning.OnlineMaterializer.materialize</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a5fb008b278703ec1e947d6269ae6744e" compoundref="_query_store_8java" startline="90" endline="104">dumbmachine.learning.QueryStore.substituteBytes</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a843dff92b475ff8ae78f3af60a557f07" compoundref="_query_store_8java" startline="56" endline="64">dumbmachine.learning.QueryStore.validateHole</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a1f6d3b54bc6eba81f987feccadf0cd89" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" kindref="member">Query</ref></type>
+        <definition>Query dumbmachine.learning.QueryStore.get</definition>
+        <argsstring>(long id)</argsstring>
+        <name>get</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.get</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>id</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="45" column="18" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="45" bodyend="51"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a80041f53fe33fcdfd1dbc70336f48646" compoundref="_query_store_8java" startline="23">dumbmachine.learning.QueryStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" compoundref="_query_store_8java" startline="19" endline="21">dumbmachine.learning.QueryStore.Query</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1ab872b9cc82ce161e9f3ad5f73704d664" compoundref="_query_store_8java" startline="143" endline="147">dumbmachine.learning.QueryStore.row</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a843dff92b475ff8ae78f3af60a557f07" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int dumbmachine.learning.QueryStore.validateHole</definition>
+        <argsstring>(OriginType type, long originId, Integer holeStart, Integer holeEnd)</argsstring>
+        <name>validateHole</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.validateHole</qualifiedname>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type" kindref="compound">OriginType</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>originId</declname>
+        </param>
+        <param>
+          <type>Integer</type>
+          <declname>holeStart</declname>
+        </param>
+        <param>
+          <type>Integer</type>
+          <declname>holeEnd</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Validate a hole against the origin&apos;s exact material. Returns the byte length of the material. Explicit offsets are required: a whole-material hole is <javadoccode>(0, len)</javadoccode> (plan §2.2), which also keeps the UNIQUE dedup exact under SQLite&apos;s distinct-NULL semantics. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="56" column="16" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="56" bodyend="64"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1ac12ca3667347f7430530946d25ab3841" compoundref="_query_store_8java" startline="27" endline="35">dumbmachine.learning.QueryStore.originMaterial</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a15b356e10f5ea16c8111b26c85c0956f" compoundref="_query_store_8java" startline="66" endline="84">dumbmachine.learning.QueryStore.create</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a15b356e10f5ea16c8111b26c85c0956f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>long</type>
+        <definition>long dumbmachine.learning.QueryStore.create</definition>
+        <argsstring>(String contextKey, Kind kind, OriginType originType, long originId, Integer holeStart, Integer holeEnd, int slotMin, int slotMax, String criterion, String oracleVersion)</argsstring>
+        <name>create</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.create</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>contextKey</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_kind" kindref="compound">Kind</ref></type>
+          <declname>kind</declname>
+        </param>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type" kindref="compound">OriginType</ref></type>
+          <declname>originType</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>originId</declname>
+        </param>
+        <param>
+          <type>Integer</type>
+          <declname>holeStart</declname>
+        </param>
+        <param>
+          <type>Integer</type>
+          <declname>holeEnd</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slotMin</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slotMax</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>criterion</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>oracleVersion</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="66" column="17" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="66" bodyend="84"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a80041f53fe33fcdfd1dbc70336f48646" compoundref="_query_store_8java" startline="23">dumbmachine.learning.QueryStore.c</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1acbea351eb3ef427a4e182e6d9f8582ff" compoundref="_query_store_8java" startline="151" endline="151">dumbmachine.learning.QueryStore.kindSql</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" compoundref="_sql_8java" startline="44" endline="49">dumbmachine.persistence.Sql.number</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a1e17a21a51aab7e7ac9090e077dffa34" compoundref="_sql_8java" startline="19" endline="31">dumbmachine.persistence.Sql.transaction</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1a73bf02fb0376b2175098d8cef87f33b0" compoundref="_sql_8java" startline="41" endline="43">dumbmachine.persistence.Sql.update</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a843dff92b475ff8ae78f3af60a557f07" compoundref="_query_store_8java" startline="56" endline="64">dumbmachine.learning.QueryStore.validateHole</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_online_materializer_1a8cbe7d94a9e7e492dfe70ddd58692773" compoundref="_online_materializer_8java" startline="33" endline="64">dumbmachine.learning.OnlineMaterializer.materialize</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1abe76f65ee7fb5b18f15fc703318ebcd2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.learning.QueryStore.substitute</definition>
+        <argsstring>(long queryId, String fragmentMaterial)</argsstring>
+        <name>substitute</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.substitute</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>fragmentMaterial</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Byte-exact substitution: origin[0,holeStart) + fragment material + origin[holeEnd,). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="87" column="19" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="87" bodyend="89"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1af7c5d159003d46399aaac20576ecbbae" compoundref="_query_store_8java" startline="115" endline="120">dumbmachine.learning.QueryStore.fragmentMaterial</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a5fb008b278703ec1e947d6269ae6744e" compoundref="_query_store_8java" startline="90" endline="104">dumbmachine.learning.QueryStore.substituteBytes</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a5fb008b278703ec1e947d6269ae6744e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>byte[]</type>
+        <definition>byte[] dumbmachine.learning.QueryStore.substituteBytes</definition>
+        <argsstring>(long queryId, String fragmentMaterial)</argsstring>
+        <name>substituteBytes</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.substituteBytes</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>String</type>
+          <declname>fragmentMaterial</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="90" column="17" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="90" bodyend="104"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1af7c5d159003d46399aaac20576ecbbae" compoundref="_query_store_8java" startline="115" endline="120">dumbmachine.learning.QueryStore.fragmentMaterial</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1ac12ca3667347f7430530946d25ab3841" compoundref="_query_store_8java" startline="27" endline="35">dumbmachine.learning.QueryStore.originMaterial</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" compoundref="_query_store_8java" startline="19" endline="21">dumbmachine.learning.QueryStore.Query</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1abe76f65ee7fb5b18f15fc703318ebcd2" compoundref="_query_store_8java" startline="87" endline="89">dumbmachine.learning.QueryStore.substitute</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1af7c5d159003d46399aaac20576ecbbae" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>String dumbmachine.learning.QueryStore.fragmentMaterial</definition>
+        <argsstring>(long fragmentId)</argsstring>
+        <name>fragmentMaterial</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.fragmentMaterial</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Exact material of a fragment (its authoritative surface). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="115" column="19" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="115" bodyend="120"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a80041f53fe33fcdfd1dbc70336f48646" compoundref="_query_store_8java" startline="23">dumbmachine.learning.QueryStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1af23bc0c33808327e5579cf7177122259" compoundref="_query_store_8java" startline="124" endline="131">dumbmachine.learning.QueryStore.isProvenance</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1abe76f65ee7fb5b18f15fc703318ebcd2" compoundref="_query_store_8java" startline="87" endline="89">dumbmachine.learning.QueryStore.substitute</referencedby>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a5fb008b278703ec1e947d6269ae6744e" compoundref="_query_store_8java" startline="90" endline="104">dumbmachine.learning.QueryStore.substituteBytes</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1af23bc0c33808327e5579cf7177122259" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>boolean dumbmachine.learning.QueryStore.isProvenance</definition>
+        <argsstring>(long queryId, long fragmentId)</argsstring>
+        <name>isProvenance</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.isProvenance</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>True when the fragment&apos;s exact material is exactly the origin&apos;s own material at the hole — byte-for-byte provenance evidence that substituting it reproduces the origin exactly. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="124" column="20" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="124" bodyend="131"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1af7c5d159003d46399aaac20576ecbbae" compoundref="_query_store_8java" startline="115" endline="120">dumbmachine.learning.QueryStore.fragmentMaterial</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1ac12ca3667347f7430530946d25ab3841" compoundref="_query_store_8java" startline="27" endline="35">dumbmachine.learning.QueryStore.originMaterial</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" compoundref="_query_store_8java" startline="19" endline="21">dumbmachine.learning.QueryStore.Query</references>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a3fa58a9f7d8af3ce93faf9d70cb14cc5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>boolean</type>
+        <definition>boolean dumbmachine.learning.QueryStore.applicable</definition>
+        <argsstring>(long queryId, long fragmentId)</argsstring>
+        <name>applicable</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.applicable</qualifiedname>
+        <param>
+          <type>long</type>
+          <declname>queryId</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>fragmentId</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Whether a fragment is within the query&apos;s applicable span size window ([slot_min,slot_max] tokens). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="134" column="20" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="134" bodyend="141"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a80041f53fe33fcdfd1dbc70336f48646" compoundref="_query_store_8java" startline="23">dumbmachine.learning.QueryStore.c</references>
+        <references refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" compoundref="_sql_8java" startline="32" endline="40">dumbmachine.persistence.Sql.prepare</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" compoundref="_query_store_8java" startline="19" endline="21">dumbmachine.learning.QueryStore.Query</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a68c1c7704ebb93c7cef72b4a7695fa77" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.learning.QueryStore.originSql</definition>
+        <argsstring>(OriginType type)</argsstring>
+        <name>originSql</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.originSql</qualifiedname>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_origin_type" kindref="compound">OriginType</ref></type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="36" column="27" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="36" bodyend="43"/>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1ac12ca3667347f7430530946d25ab3841" compoundref="_query_store_8java" startline="27" endline="35">dumbmachine.learning.QueryStore.originMaterial</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1ab872b9cc82ce161e9f3ad5f73704d664" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" kindref="member">Query</ref></type>
+        <definition>static Query dumbmachine.learning.QueryStore.row</definition>
+        <argsstring>(ResultSet r)</argsstring>
+        <name>row</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.row</qualifiedname>
+        <param>
+          <type>ResultSet</type>
+          <declname>r</declname>
+        </param>
+        <exceptions> throws SQLException </exceptions>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="143" column="26" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="143" bodyend="147"/>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1af1e1968d7078514c9d6c56f23ebc44b1" compoundref="_query_store_8java" startline="152" endline="152">dumbmachine.learning.QueryStore.kindOf</references>
+        <references refid="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" compoundref="_query_store_8java" startline="19" endline="21">dumbmachine.learning.QueryStore.Query</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a1f6d3b54bc6eba81f987feccadf0cd89" compoundref="_query_store_8java" startline="45" endline="51">dumbmachine.learning.QueryStore.get</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1acbea351eb3ef427a4e182e6d9f8582ff" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String dumbmachine.learning.QueryStore.kindSql</definition>
+        <argsstring>(Kind k)</argsstring>
+        <name>kindSql</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.kindSql</qualifiedname>
+        <param>
+          <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_kind" kindref="compound">Kind</ref></type>
+          <declname>k</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Persisted kind values are the lowercase enum name with hyphens for multi-word kinds (schema CHECK uses <javadoccode>&apos;rule-target&apos;</javadoccode>, not the enum&apos;s <javadoccode>rule_target</javadoccode>). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="151" column="27" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="151" bodyend="151"/>
+        <references refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_kind_1af28a25c5721de1a5617b8787e488712d" compoundref="_query_store_8java" startline="17">dumbmachine.learning.QueryStore.Kind.RULE_TARGET</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1a15b356e10f5ea16c8111b26c85c0956f" compoundref="_query_store_8java" startline="66" endline="84">dumbmachine.learning.QueryStore.create</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1af1e1968d7078514c9d6c56f23ebc44b1" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_kind" kindref="compound">Kind</ref></type>
+        <definition>static Kind dumbmachine.learning.QueryStore.kindOf</definition>
+        <argsstring>(String s)</argsstring>
+        <name>kindOf</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.kindOf</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="152" column="25" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="152" bodyend="152"/>
+        <references refid="enumdumbmachine_1_1learning_1_1_query_store_1_1_kind_1af28a25c5721de1a5617b8787e488712d" compoundref="_query_store_8java" startline="17">dumbmachine.learning.QueryStore.Kind.RULE_TARGET</references>
+        <referencedby refid="classdumbmachine_1_1learning_1_1_query_store_1ab872b9cc82ce161e9f3ad5f73704d664" compoundref="_query_store_8java" startline="143" endline="147">dumbmachine.learning.QueryStore.row</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classdumbmachine_1_1learning_1_1_query_store_1a8fe378b2d07f613b032683a9e2329ad2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int[]</type>
+        <definition>static int[] dumbmachine.learning.QueryStore.tokenByteSpan</definition>
+        <argsstring>(String material, int from, int to)</argsstring>
+        <name>tokenByteSpan</name>
+        <qualifiedname>dumbmachine.learning.QueryStore.tokenByteSpan</qualifiedname>
+        <param>
+          <type>String</type>
+          <declname>material</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Byte offsets (UTF-8) of tokens <javadoccode>[from,to)</javadoccode> in the exact material, in tokenize order. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="107" column="23" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="107" bodyend="112"/>
+        <references refid="classdumbmachine_1_1corpus_1_1_tokenizer_1ac3cc9dcf84d0cfde21a27f12c3dab142" compoundref="_tokenizer_8java" startline="40" endline="47">dumbmachine.corpus.Tokenizer.tokenByteSpans</references>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_scale_test_1a53725210fe0cb39a4978a91df4e75e8b" compoundref="_active_sweep_scale_test_8java" startline="27" endline="117">dumbmachine.ActiveSweepScaleTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_active_sweep_test_1aac18b7c107ff729e7ebb7cdc7a368378" compoundref="_active_sweep_test_8java" startline="19" endline="107">dumbmachine.ActiveSweepTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_query_substrate_test_1a479203655fce181747349f6bc415d00d" compoundref="_query_substrate_test_8java" startline="21" endline="165">dumbmachine.QuerySubstrateTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_correctness_test_1a743fe117723f5969471df951bcb45098" compoundref="_rule_task_correctness_test_8java" startline="27" endline="99">dumbmachine.RuleTaskCorrectnessTest.main</referencedby>
+        <referencedby refid="classdumbmachine_1_1_rule_task_test_1a59cfabbc1aa466c0f6f1ad6009a75eae" compoundref="_rule_task_test_8java" startline="25" endline="103">dumbmachine.RuleTaskTest.main</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Durable one-hole substitution queries (plan Section 2.2). A query is rooted in any exact source structure (sentence, source span, conversation contribution, or composition) identified by <javadoccode>origin_type</javadoccode>/<javadoccode>origin_id</javadoccode>, with a designated hole given as exact UTF-8 byte offsets into the origin&apos;s authoritative material and exact fixed material on either side. <computeroutput><ref refid="classdumbmachine_1_1learning_1_1_query_store_1abe76f65ee7fb5b18f15fc703318ebcd2" kindref="member">substitute(long, String)</ref></computeroutput> joins bytes exactly: no tokenizer, no reconstruction primitive. Hole bounds are validated against the origin material at creation. Queries are machine-extracted from corpus structures; never author-invented. </para>
+    </detaileddescription>
+    <location file="src/main/java/dumbmachine/learning/QueryStore.java" line="16" column="13" bodyfile="src/main/java/dumbmachine/learning/QueryStore.java" bodystart="16" bodyend="153"/>
+    <listofallmembers>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a3fa58a9f7d8af3ce93faf9d70cb14cc5" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>applicable</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a80041f53fe33fcdfd1dbc70336f48646" prot="private" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>c</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a15b356e10f5ea16c8111b26c85c0956f" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>create</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1af7c5d159003d46399aaac20576ecbbae" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>fragmentMaterial</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a1f6d3b54bc6eba81f987feccadf0cd89" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>get</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1af23bc0c33808327e5579cf7177122259" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>isProvenance</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1af1e1968d7078514c9d6c56f23ebc44b1" prot="private" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>kindOf</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1acbea351eb3ef427a4e182e6d9f8582ff" prot="private" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>kindSql</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1ac12ca3667347f7430530946d25ab3841" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>originMaterial</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a68c1c7704ebb93c7cef72b4a7695fa77" prot="private" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>originSql</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a017dbfdadd49a5afc3b8bd9edfc075b8" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>Query</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a0038bfd479c94d4b6b9f8de8ea2c95e6" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>QueryStore</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1ab872b9cc82ce161e9f3ad5f73704d664" prot="private" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>row</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1abe76f65ee7fb5b18f15fc703318ebcd2" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>substitute</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a5fb008b278703ec1e947d6269ae6744e" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>substituteBytes</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a8fe378b2d07f613b032683a9e2329ad2" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>tokenByteSpan</name></member>
+      <member refid="classdumbmachine_1_1learning_1_1_query_store_1a843dff92b475ff8ae78f3af60a557f07" prot="public" virt="non-virtual"><scope>dumbmachine::learning::QueryStore</scope><name>validateHole</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

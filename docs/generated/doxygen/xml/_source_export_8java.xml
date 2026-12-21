@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_source_export_8java" kind="file" language="Java">
+    <compoundname>SourceExport.java</compoundname>
+    <includes local="no">dumbmachine.persistence.Sql</includes>
+    <includes local="no">java.io.IOException</includes>
+    <includes local="no">java.nio.charset.StandardCharsets</includes>
+    <includes local="no">java.nio.file.Files</includes>
+    <includes local="no">java.nio.file.Path</includes>
+    <includes local="no">java.sql.Connection</includes>
+    <includes local="no">java.sql.SQLException</includes>
+    <includes local="no">java.util.regex.Pattern</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>src/main/java/dumbmachine/generation/SourceExport.java</label>
+        <link refid="_source_export_8java"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dumbmachine.persistence.Sql</label>
+      </node>
+      <node id="3">
+        <label>java.io.IOException</label>
+      </node>
+      <node id="4">
+        <label>java.nio.charset.StandardCharsets</label>
+      </node>
+      <node id="5">
+        <label>java.nio.file.Files</label>
+      </node>
+      <node id="6">
+        <label>java.nio.file.Path</label>
+      </node>
+      <node id="7">
+        <label>java.sql.Connection</label>
+      </node>
+      <node id="8">
+        <label>java.sql.SQLException</label>
+      </node>
+      <node id="9">
+        <label>java.util.regex.Pattern</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classdumbmachine_1_1generation_1_1_source_export" prot="public">dumbmachine::generation::SourceExport</innerclass>
+    <innernamespace refid="namespacedumbmachine_1_1generation">dumbmachine::generation</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">package<sp/></highlight><highlight class="normal">dumbmachine.generation;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>dumbmachine.persistence.Sql;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.io.IOException;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.charset.StandardCharsets;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.file.Files;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.nio.file.Path;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.sql.Connection;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.sql.SQLException;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>java.util.regex.Pattern;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="classdumbmachine_1_1generation_1_1_source_export" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdumbmachine_1_1generation_1_1_source_export_1aee847de913735b72c264d528492b64db" kindref="member">SourceExport</ref><sp/>{</highlight></codeline>
+<codeline lineno="17" refid="classdumbmachine_1_1generation_1_1_source_export_1aee847de913735b72c264d528492b64db" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1aee847de913735b72c264d528492b64db" kindref="member">SourceExport</ref>(){}</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="classdumbmachine_1_1generation_1_1_source_export_1abbbc5fedcdc89e1c41d52924941af7eb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/>Pattern<sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1abbbc5fedcdc89e1c41d52924941af7eb" kindref="member">CLASS_NAME</ref>=Pattern.compile(</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;\\b(?:public\\s+|protected\\s+|private\\s+)?(?:static\\s+|final\\s+|abstract\\s+|strictfp\\s+)?(?:class|interface|enum)\\s+([A-Za-z_$][A-Za-z0-9_$]*)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="21" refid="classdumbmachine_1_1generation_1_1_source_export_1a1a709da8143e2ca899055bf9efb896f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">final</highlight><highlight class="normal"><sp/>Pattern<sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1a1a709da8143e2ca899055bf9efb896f3" kindref="member">SAFE_NAME</ref>=Pattern.compile(</highlight><highlight class="stringliteral">&quot;[A-Za-z_][A-Za-z0-9_.-]{0,119}&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="classdumbmachine_1_1generation_1_1_source_export_1ae9351419464b2f37af2b569ab1cb24a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>String<sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1ae9351419464b2f37af2b569ab1cb24a1" kindref="member">reconstruct</ref>(Connection<sp/>c,</highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>derivation)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>SQLException{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="classdumbmachine_1_1persistence_1_1_sql" kindref="compound">Sql</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_sql_1ae3f7f83654518d5526e59493a9d02c05" kindref="member">number</ref>(c,</highlight><highlight class="stringliteral">&quot;SELECT<sp/>COUNT(*)<sp/>FROM<sp/>derivations<sp/>WHERE<sp/>id=?&quot;</highlight><highlight class="normal">,derivation)!=1)</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>SQLException(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>derivation<sp/>&quot;</highlight><highlight class="normal">+derivation);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>sb=</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StringBuilder();</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal">(var<sp/>p=<ref refid="classdumbmachine_1_1persistence_1_1_sql" kindref="compound">Sql</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_sql_1ad3eabdbf974fbdff7521052ca808d2db" kindref="member">prepare</ref>(c,</highlight><highlight class="stringliteral">&quot;SELECT<sp/>child_fragment_id,child_derivation_id<sp/>FROM<sp/>derivation_children<sp/>WHERE<sp/>derivation_id=?<sp/>ORDER<sp/>BY<sp/>position&quot;</highlight><highlight class="normal">,derivation);var<sp/>r=p.executeQuery()){</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">(r.next()){</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(r.getObject(2)!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">)sb.append(<ref refid="classdumbmachine_1_1generation_1_1_source_export_1ae9351419464b2f37af2b569ab1cb24a1" kindref="member">reconstruct</ref>(c,r.getLong(2)));</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>sb.append(<ref refid="classdumbmachine_1_1persistence_1_1_sql" kindref="compound">Sql</ref>.<ref refid="classdumbmachine_1_1persistence_1_1_sql_1a135bccef31ad262c35c6cf99067d0ee5" kindref="member">string</ref>(c,</highlight><highlight class="stringliteral">&quot;SELECT<sp/>surface<sp/>FROM<sp/>fragments<sp/>WHERE<sp/>id=?&quot;</highlight><highlight class="normal">,r.getLong(1)));</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>sb.toString();</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>String<sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>(String<sp/>surface){</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(surface!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>m=<ref refid="classdumbmachine_1_1generation_1_1_source_export_1abbbc5fedcdc89e1c41d52924941af7eb" kindref="member">CLASS_NAME</ref>.matcher(surface);</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(m.find())</highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>m.group(1)+</highlight><highlight class="stringliteral">&quot;.java&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;GeneratedOutput.java&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51" refid="classdumbmachine_1_1generation_1_1_source_export_1a1598bedcfdc77cf78599483eeb079a1d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>Path<sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1a1598bedcfdc77cf78599483eeb079a1d" kindref="member">write</ref>(Connection<sp/>c,Path<sp/>dir,String<sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>,</highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>derivation,String<sp/>expectedSurface)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>IOException,SQLException{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1a1598bedcfdc77cf78599483eeb079a1d" kindref="member">write</ref>(c,dir,<ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>,derivation,expectedSurface,</highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="58" refid="classdumbmachine_1_1generation_1_1_source_export_1ac21974f540870586efc63c9f32af387d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>Path<sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1ac21974f540870586efc63c9f32af387d" kindref="member">write</ref>(Connection<sp/>c,Path<sp/>dir,String<sp/><ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>,</highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>derivation,String<sp/>expectedSurface,</highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/>overwrite)</highlight><highlight class="keywordflow">throws</highlight><highlight class="normal"><sp/>IOException,SQLException{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(dir==</highlight><highlight class="keyword">null</highlight><highlight class="normal">||<ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>==</highlight><highlight class="keyword">null</highlight><highlight class="normal">||!<ref refid="classdumbmachine_1_1generation_1_1_source_export_1a1a709da8143e2ca899055bf9efb896f3" kindref="member">SAFE_NAME</ref>.matcher(<ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>).matches()||<ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>.endsWith(</highlight><highlight class="stringliteral">&quot;.&quot;</highlight><highlight class="normal">))</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalArgumentException(</highlight><highlight class="stringliteral">&quot;Unsafe<sp/>export<sp/>file<sp/>name:<sp/>&quot;</highlight><highlight class="normal">+<ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>String<sp/>material=<ref refid="classdumbmachine_1_1generation_1_1_source_export_1ae9351419464b2f37af2b569ab1cb24a1" kindref="member">reconstruct</ref>(c,derivation);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(expectedSurface!=</highlight><highlight class="keyword">null</highlight><highlight class="normal">&amp;&amp;!material.equals(expectedSurface))</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalStateException(</highlight><highlight class="stringliteral">&quot;Derivation<sp/>does<sp/>not<sp/>reproduce<sp/>the<sp/>generated<sp/>surface&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">byte</highlight><highlight class="normal">[]<sp/>bytes=material.getBytes(StandardCharsets.UTF_8);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(bytes.length==0)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalStateException(</highlight><highlight class="stringliteral">&quot;Refusing<sp/>to<sp/>export<sp/>an<sp/>empty<sp/>source<sp/>file&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(bytes.length&gt;4*1024*1024)</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalStateException(</highlight><highlight class="stringliteral">&quot;Export<sp/>exceeds<sp/>the<sp/>source<sp/>output<sp/>bound&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Encoding<sp/>validation:<sp/>the<sp/>material<sp/>must<sp/>be<sp/>losslessly<sp/>representable<sp/>as<sp/>UTF-8<sp/>(no<sp/>lone</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>surrogates,<sp/>no<sp/>byte-level<sp/>mangling).<sp/>This<sp/>guards<sp/>the<sp/>exported<sp/>bytes<sp/>against<sp/>silent<sp/>corruption.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(!</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>String(bytes,StandardCharsets.UTF_8).equals(material))</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalStateException(</highlight><highlight class="stringliteral">&quot;Source<sp/>material<sp/>is<sp/>not<sp/>losslessly<sp/>encodable<sp/>as<sp/>UTF-8&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.createDirectories(dir);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Path<sp/>target=dir.resolve(<ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>).normalize();</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(!target.startsWith(dir.normalize()))</highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalArgumentException(</highlight><highlight class="stringliteral">&quot;Export<sp/>escapes<sp/>the<sp/>chosen<sp/>directory&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(Files.exists(target)&amp;&amp;!overwrite)</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>IllegalStateException(</highlight><highlight class="stringliteral">&quot;Refusing<sp/>to<sp/>overwrite<sp/>existing<sp/>file;<sp/>confirm<sp/>overwrite<sp/>or<sp/>choose<sp/>a<sp/>new<sp/>name:<sp/>&quot;</highlight><highlight class="normal">+<ref refid="classdumbmachine_1_1generation_1_1_source_export_1a18922abe491e5bd988013ed81e04d183" kindref="member">fileName</ref>);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Files.write(target,bytes);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>target;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/main/java/dumbmachine/generation/SourceExport.java"/>
+  </compounddef>
+</doxygen>
