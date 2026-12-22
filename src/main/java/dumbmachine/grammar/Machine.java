@@ -104,7 +104,7 @@ public final class Machine {
 
     /** True when the durable evidence recorded an INVALID observation for this exact material. */
     private boolean evidenceContradicts(String material) {
-        for (EvidenceStore.EvidenceRow row : evidence.rows(2_000, 0))
+        for (EvidenceStore.EvidenceRow row : evidence.rows(2_000))
             if ("INVALID".equals(row.result()) && row.candidate().equals(material)) return true;
         return false;
     }
@@ -292,7 +292,7 @@ public final class Machine {
     /** Materials with a durable INVALID observation — refused as binding candidates. */
     private Set<String> vetoedMaterials() {
         var out = new LinkedHashSet<String>();
-        for (EvidenceStore.EvidenceRow row : evidence.rows(2_000, 0))
+        for (EvidenceStore.EvidenceRow row : evidence.rows(2_000))
             if ("INVALID".equals(row.result())) out.add(row.candidate());
         return out;
     }

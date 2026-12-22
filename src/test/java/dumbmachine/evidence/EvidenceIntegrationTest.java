@@ -125,7 +125,7 @@ class EvidenceIntegrationTest {
             assertTrue(valid > 0);
             assertTrue(invalid > 0, "cross-context substitution should yield corpus negatives");
             assertEquals(0, evidence.paidCostMicros(), "local exact observations are free");
-            for (EvidenceStore.EvidenceRow row : evidence.rows(200, 0)) {
+            for (EvidenceStore.EvidenceRow row : evidence.rows(200)) {
                 assertNotNull(row.provenance(), "every judgment names why it was selected");
                 assertEquals("corpus-occurrence-v1", row.criterion());
             }
@@ -201,7 +201,7 @@ class EvidenceIntegrationTest {
     }
 
     private static long countJudgments(EvidenceStore evidence, Judgment judgment) {
-        return evidence.rows(10_000, 0).stream().filter(r -> r.result().equals(judgment.name())).count();
+        return evidence.rows(10_000).stream().filter(r -> r.result().equals(judgment.name())).count();
     }
 
     /** Every utterance row carries a dense id (universal since the real-scale fixes), so index-
@@ -262,7 +262,7 @@ class EvidenceIntegrationTest {
             assertEquals(0, report.dispatched());
             assertEquals(0, oracle.calls.get(), "budget gate fires before any provider call");
             assertTrue(budget.exhausted());
-            for (EvidenceStore.EvidenceRow row : evidence.rows(1000, 0)) {
+            for (EvidenceStore.EvidenceRow row : evidence.rows(200)) {
                 assertEquals("UNKNOWN", row.result(), "refusal must stay UNKNOWN, never INVALID");
                 assertEquals("budget-exhausted", row.provenance());
             }

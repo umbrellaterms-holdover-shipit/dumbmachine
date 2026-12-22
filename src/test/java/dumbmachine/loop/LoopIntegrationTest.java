@@ -182,28 +182,35 @@ class LoopIntegrationTest {
     }
 
     @Test
-    void exhaustedBudgetRefusesBeforeDispatchAndCacheStaysValid() throws Exception {
-        // A store nothing has been mined from yet: every queued identity must hit the budget gate.
+    void exhaustedBudgetRefusesPaidBeforeDispatchAndLocalLearningProceeds() throws Exception {
+        // Routing semantics: LOCAL judgment is free corpus lookup — never budget-gated and never
+        // sent to a provider. Paid criteria run only through the budget gate BEFORE dispatch.
         Path budgetDir = temp.resolve("store-budget");
         try (CorpusStore store = importCorpusTo(budgetDir)) {
             LearningLoop loop = newLoop(store);
             loop.setBudget(OracleBudget.load(store, 0, 0)); // limit 0 = nothing may ever be spent
+            loop.setPaidOracle(new dumbmachine.oracle.Oracle() {
+                @Override public String version() { return "fake-paid-v1"; }
+                @Override public boolean supports(String criterion) {
+                    return Criteria.NATURAL_FRAGMENT.equals(criterion);
+                }
+                @Override public EvidenceStore.Observation judge(EvidenceStore.Query query) {
+                    throw new AssertionError("budget gate must fire BEFORE any paid dispatch");
+                }
+            });
             LearningLoop.RoundReport report = loop.runOnce();
-            assertTrue(report.refused() > 0, "budget refusal recorded: " + report.refused());
-            assertEquals(0, report.dispatched(), "no attempt ever left the machine");
-            assertEquals(0, report.adoptedProduction(),
-                "nothing was judged, so nothing could be learned");
+            assertTrue(report.refused() > 0, "paid refusal recorded: " + report.refused());
+            assertTrue(report.dispatched() > 0, "free LOCAL work proceeds: " + report.dispatched());
+            assertEquals(0, report.paidDispatched(), "no paid attempt left the machine");
             EvidenceStore evidence = new EvidenceStore(store);
-            boolean refusalRecorded = evidence.rows(10_000, 0).stream()
-                .anyMatch(r -> "budget-exhausted".equals(r.provenance()));
-            assertTrue(refusalRecorded, "refusal provenance is durable");
+            boolean refusalRecorded = evidence.rows(10_000).stream()
+                .anyMatch(r -> "budget-exhausted".equals(r.provenance())
+                    && Criteria.NATURAL_FRAGMENT.equals(r.criterion()));
+            assertTrue(refusalRecorded, "paid refusal provenance is durable");
             assertEquals(0, evidence.paidCostMicros(), "never spent");
 
-            // Lift the budget: the durable queue keeps its refusal rows (deduped) and learning
-            // proceeds — wait, refusal rows have observations now; identities are deduped forever.
-            // The honest continuation is a NEW criterion round on fresh evidence, which the
-            // mining queue derives from NEW corpus. Here: assert the refusal rows persisted and
-            // a local round still judges NEW mined identities when the corpus grows.
+            // Lift the budget: refusal rows are retryable (attempt-capped), and LOCAL learning
+            // continues on new corpus material with its own frontier.
             loop.setBudget(null);
             Path more = budgetDir.resolve("more.txt");
             Files.writeString(more, "the wolf runs\nthe bear runs\n", StandardCharsets.UTF_8);
@@ -212,6 +219,45 @@ class LoopIntegrationTest {
             assertTrue(after.dispatched() > 0, "new corpus evidence gets judged locally");
             assertTrue(after.cacheReused() || after.adoptedProduction() > 0,
                 "learning continues honestly");
+            loop.close();
+        }
+    }
+
+    @Test
+    void unknownJudgmentsAreRetryableUntilTerminalOrAttemptCap() throws Exception {
+        try (CorpusStore store = importCorpus()) {
+            EvidenceStore evidence = new EvidenceStore(store);
+            LearningLoop loop = newLoop(store);
+            // A paid criterion oracle that answers UNKNOWN twice, then VALID: the identity is
+            // retried (retryable state), never collapsed into a negative, and stops repeating
+            // once terminal — with a durable physical-attempt cap bounding the retries.
+            java.util.Map<Long, Integer> attempts = new java.util.HashMap<>();
+            loop.setBudget(OracleBudget.load(store, 1_000_000, 10_000));
+            loop.setPaidOracle(new dumbmachine.oracle.Oracle() {
+                @Override public String version() { return "fake-paid-v1"; }
+                @Override public boolean supports(String criterion) {
+                    return Criteria.NATURAL_FRAGMENT.equals(criterion);
+                }
+                @Override public EvidenceStore.Observation judge(EvidenceStore.Query query) {
+                    int attempt = attempts.merge(query.identity(), 1, Integer::sum);
+                    return new EvidenceStore.Observation(query.identity(),
+                        attempt < 3 ? EvidenceStore.Judgment.UNKNOWN : EvidenceStore.Judgment.VALID,
+                        "fake-paid-v1", "deterministic-flaky", "", null, null, null, 0);
+                }
+            });
+            loop.runOnce(); // attempt 1 → UNKNOWN
+            loop.runOnce(); // frontier advances → may mine NEW paid identities; old UNKNOWN retried when re-mined
+            // Force a re-encounter of the same identities: exhausted frontier wraps to -1.
+            for (int round = 0; round < 4; round++) loop.runOnce();
+            boolean anyRetriedToTerminal = attempts.values().stream().anyMatch(n -> n >= 2);
+            assertTrue(anyRetriedToTerminal, "UNKNOWN identities were retried: " + attempts.values());
+            for (var entry : attempts.entrySet()) {
+                EvidenceStore.Prior prior = evidence.prior(entry.getKey());
+                assertTrue(prior.attempts() <= ExperimentRunner.MAX_ATTEMPTS_PER_IDENTITY,
+                    "physical attempts are durably capped");
+                if (entry.getValue() >= 3)
+                    assertTrue(prior.judged(), "third attempt settled the identity");
+            }
             loop.close();
         }
     }

@@ -131,42 +131,52 @@ public class CorpusApp extends Application {
 
     // ---------------------------------------------------------------- evidence tab (milestone 2)
 
-    private final TableView<EvidenceStore.EvidenceRow> evidenceRows = new TableView<>();
+    private final TableView<CorpusApp.EvidenceLine> evidenceTable = new TableView<>();
     private final Label evidenceStatus = new Label("queue not built");
     private final Label budgetLabel = new Label(budgetText());
     private final Button runLocal = button("Run local-only", this::runLocalEvidence);
     private final Button runPaid = paidRunButton();
     private final boolean paidAllowed = !runPaid.isDisabled();
+    /** Which machine activity the table shows: the pending in-memory queue just built, or the
+     *  durable observations recorded so far. Never pretend one is the other. */
+    private enum EvidenceView { PENDING_QUEUE, OBSERVATIONS }
+    private volatile EvidenceView evidenceView = EvidenceView.OBSERVATIONS;
     private volatile PostingsIndex postingsIndex;
     private volatile List<EvidenceStore.Query> queue = List.of();
 
+    /** One display row unifying pending-queue questions and durable observations. */
+    private record EvidenceLine(String direction, String context, String candidate, String criterion,
+                                String state, String oracle, String why, String cost) {}
+
     /** Evidence pane: candidate, both contexts, result, why selected and paid budget. */
     private VBox evidencePane() {
-        TableColumn<EvidenceStore.EvidenceRow, String> direction = new TableColumn<>("Direction");
+        TableColumn<CorpusApp.EvidenceLine, String> direction = new TableColumn<>("Direction");
         direction.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().direction()));
-        TableColumn<EvidenceStore.EvidenceRow, String> context = new TableColumn<>("Context");
-        context.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(
-            r.getValue().left() + " • " + r.getValue().right()));
-        TableColumn<EvidenceStore.EvidenceRow, String> candidate = new TableColumn<>("Candidate");
+        TableColumn<CorpusApp.EvidenceLine, String> context = new TableColumn<>("Context");
+        context.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().context()));
+        TableColumn<CorpusApp.EvidenceLine, String> candidate = new TableColumn<>("Candidate");
         candidate.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().candidate()));
-        TableColumn<EvidenceStore.EvidenceRow, String> result = new TableColumn<>("Result");
-        result.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().result()));
-        TableColumn<EvidenceStore.EvidenceRow, String> oracle = new TableColumn<>("Oracle");
-        oracle.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().oracleIdentity()));
-        TableColumn<EvidenceStore.EvidenceRow, String> why = new TableColumn<>("Why selected / provenance");
-        why.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().provenance()));
-        TableColumn<EvidenceStore.EvidenceRow, String> cost = new TableColumn<>("Cost µ$");
-        cost.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(
-            r.getValue().costMicros() == null ? "0 (local)" : String.valueOf(r.getValue().costMicros())));
-        evidenceRows.getColumns().setAll(List.of(direction, context, candidate, result, oracle, why, cost));
-        evidenceRows.setPlaceholder(new Label("No evidence yet — build the experiment queue"));
+        TableColumn<CorpusApp.EvidenceLine, String> criterion = new TableColumn<>("Criterion");
+        criterion.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().criterion()));
+        TableColumn<CorpusApp.EvidenceLine, String> result = new TableColumn<>("State");
+        result.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().state()));
+        TableColumn<CorpusApp.EvidenceLine, String> oracle = new TableColumn<>("Oracle");
+        oracle.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().oracle()));
+        TableColumn<CorpusApp.EvidenceLine, String> why = new TableColumn<>("Why selected / provenance");
+        why.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().why()));
+        TableColumn<CorpusApp.EvidenceLine, String> cost = new TableColumn<>("Cost µ$");
+        cost.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().cost()));
+        evidenceTable.getColumns().setAll(List.of(direction, context, candidate, criterion, result,
+            oracle, why, cost));
+        evidenceTable.setPlaceholder(new Label("No evidence yet — build the experiment queue"));
         Button buildQueue = button("Build experiment queue", this::buildQueue);
-        HBox bar = new HBox(8, buildQueue, runLocal, runPaid, budgetLabel);
+        Button showQueue = button("Pending queue", () -> { evidenceView = EvidenceView.PENDING_QUEUE; refreshEvidenceRows(); });
+        Button showObserved = button("Observations", () -> { evidenceView = EvidenceView.OBSERVATIONS; refreshEvidenceRows(); });
+        HBox bar = new HBox(8, buildQueue, runLocal, runPaid, showQueue, showObserved, budgetLabel);
         bar.setPadding(new Insets(8));
-        runLocal.setDisable(true);
-        VBox pane = new VBox(8, bar, evidenceStatus, evidenceRows);
+        VBox pane = new VBox(8, bar, evidenceStatus, evidenceTable);
         pane.setPadding(new Insets(8));
-        VBox.setVgrow(evidenceRows, Priority.ALWAYS);
+        VBox.setVgrow(evidenceTable, Priority.ALWAYS);
         return pane;
     }
 
@@ -208,10 +218,17 @@ public class CorpusApp extends Application {
                 var build = experiments.build(dumbmachine.oracle.Criteria.LOCAL,
                     dumbmachine.oracle.LocalExactOracle.VERSION, dumbmachine.evidence.Experiments.DEFAULT_LIMIT, -1);
                 queue = build.queue();
-                Platform.runLater(() -> evidenceStatus.setText("queue=" + queue.size()
-                    + " contexts=" + build.contextsExamined() + " postings-revision=" + postings.revision()
-                    + " artifactHits=" + postings.artifactHits() + " rebuilds=" + postings.rebuilds()));
-                refreshEvidenceRows();
+                // The queue IS the pending work: show it, and let local dispatch start from it.
+                evidenceView = EvidenceView.PENDING_QUEUE;
+                Platform.runLater(() -> {
+                    evidenceStatus.setText("queue=" + queue.size()
+                        + " contexts=" + build.contextsExamined()
+                        + (build.wrapped() ? " (sweep wrapped)" : "")
+                        + " postings-revision=" + postings.revision()
+                        + " artifactHits=" + postings.artifactHits() + " rebuilds=" + postings.rebuilds());
+                    runLocal.setDisable(queue.isEmpty());
+                    refreshEvidenceRows();
+                });
             } catch (Exception failure) {
                 Platform.runLater(() -> evidenceStatus.setText("FAILED — " + failure.getMessage()));
             }
@@ -245,6 +262,8 @@ public class CorpusApp extends Application {
                 EvidenceStore evidence = new EvidenceStore(store.get());
                 var report = new ExperimentRunner(evidence).run(pending, oracle, budget,
                     id -> Thread.currentThread().isInterrupted(), null);
+                // Judged work is durable: switch the table to the observation record.
+                evidenceView = EvidenceView.OBSERVATIONS;
                 Platform.runLater(() -> {
                     evidenceStatus.setText(oracle.version() + " — " + report.describe());
                     runLocal.setDisable(false);
@@ -262,14 +281,35 @@ public class CorpusApp extends Application {
         });
     }
 
+    /** Fills the table with the CURRENT view: the pending in-memory queue (what dispatch will
+     *  ask next, with its anchor provenance) or the durable observations (state, oracle,
+     *  provenance, cost). Reads the store only on the worker thread. */
     private void refreshEvidenceRows() {
         CorpusStore corpus = store.get();
         if (corpus == null) return;
+        boolean pendingView = evidenceView == EvidenceView.PENDING_QUEUE;
+        List<EvidenceStore.Query> pending = pendingView ? queue : List.of();
         thread(() -> {
+            var lines = new ArrayList<CorpusApp.EvidenceLine>();
             try {
-                EvidenceStore evidence = new EvidenceStore(corpus);
-                List<EvidenceStore.EvidenceRow> rows = evidence.rows(500, 0);
-                Platform.runLater(() -> evidenceRows.setItems(FXCollections.observableArrayList(rows)));
+                if (pendingView) {
+                    for (EvidenceStore.Query q : pending)
+                        lines.add(new CorpusApp.EvidenceLine(q.direction().name(),
+                            q.contextWithHole(), q.candidate(), q.criterion(), "pending",
+                            q.oracleVersion(),
+                            "anchor dense=" + q.sourceDenseId()
+                                + (q.candidateSourceDenseId() >= 0
+                                    ? " · filler dense=" + q.candidateSourceDenseId() : ""),
+                            "—"));
+                } else {
+                    for (EvidenceStore.EvidenceRow row : new EvidenceStore(corpus).rows(500))
+                        lines.add(new CorpusApp.EvidenceLine(row.direction(),
+                            row.contextWithHole(), row.candidate(), row.criterion(), row.result(),
+                            row.oracleIdentity(), row.provenance(),
+                            row.costMicros() == null ? "0 (local)" : String.valueOf(row.costMicros())));
+                }
+                Platform.runLater(() -> evidenceTable.setItems(
+                    FXCollections.observableArrayList(lines)));
             } catch (Exception ignored) {
                 // store closed during shutdown; the status line already reports state
             }
@@ -410,6 +450,10 @@ public class CorpusApp extends Application {
         LearningLoop current = loop;
         if (current == null || current.state() == LearningLoop.State.STOPPED
             || current.state() == LearningLoop.State.FAILED) {
+            // A stopped/failed loop's native Z3 context is done: close it before replacing
+            // (the loop and its chat are replaced together, so nothing still references it).
+            com.microsoft.z3.Context stale = loopZ3;
+            if (stale != null) stale.close();
             loopZ3 = new com.microsoft.z3.Context();
             Machine machine = new Machine(new GrammarStore(corpus), new EvidenceStore(corpus),
                 loopZ3, 5_000);

@@ -82,7 +82,7 @@ public final class Chat {
         for (Machine.Derivation derivation : recognized.derivations())
             seen.computeIfAbsent(derivation.color(), c -> new ArrayList<>())
                 .add(derivation.rendered());
-        for (EvidenceStore.EvidenceRow row : evidence.rows(2_000, 0))
+        for (EvidenceStore.EvidenceRow row : evidence.rows(2_000))
             if ("VALID".equals(row.result()))
                 for (var color : seen.keySet())
                     if (holdsColor(color, row.candidate().strip()))

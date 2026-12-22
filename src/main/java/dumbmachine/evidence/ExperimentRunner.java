@@ -17,13 +17,17 @@ import java.util.List;
  * identities consume budget.
  */
 public final class ExperimentRunner {
-    /** Counters reported to UI/telemetry: dispatched, deduped, refused, failed. */
-    public record Report(long dispatched, long deduped, long refused, long failed) {
+    /** Counters reported to UI/telemetry: dispatched, deduped (terminal-judged), deferred
+     *  (retry cap reached), refused, failed. */
+    public record Report(long dispatched, long deduped, long deferred, long refused, long failed) {
         public String describe() {
-            return "dispatched=" + dispatched + " deduped=" + deduped + " refused=" + refused
-                + " failed=" + failed;
+            return "dispatched=" + dispatched + " deduped=" + deduped + " deferred=" + deferred
+                + " refused=" + refused + " failed=" + failed;
         }
     }
+
+    /** Physical attempts per identity before it is deferred (retryable states stay bounded). */
+    public static final int MAX_ATTEMPTS_PER_IDENTITY = 3;
 
     private final EvidenceStore evidence;
 
@@ -31,17 +35,25 @@ public final class ExperimentRunner {
         this.evidence = evidence;
     }
 
-    /** Runs the queue in order through the oracle; {@code progress} fires after each identity. */
+    /** Runs the queue in order through the oracle; {@code progress} fires after each identity.
+     *  Dedup is STATE-AWARE: a terminal judgment (VALID/INVALID) never repeats, while UNKNOWN
+     *  rows (budget refusal, dispatch failure, uncertain answer) are retryable until the durable
+     *  attempt cap — refusal is never silently converted into a permanent negative. */
     public Report run(List<Query> queue, Oracle oracle, OracleBudget budget,
                       java.util.function.LongPredicate cancelCheck,
                       java.util.function.BiConsumer<Query, Judgment> progress) {
-        long dispatched = 0, deduped = 0, refused = 0, failed = 0;
+        long dispatched = 0, deduped = 0, deferred = 0, refused = 0, failed = 0;
         for (Query query : queue) {
             if (cancelCheck != null && cancelCheck.test(query.identity()))
                 break; // cancelled: durable state keeps everything recorded so far
-            if (evidence.hasObservation(query.identity())) {
+            EvidenceStore.Prior prior = evidence.prior(query.identity());
+            if (prior.judged()) {
                 deduped++;
                 continue;
+            }
+            if (prior.attempts() >= MAX_ATTEMPTS_PER_IDENTITY) {
+                deferred++;
+                continue; // bounded retry history: stop re-asking this identity
             }
             evidence.ensureQuery(query);
             if (!oracle.supports(query.criterion())) {
@@ -72,6 +84,6 @@ public final class ExperimentRunner {
                 failed++;
             }
         }
-        return new Report(dispatched, deduped, refused, failed);
+        return new Report(dispatched, deduped, deferred, refused, failed);
     }
 }

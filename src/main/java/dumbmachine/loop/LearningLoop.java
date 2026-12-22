@@ -15,6 +15,8 @@ import dumbmachine.grammar.Induction;
 import dumbmachine.grammar.Machine;
 import dumbmachine.oracle.Criteria;
 import dumbmachine.oracle.LocalExactOracle;
+import dumbmachine.oracle.OpenRouterOracle;
+import dumbmachine.oracle.Oracle;
 import dumbmachine.oracle.OracleBudget;
 
 import java.nio.charset.StandardCharsets;
@@ -42,13 +44,15 @@ public final class LearningLoop implements AutoCloseable {
     public enum State { IDLE, RUNNING, PAUSED, STOPPED, FAILED }
 
     /** One measured round. cacheReused=true means Z3 induction was skipped via the fingerprint. */
-    public record RoundReport(long round, long dispatched, long deduped, long refused, long failed,
+    public record RoundReport(long round, long dispatched, long paidDispatched, long deduped,
+                              long deferred, long refused, long failed,
                               boolean cacheReused, long adoptedProduction, int revision,
                               long positives, long negatives, long pairAdjacent, long ms, String note,
                               long anchorsExamined, boolean frontierWrapped) {
         public String line() {
-            return "round " + round + " in " + ms + "ms — dispatched=" + dispatched + " deduped="
-                + deduped + " refused=" + refused + " failed=" + failed
+            return "round " + round + " in " + ms + "ms — dispatched=" + dispatched
+                + (paidDispatched > 0 ? " (paid " + paidDispatched + ")" : "") + " deduped="
+                + deduped + " deferred=" + deferred + " refused=" + refused + " failed=" + failed
                 + (cacheReused ? " cache=reused" : " cache=recomputed")
                 + (adoptedProduction > 0 ? " adopted=prod" + adoptedProduction + "@r" + revision : "")
                 + " pos=" + positives + " neg=" + negatives + " adjacent=" + pairAdjacent
@@ -60,6 +64,9 @@ public final class LearningLoop implements AutoCloseable {
     public static final String STATE_ARTIFACT = "loop/state-v1";
     public static final String INDUCTION_ARTIFACT = "loop/induction-v1";
     public static final String MINING_CURSOR_ARTIFACT = "loop/mining-cursor-v1";
+    public static final String PAID_MINING_CURSOR_ARTIFACT = "loop/mining-cursor-paid-v1";
+    /** Paid rounds mine a bounded sub-queue: charges stay deliberate, never a firehose. */
+    public static final int PAID_LIMIT = 50;
     static final String RULE_NAME = "looped";
     static final String PAIR_NAME = "looped-pair";
     /** Adjacent same-color token pairs required before a COMPOSE pair rule is adopted. */
@@ -81,6 +88,10 @@ public final class LearningLoop implements AutoCloseable {
     private volatile String failure = "";
     private volatile Thread worker;
     private OracleBudget budget; // null = strictly local (never spends)
+    /** Test seam: a deterministic paid-criterion oracle (no network). Production leaves null and
+     *  the loop builds the configured OpenRouter adapter lazily on the first paid round. */
+    private volatile Oracle paidOracleOverride;
+    private volatile Oracle cachedPaidOracle;
 
     public LearningLoop(CorpusStore store, Machine machine, HfTokenizer tokenizer) {
         this(store, machine, machine::recognize, tokenizer);
@@ -112,6 +123,31 @@ public final class LearningLoop implements AutoCloseable {
 
     /** Authorized budget (paid attempts); null keeps the loop strictly local. */
     public void setBudget(OracleBudget budget) { this.budget = budget; }
+
+    /** Deterministic paid-criterion oracle for tests; must support the criterion it judges. */
+    public void setPaidOracle(Oracle oracle) { this.paidOracleOverride = oracle; }
+
+    /** The paid adapter, built once from the configured settings + credential. Missing or blank
+     *  credentials fail CLOSED here (null → no paid mining this round), never a partial spend. */
+    private Oracle paidOracle() {
+        Oracle overridden = paidOracleOverride;
+        if (overridden != null) return overridden;
+        Oracle cached = cachedPaidOracle;
+        if (cached != null) return cached;
+        try {
+            String key = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
+            var settings = dumbmachine.settings.ModelSettings.current();
+            OpenRouterOracle built = new OpenRouterOracle(settings.oracleModel(), key,
+                settings.oracleTokens(), settings.oracleEffort(), settings.oracleTimeoutSeconds(),
+                budget.gate());
+            cachedPaidOracle = built;
+            return built;
+        } catch (IllegalArgumentException missingCredential) {
+            SessionTelemetry.event("loop", Map.of("paid", "unavailable",
+                "reason", String.valueOf(missingCredential.getMessage())));
+            return null;
+        }
+    }
 
     private void emit(String event) {
         synchronized (listeners) {
@@ -189,48 +225,94 @@ public final class LearningLoop implements AutoCloseable {
 
     // ---------------------------------------------------------------- one round
 
-    /** One synchronous round: mine → learn (or reuse cache) → adopt. Public so tests and the UI
-     *  can drive deterministically; the background thread just calls this repeatedly. Every phase
-     *  is a balanced stage span on the live surface, and mining advances a DURABLE keyset frontier
-     *  so an unchanged corpus still yields fresh contexts round after round. */
+    /** One synchronous round: mine → dispatch (criterion-routed) → learn (or reuse cache) →
+     *  adopt. Public so tests and the UI can drive deterministically; the background thread just
+     *  calls this repeatedly. Every phase is a balanced stage span on the live surface, mining
+     *  advances DURABLE keyset frontiers (local and paid separately) so an unchanged corpus still
+     *  yields fresh contexts round after round, and failure ends the stage truthfully. */
     public RoundReport runOnce() throws Exception {
         long t0 = System.nanoTime();
+        try {
+            return runOnceMeasured(t0);
+        } catch (Exception failure) {
+            LiveTelemetry.stageEnd(LiveTelemetry.FAILED, String.valueOf(failure.getMessage()));
+            throw failure;
+        }
+    }
+
+    private RoundReport runOnceMeasured(long t0) throws Exception {
         long round = roundCounter() + 1;
         String stage = "round " + round;
         LiveTelemetry.stageBegin(stage, "postings");
         PostingsIndex postings = new PostingsIndex(store);
         postings.load(); // cached artifact reuse happens inside (artifactHits vs rebuilds)
 
-        // Phase 1 — mine from the durable frontier: round N examines anchors AFTER where round
-        // N-1 stopped; wrap-around is reported, never silently repeated from offset zero.
+        // Phase 1 — mine LOCAL criterion from the durable frontier: round N examines anchors
+        // AFTER where round N-1 stopped; wrap-around is reported, never offset-zero repetition.
         LiveTelemetry.stageBegin(stage, "mining");
-        var build = new Experiments(store, postings).build(
-            Criteria.LOCAL, LocalExactOracle.VERSION, Experiments.DEFAULT_LIMIT, miningCursor());
+        var miner = new Experiments(store, postings);
+        var build = miner.build(Criteria.LOCAL, LocalExactOracle.VERSION,
+            Experiments.DEFAULT_LIMIT, miningCursor());
         saveMiningCursor(build.nextAfterDenseId());
         LiveTelemetry.countEvent("loop.anchors.examined", build.contextsExamined(),
             Map.of("round", round, "wrapped", build.wrapped()));
 
+        // Criterion→oracle routing: each mined criterion goes to the adapter that supports it.
+        // LOCAL is free corpus lookup — never budget-gated, never sent to a provider. Paid
+        // criteria run ONLY with an authorized budget (and their own durable frontier), and fail
+        // closed when no usable adapter exists.
+        Oracle paidOracle = budget == null ? null : paidOracle();
+        Experiments.Build paidBuild = null;
+        if (paidOracle != null) {
+            paidBuild = miner.build(Criteria.NATURAL_FRAGMENT, paidOracle.version(),
+                PAID_LIMIT, paidMiningCursor());
+            savePaidMiningCursor(paidBuild.nextAfterDenseId());
+        }
+
         var local = new LocalExactOracle(store, postings, tokenizer);
         ExperimentRunner.Report report = new ExperimentRunner(evidence).run(
-            build.queue(), local, budget,
+            build.queue(), local, null,
             id -> stopRequested.get() || pauseRequested.get() || Thread.currentThread().isInterrupted(),
             null);
+        long paidDispatched = 0;
+        if (paidBuild != null && !paidBuild.queue().isEmpty()) {
+            ExperimentRunner.Report paid = new ExperimentRunner(evidence).run(
+                paidBuild.queue(), paidOracle, budget,
+                id -> stopRequested.get() || pauseRequested.get() || Thread.currentThread().isInterrupted(),
+                null);
+            paidDispatched = paid.dispatched();
+            report = new ExperimentRunner.Report(report.dispatched() + paid.dispatched(),
+                report.deduped() + paid.deduped(), report.deferred() + paid.deferred(),
+                report.refused() + paid.refused(), report.failed() + paid.failed());
+        }
         LiveTelemetry.countEvent("loop.dispatched", report.dispatched(), Map.of("round", round));
+        if (paidDispatched > 0)
+            LiveTelemetry.countEvent("loop.paid.dispatched", paidDispatched, Map.of("round", round));
 
-        // Phase 2 — learn from the durable evidence (positives/negatives, stripped at the
-        // feature boundary; durable rows keep raw text).
+        // Phase 2 — learn from the durable evidence in ONE keyset pass (positives, negatives and
+        // the judged count together; UNKNOWN rows add nothing and invalidate nothing).
         LiveTelemetry.stageBegin(stage, "judging evidence");
         var positives = new ArrayList<String>();
         var negatives = new ArrayList<String>();
-        for (EvidenceStore.EvidenceRow row : evidence.rows(10_000, 0)) {
-            String material = row.candidate().strip();
-            if ("VALID".equals(row.result())) {
-                if (!positives.contains(material)) positives.add(material);
-            } else if ("INVALID".equals(row.result())) {
-                if (!negatives.contains(material)) negatives.add(material);
+        long judged = 0;
+        long after = Long.MIN_VALUE;
+        while (true) {
+            List<EvidenceStore.EvidenceRow> page = evidence.rowsAfter(after, 1_000);
+            if (page.isEmpty()) break;
+            for (EvidenceStore.EvidenceRow row : page) {
+                after = row.identity();
+                String material = row.candidate().strip();
+                if ("VALID".equals(row.result())) {
+                    judged++;
+                    if (!positives.contains(material)) positives.add(material);
+                } else if ("INVALID".equals(row.result())) {
+                    judged++;
+                    if (!negatives.contains(material)) negatives.add(material);
+                }
             }
+            if (page.size() < 1_000) break;
         }
-        String fingerprint = fingerprint(positives, negatives, judgedCount());
+        String fingerprint = fingerprint(positives, negatives, judged);
         boolean cacheReused = false;
         long adopted = 0;
         int revision = 0;
@@ -275,15 +357,16 @@ public final class LearningLoop implements AutoCloseable {
         long ms = (System.nanoTime() - t0) / 1_000_000;
         lastReport.set(ms); // every caller (thread, test, UI probe) reads the same measurement
         LiveTelemetry.stageEnd(LiveTelemetry.OK, "round " + round + " in " + ms + "ms");
-        RoundReport out = new RoundReport(round, report.dispatched(), report.deduped(),
-            report.refused(), report.failed(), cacheReused, adopted, revision,
+        RoundReport out = new RoundReport(round, report.dispatched(), paidDispatched,
+            report.deduped(), report.deferred(), report.refused(), report.failed(),
+            cacheReused, adopted, revision,
             positives.size(), negatives.size(), adjacent, ms, note,
             build.contextsExamined(), build.wrapped());
         emit(out.line());
         return out;
     }
 
-    /** Durable keyset frontier for mining: where the last round's anchor sweep stopped. */
+    /** Durable keyset frontier for LOCAL mining: where the last round's anchor sweep stopped. */
     private long miningCursor() {
         byte[] row = store.artifact(MINING_CURSOR_ARTIFACT);
         return row == null ? -1 : Long.parseLong(new String(row, StandardCharsets.UTF_8));
@@ -291,6 +374,17 @@ public final class LearningLoop implements AutoCloseable {
 
     private void saveMiningCursor(long cursor) {
         store.putArtifact(MINING_CURSOR_ARTIFACT, Long.toString(cursor).getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** Paid mining keeps its OWN frontier: local and paid sweeps advance independently, so one
+     *  exhausted local window never hides unexplored paid questions. */
+    private long paidMiningCursor() {
+        byte[] row = store.artifact(PAID_MINING_CURSOR_ARTIFACT);
+        return row == null ? -1 : Long.parseLong(new String(row, StandardCharsets.UTF_8));
+    }
+
+    private void savePaidMiningCursor(long cursor) {
+        store.putArtifact(PAID_MINING_CURSOR_ARTIFACT, Long.toString(cursor).getBytes(StandardCharsets.UTF_8));
     }
 
     /** Durable fingerprint over the LEARNING-relevant state only: judged VALID/INVALID sets and
@@ -308,14 +402,6 @@ public final class LearningLoop implements AutoCloseable {
         } catch (java.security.NoSuchAlgorithmException impossible) {
             throw new IllegalStateException(impossible);
         }
-    }
-
-    /** Durable count of JUDGED observations (VALID or INVALID) — the learning-relevant state. */
-    private long judgedCount() {
-        long judged = 0;
-        for (EvidenceStore.EvidenceRow row : evidence.rows(10_000, 0))
-            if ("VALID".equals(row.result()) || "INVALID".equals(row.result())) judged++;
-        return judged;
     }
 
     /** Cached induction artifact: reused only while the fingerprint matches (stale = recompute). */

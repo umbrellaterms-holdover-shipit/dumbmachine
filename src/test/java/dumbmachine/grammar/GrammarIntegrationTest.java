@@ -72,7 +72,7 @@ class GrammarIntegrationTest {
      *  the raw surface; the durable rows keep the raw text). */
     private static List<String> validMaterials(EvidenceStore evidence) {
         var out = new ArrayList<String>();
-        for (EvidenceStore.EvidenceRow row : evidence.rows(10_000, 0))
+        for (EvidenceStore.EvidenceRow row : evidence.rows(10_000))
             if ("VALID".equals(row.result()) && !out.contains(row.candidate().strip()))
                 out.add(row.candidate().strip());
         return out;

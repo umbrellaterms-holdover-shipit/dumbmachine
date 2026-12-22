@@ -11,6 +11,7 @@ import com.arcadedb.schema.Type;
 import com.arcadedb.schema.VertexType;
 
 import dumbmachine.corpus.CorpusStore;
+import dumbmachine.telemetry.SessionTelemetry;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -82,23 +83,33 @@ public final class EvidenceStore {
             {"sourceDenseId", "LONG"}, {"candidateSourceDenseId", "LONG"}}) {
             if (!query.getPropertyNames().contains(p[0])) query.createProperty(p[0], Type.valueOf(p[1]));
         }
-        try {
-            db.getSchema().createTypeIndex(Schema.INDEX_TYPE.HASH, true, T_QUERY, "identity");
-        } catch (com.arcadedb.exception.EquivalentIndexException equivalent) {
-            // reopened store: identical index already exists
-        }
+        indexIdentity(T_QUERY);
         VertexType obs = db.getSchema().getOrCreateVertexType(T_OBS);
         for (String[] p : new String[][]{{"identity", "LONG"}, {"result", "STRING"}, {"oracleIdentity", "STRING"},
             {"provenance", "STRING"}, {"providerAnswerId", "STRING"}, {"inputTokens", "INTEGER"},
-            {"outputTokens", "INTEGER"}, {"costMicros", "LONG"}, {"elapsedMs", "LONG"}}) {
+            {"outputTokens", "INTEGER"}, {"costMicros", "LONG"}, {"elapsedMs", "LONG"},
+            {"attempts", "INTEGER"}}) {
             if (!obs.getPropertyNames().contains(p[0])) obs.createProperty(p[0], Type.valueOf(p[1]));
         }
-        try {
-            db.getSchema().createTypeIndex(Schema.INDEX_TYPE.HASH, true, T_OBS, "identity");
-        } catch (com.arcadedb.exception.EquivalentIndexException equivalent) {
-            // reopened store
-        }
+        indexIdentity(T_OBS);
         if (db.getSchema().getTypeOrNull(E_ABOUT) == null) db.getSchema().createEdgeType(E_ABOUT);
+    }
+
+    /** Ordered UNIQUE identity index for BOTH point lookups and keyset paging — ArcadeDB 26.12.1
+     *  allows ONE index per property set, and an LSM_TREE range index serves equality seeks just
+     *  as the denseId probe verified. A store opened before this change carries a HASH identity
+     *  index instead: keeping it is non-destructive (point lookups stay indexed, ordered paging
+     *  degrades to a bounded scan on those small types) and is recorded, never hidden. */
+    private void indexIdentity(String typeName) {
+        try {
+            db.getSchema().createTypeIndex(Schema.INDEX_TYPE.LSM_TREE, true, typeName, "identity");
+        } catch (com.arcadedb.exception.EquivalentIndexException equivalent) {
+            // reopened store: the ordered index already exists
+        } catch (IllegalArgumentException legacySingleIndexPerProperty) {
+            SessionTelemetry.event("schema", java.util.Map.of("index", typeName + "[identity]",
+                "orderedPaging", false,
+                "reason", String.valueOf(legacySingleIndexPerProperty.getMessage())));
+        }
     }
 
     /** Canonical durable identity: any change in direction/context/candidate/criterion changes it. */
@@ -145,22 +156,44 @@ public final class EvidenceStore {
     }
 
     /** Records one observation if this identity has none yet (dedup: no duplicate judgments). */
+    /** Records one judgment as the durable SETTLED state of the identity, with its physical
+     *  attempt count. Retryable states (UNKNOWN/UNCERTAIN — budget refusal, dispatch failure,
+     *  uncertain answer) may be re-recorded on a later attempt: the row then carries attempts+1
+     *  and the latest outcome. A terminal judgment (VALID/INVALID) is never dispatched again, so
+     *  a settled row only ever follows retryable ones. The full per-attempt history lives in the
+     *  session journal; the durable row keeps the settled answer and the attempt-cap input. */
     public boolean recordObservation(Observation o) {
-        if (byIdentity(T_OBS, o.identity()) != null) return false;
         db.transaction(() -> {
             RID query = byIdentity(T_QUERY, o.identity());
             if (query == null) throw new IllegalStateException("Observation without a durable query row");
-            if (byIdentity(T_OBS, o.identity()) != null) return;
-            MutableVertex row = db.newVertex(T_OBS)
-                .set("identity", o.identity()).set("result", o.result().name())
-                .set("oracleIdentity", o.oracleIdentity()).set("provenance", o.provenance())
-                .set("providerAnswerId", o.providerAnswerId() == null ? "" : o.providerAnswerId())
-                .set("elapsedMs", o.elapsedMs());
-            if (o.inputTokens() != null) row.set("inputTokens", o.inputTokens());
-            if (o.outputTokens() != null) row.set("outputTokens", o.outputTokens());
-            if (o.costMicros() != null) row.set("costMicros", o.costMicros());
-            row.save();
-            ((Identifiable) query).getRecord().asVertex().newEdge(E_ABOUT, row, "position", 0);
+            RID existing = byIdentity(T_OBS, o.identity());
+            if (existing == null) {
+                MutableVertex row = db.newVertex(T_OBS)
+                    .set("identity", o.identity()).set("result", o.result().name())
+                    .set("oracleIdentity", o.oracleIdentity()).set("provenance", o.provenance())
+                    .set("providerAnswerId", o.providerAnswerId() == null ? "" : o.providerAnswerId())
+                    .set("elapsedMs", o.elapsedMs())
+                    .set("attempts", 1);
+                if (o.inputTokens() != null) row.set("inputTokens", o.inputTokens());
+                if (o.outputTokens() != null) row.set("outputTokens", o.outputTokens());
+                if (o.costMicros() != null) row.set("costMicros", o.costMicros());
+                row.save();
+                ((Identifiable) query).getRecord().asVertex().newEdge(E_ABOUT, row, "position", 0);
+            } else {
+                Vertex v = existing.getRecord().asVertex();
+                Object previous = v.get("attempts");
+                var update = v.modify()
+                    .set("result", o.result().name())
+                    .set("oracleIdentity", o.oracleIdentity())
+                    .set("provenance", o.provenance())
+                    .set("providerAnswerId", o.providerAnswerId() == null ? "" : o.providerAnswerId())
+                    .set("elapsedMs", o.elapsedMs())
+                    .set("attempts", (previous instanceof Number n ? n.intValue() : 1) + 1);
+                if (o.inputTokens() != null) update.set("inputTokens", o.inputTokens());
+                if (o.outputTokens() != null) update.set("outputTokens", o.outputTokens());
+                if (o.costMicros() != null) update.set("costMicros", o.costMicros());
+                update.save();
+            }
         });
         return true;
     }
@@ -174,14 +207,22 @@ public final class EvidenceStore {
     }
 
     public boolean hasObservation(long identity) {
-        return byIdentity(T_OBS, identity) != null;
+        return prior(identity).attempts() > 0;
     }
 
-    /** Bounded evidence listing for UI: newest observations joined to their queries. */
-    public List<EvidenceRow> rows(int limit, int offset) {
+    /** Bounded evidence listing for UI: newest observations joined to their queries. KEYSET paging
+     *  on the ordered identity index (`identity > :after ORDER BY identity LIMIT` is an index
+     *  seek) — the former ORDER BY identity SKIP walked the whole type every call. Identities are
+     *  SHA-256 prefixes (any long value), so Long.MIN_VALUE means "from the start". */
+    public List<EvidenceRow> rows(int limit) {
+        return rowsAfter(Long.MIN_VALUE, limit);
+    }
+
+    public List<EvidenceRow> rowsAfter(long afterIdentity, int limit) {
         var out = new ArrayList<EvidenceRow>();
         try (ResultSet rs = db.query("sql",
-            "select from " + T_QUERY + " order by identity skip :skip limit :limit", offset, limit)) {
+            "select from " + T_QUERY + " where identity > :after order by identity asc limit :limit",
+            Map.of("after", afterIdentity, "limit", limit))) {
             while (rs.hasNext()) {
                 Vertex q = rs.next().getIdentity().orElseThrow().getRecord().asVertex();
                 long identity = num(q, "identity");
@@ -196,6 +237,22 @@ public final class EvidenceStore {
             }
         }
         return List.copyOf(out);
+    }
+
+    /** Prior durable history of one identity: recorded physical attempts and whether a TERMINAL
+     *  judgment (VALID/INVALID) exists. UNKNOWN/UNCERTAIN rows (budget refusal, dispatch failure,
+     *  uncertain answer) are retryable — they are distinct from terminal judged observations —
+     *  bounded by the runner's per-identity attempt cap. */
+    public record Prior(int attempts, boolean judged) {}
+
+    public Prior prior(long identity) {
+        RID obs = byIdentity(T_OBS, identity);
+        if (obs == null) return new Prior(0, false);
+        Vertex v = obs.getRecord().asVertex();
+        Object attempts = v.get("attempts");
+        String result = str(v, "result");
+        return new Prior(attempts instanceof Number n ? n.intValue() : 1,
+            "VALID".equals(result) || "INVALID".equals(result));
     }
 
     public long queryCount() {
