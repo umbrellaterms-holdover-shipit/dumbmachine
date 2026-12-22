@@ -17,6 +17,24 @@ Build fix recorded: `CompositionRunner` (the protocol-v2 host runner referenced 
 
 Remaining platform limits: only the Windows CLIPSJNI DLL is retained; other platforms fail the native gate by design. No V4 database/corpus/learner exists yet.
 
+## Milestone 1 — Corpus subsystem (COMPLETE, verified on target platform)
+
+**Store** (`src/main/java/dumbmachine/corpus/CorpusStore.java`, embedded ArcadeDB 26.12.1): sources, occurrences, utterances and messages are graph vertices; `Says` edges (Message→Utterance, ordered `position`) link content identity to segmented utterances; `SourceFile`/`FileSpan` typed documents hold exact bytes and reversible byte-offset line spans; `Artifact` documents hold revisioned payloads; `CorpusMeta` singleton holds maintained aggregates, the TRAIN dense-id counter and the tokenizer identity. Verified by `src/test/java/dumbmachine/corpus/CorpusStoreIntegrationTest.java` (5 tests, all passing):
+
+- Empty store → zero summary; reopen stable. Busy store (second open while first held) → explicit `StoreBusyException` (mapped from ArcadeDB lock failure), not a hang.
+- Transcript import (V3 parsing parity via `TranscriptImport`): contributions interned as Message rows (role + normalized-text digest, raw text stored once), Occurrence provenance rows per appearance (entry/conversation/external id/ordinal), utterances segmented by retained `Utterances` heuristics, each tokenized once by the pinned HF tokenizer and persisted as compact uint16 sequences (`TokenSeq`: ids + codepoint offset spans, ≤4096-char surfaces) with tokenizer identity per row. Repeat import → idempotent (`alreadyImported`); stored ids re-decode to the exact surface and match a fresh encode of the same text; offsets ascend. TRAIN rows get dense ids 0..n-1 (bitmap domain, never derived from RIDs); DEV rows get none.
+- Plain text (one utterance per nonblank line, DEV) and ZIP archive (ChatGPT export shape through retained `ConversationArchive`) imports verified; cross-split rejection verified at source level (same digest, different split → reject), message level (identical role+digest in another split → import rejected, source marked failed with reason) and utterance level (same surface, different split → reject, batch rolled back). A failed (incomplete) source attempt does not poison a later legitimate import of the same digest: the resume path re-stamps split/kind.
+- Folder snapshot import: exact bytes per file (`assertArrayEquals`), encoding labels, contiguous reversible line spans rejoining to the exact CRLF source text, secret files (.env) excluded, `.git`/`node_modules` skipped, manifest-digest idempotency.
+- Revisioned artifacts: put/get/revision increments survive reopen.
+
+**Batching/performance** (synthetic 20,000-utterance text import, scratch probe, JDK 27, -Xmx1g): 13.8 s wall (~1,450 utterances/s) after flushing aggregate deltas once per batch of 200 messages (per-utterance meta SQL cost 47.7 s and was removed); reopen + summary 94 ms; DB 23 MiB; heap ~91 MiB; 252,382 tokens. No real user corpus available yet — these are synthetic numbers.
+
+**Browser** (`src/main/java/dumbmachine/ui/CorpusApp.java`, JavaFX 21.0.9): explicit state machine OPENING → READY_EMPTY/READY (counts + DB size + tokenizer identity) / BUSY (store locked elsewhere: reason shown, Retry offered — never an indefinite spinner) / FAILED (reason) / IMPORTING (per-batch progress). Imports and browsing run on worker threads; the FX thread never touches the store. Store path `data/v4/corpus` (override `-Ddumbmachine.corpus.dir`). Launch: pinned `org.openjfx:javafx-maven-plugin:0.0.8` — `./mvnw javafx:run` verified launching on Windows with JavaFX natives (`--enable-native-access=ALL-UNNAMED`).
+
+**ArcadeDB 26.12.1 API notes** (verified, for future work): records can only be created inside an active transaction (`ensureMeta` guards with `isTransactionActive()`); document records cannot `.asVertex()` (artifact rows use `asDocument()`); property/index creation must be idempotent on reopen (missing-property check / `EquivalentIndexException` tolerated); parameterized `command("sql", text, params)` is used for all updates (RID equality via bound params, not string splicing).
+
+Still missing for milestone 1's full intent: import of a real user corpus (none provided yet) and RoaringBitmap postings (milestone 2 duty).
+
 ## Retained (unverified beyond milestone 0)
 
 Retained: corpus archive parser, transcript parser, utterance segmentation, native CLIPS rule/worker and smoke primitives, model settings and telemetry primitives. SQL-coupled import adapters and historic tests remain outside active source roots for explicit porting (milestone 1). No V4 database, learner, generator, chat, or GUI implemented yet.

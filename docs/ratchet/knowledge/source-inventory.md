@@ -1,6 +1,6 @@
 # V4 Source and Resource Inventory
 
-Total source files in active tree: 24 java files across main and test roots.
+Total source files in active tree: 19 main + 12 test java files (7 toolchain proof + 5 corpus integration) as of milestone 1.
 
 ## src/main/java/dumbmachine/clips/ (5 files)
 
@@ -12,14 +12,24 @@ Total source files in active tree: 24 java files across main and test roots.
 | NativeSmoke.java | CLIPS smoke test runner (trusted native integration fixture) | Runs classic binary composition and extended classification case; disposable-process smoke test |
 | SmokeWorker.java | Trusted native integration fixture, executed in disposable process | Native integration fixture; exercises composition + suffix/has-color classification |
 
-## src/main/java/dumbmachine/corpus/ (4 files)
+## src/main/java/dumbmachine/corpus/ (7 files)
 
 | File | Purpose | Key Symbols |
 |---|---|---|
 | ConversationArchive.java | Read only visible chat text from supported exports (ZIP), never extract entries onto disk | Message, read(Path,Sink) — ZIP stream filtering, recognized name check, sorted entries |
+| SourceSnapshot.java | Exact bytes/hash/encoding primitives: decode (BOM detect, strict round-trip check), streaming + in-memory SHA-256, reversible lineRanges (byte offsets incl. CRLF runs), isSecret deny-list |
+| TokenSeq.java | Compact uint16 LE encoding of token ids + codepoint offset spans per utterance; decodeIds/decodeOffsets; bounds match pinned GPT-2 vocab and MAX_SURFACE |
+| TranscriptImport.java | Role-delimited transcript parsing (V3 TranscriptImporter parity): USER:/ASSISTANT: markers, stable ordinals, Message records |
 | HfTokenizer.java | DJL-wrapped GPT-2 byte-level BPE tokenizer; load/hash-verify pinned asset; lazy encode/decode for CLASSIFY token predicates | shared(), load(), surfaces(), encode(), decode(), surfacesSet(), SHA-256 hash verification of `openai-community/gpt2@607a30d783dfa663caf39e06633721c8d4cfcd7e` (prefix `8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6`) |
 | Transcripts.java | Stable reversible transcript serialization (spec §3.1) | ESC='\u0001', USER_BOUNDARY="\u0001U\u0001", ASSISTANT_BOUNDARY="\u0001A\u0001", END_BOUNDARY="\u0001E\u0001", Turn(record), serialize, restore |
 | Utterances.java | Heuristic English sentence segmentation, preserving case and punctuation | fromMessage(String text) — BreakIterator-based sentence split |
+| CorpusStore.java | Embedded ArcadeDB durable corpus store (authoritative). Sources/Occurrences/Utterances/Messages are vertices; Says edges Message→Utterance carry ordered `position`; SourceFile/FileSpan documents hold exact bytes and reversible line spans; Artifact documents hold revisioned payloads; CorpusMeta singleton holds aggregates, TRAIN dense-id counter and tokenizer identity. API: openOrCreate (StoreBusyException on lock), importArchive/importTranscript/importTextFile/importFolder (batched transactions, resumable `messagesDone`, cross-split rejection, ImportCancelled), summary/sources/utterances/occurrencesOfSource/utteranceDetail, putArtifact/artifact/artifactRevision. Package-private `database()` for same-package tests. |
+
+## src/main/java/dumbmachine/ui/ (1 file)
+
+| File | Purpose | Key Symbols |
+|---|---|---|
+| CorpusApp.java | Minimal JavaFX corpus browser (milestone 1): explicit OPENING/READY_EMPTY/READY/BUSY/FAILED/IMPORTING states, worker-thread imports with per-batch progress, bounded utterance paging, Retry on busy store; store at data/v4/corpus (-Ddumbmachine.corpus.dir); launch `./mvnw javafx:run` | start, openStoreInBackground, runImport, refreshInBackground, moveUtterancePage, main |
 
 ## src/main/java/dumbmachine/oracle/ (2 files)
 

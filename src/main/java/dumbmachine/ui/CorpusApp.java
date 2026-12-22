@@ -1,0 +1,294 @@
+package dumbmachine.ui;
+
+import dumbmachine.corpus.CorpusStore;
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+
+/** Minimal V4 corpus browser (milestone 1): real embedded store, import with progress, bounded
+ *  browsing and an explicit startup state machine. Every state is truthful: OPENING, READY (with
+ *  counts), BUSY (store locked elsewhere, retry offered), FAILED (reason shown). No loading state
+ *  ever spins indefinitely: background work either completes, fails with a reason, or reports the
+ *  store as busy. JavaFX application thread never touches the store; imports run on worker
+ *  threads with per-batch progress from {@link CorpusStore}. */
+public class CorpusApp extends Application {
+    /** Explicit startup/work states shown verbatim in the status line. */
+    enum State { OPENING, READY_EMPTY, READY, BUSY, FAILED, IMPORTING }
+
+    private static final String DEFAULT_DIR = "data/v4/corpus";
+
+    private final Label status = new Label();
+    private final Label summary = new Label();
+    private final ProgressIndicator progress = new ProgressIndicator();
+    private final TableView<CorpusStore.SourceRow> sources = new TableView<>();
+    private final ListView<String> utterances = new ListView<>();
+    private final ChoiceBox<String> split = new ChoiceBox<>(FXCollections.observableArrayList("TRAIN", "DEV", "TEST"));
+    private final AtomicReference<CorpusStore> store = new AtomicReference<>();
+    private volatile int utteranceOffset;
+
+    private Stage stage;
+
+    @Override
+    public void start(Stage stage) {
+        this.stage = stage;
+        stage.setTitle("DumbMachine V4 — corpus");
+        split.getSelectionModel().selectFirst();
+
+        Button transcript = button("Import transcript…", this::pickTranscript);
+        Button text = button("Import text file…", this::pickText);
+        Button archive = button("Import archive…", this::pickArchive);
+        Button folder = button("Import folder…", this::pickFolder);
+        Button refresh = button("Refresh", this::refreshInBackground);
+        Button prev = button("< Prev", () -> moveUtterancePage(-1));
+        Button next = button("Next >", () -> moveUtterancePage(1));
+
+        TableColumn<CorpusStore.SourceRow, String> name = new TableColumn<>("Name");
+        name.setCellValueFactory(new PropertyValueFactory<>("name"));
+        TableColumn<CorpusStore.SourceRow, String> kind = new TableColumn<>("Kind");
+        kind.setCellValueFactory(new PropertyValueFactory<>("kind"));
+        TableColumn<CorpusStore.SourceRow, String> splitCol = new TableColumn<>("Split");
+        splitCol.setCellValueFactory(new PropertyValueFactory<>("split"));
+        TableColumn<CorpusStore.SourceRow, Number> items = new TableColumn<>("Items");
+        items.setCellValueFactory(new PropertyValueFactory<>("items"));
+        TableColumn<CorpusStore.SourceRow, Number> utteranceCount = new TableColumn<>("Utterances");
+        utteranceCount.setCellValueFactory(new PropertyValueFactory<>("utterances"));
+        TableColumn<CorpusStore.SourceRow, Boolean> complete = new TableColumn<>("Complete");
+        complete.setCellValueFactory(new PropertyValueFactory<>("complete"));
+        sources.getColumns().setAll(List.of(name, kind, splitCol, items, utteranceCount, complete));
+        sources.setPlaceholder(new Label("No sources imported"));
+        utterances.setPlaceholder(new Label("No utterances imported"));
+
+        progress.setVisible(false);
+        progress.setPrefSize(20, 20);
+        HBox controls = new HBox(8, transcript, text, archive, folder, new Label("Split:"), split, refresh);
+        controls.setPadding(new Insets(8));
+        HBox paging = new HBox(8, prev, next, utterances);
+        VBox root = new VBox(8, statusLine(), controls, summary, sources, paging);
+        VBox.setVgrow(sources, Priority.ALWAYS);
+        stage.setScene(new Scene(root, 980, 640));
+        stage.show();
+        openStoreInBackground();
+    }
+
+    private HBox statusLine() {
+        status.setText("OPENING");
+        HBox line = new HBox(8, status, progress);
+        line.setPadding(new Insets(8));
+        return line;
+    }
+
+    private Button button(String label, Runnable action) {
+        Button button = new Button(label);
+        button.setOnAction(e -> action.run());
+        return button;
+    }
+
+    private Path storeDir() {
+        return Path.of(System.getProperty("dumbmachine.corpus.dir", DEFAULT_DIR));
+    }
+
+    // ---------------------------------------------------------------- startup state machine
+
+    private void openStoreInBackground() {
+        setState(State.OPENING, storeDir().toString());
+        progress.setVisible(true);
+        thread(() -> {
+            try {
+                CorpusStore opened = CorpusStore.openOrCreate(storeDir());
+                CorpusStore previous = store.getAndSet(opened);
+                if (previous != null) previous.close();
+                Platform.runLater(() -> {
+                    CorpusStore.CorpusSummary s = opened.summary();
+                    boolean empty = s.sources() == 0;
+                    setState(empty ? State.READY_EMPTY : State.READY, describe(s));
+                    progress.setVisible(false);
+                    fillTables(opened);
+                });
+            } catch (CorpusStore.StoreBusyException busy) {
+                Platform.runLater(() -> {
+                    setState(State.BUSY, "store in use by another process: " + storeDir()
+                        + " — close it there, then Retry");
+                    progress.setVisible(false);
+                    Button retry = button("Retry", this::openStoreInBackground);
+                    ((HBox) status.getParent()).getChildren().removeIf(n -> n instanceof Button);
+                    ((HBox) status.getParent()).getChildren().add(retry);
+                });
+            } catch (Exception failure) {
+                Platform.runLater(() -> {
+                    setState(State.FAILED, String.valueOf(failure.getMessage()));
+                    progress.setVisible(false);
+                });
+            }
+        });
+    }
+
+    private static String describe(CorpusStore.CorpusSummary s) {
+        return "sources=%d occurrences=%d utterances=%d (train=%d) tokens=%d db=%.1f MiB tokenizer=%s"
+            .formatted(s.sources(), s.occurrences(), s.utterances(), s.trainUtterances(), s.tokens(),
+                s.dbBytes() / 1048576.0, shortIdentity(s.tokenizerIdentity()));
+    }
+
+    private static String shortIdentity(String identity) {
+        return identity == null || identity.isEmpty() ? "(none)" : identity.split(" ")[0];
+    }
+
+    private void setState(State state, String detail) {
+        status.setText(state + (detail == null || detail.isEmpty() ? "" : " — " + detail));
+    }
+
+    // ---------------------------------------------------------------- imports
+
+    private void pickTranscript() { importText("Role-delimited transcript", "*.txt", true); }
+    private void pickText() { importText("Plain text (one utterance per line)", "*.txt", false); }
+    private void pickArchive() { importText("Chat export archive", "*.zip", true); }
+
+    private void importText(String title, String extension, boolean archivePicker) {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle(title);
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(title, extension));
+        File file = chooser.showOpenDialog(stage);
+        if (file == null) return;
+        CorpusStore.Split chosen = CorpusStore.Split.valueOf(split.getValue());
+        runImport(() -> {
+            CorpusStore corpus = store.get();
+            return archivePicker
+                ? (extension.equals("*.zip")
+                    ? corpus.importArchive(file.toPath(), chosen, p -> report(p.items(), p.newUtterances()))
+                    : corpus.importTranscript(file.toPath(), chosen, p -> report(p.items(), p.newUtterances())))
+                : corpus.importTextFile(file.toPath(), chosen, p -> report(p.items(), p.newUtterances()));
+        });
+    }
+
+    private void pickFolder() {
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setTitle("Source folder snapshot");
+        File dir = chooser.showDialog(stage);
+        if (dir == null) return;
+        runImport(() -> {
+            CorpusStore corpus = store.get();
+            CorpusStore.FolderImport result = corpus.importFolder(dir.toPath(),
+                p -> report(p.files(), p.bytes()));
+            return new CorpusStore.TextImport(result.sourceRid(), result.name(), result.alreadyImported(),
+                new CorpusStore.TextProgress(result.progress().files(), 0, 0, 0));
+        });
+    }
+
+    private void report(long done, long total) {
+        Platform.runLater(() -> setState(State.IMPORTING, "items=" + done + " new-utterances=" + total));
+    }
+
+    private void runImport(java.util.concurrent.Callable<CorpusStore.TextImport> work) {
+        setState(State.IMPORTING, "starting");
+        progress.setVisible(true);
+        thread(() -> {
+            try {
+                CorpusStore.TextImport result = work.call();
+                Platform.runLater(() -> {
+                    setState(result.alreadyImported() ? State.READY : State.READY,
+                        result.alreadyImported() ? "already imported: " + result.name()
+                            : "imported " + result.name() + " — " + result.progress());
+                    progress.setVisible(false);
+                    refreshInBackground();
+                });
+            } catch (Exception failure) {
+                Platform.runLater(() -> {
+                    setState(State.FAILED, String.valueOf(failure.getMessage()));
+                    progress.setVisible(false);
+                    refreshInBackground();
+                    alert("Import failed", failure);
+                });
+            }
+        });
+    }
+
+    private void refreshInBackground() {
+        thread(() -> {
+            CorpusStore corpus = store.get();
+            if (corpus == null) return;
+            try {
+                CorpusStore.CorpusSummary s = corpus.summary();
+                Platform.runLater(() -> {
+                    setState(State.READY, describe(s));
+                    fillTables(corpus);
+                });
+            } catch (Exception failure) {
+                Platform.runLater(() -> setState(State.FAILED, String.valueOf(failure.getMessage())));
+            }
+        });
+    }
+
+    private void fillTables(CorpusStore corpus) {
+        sources.setItems(FXCollections.observableArrayList(corpus.sources(200, 0)));
+        utteranceOffset = 0;
+        fillUtterancePage(corpus);
+    }
+
+    private void fillUtterancePage(CorpusStore corpus) {
+        List<CorpusStore.UtteranceRow> page = corpus.utterances(200, utteranceOffset);
+        utterances.getItems().setAll(page.stream()
+            .map(r -> "%s  [%s#%d] %s".formatted(r.rid(), r.split(), r.denseId(), abbreviate(r.surface())))
+            .toList());
+    }
+
+    private void moveUtterancePage(int delta) {
+        CorpusStore corpus = store.get();
+        if (corpus == null) return;
+        thread(() -> {
+            int page = Math.max(0, utteranceOffset + delta * 200);
+            List<CorpusStore.UtteranceRow> rows = corpus.utterances(200, page);
+            if (rows.isEmpty() && delta > 0) return;
+            utteranceOffset = page;
+            Platform.runLater(() -> utterances.getItems().setAll(rows.stream()
+                .map(r -> "%s  [%s#%d] %s".formatted(r.rid(), r.split(), r.denseId(), abbreviate(r.surface())))
+                .toList()));
+        });
+    }
+
+    private static String abbreviate(String surface) {
+        return surface.length() <= 110 ? surface : surface.substring(0, 107) + "…";
+    }
+
+    private void alert(String title, Exception failure) {
+        Alert alert = new Alert(Alert.AlertType.ERROR, String.valueOf(failure.getMessage()));
+        alert.setHeaderText(title);
+        alert.show();
+    }
+
+    private static void thread(Runnable work) {
+        Thread thread = new Thread(work, "dumbmachine-ui-worker");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    @Override
+    public void stop() {
+        CorpusStore corpus = store.get();
+        if (corpus != null) corpus.close();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
