@@ -26,6 +26,15 @@ Real-plan evidence is a regression gate now: `pagingPlansAreIndexSeeksNeverFullT
 
 Gates: `unknownJudgmentsAreRetryableUntilTerminalOrAttemptCap` (retry until terminal, capped attempts), `exhaustedBudgetRefusesPaidBeforeDispatchAndLocalLearningProceeds` (paid refuses closed with a deterministic fake — budget gate fires BEFORE dispatch, zero spend — while free LOCAL work proceeds and learning continues when budget lifts), plus the frontier and split-isolation gates from the previous increment. Full suite 42/42 twice.
 
+**Real-scale operational evidence (SYNTHETIC generated corpus, 440,000 utterances / 420,000 TRAIN + 20,000 DEV / 4.03M tokens / 462 MiB DB — owner-live validation still pending; owner store is 443,596 utterances / 333 MiB, so scale is comparable).** Headless run of the REAL loop machinery (`ProbeRealScaleTest`, run once then deleted; temp store, owner data untouched):
+- Import: 136.5 s for 420k TRAIN utterances (+9.3 s DEV) with tokenization, dedupe and provenance.
+- Learning rounds: round 1 **11.5 s** (includes the one deliberate postings build — a single keyset streaming pass over all TRAIN rows), 200 dispatched, 522 anchors, adopted prod1@r1 + adjacent-pair rule (measured 2,556 adjacent pairs); round 2 **2.15 s**, 162 NEW dispatched (38 deduped), evidence changed → recomputed, adopted r2; round 3 **2.12 s**, 166 NEW dispatched, adopted r3. Frontier rotation yields fresh work every round on an unchanged corpus — no dedup spin, no offset-zero re-mine.
+- Reopen: postings hydrated from the durable artifact in **521 ms, rebuilds=0** — reopening an unchanged store does no corpus-wide work.
+- Deep pagination on the populated store at denseId>400,000: **34 ms** first page, **6 ms** repeat, plan FETCH FROM INDEX (no FETCH FROM TYPE).
+- **Scan gate: ZERO `FetchFromTypeExecutionStep` Utterance warnings across ALL journal parts** (owner trace showed 701 cumulative). `fetchFromTypeWarningsTotal=0` — no unplanned full-type scans of any type during import, three rounds, reopen and paging; the one intentional postings pass is accounted as `postings.rebuild` counters + round-1 timing.
+- Footprint: 462 MiB DB; probe JVM heap peak ~1.4 GiB of 4 GiB max (bounded batch working sets; no full-corpus materialization).
+- Limitations of this evidence: headless (loop machinery, not the interactive window — UI launch on owner's IntelliJ/JDK 27 remains owner validation); pagination-while-importing concurrency is covered by executor isolation + lifecycle tests, not a dedicated 400k concurrent probe; DEV rows (20k) stayed browsable and out of the TRAIN bitmap domain.
+
 **Remaining for the recovery gates** (REAL_CORPUS_RECOVERY): reproduce on the owner's actual store/scale with exported telemetry review; multiple contextual rule populations and composition growth (single goal color + pair remains); experiments across multiple contextual axes beyond forward/backward enumeration; paid-mode settings surfaced in UI beyond VM properties; before/after owner validation. Milestones below are historical.
 
 ## Current owner validation — 2026-12-22 (NOT ACCEPTED)
