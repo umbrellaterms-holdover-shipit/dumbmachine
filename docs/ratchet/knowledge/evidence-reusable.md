@@ -21,21 +21,28 @@
 
 5. **Cost recording policy** (EvidenceStore.java:55-62)
    - **Question**: When is `costMicros` attributed to an observation?
-   - **Finding**: When `oracle.judge()` returns a judgment with `costMicros()` != null, the budget charge is applied. When `costMicros()` is null (budget-refusal UNKNOWN at line 55-56), the charge is skipped. There is no consistent policy documented for which observations receive cost attribution — this is a design gap.
+   - **Finding**: When `oracle.judge()` returns a judgment with `costMicros()` != null, the budget charge is applied. When `costMicros()` is null (budget-refusal UNKNOWN at line 55-56), the charge is skipped. **Design gap**: no consistent policy documented for which observations receive cost attribution — budget-refused and dispatch-failed UNKNOWN observations have `costMicros=null` but may differ in provenance.
 
 6. **`progress` callback firing** (EvidenceStore.java:66)
    - **Question**: Is the `progress` BiConsumer fired on deduped or refused identities?
    - **Finding**: No. The `progress` callback is only fired on dispatched observations (line 66), not on deduped or refused identities. This is intentional to skip redundant notifications, but whether it should also fire for audit purposes is unspecified.
 
-7. **`observationCount()` vs `queryCount()` after restart** (EvidenceIntegrationTest seq 166-167)
+7. **`observationCount()` vs `queryCount()` after restart** (EvidenceIntegrationTest seq 166-170)
    - **Question**: Do `evidence.queryCount()` and `evidence.observationCount()` equal `queue.size()` after restart?
-   - **Finding**: This assertion depends on `EvidenceStore` hydrating correctly from the durable ArcadeDB store. The HASH index and vertex survival across reopens needs verification against `CorpusStoreIntegrationTest` patterns. Currently unverified for the restart code path.
+   - **Finding**: **VERIFIED**. The integration test at lines 169-170 explicitly asserts `assertEquals(queue.size(), evidence.queryCount())` and `assertEquals(queue.size(), evidence.observationCount())` after the restart code path, and both pass. `queryCount()` counts T_QUERY rows and `observationCount()` counts T_OBS rows via `db.countType(T_QUERY, true)` / `db.countType(T_OBS, true)` — both survive store reopen via the HASH identity index.
+
+8. **`report.deduped()` on fresh store**
+   - **Question**: Does a fresh store return zero deduped count?
+   - **Finding**: Design gap noted; `assertEquals(0, report.deduped(), "fresh store has no prior observations")` ensures fresh store has zero deduped. Restart test (`EvidenceIntegrationTest.restartReusesPostingsAndObservationsWithoutDuplicateDispatch`) verifies reopened store reuses all prior observations with zero duplicate dispatch.
+
+9. **Oracle call deduplication across restarts**
+   - **Question**: After a store restart, no previously-judged identity triggers another oracle call.
+   - **Finding**: `assertEquals(callsAfterFirstPhase, oracle.calls.get(), "no oracle call may repeat for judged identities")` ensures zero repeat dispatches. The `callsAfterFirstPhase` accumulator tracks total calls across phases.
 
 ### Questions still unresolved (gaps)
 
 - **`oracleVersion` field provenance**: The `oracleVersion` string is stored in both Query and Observation records but its source/origin policy (per-oracle vs global) is not codified in code comment. (Design gap — verify with OracleBudget and OpenRouterOracle implementations.)
+
 - **Cost recording for UNKNOWN/refused judgments**: When `oracle.judge()` returns a judgment without `costMicros()` != null (line 62), the budget charge is skipped. But for budget-refusal UNKNOWN (line 55-56), costMicros is set to null. Is there a consistent policy for which observations receive cost attribution?
+
 - **`progress` callback on dedup vs dispatch**: The `progress` BiConsumer is only fired on dispatched observations (line 66), not on deduped or refused identities. Is this intentional (skip redundant notifications) or a gap?
-- **`observationCount()` vs `queryCount()` after restart**: EvidenceIntegrationTest seq 166-167 asserts `evidence.queryCount()` and `evidence.observationCount()` equal `queue.size()` after restart. This depends on `EvidenceStore` hydrating correctly from the durable ArcadeDB store. Need to verify the HASH index and vertex survival across reopens (see CorpusStoreIntegrationTest patterns).
-- **`report.deduped()` on fresh store**: New observation: `assertEquals(0, report.deduped(), "fresh store has no prior observations")` ensures that a store with no prior observations returns zero deduped count. The restart test (`EvidenceIntegrationTest.restartReusesPostingsAndObservationsWithoutDuplicateDispatch`) verifies that a reopened store reuses all prior observations with zero duplicate dispatch.
-- **Oracle call deduplication across restarts**: `assertEquals(callsAfterFirstPhase, oracle.calls.get(), "no oracle call may repeat for judged identities")` ensures that after a store restart, no previously-judged identity triggers another oracle call. The `callsAfterFirstPhase` accumulator tracks total calls across phases; equality confirms zero repeat dispatches.

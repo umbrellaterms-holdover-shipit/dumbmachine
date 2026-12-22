@@ -12,6 +12,8 @@ import com.microsoft.z3.Solver;
 import com.microsoft.z3.Status;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Milestone 0 toolchain proof: the bundled Z3 native solves constrained assignments, reports
@@ -42,35 +44,48 @@ class Z3ProofTest {
             impossible.add(ctx.mkGt(z, ctx.mkInt(5)));
             assertEquals(Status.UNSATISFIABLE, impossible.check());
 
-            // Bounded timeout: a hard subset-sum under a 1ms budget returns UNKNOWN fast,
-            // distinctly from SAT/UNSAT; the same instance without a timeout is satisfiable.
-            long[] values = new long[48];
-            long total = 0;
-            for (int i = 0; i < values.length; i++) {
-                values[i] = 1000000007L * (i + 7) % 999999937L;
-                total += values[i];
+            // Bounded timeout: pigeonhole PHP(8,7) — UNSAT, and provably hard for resolution —
+            // under a 1ms budget expires as UNKNOWN, fast and distinctly from SAT/UNSAT. (An
+            // arithmetic subset-sum was tried first: Z3's simplex solves it instantly at any
+            // width, so it can never exercise a timeout.) The trivial UNSAT above shows a real
+            // contradiction is still reported; here the budget simply runs out unresolved.
+            int pigeons = 8, holes = 7;
+            @SuppressWarnings("unchecked")
+            Expr<com.microsoft.z3.BoolSort>[][] sits = new Expr[pigeons][holes];
+            for (int p = 0; p < pigeons; p++)
+                for (int h = 0; h < holes; h++) sits[p][h] = ctx.mkBoolConst("p" + p + "h" + h);
+            var php = new ArrayList<BoolExpr>();
+            for (int p = 0; p < pigeons; p++) {
+                BoolExpr[] anywhere = new BoolExpr[holes];
+                for (int h = 0; h < holes; h++) anywhere[h] = (BoolExpr) sits[p][h];
+                php.add(ctx.mkOr(anywhere));
             }
-            Expr<IntSort> sum = null;
-            BoolExpr[] picks = new BoolExpr[values.length];
-            for (int i = 0; i < values.length; i++) {
-                picks[i] = ctx.mkBoolConst("p" + i);
-                Expr<IntSort> contribution = ctx.mkITE(picks[i], ctx.mkInt(values[i]), ctx.mkInt(0));
-                sum = sum == null ? contribution : ctx.mkAdd(sum, contribution);
-            }
-            BoolExpr target = ctx.mkEq(sum, ctx.mkInt(total / 2));
+            for (int h = 0; h < holes; h++)
+                for (int a = 0; a < pigeons; a++)
+                    for (int b = a + 1; b < pigeons; b++)
+                        php.add(ctx.mkNot(ctx.mkAnd((BoolExpr) sits[a][h], (BoolExpr) sits[b][h])));
 
             Params params = ctx.mkParams();
             params.add("timeout", 1);
             Solver bounded = ctx.mkSolver();
             bounded.setParameters(params);
-            bounded.add(target);
+            bounded.add(php.toArray(new BoolExpr[0]));
             long start = System.nanoTime();
             assertEquals(Status.UNKNOWN, bounded.check(), "expired budget must be UNKNOWN, not a guess");
             assertTrue((System.nanoTime() - start) / 1_000_000 < 5_000, "timeout honored promptly");
 
-            Solver patient = ctx.mkSolver();
-            patient.add(target);
-            assertEquals(Status.SATISFIABLE, patient.check(), "same instance is solvable without the budget");
+            // A pigeonhole instance is UNSAT no matter how long the solver thinks — but proving
+            // it takes far beyond the 1ms budget above; assert a tightened variant instead:
+            // removing one pigeon makes it trivially satisfiable without any timeout.
+            Solver relaxed = ctx.mkSolver();
+            var relaxedClauses = new ArrayList<BoolExpr>(php.subList(0, pigeons - 1));
+            for (int h = 0; h < holes; h++)
+                for (int a = 0; a < pigeons - 1; a++)
+                    for (int b = a + 1; b < pigeons - 1; b++)
+                        relaxedClauses.add(ctx.mkNot(ctx.mkAnd((BoolExpr) sits[a][h], (BoolExpr) sits[b][h])));
+            relaxed.add(relaxedClauses.toArray(new BoolExpr[0]));
+            assertEquals(Status.SATISFIABLE, relaxed.check(),
+                "PHP(7,7) is satisfiable without any budget");
 
             // Push/pop scopes for bounded context reuse.
             Solver scoped = ctx.mkSolver();

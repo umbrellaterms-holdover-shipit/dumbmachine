@@ -34,6 +34,15 @@ Total source files in active tree: 19 main + 12 test java files (7 toolchain pro
 | Experiments.java | Deterministic bounded queue miner: BACKWARD enumerates hole fillers, FORWARD cross-context via CARRY_CAP carry map; bounded() + middles() shared adjacency truth over durable offsets | build, bounded, middles, DEFAULT_LIMIT, CARRY_CAP |
 | ExperimentRunner.java | Identity-order dispatcher: dedup by durable observation, ensureQuery before recording, budget gate before dispatch, refusals/failures recorded UNKNOWN with provenance, interruption stops cleanly | run, Report |
 
+## src/main/java/dumbmachine/grammar/ (4 files)
+
+| File | Purpose | Key Symbols |
+|---|---|---|
+| GrammarStore.java | Authoritative production+color graph on the SAME embedded DB: GrammarColor/GrammarProduction vertices (HASH on dense ids from durable counters), Out + ordered SlotAt edges (repeats repeated); stored canonical text re-validated by parse on every read; durable lineage + status | addColor, addProduction, rule, productions, productionsProducing, slotPositionsOf, setStatus, Lineage, Status |
+| Projection.java | JGraphT projection: provides edges (P→C) + requirement edges (C→P) make dependency cycles real SCCs; reverse BFS contributing productions over ACCEPTED rules; Kosaraju SCC cyclic groups | contributingProductions, cyclicProductionGroups, colorKnown |
+| Binder.java | Z3 finite-domain slot assignment: per-slot candidate domains, distinctness pairs, exclusions; Params timeout; SAT/UNSAT/UNKNOWN distinct | bind, SlotDomain, Binding, Outcome |
+| Induction.java | Machine-owned color induction from real evidence: atoms from real positive material, RoaringBitmap coverage pruning, ONE minimized Z3 objective (complexity + negatives×weight), two competing regimes, measured selection, disagreement counterexamples; OR-of-atoms CLASSIFY winner re-validated by parse | learnColor, holds, Hypothesis, MAX_ATOMS |
+
 ## src/main/java/dumbmachine/ui/ (1 file)
 
 | File | Purpose | Key Symbols |

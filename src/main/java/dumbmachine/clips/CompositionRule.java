@@ -14,9 +14,8 @@ import java.util.stream.Collectors;
  *
  * <p>The canonical semantic production (spec §3.3) is an ordered sequence of elements — a colored
  * {@link Slot} or fixed {@link Literal} material — with an output color. The original binary color
- * combination is preserved as the exact special case: two slots and no literals
- * ({@link #binary()}), whose legacy CLIPS persistence encoding and token-surface rendering remain
- * byte-identical.
+ * combination survives as the exact special case of two slots and no literals ({@link #binary()});
+ * rendering uses token-surface semantics only.
  *
  * <p>Two rule kinds share this surface (plan Section 3.1):
  * <ul>
@@ -28,9 +27,8 @@ import java.util.stream.Collectors;
  *       predicates, function calls and lookup tables are rejected by {@link #parse}.</li>
  * </ul>
  *
- * <p>Three serialized forms are accepted by {@link #parse}:
+ * <p>Two serialized forms are accepted by {@link #parse}:
  * <ol>
- *   <li>the legacy binary CLIPS defrule text (kept readable in sealed versions, unchanged),</li>
  *   <li>the canonical COMPOSE text {@code name :: slot C, lit "text" => color}, and</li>
  *   <li>the canonical CLASSIFY text {@code name :: and(suffix "ing", has-color 7) => color}.</li>
  * </ol>
@@ -98,8 +96,6 @@ public record CompositionRule(long id, String name, Kind kind, List<Element> ele
     public record StructRef(int id, Predicate atom) {}
 
     private static final Pattern NAME=Pattern.compile("[A-Za-z][A-Za-z0-9_-]{0,63}");
-    private static final Pattern LEGACY=Pattern.compile(
-        "\\(defrule ([A-Za-z][A-Za-z0-9_-]{0,63}) \\(has-color \\?a ([1-9][0-9]*)\\) \\(has-color \\?b ([1-9][0-9]*)\\) => \\(assert \\(candidate \\(left \\?a\\) \\(right \\?b\\) \\(color ([1-9][0-9]*)\\) \\(production \\1\\)\\)\\)\\)");
     private static final String ELEM="(?:slot [1-9][0-9]*|lit \"(?:\\\\.|[^\"\\\\])*\")";
     private static final Pattern CANONICAL=Pattern.compile(
         "^([A-Za-z][A-Za-z0-9_-]{0,63}) :: "+ELEM+"(?:, "+ELEM+")* => ([1-9][0-9]*)$");
@@ -157,26 +153,16 @@ public record CompositionRule(long id, String name, Kind kind, List<Element> ele
         String body=elements.stream().map(e->e instanceof Slot s?"slot "+s.color():"lit "+quote(((Literal)e).material())).collect(Collectors.joining(", "));
         return name+" :: "+body+" => "+output;
     }
-    /** Legacy binary CLIPS text, preserved byte-for-byte for sealed versions and the exact special case. */
-    public static String source(String name,long left,long right,long output){
-        if(!NAME.matcher(name).matches()||left<=0||right<=0||output<=0)throw new IllegalArgumentException("Invalid rule");
-        return "(defrule "+name+" (has-color ?a "+left+") (has-color ?b "+right+") => (assert (candidate (left ?a) (right ?b) (color "+output+") (production "+name+"))))";
-    }
     /** Canonical CLASSIFY text {@code name :: <predicate> => color}. */
     public static String classifySource(String name,Predicate predicate,long output){
         if(!NAME.matcher(name).matches()||predicate==null||output<=0)throw new IllegalArgumentException("Invalid classify rule");
         return name+" :: "+predicateText(predicate)+" => "+output;
     }
 
-    /** Accepts the legacy binary CLIPS form, the canonical COMPOSE form and the canonical CLASSIFY
-     *  form. Rejects arbitrary CLIPS, free-form predicates, function calls and lookup tables. */
+    /** Accepts the canonical COMPOSE and CLASSIFY forms (V4 has no legacy encoding). Rejects
+     *  arbitrary CLIPS, free-form predicates, function calls and lookup tables. */
     public static CompositionRule parse(long id,String expectedName,String text){
         String t=text.strip();
-        if(t.startsWith("(defrule")){
-            var m=LEGACY.matcher(t.replaceAll("\\s+"," "));
-            if(!m.matches()||!m.group(1).equals(expectedName))throw new IllegalArgumentException("Unsupported CLIPS production: "+expectedName);
-            return new CompositionRule(id,expectedName,Kind.COMPOSE,List.of(new Slot(Long.parseLong(m.group(2))),new Slot(Long.parseLong(m.group(3)))),null,Long.parseLong(m.group(4)));
-        }
         var m=CANONICAL.matcher(t);
         if(m.matches()&&m.group(1).equals(expectedName)){
             int sep=t.indexOf("::");
