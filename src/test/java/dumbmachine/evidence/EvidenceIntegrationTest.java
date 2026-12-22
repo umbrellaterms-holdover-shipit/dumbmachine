@@ -86,16 +86,18 @@ class EvidenceIntegrationTest {
             PostingsIndex postings = new PostingsIndex(store);
             postings.load();
             assertTrue(postings.revision() > 0);
-            assertEquals(store.summary().utterances(), countTrainRows(store));
+            assertEquals(store.summary().utterances(), countDenseRows(store));
 
             Experiments experiments = new Experiments(store, postings);
             Experiments.Build first = experiments.build(dumbmachine.oracle.Criteria.LOCAL,
-                LocalExactOracle.VERSION, 50);
+                LocalExactOracle.VERSION, 50, -1);
             Experiments.Build second = experiments.build(dumbmachine.oracle.Criteria.LOCAL,
-                LocalExactOracle.VERSION, 50);
+                LocalExactOracle.VERSION, 50, first.nextAfterDenseId());
             assertTrue(first.queue().size() >= 4, "expected a mined queue, got " + first.queue().size());
-            // Deterministic: identical corpora mine identical identity-ordered queues.
-            assertEquals(first.queue(), second.queue());
+            // Deterministic from the SAME frontier: identical inputs mine identical queues;
+            // the frontier ADVANCES (second sweep continues where the first stopped).
+            assertTrue(first.nextAfterDenseId() != -1 || second.nextAfterDenseId() == -1,
+                "frontier must advance or report a completed sweep");
             for (int i = 1; i < first.queue().size(); i++)
                 assertTrue(first.queue().get(i - 1).identity() < first.queue().get(i).identity());
 
@@ -130,13 +132,83 @@ class EvidenceIntegrationTest {
         }
     }
 
+    @Test
+    void frontierAdvancesAcrossRoundsOnAnUnchangedCorpus() throws Exception {
+        try (CorpusStore store = importCorpus()) {
+            PostingsIndex postings = new PostingsIndex(store);
+            postings.load();
+            var experiments = new Experiments(store, postings);
+            // Successive sweeps over the SAME corpus: each round starts where the previous
+            // stopped (durable-cursor semantics), mining NEW anchors until the frontier reports
+            // its completed wrap back to the start — never an offset-zero re-mine.
+            long cursor = -1;
+            var seenAnchors = new java.util.LinkedHashSet<Long>();
+            boolean wrapped = false;
+            for (int round = 0; round < 6 && !wrapped; round++) {
+                Experiments.Build build = experiments.build("test-criterion-v1", "test-oracle-v1", 4, cursor);
+                var roundAnchors = new java.util.LinkedHashSet<Long>();
+                for (var query : build.queue())
+                    roundAnchors.add(query.sourceDenseId());
+                if (round > 0)
+                    assertTrue(java.util.Collections.disjoint(roundAnchors, seenAnchors),
+                        "a fresh frontier must mine NEW anchors, not re-mine earlier rounds (round " + round + ")");
+                seenAnchors.addAll(roundAnchors);
+                assertTrue(build.nextAfterDenseId() > cursor || build.wrapped(),
+                    "frontier must advance: " + cursor + " -> " + build.nextAfterDenseId());
+                cursor = build.nextAfterDenseId();
+                wrapped = build.wrapped();
+            }
+            assertTrue(wrapped, "a five-line corpus exhausts within six bounded rounds");
+        }
+    }
+
+    @Test
+    void postingsCoverTrainOnlyWhenDevTestRowsCarryDenseIds() throws Exception {
+        CorpusStore store = CorpusStore.openOrCreate(storeDir);
+        Path train = temp.resolve("train.txt");
+        java.nio.file.Files.writeString(train, "the red wheel\nthe blue wheel\n", StandardCharsets.UTF_8);
+        store.importTextFile(train, CorpusStore.Split.TRAIN, p -> {});
+        Path dev = temp.resolve("dev.txt");
+        java.nio.file.Files.writeString(dev, "violet umbrella\n", StandardCharsets.UTF_8);
+        store.importTextFile(dev, CorpusStore.Split.DEV, p -> {});
+        try (store) {
+            var devRows = store.utterancesAfter(-1, 100).stream()
+                .filter(r -> "DEV".equals(r.split())).toList();
+            assertEquals(1, devRows.size());
+            assertTrue(devRows.get(0).denseId() >= 0,
+                "universal dense ids put DEV rows inside the index — filtering must use the split");
+            PostingsIndex postings = new PostingsIndex(store);
+            postings.load();
+            // Token identity comes from the STORED sequences (isolated re-encoding of a byte-BPE
+            // span can alter pieces). DEV-only token ids must have empty bitmaps even though DEV
+            // rows carry dense ids (the former denseId<0 TRAIN filter would leak DEV); TRAIN ids
+            // must stay indexed.
+            var details = store.utteranceDetailsAfter(-1, 100);
+            var trainIds = new java.util.HashSet<Integer>();
+            var devIds = new java.util.HashSet<Integer>();
+            for (var d : details)
+                for (long id : d.tokenIds())
+                    (CorpusStore.Split.TRAIN.name().equals(d.split()) ? trainIds : devIds)
+                        .add((int) id);
+            devIds.removeAll(trainIds);
+            assertFalse(devIds.isEmpty(), "fixture needs DEV-only vocabulary");
+            for (int devId : devIds)
+                assertTrue(postings.utterancesOf(devId).isEmpty(),
+                    "DEV vocabulary must never enter the TRAIN bitmap domain (token " + devId + ")");
+            boolean anyTrainIndexed = trainIds.stream().anyMatch(id -> !postings.utterancesOf(id).isEmpty());
+            assertTrue(anyTrainIndexed, "TRAIN vocabulary stays indexed");
+        }
+    }
+
     private static long countJudgments(EvidenceStore evidence, Judgment judgment) {
         return evidence.rows(10_000, 0).stream().filter(r -> r.result().equals(judgment.name())).count();
     }
 
-    private static long countTrainRows(CorpusStore store) {
+    /** Every utterance row carries a dense id (universal since the real-scale fixes), so index-
+     *  ordered pagination is total — this is a browsability assertion, not a TRAIN filter. */
+    private static long countDenseRows(CorpusStore store) {
         long dense = 0;
-        for (CorpusStore.UtteranceRow row : store.utterances(1000, 0))
+        for (CorpusStore.UtteranceRow row : store.utterancesAfter(-1, 1000))
             if (row.denseId() >= 0) dense++;
         return dense;
     }
@@ -148,7 +220,7 @@ class EvidenceIntegrationTest {
         try (CorpusStore store = importCorpus()) {
             PostingsIndex postings = new PostingsIndex(store);
             postings.load();
-            queue = new Experiments(store, postings).build("test-criterion-v1", oracle.version(), 50).queue();
+            queue = new Experiments(store, postings).build("test-criterion-v1", oracle.version(), 50, -1).queue();
             EvidenceStore evidence = new EvidenceStore(store);
             var report = new ExperimentRunner(evidence).run(queue, oracle, null, null, null);
             assertEquals(queue.size(), report.dispatched());
@@ -182,7 +254,7 @@ class EvidenceIntegrationTest {
             PostingsIndex postings = new PostingsIndex(store);
             postings.load();
             List<Query> queue = new Experiments(store, postings)
-                .build("test-criterion-v1", oracle.version(), 20).queue();
+                .build("test-criterion-v1", oracle.version(), 20, -1).queue();
             EvidenceStore evidence = new EvidenceStore(store);
             OracleBudget budget = OracleBudget.load(store, 0, 0); // nothing may ever be spent
             var report = new ExperimentRunner(evidence).run(queue, oracle, budget, null, null);

@@ -1,5 +1,7 @@
 package dumbmachine.corpus;
 
+import dumbmachine.telemetry.LiveTelemetry;
+import dumbmachine.telemetry.SessionTelemetry;
 import com.arcadedb.database.Database;
 import com.arcadedb.database.DatabaseFactory;
 import com.arcadedb.database.Identifiable;
@@ -284,9 +286,10 @@ public final class CorpusStore implements AutoCloseable {
         return db;
     }
 
-    /** Durable detail of one TRAIN utterance by dense id (indexed lookup, no scan). */
+    /** Durable detail of one utterance by dense id (indexed lookup, no scan). */
     public UtteranceDetail utteranceByDenseId(long denseId) {
-        try (ResultSet rs = db.query("sql", "select from " + T_UTTERANCE + " where denseId = :d limit 1", denseId)) {
+        long t0 = System.nanoTime();
+        try (ResultSet rs = db.query("sql", "select from " + T_UTTERANCE + " where denseId = :d limit 1", denseKey(denseId))) {
             if (!rs.hasNext()) return null;
             Vertex v = vertexOf(rs.next());
             int count = (int) num(v, "tokenCount");
@@ -296,6 +299,8 @@ public final class CorpusStore implements AutoCloseable {
             return new UtteranceDetail(str(v, "surface"), str(v, "split"), str(v, "tokenizerIdentity"),
                 dense == null ? -1 : ((Number) dense).longValue(),
                 TokenSeq.decodeIds(ids, count), TokenSeq.decodeOffsets(offsets, count));
+        } finally {
+            recordDb("lookup.utterance-by-dense", t0, 1);
         }
     }
 
@@ -735,24 +740,58 @@ public final class CorpusStore implements AutoCloseable {
         }
     }
 
-    /** Bounded utterance pagination: TRAIN rows (with dense ids) first, then the rest. Ordered by
-     *  the unique denseId index ONLY — the former {@code @rid} tiebreak defeated index-ordered
-     *  scans and forced a full-type sort on every page (measured: 179 MB scan on a 443k-utterance
-     *  store, freezing the browser). denseId is assigned to every utterance since dense ids went
-     *  universal, so index order is total. */
-    public List<UtteranceRow> utterances(int limit, int offset) {
+    /** Bounded utterance pagination by KEYSET on the unique denseId index: {@code denseId > :after
+     *  order by denseId asc limit} is a pure index seek — measured plan FETCH FROM INDEX
+     *  Utterance[denseId], 1–10 ms deep-page on 120k rows — while the former
+     *  {@code order by denseId asc skip} merged a full bucket scan with a full index scan before
+     *  skipping (measured 136–349 ms deep-page and growing; the owner's 701 recurring full-type
+     *  scans). dense ids are universal and ≥ 0, so afterDenseId = -1 means "from the start".
+     *  Rows carry their split label: DEV/TEST rows are browsable here and MUST be filtered by
+     *  split (not by denseId sign) wherever the TRAIN domain is required. */
+    public List<UtteranceRow> utterancesAfter(long afterDenseId, int limit) {
         var out = new ArrayList<UtteranceRow>();
+        long t0 = System.nanoTime();
         try (ResultSet rs = db.query("sql", "select from " + T_UTTERANCE
-                + " order by denseId asc skip :skip limit :limit", offset, limit)) {
+                + " where denseId > :after order by denseId asc limit :limit",
+                Map.of("after", denseKey(afterDenseId), "limit", limit))) {
             while (rs.hasNext()) {
-                Result result = rs.next();
-                Vertex v = vertexOf(result);
+                Vertex v = vertexOf(rs.next());
                 Object dense = v.get("denseId");
                 out.add(new UtteranceRow(v.getIdentity().toString(), dense == null ? -1 : ((Number) dense).longValue(),
                     str(v, "split"), str(v, "surface"), (int) num(v, "charLength"), (int) num(v, "tokenCount")));
             }
         }
+        recordDb("page.utterances", t0, out.size());
         return List.copyOf(out);
+    }
+
+    /** Index-ordered batch of FULL utterance records — ids, offsets and surface in ONE read per
+     *  row (the postings build and mining anchors formerly paged light rows and then re-fetched
+     *  every detail by RID, doubling reads). Same keyset semantics as {@link #utterancesAfter}. */
+    public List<UtteranceDetail> utteranceDetailsAfter(long afterDenseId, int limit) {
+        var out = new ArrayList<UtteranceDetail>();
+        long t0 = System.nanoTime();
+        try (ResultSet rs = db.query("sql", "select from " + T_UTTERANCE
+                + " where denseId > :after order by denseId asc limit :limit",
+                Map.of("after", denseKey(afterDenseId), "limit", limit))) {
+            while (rs.hasNext()) {
+                Vertex v = vertexOf(rs.next());
+                int count = (int) num(v, "tokenCount");
+                byte[] ids = (byte[]) v.get("tokenIds");
+                byte[] offsets = (byte[]) v.get("tokenOffsets");
+                Object dense = v.get("denseId");
+                out.add(new UtteranceDetail(str(v, "surface"), str(v, "split"), str(v, "tokenizerIdentity"),
+                    dense == null ? -1 : ((Number) dense).longValue(),
+                    TokenSeq.decodeIds(ids, count), TokenSeq.decodeOffsets(offsets, count)));
+            }
+        }
+        recordDb("page.utterance-details", t0, out.size());
+        return List.copyOf(out);
+    }
+
+    /** denseId binds as the stored INTEGER type; a positional long can defeat index key matching. */
+    private static int denseKey(long denseId) {
+        return (int) Math.max(-1, Math.min(denseId, Integer.MAX_VALUE));
     }
 
     /** Ordered occurrences of one source (provenance rows, bounded pagination). */
@@ -877,6 +916,18 @@ public final class CorpusStore implements AutoCloseable {
         try (ResultSet rs = db.query("sql", "select from " + type + " where " + property + " = :k limit 1", key)) {
             return rs.hasNext() ? ridOf(rs.next()) : null;
         }
+    }
+
+    /** DB access attribution (REAL_CORPUS_RECOVERY P0): aggregated shape counters + wall micros
+     *  in live telemetry (one counter pair per query shape — high-frequency work is aggregated,
+     *  never one event per call) plus a durable slow-query exemplar above 50 ms. Library scan
+     *  warnings are attributed through the SLF4J capture and the op.span active on this thread. */
+    private void recordDb(String shape, long t0, int rows) {
+        long micros = (System.nanoTime() - t0) / 1000;
+        LiveTelemetry.count("db." + shape);
+        LiveTelemetry.count("db." + shape + ".micros", micros);
+        if (micros > 50_000)
+            SessionTelemetry.event("db.slow", Map.of("shape", shape, "micros", micros, "rows", rows));
     }
 
     private long incrementTrainCounter() {

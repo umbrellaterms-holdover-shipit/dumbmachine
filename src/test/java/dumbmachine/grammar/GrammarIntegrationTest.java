@@ -59,7 +59,7 @@ class GrammarIntegrationTest {
 
     /** The real mined-evidence pipeline: import → postings → deterministic queue → local exact. */
     private EvidenceStore mineAndJudge(CorpusStore store, PostingsIndex postings) throws Exception {
-        var build = new Experiments(store, postings).build(Criteria.LOCAL, LocalExactOracle.VERSION, 200);
+        var build = new Experiments(store, postings).build(Criteria.LOCAL, LocalExactOracle.VERSION, 200, -1);
         EvidenceStore evidence = new EvidenceStore(store);
         var local = new LocalExactOracle(store, postings, HfTokenizer.shared());
         var report = new ExperimentRunner(evidence).run(build.queue(), local, null, null, null);

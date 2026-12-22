@@ -37,23 +37,31 @@ public final class Experiments {
         this.postings = postings;
     }
 
-    public record Build(List<Query> queue, int contextsExamined) {}
+    public record Build(List<Query> queue, int contextsExamined,
+                        long nextAfterDenseId, boolean wrapped) {}
 
-    /** Mines at most {@code limit} FORWARD experiments plus BACKWARD enumerations, hash-ordered. */
-    public Build build(String criterion, String oracleVersion, int limit) {
+    /** Mines at most {@code limit} FORWARD experiments plus BACKWARD enumerations, hash-ordered,
+     *  from the keyset frontier {@code afterDenseId}: round N examines anchors AFTER where round
+     *  N-1 stopped, so an unchanged corpus still yields NEW contexts every round (progressive
+     *  coverage), and {@code wrapped=true} reports a completed sweep back to the start. Anchors
+     *  are TRAIN rows only — filtered by the durable split label, never by denseId sign. */
+    public Build build(String criterion, String oracleVersion, int limit, long afterDenseId) {
         var seen = new java.util.LinkedHashSet<Long>();
         var queue = new ArrayList<Query>();
         var carry = new LinkedHashMap<String, Long>(); // filler -> dense id where observed
         int[] examined = {0};
-        int page = 400;
+        final int batch = 400;
+        long cursor = afterDenseId;
+        boolean wrapped = false;
 
-        // Anchor: scan a bounded sample of TRAIN utterances for hole positions.
-        for (int offset = 0; queue.size() < limit; offset += page) {
-            List<CorpusStore.UtteranceRow> rows = store.utterances(page, offset);
-            if (rows.isEmpty()) break;
-            for (CorpusStore.UtteranceRow row : rows) {
-                if (row.denseId() < 0 || queue.size() >= limit) continue;
-                CorpusStore.UtteranceDetail anchor = store.utteranceDetail(row.rid());
+        // Anchor frontier: keyset-stream bounded samples of TRAIN utterances for hole positions.
+        while (queue.size() < limit) {
+            List<CorpusStore.UtteranceDetail> rows = store.utteranceDetailsAfter(cursor, batch);
+            if (rows.isEmpty()) { wrapped = cursor >= 0; break; } // frontier exhausted: sweep done
+            for (CorpusStore.UtteranceDetail anchor : rows) {
+                if (queue.size() >= limit) break; // cursor stays at the last mined anchor:
+                cursor = anchor.denseId();        // the batch tail is re-examined next round
+                if (!CorpusStore.Split.TRAIN.name().equals(anchor.split())) continue;
                 examined[0]++;
                 if (anchor.tokenIds().length < 3) continue;
                 for (int hole = 1; hole < anchor.tokenIds().length - 1 && queue.size() < limit; hole++) {
@@ -77,7 +85,7 @@ public final class Experiments {
                         fillers.putIfAbsent(m[2], denseId);
                     }
                     if (leftSurface == null || fillers.size() < 2) continue;
-                    long anchorDense = row.denseId();
+                    long anchorDense = anchor.denseId();
                     // FORWARD (recognition-shaped): fillers observed in the PREVIOUS hole's context
                     // substituted into THIS context — the informative cross-context experiment.
                     for (var carried : carry.entrySet()) {
@@ -98,16 +106,16 @@ public final class Experiments {
                     // Deterministic carry: first entries become the next hole's substitution sources.
                     if (carry.size() < CARRY_CAP) {
                         for (var filler : fillers.entrySet()) {
-                            if (carry.size() >= CARRY_CAP) break;
                             carry.putIfAbsent(filler.getKey(), filler.getValue());
+                            if (carry.size() >= CARRY_CAP) break;
                         }
                     }
                 }
             }
-            if (rows.size() < page) break;
+            if (rows.size() < batch) { wrapped = cursor >= 0; break; }
         }
         queue.sort(Comparator.comparingLong(Query::identity));
-        return new Build(List.copyOf(queue), examined[0]);
+        return new Build(List.copyOf(queue), examined[0], wrapped ? -1 : cursor, wrapped);
     }
 
     /** First {@code cap} dense ids of a bitmap in insertion (ascending) order — bounded work. */

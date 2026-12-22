@@ -64,7 +64,11 @@ public class CorpusApp extends Application {
     private final ListView<String> utterances = new ListView<>();
     private final ChoiceBox<String> split = new ChoiceBox<>(FXCollections.observableArrayList("TRAIN", "DEV", "TEST"));
     private final AtomicReference<CorpusStore> store = new AtomicReference<>();
-    private volatile int utteranceOffset;
+    /** Keyset paging state: cursor strictly before the displayed page, last dense id of it, and
+     *  the page-start history that backs Prev. No OFFSET queries anywhere. */
+    private volatile long pageCursor = -1;
+    private volatile long pageLastDense = -1;
+    private final java.util.ArrayDeque<Long> pageStarts = new java.util.ArrayDeque<>();
 
     private Stage stage;
 
@@ -202,7 +206,7 @@ public class CorpusApp extends Application {
                 postingsIndex = postings;
                 dumbmachine.evidence.Experiments experiments = new dumbmachine.evidence.Experiments(corpus, postings);
                 var build = experiments.build(dumbmachine.oracle.Criteria.LOCAL,
-                    dumbmachine.oracle.LocalExactOracle.VERSION, dumbmachine.evidence.Experiments.DEFAULT_LIMIT);
+                    dumbmachine.oracle.LocalExactOracle.VERSION, dumbmachine.evidence.Experiments.DEFAULT_LIMIT, -1);
                 queue = build.queue();
                 Platform.runLater(() -> evidenceStatus.setText("queue=" + queue.size()
                     + " contexts=" + build.contextsExamined() + " postings-revision=" + postings.revision()
@@ -368,7 +372,8 @@ public class CorpusApp extends Application {
     private final Button loopStart = button("Start", this::loopStartClicked);
     private final Button loopPause = button("Pause", () -> withLoop(LearningLoop::pause));
     private final Button loopResume = button("Resume", () -> withLoop(LearningLoop::resume));
-    private final Button loopStop = button("Stop", () -> withLoop(LearningLoop::stop));
+    /** Stop joins the worker (up to 10 s) — always off the FX thread, never freezing the UI. */
+    private final Button loopStop = button("Stop", () -> thread(() -> withLoop(LearningLoop::stop)));
     private final Button exportButton = button("Export session…", this::exportSession);
     private volatile LearningLoop loop;
     private volatile Chat chat;
@@ -409,6 +414,10 @@ public class CorpusApp extends Application {
             Machine machine = new Machine(new GrammarStore(corpus), new EvidenceStore(corpus),
                 loopZ3, 5_000);
             LearningLoop created = new LearningLoop(corpus, machine, HfTokenizer.shared());
+            // Paid learning is wired only when the operator configured key AND budget: the loop
+            // stays strictly local otherwise (never spends at launch, never without a budget).
+            if (!runPaid.isDisabled())
+                created.setBudget(OracleBudget.load(corpus, budgetLimitMicros(), 10_000));
             created.addListener(line -> Platform.runLater(() -> {
                 if (timeline.getItems().size() > 500) timeline.getItems().remove(0);
                 timeline.getItems().add(line);
@@ -530,8 +539,10 @@ public class CorpusApp extends Application {
                 // database directory) and the first pages. The FX thread only touches controls.
                 CorpusStore.CorpusSummary s = opened.summary();
                 List<CorpusStore.SourceRow> sourceRows = opened.sourcesWithStats(200, 0);
-                utteranceOffset = 0;
-                List<CorpusStore.UtteranceRow> page = opened.utterances(200, 0);
+                pageCursor = -1;
+                pageStarts.clear();
+                List<CorpusStore.UtteranceRow> page = opened.utterancesAfter(-1, 200);
+                pageLastDense = page.isEmpty() ? -1 : page.get(page.size() - 1).denseId();
                 op.end(LiveTelemetry.OK, Map.of("utterances", s.utterances()));
                 Platform.runLater(() -> {
                     boolean empty = s.sources() == 0;
@@ -623,7 +634,7 @@ public class CorpusApp extends Application {
         setState(State.IMPORTING, "starting");
         progress.setVisible(true);
         var op = SessionTelemetry.span("corpus", "import", Map.of("kind", importKind));
-        thread(() -> {
+        importThread(() -> {
             try {
                 CorpusStore.TextImport result = work.call();
                 op.end(LiveTelemetry.OK, Map.of("alreadyImported", result.alreadyImported()));
@@ -656,8 +667,10 @@ public class CorpusApp extends Application {
                 // sourcesWithStats also backfills tallies for sources imported before stat
                 // persistence (one Says-traversal per legacy source, then written back).
                 List<CorpusStore.SourceRow> sourceRows = corpus.sourcesWithStats(200, 0);
-                utteranceOffset = 0;
-                List<CorpusStore.UtteranceRow> page = corpus.utterances(200, 0);
+                pageCursor = -1;
+                pageStarts.clear();
+                List<CorpusStore.UtteranceRow> page = corpus.utterancesAfter(-1, 200);
+                pageLastDense = page.isEmpty() ? -1 : page.get(page.size() - 1).denseId();
                 Platform.runLater(() -> {
                     setState(State.READY, describe(s));
                     sources.setItems(FXCollections.observableArrayList(sourceRows));
@@ -679,10 +692,25 @@ public class CorpusApp extends Application {
         CorpusStore corpus = store.get();
         if (corpus == null) return;
         thread(() -> {
-            int page = Math.max(0, utteranceOffset + delta * 200);
-            List<CorpusStore.UtteranceRow> rows = corpus.utterances(200, page);
-            if (rows.isEmpty() && delta > 0) return;
-            utteranceOffset = page;
+            long target;
+            if (delta > 0) {
+                target = pageLastDense; // keyset: strictly after the displayed page's last row
+                if (target < 0) return;
+            } else {
+                Long previous = pageStarts.pollFirst();
+                if (previous == null) return; // no earlier page: the button was already truthful
+                target = previous;
+            }
+            List<CorpusStore.UtteranceRow> rows = corpus.utterancesAfter(target, 200);
+            if (rows.isEmpty()) {
+                if (delta > 0) LiveTelemetry.count("ui.page.end");
+                else pageStarts.addFirst(target);
+                return;
+            }
+            if (delta > 0) pageStarts.addFirst(pageCursor);
+            pageCursor = target;
+            pageLastDense = rows.get(rows.size() - 1).denseId();
+            LiveTelemetry.count(delta > 0 ? "ui.page.next" : "ui.page.prev");
             Platform.runLater(() -> utterances.getItems().setAll(rows.stream()
                 .map(CorpusApp::utteranceLine)
                 .toList()));
@@ -699,10 +727,28 @@ public class CorpusApp extends Application {
         alert.show();
     }
 
+    /** Bounded named executors — never thread-per-click, never an import starving paging:
+     *  UI_WORK serializes fast store reads (open/refresh/pages/evidence builds); IMPORT_WORK
+     *  isolates long imports so browsing stays responsive during them. */
+    private static final java.util.concurrent.ExecutorService UI_WORK =
+        java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+            var t = new Thread(r, "dumbmachine-ui-worker");
+            t.setDaemon(true);
+            return t;
+        });
+    private static final java.util.concurrent.ExecutorService IMPORT_WORK =
+        java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+            var t = new Thread(r, "dumbmachine-import-worker");
+            t.setDaemon(true);
+            return t;
+        });
+
     private static void thread(Runnable work) {
-        Thread thread = new Thread(work, "dumbmachine-ui-worker");
-        thread.setDaemon(true);
-        thread.start();
+        UI_WORK.execute(work);
+    }
+
+    private static void importThread(Runnable work) {
+        IMPORT_WORK.execute(work);
     }
 
     @Override

@@ -49,7 +49,7 @@ class CorpusStoreIntegrationTest {
             assertEquals(0, empty.occurrences());
             assertTrue(empty.dbBytes() > 0, "embedded database files exist");
             assertTrue(corpus.sources(10, 0).isEmpty());
-            assertTrue(corpus.utterances(10, 0).isEmpty());
+            assertTrue(corpus.utterancesAfter(-1, 10).isEmpty());
         }
         try (CorpusStore reopened = CorpusStore.openOrCreate(store)) {
             CorpusStore.CorpusSummary after = reopened.summary();
@@ -83,10 +83,10 @@ class CorpusStoreIntegrationTest {
                 () -> corpus.importTranscript(Path.of(transcript), CorpusStore.Split.DEV, p -> {}));
 
             // Bounded pagination covers every utterance exactly once, TRAIN dense ids first.
-            var all = corpus.utterances(1000, 0);
+            var all = corpus.utterancesAfter(-1, 1000);
             int total = all.size();
             assertTrue(total >= 3);
-            var page = corpus.utterances(2, 0);
+            var page = corpus.utterancesAfter(-1, 2);
             assertEquals(all.subList(0, 2), page);
             long dense = -1;
             for (CorpusStore.UtteranceRow row : all) {
@@ -182,7 +182,7 @@ class CorpusStoreIntegrationTest {
             String dev = writeTranscript(temp, "dev.txt", "USER: A very different dev-only sentence!");
             corpus.importTranscript(Path.of(dev), CorpusStore.Split.DEV, p -> {});
 
-            var browsable = corpus.utterances(1000, 0);
+            var browsable = corpus.utterancesAfter(-1, 1000);
             assertEquals(corpus.summary().utterances(), browsable.size(),
                 "pagination covers every utterance, not only TRAIN rows");
             long dense = -1;
@@ -193,6 +193,54 @@ class CorpusStoreIntegrationTest {
             // Deep-page lookup stays exact (dense-id detail fetch).
             CorpusStore.UtteranceRow last = browsable.get(browsable.size() - 1);
             assertEquals(last.surface(), corpus.utteranceByDenseId(last.denseId()).surface());
+        }
+    }
+
+    @Test
+    void pagingPlansAreIndexSeeksNeverFullTypeScans(@TempDir Path temp) throws Exception {
+        assumeTokenizerAsset();
+        Path store = temp.resolve("corpus");
+        StringBuilder body = new StringBuilder();
+        for (int i = 0; i < 1500; i++)
+            body.append("utterance number ").append(i).append(" about widgets and gadgets\n");
+        Path text = temp.resolve("many.txt");
+        java.nio.file.Files.writeString(text, body, java.nio.charset.StandardCharsets.UTF_8);
+        try (CorpusStore corpus = CorpusStore.openOrCreate(store)) {
+            corpus.importTextFile(text, CorpusStore.Split.TRAIN, p -> {});
+            // The regression that produced 701 recurring full-type scans on the owner's 443k
+            // store: ORDER BY ... SKIP merges a full bucket scan with a full index scan. The
+            // keyset form must seek the index ONLY — asserted on the ACTUAL execution plan.
+            try (var rs = corpus.database().query("sql",
+                "select from Utterance where denseId > :after order by denseId asc limit :limit",
+                java.util.Map.of("after", -1, "limit", 200))) {
+                String plan = rs.getExecutionPlan().orElseThrow().prettyPrint(0, 0);
+                assertTrue(plan.contains("FETCH FROM INDEX Utterance[denseId]"), plan);
+                assertFalse(plan.contains("FETCH FROM TYPE"), "keyset paging must not scan the type: " + plan);
+            }
+            try (var rs = corpus.database().query("sql",
+                "select from Utterance where denseId = :d limit 1", 1499)) {
+                String plan = rs.getExecutionPlan().orElseThrow().prettyPrint(0, 0);
+                assertTrue(plan.contains("FETCH FROM INDEX Utterance[denseId]"), plan);
+                assertFalse(plan.contains("FETCH FROM TYPE"), "dense lookup must seek, INTEGER key: " + plan);
+            }
+            // Behavioral equal: walking pages covers every dense id exactly once, ascending.
+            long cursor = -1;
+            int rows = 0;
+            long last = -1;
+            while (true) {
+                var page = corpus.utterancesAfter(cursor, 200);
+                if (page.isEmpty()) break;
+                assertEquals(cursor, page.get(0).denseId() > 0 ? page.get(0).denseId() - 1 : cursor,
+                    "page starts strictly after the cursor");
+                for (var row : page) {
+                    assertTrue(row.denseId() > last);
+                    last = row.denseId();
+                    rows++;
+                }
+                cursor = page.get(page.size() - 1).denseId();
+                if (page.size() < 200) break;
+            }
+            assertEquals(corpus.summary().utterances(), rows);
         }
     }
 
@@ -234,7 +282,7 @@ class CorpusStoreIntegrationTest {
         try (CorpusStore corpus = CorpusStore.openOrCreate(store)) {
             CorpusStore.TextImport text = corpus.importTextFile(textFile, CorpusStore.Split.DEV, p -> {});
             assertEquals(2, text.progress().newUtterances(), "blank lines are formatting, not utterances");
-            var devUtterances = corpus.utterances(100, 0).stream()
+            var devUtterances = corpus.utterancesAfter(-1, 100).stream()
                 .filter(r -> "DEV".equals(r.split())).toList();
             assertEquals(2, devUtterances.size());
             assertTrue(devUtterances.get(0).denseId() >= 0,

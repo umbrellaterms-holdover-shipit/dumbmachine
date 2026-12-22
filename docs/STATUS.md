@@ -1,5 +1,23 @@
 # Status: V4 foundation
 
+## Recovery progress — 2026-12-22 (increments toward REAL_CORPUS_RECOVERY gates)
+
+**P0 telemetry restored (commit 0dcc766).** Application-wide from launch, both entry points: durable journal + heartbeat before JavaFX, SLF4J provider (slf4j-api pinned 2.0.20) routing ArcadeDB/library logs into `log.slf4j` durable events (previously a NOP fallback ate the scan warnings), redacted JUL/stderr/stdout capture, correlated concurrent `op.begin/end` spans, uncaught-exception recording, and a Diagnostics tab available with nothing imported (journal status, live stage/spans/counters, Export copy, Seal for packing — no dependency on Learn or an open store). Gate: `TelemetryIntegrationTest` reads the durable journal (boot idempotency, SLF4J routing, JUL+stderr capture, balanced spans, independent heartbeat); `LiveTelemetry.start()` is now idempotent and `stop()` is balanced + restart-safe.
+
+**P0 pathological scans removed (measured before/after on a 120,000-utterance store):**
+
+| query | before (plan / deep-page) | after (plan / deep-page) |
+|---|---|---|
+| browser paging | `ORDER BY denseId SKIP` → PARALLEL + FETCH FROM TYPE + full bucket merge + full index scan, SKIP/LIMIT; 136–349 ms deep, growing | `denseId > :after ORDER BY denseId LIMIT` → FETCH FROM INDEX only; **8 ms** deep (119,800), 2 ms repeat |
+| postings/mining anchor pass | light-row pages + per-RID detail refetch (double reads, whole-type walks per build) | ONE keyset streaming pass of full records (`utteranceDetailsAfter`), same FETCH-FROM-INDEX plan; 500-row batch 8 ms |
+| dense lookup | positional `long` bind vs INTEGER key | binds the stored INTEGER type (`denseKey` clamp); plan verified FETCH FROM INDEX |
+
+Real-plan evidence is a regression gate now: `pagingPlansAreIndexSeeksNeverFullTypeScans` asserts the actual execution plan contains `FETCH FROM INDEX Utterance[denseId]` and NOT `FETCH FROM TYPE` for both paging and keyed lookup, plus full keyset coverage (ascending, no gaps/dupes). Split filtering is label-based wherever the TRAIN domain matters: dense ids are universal, so postings rebuild and mining anchors filter on the durable `split` property (`postingsCoverTrainOnlyWhenDevTestRowsCarryDenseIds` proves DEV-only vocabulary stays out of the bitmap domain while DEV rows remain browsable).
+
+**Continuous-learning frontier repaired.** Mining advanced a durable keyset cursor (`loop/mining-cursor-v1`): round N examines anchors AFTER where round N−1 stopped on an unchanged corpus, reporting a completed sweep instead of re-mining offset zero every round (`frontierAdvancesAcrossRoundsOnAnUnchangedCorpus`). Loop phases are stage spans on the live telemetry surface; Stop no longer joins on the FX thread; Resume recreates the worker (a paused loop's worker exits by design — resume used to leave a dead loop showing RUNNING); paid learning is wired when key+budget are configured (strictly local otherwise). DB access attribution: per-shape latency counters + durable slow-query exemplars (>50 ms) in `CorpusStore.recordDb`.
+
+**Remaining for the recovery gates** (REAL_CORPUS_RECOVERY): reproduce on the owner's actual store/scale with exported telemetry review; criterion→oracle routing regeneration and UNKNOWN retry semantics; Evidence tab as machine-activity surface; experiments queued from multiple contextual populations; before/after owner validation. Milestones below are historical.
+
 ## Current owner validation — 2026-12-22 (NOT ACCEPTED)
 The owner imported a real corpus and reports Learn appears nonfunctional; Evidence is unclear. Their IntelliJ/JDK 27 console recorded recurrent ArcadeDB Utterance type scans (246.13 MB type; cumulative count 701 at 07:49:53), missing SLF4J provider and JavaFX classpath/Unsafe warnings. Prior synthetic scale fixes did not establish operational readiness. Source inspection verified launch telemetry lifecycle is unwired, the evidence local-run button remains disabled, paid criterion routing is mismatched, the deterministic continuous queue repeats, and pause may terminate its worker. Exact cause of each scan requires execution-plan attribution. **Milestones 2–4 component tests below are historical, not complete operational gates.** Current assignment: [REAL_CORPUS_RECOVERY.md](REAL_CORPUS_RECOVERY.md). Do not erase the corpus or claim actual learning/telemetry acceptance until the gates there pass. No new implementation or runtime verification has occurred in this documentation update.
 

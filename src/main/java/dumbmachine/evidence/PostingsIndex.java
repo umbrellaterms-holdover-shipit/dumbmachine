@@ -1,6 +1,7 @@
 package dumbmachine.evidence;
 
 import dumbmachine.corpus.CorpusStore;
+import dumbmachine.telemetry.LiveTelemetry;
 import org.roaringbitmap.RoaringBitmap;
 
 import java.io.ByteArrayInputStream;
@@ -57,7 +58,7 @@ public final class PostingsIndex {
     /** Current corpus token total AND tokenizer identity must match the recorded revision, else
      *  rebuild: identical totals with an unchanged tokenizer hydrate, anything else cannot. */
     public void load() throws IOException {
-        CorpusStore.CorpusSummary summary = store.summary();
+        CorpusStore.CorpusSummary summary = store.summary(); // ONE directory sizing per load
         byte[] known = store.artifact(ARTIFACT_PREFIX + "revision");
         if (known != null && known.length == 24 && summary.tokens() == readLong(known, 0)
             && identityHash(summary) == readLong(known, 16)) {
@@ -70,21 +71,27 @@ public final class PostingsIndex {
         rebuild(summary);
     }
 
-    /** Rebuilds postings from durable token sequences and publishes partitions atomically. */
+    /** Rebuilds postings from durable token sequences via ONE deliberate keyset streaming pass
+     *  over the denseId index (batch of full records — no per-RID refetch, no OFFSET walks, no
+     *  re-tokenization) and publishes partitions atomically. The bitmap domain is TRAIN only:
+     *  rows are filtered by their durable SPLIT LABEL, never by denseId sign (dense ids are
+     *  universal since the real-scale fixes; DEV/TEST rows carry dense ids too). */
     public void rebuild(CorpusStore.CorpusSummary summary) throws IOException {
         summaryTokens = summary.tokens();
-        postings.clear();        int page = 500;
-        for (int offset = 0; ; offset += page) {
-            List<CorpusStore.UtteranceRow> rows = store.utterances(page, offset);
+        postings.clear();
+        long after = -1;
+        final int batch = 500;
+        LiveTelemetry.count("postings.rebuild");
+        while (true) {
+            List<CorpusStore.UtteranceDetail> rows = store.utteranceDetailsAfter(after, batch);
             if (rows.isEmpty()) break;
-            for (CorpusStore.UtteranceRow row : rows) {
-                if (row.denseId() < 0) continue; // bitmap domain is TRAIN only
-                CorpusStore.UtteranceDetail detail = store.utteranceDetail(row.rid());
-                for (long tokenId : detail.tokenIds()) {
+            for (CorpusStore.UtteranceDetail row : rows) {
+                after = row.denseId();
+                if (!CorpusStore.Split.TRAIN.name().equals(row.split())) continue;
+                for (long tokenId : row.tokenIds())
                     postings.computeIfAbsent((int) tokenId, k -> new RoaringBitmap()).add((int) row.denseId());
-                }
             }
-            if (rows.size() < page) break;
+            if (rows.size() < batch) break;
         }
         publish();
         counters[1]++;

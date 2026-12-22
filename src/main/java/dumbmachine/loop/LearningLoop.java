@@ -8,6 +8,7 @@ import dumbmachine.evidence.EvidenceStore;
 import dumbmachine.evidence.ExperimentRunner;
 import dumbmachine.evidence.Experiments;
 import dumbmachine.evidence.PostingsIndex;
+import dumbmachine.telemetry.LiveTelemetry;
 import dumbmachine.telemetry.SessionTelemetry;
 import dumbmachine.grammar.GrammarStore;
 import dumbmachine.grammar.Induction;
@@ -19,6 +20,7 @@ import dumbmachine.oracle.OracleBudget;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
@@ -42,19 +44,22 @@ public final class LearningLoop implements AutoCloseable {
     /** One measured round. cacheReused=true means Z3 induction was skipped via the fingerprint. */
     public record RoundReport(long round, long dispatched, long deduped, long refused, long failed,
                               boolean cacheReused, long adoptedProduction, int revision,
-                              long positives, long negatives, long pairAdjacent, long ms, String note) {
+                              long positives, long negatives, long pairAdjacent, long ms, String note,
+                              long anchorsExamined, boolean frontierWrapped) {
         public String line() {
             return "round " + round + " in " + ms + "ms — dispatched=" + dispatched + " deduped="
                 + deduped + " refused=" + refused + " failed=" + failed
                 + (cacheReused ? " cache=reused" : " cache=recomputed")
                 + (adoptedProduction > 0 ? " adopted=prod" + adoptedProduction + "@r" + revision : "")
                 + " pos=" + positives + " neg=" + negatives + " adjacent=" + pairAdjacent
+                + " anchors=" + anchorsExamined + (frontierWrapped ? " frontier=wrapped" : "")
                 + (note.isEmpty() ? "" : " — " + note);
         }
     }
 
     public static final String STATE_ARTIFACT = "loop/state-v1";
     public static final String INDUCTION_ARTIFACT = "loop/induction-v1";
+    public static final String MINING_CURSOR_ARTIFACT = "loop/mining-cursor-v1";
     static final String RULE_NAME = "looped";
     static final String PAIR_NAME = "looped-pair";
     /** Adjacent same-color token pairs required before a COMPOSE pair rule is adopted. */
@@ -141,10 +146,18 @@ public final class LearningLoop implements AutoCloseable {
         if (state != State.PAUSED) return;
         pauseRequested.set(false);
         state = State.RUNNING;
+        // The worker EXITS when paused (it returns after finishing its round); resume must
+        // recreate it — flipping the state alone left a dead loop that looked RUNNING.
+        if (worker == null || !worker.isAlive()) {
+            worker = new Thread(this::runForever, "learning-loop");
+            worker.setDaemon(true);
+            worker.start();
+        }
         emit("resumed (state=RUNNING)");
     }
 
-    /** Stops promptly: the worker thread is interrupted mid-phase; durable state keeps everything. */
+    /** Stops promptly: the worker thread is interrupted mid-phase; durable state keeps everything.
+     *  The join happens on the CALLER's thread — the UI must call this off the FX thread. */
     public synchronized void stop() {
         if (worker != null && worker.isAlive()) {
             stopRequested.set(true);
@@ -177,24 +190,36 @@ public final class LearningLoop implements AutoCloseable {
     // ---------------------------------------------------------------- one round
 
     /** One synchronous round: mine → learn (or reuse cache) → adopt. Public so tests and the UI
-     *  can drive deterministically; the background thread just calls this repeatedly. */
+     *  can drive deterministically; the background thread just calls this repeatedly. Every phase
+     *  is a balanced stage span on the live surface, and mining advances a DURABLE keyset frontier
+     *  so an unchanged corpus still yields fresh contexts round after round. */
     public RoundReport runOnce() throws Exception {
         long t0 = System.nanoTime();
         long round = roundCounter() + 1;
+        String stage = "round " + round;
+        LiveTelemetry.stageBegin(stage, "postings");
         PostingsIndex postings = new PostingsIndex(store);
         postings.load(); // cached artifact reuse happens inside (artifactHits vs rebuilds)
 
-        // Phase 1 — mine: the real deterministic queue through the real runner.
+        // Phase 1 — mine from the durable frontier: round N examines anchors AFTER where round
+        // N-1 stopped; wrap-around is reported, never silently repeated from offset zero.
+        LiveTelemetry.stageBegin(stage, "mining");
         var build = new Experiments(store, postings).build(
-            Criteria.LOCAL, LocalExactOracle.VERSION, Experiments.DEFAULT_LIMIT);
+            Criteria.LOCAL, LocalExactOracle.VERSION, Experiments.DEFAULT_LIMIT, miningCursor());
+        saveMiningCursor(build.nextAfterDenseId());
+        LiveTelemetry.countEvent("loop.anchors.examined", build.contextsExamined(),
+            Map.of("round", round, "wrapped", build.wrapped()));
+
         var local = new LocalExactOracle(store, postings, tokenizer);
         ExperimentRunner.Report report = new ExperimentRunner(evidence).run(
             build.queue(), local, budget,
             id -> stopRequested.get() || pauseRequested.get() || Thread.currentThread().isInterrupted(),
             null);
+        LiveTelemetry.countEvent("loop.dispatched", report.dispatched(), Map.of("round", round));
 
         // Phase 2 — learn from the durable evidence (positives/negatives, stripped at the
         // feature boundary; durable rows keep raw text).
+        LiveTelemetry.stageBegin(stage, "judging evidence");
         var positives = new ArrayList<String>();
         var negatives = new ArrayList<String>();
         for (EvidenceStore.EvidenceRow row : evidence.rows(10_000, 0)) {
@@ -249,11 +274,23 @@ public final class LearningLoop implements AutoCloseable {
 
         long ms = (System.nanoTime() - t0) / 1_000_000;
         lastReport.set(ms); // every caller (thread, test, UI probe) reads the same measurement
+        LiveTelemetry.stageEnd(LiveTelemetry.OK, "round " + round + " in " + ms + "ms");
         RoundReport out = new RoundReport(round, report.dispatched(), report.deduped(),
             report.refused(), report.failed(), cacheReused, adopted, revision,
-            positives.size(), negatives.size(), adjacent, ms, note);
+            positives.size(), negatives.size(), adjacent, ms, note,
+            build.contextsExamined(), build.wrapped());
         emit(out.line());
         return out;
+    }
+
+    /** Durable keyset frontier for mining: where the last round's anchor sweep stopped. */
+    private long miningCursor() {
+        byte[] row = store.artifact(MINING_CURSOR_ARTIFACT);
+        return row == null ? -1 : Long.parseLong(new String(row, StandardCharsets.UTF_8));
+    }
+
+    private void saveMiningCursor(long cursor) {
+        store.putArtifact(MINING_CURSOR_ARTIFACT, Long.toString(cursor).getBytes(StandardCharsets.UTF_8));
     }
 
     /** Durable fingerprint over the LEARNING-relevant state only: judged VALID/INVALID sets and
@@ -364,7 +401,7 @@ public final class LearningLoop implements AutoCloseable {
         long pairColor = grammar.addColor(PAIR_NAME, "loop:adjacency");
         int adjacent = 0;
         String example = "";
-        List<CorpusStore.UtteranceRow> rows = store.utterances(ADJACENT_SAMPLE, 0);
+        List<CorpusStore.UtteranceRow> rows = store.utterancesAfter(-1, ADJACENT_SAMPLE);
         for (CorpusStore.UtteranceRow row : rows) {
             // Exact spans, not raw BPE pieces: token surfaces are sliced out of the real text
             // (byte-level pieces like "Ġcat" are an encoding artifact, not the material).
