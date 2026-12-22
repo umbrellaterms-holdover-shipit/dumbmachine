@@ -1,4 +1,5 @@
 # V4 documentation
+- **[Active assignment: real-corpus recovery and application-wide telemetry](REAL_CORPUS_RECOVERY.md)** — read first; supersedes earlier completion claims and defines operational acceptance.
 - [Architecture and invariants](V4_ARCHITECTURE.md): authoritative design and division of labor.
 - [Implementation assignment](V4_IMPLEMENTATION.md): build order and acceptance gates.
 - [Status](STATUS.md): truthful implemented/unimplemented state, verification, blockers.
