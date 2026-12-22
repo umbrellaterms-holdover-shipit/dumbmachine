@@ -1,6 +1,10 @@
 package dumbmachine.ui;
 
 import dumbmachine.corpus.CorpusStore;
+import dumbmachine.evidence.EvidenceStore;
+import dumbmachine.evidence.ExperimentRunner;
+import dumbmachine.evidence.PostingsIndex;
+import dumbmachine.oracle.OracleBudget;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -12,6 +16,8 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -85,11 +91,165 @@ public class CorpusApp extends Application {
         HBox controls = new HBox(8, transcript, text, archive, folder, new Label("Split:"), split, refresh);
         controls.setPadding(new Insets(8));
         HBox paging = new HBox(8, prev, next, utterances);
-        VBox root = new VBox(8, statusLine(), controls, summary, sources, paging);
+        VBox corpusPane = new VBox(8, controls, summary, sources, paging);
         VBox.setVgrow(sources, Priority.ALWAYS);
+        Tab corpusTab = new Tab("Corpus", corpusPane);
+        corpusTab.setClosable(false);
+        Tab evidenceTab = new Tab("Evidence", evidencePane());
+        evidenceTab.setClosable(false);
+        TabPane tabs = new TabPane(corpusTab, evidenceTab);
+        VBox.setVgrow(tabs, Priority.ALWAYS);
+        VBox root = new VBox(8, statusLine(), tabs);
         stage.setScene(new Scene(root, 980, 640));
         stage.show();
         openStoreInBackground();
+    }
+
+    // ---------------------------------------------------------------- evidence tab (milestone 2)
+
+    private final TableView<EvidenceStore.EvidenceRow> evidenceRows = new TableView<>();
+    private final Label evidenceStatus = new Label("queue not built");
+    private final Label budgetLabel = new Label(budgetText());
+    private final Button runLocal = button("Run local-only", this::runLocalEvidence);
+    private final Button runPaid = paidRunButton();
+    private final boolean paidAllowed = !runPaid.isDisabled();
+    private volatile PostingsIndex postingsIndex;
+    private volatile List<EvidenceStore.Query> queue = List.of();
+
+    /** Evidence pane: candidate, both contexts, result, why selected and paid budget. */
+    private VBox evidencePane() {
+        TableColumn<EvidenceStore.EvidenceRow, String> direction = new TableColumn<>("Direction");
+        direction.setCellValueFactory(new PropertyValueFactory<>("direction"));
+        TableColumn<EvidenceStore.EvidenceRow, String> context = new TableColumn<>("Context");
+        context.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(
+            r.getValue().left() + " • " + r.getValue().right()));
+        TableColumn<EvidenceStore.EvidenceRow, String> candidate = new TableColumn<>("Candidate");
+        candidate.setCellValueFactory(new PropertyValueFactory<>("candidate"));
+        TableColumn<EvidenceStore.EvidenceRow, String> result = new TableColumn<>("Result");
+        result.setCellValueFactory(new PropertyValueFactory<>("result"));
+        TableColumn<EvidenceStore.EvidenceRow, String> oracle = new TableColumn<>("Oracle");
+        oracle.setCellValueFactory(new PropertyValueFactory<>("oracleIdentity"));
+        TableColumn<EvidenceStore.EvidenceRow, String> why = new TableColumn<>("Why selected / provenance");
+        why.setCellValueFactory(new PropertyValueFactory<>("provenance"));
+        TableColumn<EvidenceStore.EvidenceRow, String> cost = new TableColumn<>("Cost µ$");
+        cost.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(
+            r.getValue().costMicros() == null ? "0 (local)" : String.valueOf(r.getValue().costMicros())));
+        evidenceRows.getColumns().setAll(List.of(direction, context, candidate, result, oracle, why, cost));
+        evidenceRows.setPlaceholder(new Label("No evidence yet — build the experiment queue"));
+        Button buildQueue = button("Build experiment queue", this::buildQueue);
+        HBox bar = new HBox(8, buildQueue, runLocal, runPaid, budgetLabel);
+        bar.setPadding(new Insets(8));
+        runLocal.setDisable(true);
+        VBox pane = new VBox(8, bar, evidenceStatus, evidenceRows);
+        pane.setPadding(new Insets(8));
+        VBox.setVgrow(evidenceRows, Priority.ALWAYS);
+        return pane;
+    }
+
+    /** Paid dispatch exists only when the user configured both a key and a positive budget. */
+    private Button paidRunButton() {
+        Button paid = button("Run paid (OpenRouter)", this::runPaidEvidence);
+        boolean keyConfigured = System.getenv("OPENROUTER_API_KEY") != null
+            || (System.getProperty("openrouter.api.key", "").length() > 0);
+        boolean budgetConfigured = budgetLimitMicros() > 0;
+        paid.setDisable(!keyConfigured || !budgetConfigured);
+        paid.setTooltip(new javafx.scene.control.Tooltip(!keyConfigured
+            ? "No OPENROUTER_API_KEY configured — explicit local-only mode"
+            : !budgetConfigured ? "No paid budget configured (-Ddumbmachine.budget.micros)"
+            : "Charges the configured budget for unanswered identities only"));
+        return paid;
+    }
+
+    private static long budgetLimitMicros() {
+        return Long.getLong("dumbmachine.budget.micros", 0);
+    }
+
+    private static String budgetText() {
+        return "paid budget: 0 / " + budgetLimitMicros() + " µ$";
+    }
+
+    private void buildQueue() {
+        CorpusStore corpus = store.get();
+        if (corpus == null) {
+            evidenceStatus.setText("store not ready");
+            return;
+        }
+        evidenceStatus.setText("building queue…");
+        thread(() -> {
+            try {
+                PostingsIndex postings = new PostingsIndex(corpus);
+                postings.load();
+                postingsIndex = postings;
+                dumbmachine.evidence.Experiments experiments = new dumbmachine.evidence.Experiments(corpus, postings);
+                var build = experiments.build(dumbmachine.oracle.Criteria.LOCAL,
+                    dumbmachine.oracle.LocalExactOracle.VERSION, dumbmachine.evidence.Experiments.DEFAULT_LIMIT);
+                queue = build.queue();
+                Platform.runLater(() -> evidenceStatus.setText("queue=" + queue.size()
+                    + " contexts=" + build.contextsExamined() + " postings-revision=" + postings.revision()
+                    + " artifactHits=" + postings.artifactHits() + " rebuilds=" + postings.rebuilds()));
+                refreshEvidenceRows();
+            } catch (Exception failure) {
+                Platform.runLater(() -> evidenceStatus.setText("FAILED — " + failure.getMessage()));
+            }
+        });
+    }
+
+    private void runLocalEvidence() {
+        runEvidence(new dumbmachine.oracle.LocalExactOracle(store.get(), postingsIndex,
+            dumbmachine.corpus.HfTokenizer.shared()), null);
+    }
+
+    private void runPaidEvidence() {
+        String key = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
+        OracleBudget budget = OracleBudget.load(store.get(), budgetLimitMicros(), 10_000);
+        var settings = dumbmachine.settings.ModelSettings.current();
+        runEvidence(new dumbmachine.oracle.OpenRouterOracle(settings.oracleModel(), key,
+            settings.oracleTokens(), settings.oracleEffort(), settings.oracleTimeoutSeconds(), budget.gate()), budget);
+    }
+
+    private void runEvidence(dumbmachine.oracle.Oracle oracle, OracleBudget budget) {
+        List<EvidenceStore.Query> pending = queue;
+        if (pending.isEmpty()) {
+            evidenceStatus.setText("build the queue first");
+            return;
+        }
+        runLocal.setDisable(true);
+        runPaid.setDisable(true);
+        evidenceStatus.setText("running " + oracle.version() + "…");
+        thread(() -> {
+            try {
+                EvidenceStore evidence = new EvidenceStore(store.get());
+                var report = new ExperimentRunner(evidence).run(pending, oracle, budget,
+                    id -> Thread.currentThread().isInterrupted(), null);
+                Platform.runLater(() -> {
+                    evidenceStatus.setText(oracle.version() + " — " + report.describe());
+                    runLocal.setDisable(false);
+                    runPaid.setDisable(!paidAllowed);
+                    budgetLabel.setText("paid budget: " + (budget == null ? 0 : budget.spentMicros())
+                        + " / " + budgetLimitMicros() + " µ$ (attempts " + (budget == null ? 0 : budget.attempts()) + ")");
+                    refreshEvidenceRows();
+                });
+            } catch (Exception failure) {
+                Platform.runLater(() -> {
+                    evidenceStatus.setText("FAILED — " + failure.getMessage());
+                    runLocal.setDisable(false);
+                });
+            }
+        });
+    }
+
+    private void refreshEvidenceRows() {
+        CorpusStore corpus = store.get();
+        if (corpus == null) return;
+        thread(() -> {
+            try {
+                EvidenceStore evidence = new EvidenceStore(corpus);
+                List<EvidenceStore.EvidenceRow> rows = evidence.rows(500, 0);
+                Platform.runLater(() -> evidenceRows.setItems(FXCollections.observableArrayList(rows)));
+            } catch (Exception ignored) {
+                // store closed during shutdown; the status line already reports state
+            }
+        });
     }
 
     private HBox statusLine() {

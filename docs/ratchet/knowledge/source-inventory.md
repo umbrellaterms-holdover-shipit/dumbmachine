@@ -25,13 +25,22 @@ Total source files in active tree: 19 main + 12 test java files (7 toolchain pro
 | Utterances.java | Heuristic English sentence segmentation, preserving case and punctuation | fromMessage(String text) — BreakIterator-based sentence split |
 | CorpusStore.java | Embedded ArcadeDB durable corpus store (authoritative). Sources/Occurrences/Utterances/Messages are vertices; Says edges Message→Utterance carry ordered `position`; SourceFile/FileSpan documents hold exact bytes and reversible line spans; Artifact documents hold revisioned payloads; CorpusMeta singleton holds aggregates, TRAIN dense-id counter and tokenizer identity. API: openOrCreate (StoreBusyException on lock), importArchive/importTranscript/importTextFile/importFolder (batched transactions, resumable `messagesDone`, cross-split rejection, ImportCancelled), summary/sources/utterances/occurrencesOfSource/utteranceDetail, putArtifact/artifact/artifactRevision. Package-private `database()` for same-package tests. |
 
+## src/main/java/dumbmachine/evidence/ (4 files)
+
+| File | Purpose | Key Symbols |
+|---|---|---|
+| PostingsIndex.java | TRAIN-domain token postings: RoaringBitmap per HF token id from durable sequences; artifact partitions (`postings/train/v1/p*`) with 24-byte revision row (token total, revision, tokenizer-identity hash); hydration requires both to match; intersections only, never cross-products | load, rebuild, utterancesOf, utterancesOfAll, artifactHits, rebuilds, revision |
+| EvidenceStore.java | Durable evidence identity and judgments: EvidenceQuery/EvidenceObservation vertices (HASH on identity), About edges; local criterion corpus-occurrence-v1; UNKNOWN distinct; bounded rows listing; paidCostMicros aggregate | identity, ensureQuery, recordObservation, resultOf, rows, queryCount, observationCount, paidCostMicros |
+| Experiments.java | Deterministic bounded queue miner: BACKWARD enumerates hole fillers, FORWARD cross-context via CARRY_CAP carry map; bounded() + middles() shared adjacency truth over durable offsets | build, bounded, middles, DEFAULT_LIMIT, CARRY_CAP |
+| ExperimentRunner.java | Identity-order dispatcher: dedup by durable observation, ensureQuery before recording, budget gate before dispatch, refusals/failures recorded UNKNOWN with provenance, interruption stops cleanly | run, Report |
+
 ## src/main/java/dumbmachine/ui/ (1 file)
 
 | File | Purpose | Key Symbols |
 |---|---|---|
 | CorpusApp.java | Minimal JavaFX corpus browser (milestone 1): explicit OPENING/READY_EMPTY/READY/BUSY/FAILED/IMPORTING states, worker-thread imports with per-batch progress, bounded utterance paging, Retry on busy store; store at data/v4/corpus (-Ddumbmachine.corpus.dir); launch `./mvnw javafx:run` | start, openStoreInBackground, runImport, refreshInBackground, moveUtterancePage, main |
 
-## src/main/java/dumbmachine/oracle/ (2 files)
+## src/main/java/dumbmachine/oracle/ (5 files)
 
 | File | Purpose | Key Symbols |
 |---|---|---|
@@ -42,6 +51,11 @@ Total source files in active tree: 19 main + 12 test java files (7 toolchain pro
 
 | File | Purpose | Key Symbols |
 |---|---|---|
+| Oracle.java | Judgment-source interface; implementations own criterion compatibility; judge never returns UNKNOWN from a real call (unknown is recorded by the runner for refusals) | version, judge, supports |
+| Criteria.java | Registered rubrics: corpus-occurrence-v1 (local exact, never prompted) and natural-fragment-v2 (paid prompt); unknown criterion = protocol error | known, prompt, LOCAL, NATURAL_FRAGMENT |
+| LocalExactOracle.java | Local exact judge: tokenize surfaces with pinned HF tokenizer, intersect postings, adjacency check via Experiments.middles; VALID = corpus occurrence only; context-unobserved/multi-token → UNKNOWN; free | judge, singleToken, VERSION |
+| OpenRouterOracle.java | Paid OpenRouter chat-completions judge (ported from retained reference): identity = openrouter/<model>/fragment-v2; budget gate at every connect incl. retries; telemetry tickets; decode preserves raw label, usage, provider id, cost micros | judge, decode, versionFor, supportsIdentity |
+| OracleBudget.java | Durable paid budget: spent/attempts persisted as artifact BEFORE each network attempt; charge(actual cost) after; exhaustion refuses, never overspends | load, tryAcquire, charge, exhausted, gate |
 | ModelSettings.java | Application-wide local settings, modeled on AnaCat | Record(key, authorModel, oracleModel, authorTokens, oracleTokens, authorEffort, oracleEffort, authorTimeoutSeconds, oracleTimeoutSeconds) — defaults: AUTHOR_TIMEOUT=600, ORACLE_TIMEOUT=600, DEFAULT_AUTHOR_TOKENS=8192, DEFAULT_ORACLE_TOKENS=1024, MAX_TOKENS=65536 |
 
 ## src/main/java/dumbmachine/telemetry/ (2 files)

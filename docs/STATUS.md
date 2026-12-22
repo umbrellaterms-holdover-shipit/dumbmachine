@@ -33,7 +33,25 @@ Remaining platform limits: only the Windows CLIPSJNI DLL is retained; other plat
 
 **ArcadeDB 26.12.1 API notes** (verified, for future work): records can only be created inside an active transaction (`ensureMeta` guards with `isTransactionActive()`); document records cannot `.asVertex()` (artifact rows use `asDocument()`); property/index creation must be idempotent on reopen (missing-property check / `EquivalentIndexException` tolerated); parameterized `command("sql", text, params)` is used for all updates (RID equality via bound params, not string splicing).
 
-Still missing for milestone 1's full intent: import of a real user corpus (none provided yet) and RoaringBitmap postings (milestone 2 duty).
+Still missing for milestone 1's full intent: import of a real user corpus (none provided yet).
+
+## Milestone 2 — First real evidence slice (COMPLETE for local mode; paid path ported but never exercised live)
+
+**Evidence identity and judgments** (`src/main/java/dumbmachine/evidence/EvidenceStore.java`): an evidence query is the canonical partial-substitution question — context-with-hole (exact corpus material), candidate for the hole, direction (FORWARD recognition-shaped / BACKWARD generation-shaped) — with durable SHA-256 identity over direction+left+right+candidate+criterion. Identical eligible queries dedup to one durable row; any difference (including the criterion) is a different question. Judgments (VALID/INVALID/UNCERTAIN/UNKNOWN) are recorded per identity with oracle identity, provenance, provider answer id, token usage and paid micro-cost; UNKNOWN is always recorded distinctly (context-unobserved, non-single-token surface, budget refusal, unsupported criterion, dispatch failure — never collapsed into INVALID). Verified by `src/test/java/dumbmachine/evidence/EvidenceIntegrationTest.java` (3 tests, deterministic test oracle only, no paid calls).
+
+**Postings** (`PostingsIndex.java`): TRAIN-domain RoaringBitmap per HF token id, built from the store's durable token sequences (never re-tokenized), persisted as artifact partitions (~200 KiB for 252k tokens). Hydration is refused unless BOTH the corpus token total and the tokenizer-identity hash recorded in the 24-byte revision row match — stale partitions can never hydrate. Candidate contexts come from bitmap intersections (`utterancesOfAll`), never exhaustive cross-products; exact adjacency runs only on bounded candidates through durable offsets (`Experiments.middles` is the single adjacency-truth implementation shared by mining and judging).
+
+**Queue** (`Experiments.java`): deterministic, identity-ordered, bounded (≤200). BACKWARD enumerates the observed fillers of a mined hole; FORWARD substitutes fillers carried from the previous hole into the current context — cross-context by construction, so local judgments are informative rather than vacuously VALID. Every row carries provenance: anchor dense id + the dense id where the candidate was actually observed.
+
+**Oracles** (`src/main/java/dumbmachine/oracle/`): `LocalExactOracle` answers `corpus-occurrence-v1` by exact corpus lookup only — a VALID result means "this material is observed in the corpus", never general grammatical validity; free, deterministic. `OpenRouterOracle` is the ported paid adapter for `natural-fragment-v2` (identity pins model+revision; protocol mismatch is an error, never a relabeled answer). `OracleBudget` persists spent/attempts as a durable artifact BEFORE each network attempt and refuses when exhausted; cancellation propagates by thread interruption; dedup is upstream by durable identity. All tests use a deterministic counting oracle; no paid call has ever been made — the first live paid run remains an explicit user action (UI button disabled unless an API key AND `-Ddumbmachine.budget.micros > 0` are configured).
+
+**Runner** (`ExperimentRunner.java`): identity-order dispatch; dedup skips judged identities (restart reuses everything — measured: dispatched=0, deduped=200 after restart, oracle never re-called); budget gate fires before any provider call.
+
+**UI**: corpus app gained an Evidence tab — candidate, both contexts, result, oracle, why-selected/provenance, cost per row; Build queue / Run local-only / Run paid buttons with postings artifact-hit counters and a paid-budget label.
+
+**Measurements** (synthetic 20k-utterance corpus, JDK 27, -Xmx1g; scratch probe, deleted after recording): import 8.3–13.8 s across runs (~1,450–2,400 utterances/s); postings cold load ≈0.9 s including store open, warm hydrate 46–65 ms with rebuilds=0; postings artifacts ≈200 KiB; 200-experiment queue mined in 482 ms (contexts examined truncated by the limit on dense synthetic data); 200 local exact judgments in 1.0 s (~5 ms each); restart dedup full with zero re-dispatch. DB total 24 MiB. These are synthetic-corpus numbers; no real user corpus yet.
+
+**Remaining for milestone 2's full intent**: a real imported user corpus to mine from, and a first user-authorized paid experiment (the paid path is implemented and unit-verified for protocol/budget/refusal behavior but has never been exercised against the live provider).
 
 ## Retained (unverified beyond milestone 0)
 

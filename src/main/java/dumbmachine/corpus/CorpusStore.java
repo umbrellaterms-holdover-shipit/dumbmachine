@@ -255,9 +255,24 @@ public final class CorpusStore implements AutoCloseable {
         return directory;
     }
 
-    /** Package-visible embedded database handle for same-package tests and UI adapters. */
-    Database database() {
+    /** Embedded database handle for the evidence/graph subsystems and same-package tests. */
+    public Database database() {
         return db;
+    }
+
+    /** Durable detail of one TRAIN utterance by dense id (indexed lookup, no scan). */
+    public UtteranceDetail utteranceByDenseId(long denseId) {
+        try (ResultSet rs = db.query("sql", "select from " + T_UTTERANCE + " where denseId = :d limit 1", denseId)) {
+            if (!rs.hasNext()) return null;
+            Vertex v = vertexOf(rs.next());
+            int count = (int) num(v, "tokenCount");
+            byte[] ids = (byte[]) v.get("tokenIds");
+            byte[] offsets = (byte[]) v.get("tokenOffsets");
+            Object dense = v.get("denseId");
+            return new UtteranceDetail(str(v, "surface"), str(v, "split"), str(v, "tokenizerIdentity"),
+                dense == null ? -1 : ((Number) dense).longValue(),
+                TokenSeq.decodeIds(ids, count), TokenSeq.decodeOffsets(offsets, count));
+        }
     }
 
     // ------------------------------------------------------------------ imports
