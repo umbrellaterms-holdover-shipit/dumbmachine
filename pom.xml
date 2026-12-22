@@ -7,10 +7,13 @@
     <arcadedb.version>26.12.1</arcadedb.version><jgrapht.version>1.5.3</jgrapht.version>
     <z3.version>4.14.1</z3.version><roaring.version>1.7.2</roaring.version>
     <djl.version>0.41.0</djl.version><javafx.version>21.0.9</javafx.version>
-    <junit.version>5.13.4</junit.version>
+    <junit.version>5.13.4</junit.version><slf4j.version>2.0.20</slf4j.version>
   </properties>
   <dependencies>
     <dependency><groupId>com.arcadedb</groupId><artifactId>arcadedb-engine</artifactId><version>${arcadedb.version}</version></dependency>
+    <!-- Pinned to the exact version ArcadeDB pulls transitively; V4 supplies the provider
+         (TelemetryLogProvider) so library warnings land in the session journal. -->
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>${slf4j.version}</version></dependency>
     <dependency><groupId>org.jgrapht</groupId><artifactId>jgrapht-core</artifactId><version>${jgrapht.version}</version></dependency>
     <dependency><groupId>tools.aqua</groupId><artifactId>z3-turnkey</artifactId><version>${z3.version}</version></dependency>
     <dependency><groupId>org.roaringbitmap</groupId><artifactId>RoaringBitmap</artifactId><version>${roaring.version}</version></dependency>

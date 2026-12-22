@@ -51,6 +51,32 @@ public final class SessionTelemetry {
     public static synchronized Path path(){return path;}
     public static synchronized Path folder(){return path==null?null:path.getParent();}
     public static String failure(){return failure;}
+    public static synchronized long droppedEvents(){return dropped;}
+
+    /** Application-wide telemetry bootstrap, idempotent and order-safe: durable journal, console/
+     *  JUL capture, uncaught-exception recording, launch event and the independent heartbeat —
+     *  callable from BOTH entry points (Launcher.main before JavaFX, CorpusApp.start for direct
+     *  Maven launch) with a single start. Safe to call again after a failed start. */
+    public static synchronized Path boot(Path root){
+        try{
+            start(root);
+            installConsoleCapture();
+            var prior=Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler((t,ex)->{
+                error("uncaught/"+t.getName(),ex);
+                if(prior!=null)prior.uncaughtException(t,ex);
+            });
+            event("app.launch",Map.of("pid",ProcessHandle.current().pid(),
+                "cwd",System.getProperty("user.dir",""),
+                "args",Objects.toString(System.getProperty("dumbmachine.launch.args"),""),
+                "journal",path.getFileName().toString()));
+            LiveTelemetry.start();
+        }catch(Exception failure){
+            System.err.println("Telemetry bootstrap failed: "+failure);
+        }
+        return path;
+    }
+
     public static String redact(String text,String key){
         String s=Objects.toString(text,"");
         if(key!=null&&!key.isBlank())s=s.replace(key,"[redacted]");
@@ -201,6 +227,119 @@ public final class SessionTelemetry {
             while(remaining>0){int n=in.read(buf,0,(int)Math.min(buf.length,remaining));if(n<0)throw new EOFException("Journal shortened");out.write(buf,0,n);remaining-=n;}
         }
     }
+    // ------------------------------------------------------------------ operation spans
+
+    /** A correlated, concurrent-safe operation span: {@code op.begin}/{@code op.end} JSONL events
+     *  sharing one span id, with wall duration and explicit outcome. Nesting/concurrency are
+     *  supported by construction (events keyed by span id, never a single "current" slot). */
+    public static Span span(String component,String operation){return span(component,operation,Map.of());}
+    public static Span span(String component,String operation,Map<String,?> attributes){
+        String id=UUID.randomUUID().toString();
+        if(path==null||finishing||!failure.isEmpty())return new Span(id,component,operation,false);
+        ACTIVE.put(id,System.nanoTime());
+        var data=new LinkedHashMap<String,Object>();
+        data.put("spanId",id);data.put("component",component);data.put("operation",operation);
+        data.put("thread",Thread.currentThread().getName());
+        if(attributes!=null&&!attributes.isEmpty())data.putAll((Map<String,Object>)clean(attributes,credential,0));
+        event("op.begin",data);
+        return new Span(id,component,operation,true);
+    }
+
+    public static final class Span implements AutoCloseable {
+        private final String id,component,operation;
+        private final boolean recording;
+        private volatile boolean closed;
+        private Span(String id,String component,String operation,boolean recording){
+            this.id=id;this.component=component;this.operation=operation;this.recording=recording;
+        }
+        /** Ends the span with outcome {@code ok|failed|cancelled}; idempotent (balanced spans). */
+        public void end(String outcome){end(outcome,null);}
+        public void end(String outcome,Map<String,?> attributes){
+            if(!recording||closed||outcome==null)return;
+            closed=true;
+            Long start=ACTIVE.remove(id);
+            var data=new LinkedHashMap<String,Object>();
+            data.put("spanId",id);data.put("component",component);data.put("operation",operation);
+            data.put("outcome",outcome);
+            data.put("durationMs",start==null?0:(System.nanoTime()-start)/1_000_000);
+            if(attributes!=null&&!attributes.isEmpty())data.putAll((Map<String,Object>)clean(attributes,credential,0));
+            event("op.end",data);
+        }
+        @Override public void close(){end(LiveTelemetry.OK);}
+        /** Records the throwable and ends the span FAILED. */
+        public void fail(Throwable error){
+            if(recording&&!closed)SessionTelemetry.error(component+"/"+operation,error);
+            end(LiveTelemetry.FAILED);
+        }
+    }
+
+    /** Open-span ids with age, for the heartbeat and diagnostics surface. */
+    public static List<String> activeSpans(){
+        long now=System.nanoTime();
+        var out=new ArrayList<String>();
+        for(var e:ACTIVE.entrySet())
+            out.add(e.getKey().substring(0,8)+" "+((now-e.getValue())/1_000_000)+"ms");
+        return out;
+    }
+    private static final java.util.concurrent.ConcurrentMap<String,Long> ACTIVE=new java.util.concurrent.ConcurrentHashMap<>();
+
+    // ------------------------------------------------------------------ console + JUL capture
+
+    /** Captures JUL records (INFO+) and stderr/stdout lines into the journal (redacted, bounded
+     *  line length) while writing through untouched — diagnostics never swallow console output.
+     *  The failure path cannot recurse: the disk writer prints only when recording already failed,
+     *  and event() drops further events then. */
+    public static synchronized void installConsoleCapture(){
+        if(consoleCaptured)return;
+        consoleCaptured=true;
+        var root=java.util.logging.LogManager.getLogManager().getLogger("");
+        if(root!=null){
+            var handler=new java.util.logging.Handler(){
+                @Override public void publish(java.util.logging.LogRecord record){
+                    if(record.getLevel().intValue()<java.util.logging.Level.INFO.intValue())return;
+                    var data=new LinkedHashMap<String,Object>();
+                    data.put("level",record.getLevel().getName());
+                    data.put("logger",record.getLoggerName());
+                    data.put("message",redact(getLogMessage(record)));
+                    if(record.getThrown()!=null)
+                        data.put("throwable",record.getThrown().getClass().getName()+": "+record.getThrown().getMessage());
+                    event("log.jul",data);
+                }
+                private String getLogMessage(java.util.logging.LogRecord record){
+                    try{return java.text.MessageFormat.format(record.getMessage(),record.getParameters());}
+                    catch(RuntimeException malformed){return record.getMessage();}
+                }
+                @Override public void flush(){}
+                @Override public void close(){}
+            };
+            root.addHandler(handler);
+        }
+        System.setErr(tee(System.err,"console.stderr"));
+        System.setOut(tee(System.out,"console.stdout"));
+    }
+    private static boolean consoleCaptured;
+
+    private static PrintStream tee(PrintStream real,String eventName){
+        var buffer=new StringBuilder();
+        var sink=new java.io.OutputStream(){
+            @Override public void write(int b){
+                real.write(b);
+                accept((char)(b&0xFF));
+            }
+            @Override public void write(byte[] buf,int off,int len){
+                real.write(buf,off,len);
+                for(int i=off;i<off+len;i++)accept((char)(buf[i]&0xFF));
+            }
+            private void accept(char c){
+                if(c=='\n'){String text=buffer.toString().strip();buffer.setLength(0);
+                    if(!text.isEmpty())event(eventName,Map.of("line",redact(text)));}
+                else if(c!='\r'&&buffer.length()<8000)buffer.append(c);
+            }
+            @Override public void flush(){real.flush();}
+        };
+        return new PrintStream(sink,false,StandardCharsets.UTF_8);
+    }
+
     public static void stop(){
         synchronized(SessionTelemetry.class){
             if(path==null||finishing)return;
@@ -211,5 +350,12 @@ public final class SessionTelemetry {
             finally{finishing=true;}
         }
         try{if(disk!=null)disk.join(2000);}catch(InterruptedException ex){Thread.currentThread().interrupt();}
+        // Reset to a pristine state so a later start() opens a fresh journal (tests start/stop
+        // several sessions in one JVM; production stops once at exit — both get clean semantics).
+        synchronized(SessionTelemetry.class){
+            path=null;stem=null;disk=null;finishing=false;failure="";
+            counts.clear();sequence=0;eventBytes=0;exchangeBytes=0;dropped=0;transcriptDropped=0;
+            ACTIVE.clear();
+        }
     }
 }

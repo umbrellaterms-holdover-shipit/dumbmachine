@@ -163,8 +163,12 @@ public final class LiveTelemetry {
         Executors.newSingleThreadScheduledExecutor(r->{var t=new Thread(r,"live-telemetry-heartbeat");t.setDaemon(true);return t;});
     private static final AtomicLong LAST_HEARTBEAT_MS=new AtomicLong();
 
-    /** Start the 1 s heartbeat (idempotent). Emits only when a session journal exists. */
+    /** Start the 1 s heartbeat (idempotent: repeated calls never stack schedulers). Emits only
+     *  when a session journal exists. */
+    private static final java.util.concurrent.atomic.AtomicBoolean HEARTBEAT_STARTED =
+        new java.util.concurrent.atomic.AtomicBoolean();
     public static synchronized void start(){
+        if(!HEARTBEAT_STARTED.compareAndSet(false,true))return;
         HEARTBEAT.scheduleAtFixedRate(LiveTelemetry::beat,1,1,TimeUnit.SECONDS);
     }
     private static void beat(){
@@ -175,6 +179,11 @@ public final class LiveTelemetry {
         try{
             var s=snapshot();
             var r=Runtime.getRuntime();
+            long gcCount=0,gcMillis=0;
+            for(var gc:java.lang.management.ManagementFactory.getGarbageCollectorMXBeans()){
+                if(gc.getCollectionCount()>=0)gcCount+=gc.getCollectionCount();
+                if(gc.getCollectionTime()>=0)gcMillis+=gc.getCollectionTime();
+            }
             var data=new LinkedHashMap<String,Object>();
             data.put("runId",s.runId());data.put("runState",s.runState());
             data.put("stage",s.stage());data.put("stageAgeMs",s.stageAgeMs());
@@ -184,6 +193,12 @@ public final class LiveTelemetry {
             data.put("counters",s.counters());
             data.put("heapUsedBytes",r.totalMemory()-r.freeMemory());
             data.put("threads",java.lang.management.ManagementFactory.getThreadMXBean().getThreadCount());
+            data.put("gcCount",gcCount);data.put("gcMillis",gcMillis);
+            var spans=SessionTelemetry.activeSpans();
+            data.put("openSpans",spans.size());
+            if(!spans.isEmpty())data.put("openSpanIds",spans);
+            long dropped=SessionTelemetry.droppedEvents();
+            if(dropped>0)data.put("droppedEvents",dropped);
             SessionTelemetry.event("telemetry.heartbeat",data);
         }catch(Throwable ignored){/* the heartbeat must never die */}
     }

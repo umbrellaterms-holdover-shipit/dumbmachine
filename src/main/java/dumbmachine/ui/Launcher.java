@@ -2,6 +2,8 @@ package dumbmachine.ui;
 
 import javafx.application.Application;
 
+import java.nio.file.Path;
+
 /**
  * IDEA-friendly entry point: does NOT extend {@link Application}, so IntelliJ does not detect a
  * JavaFX main and stays out of module-path juggling — a plain classpath run of this class works
@@ -14,6 +16,11 @@ import javafx.application.Application;
  */
 public final class Launcher {
     public static void main(String[] args) {
+        // Whole-application telemetry begins BEFORE JavaFX: journal, heartbeat, console/JUL
+        // capture and uncaught-exception recording are live even if JavaFX launch itself fails.
+        System.setProperty("dumbmachine.launch.args", String.join(" ", args));
+        dumbmachine.telemetry.SessionTelemetry.boot(
+            Path.of(System.getProperty("dumbmachine.telemetry.dir", "data/v4/telemetry")));
         Application.launch(CorpusApp.class, args);
     }
 }

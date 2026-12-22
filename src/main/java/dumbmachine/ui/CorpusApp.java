@@ -11,6 +11,9 @@ import dumbmachine.loop.Chat;
 import dumbmachine.loop.LearningLoop;
 import dumbmachine.loop.SessionExport;
 import dumbmachine.oracle.OracleBudget;
+import dumbmachine.telemetry.LiveTelemetry;
+import dumbmachine.telemetry.SessionTelemetry;
+import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -27,6 +30,7 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.Tooltip;
+import javafx.scene.control.cell.MapValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -36,7 +40,9 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** Minimal V4 corpus browser (milestone 1): real embedded store, import with progress, bounded
@@ -65,6 +71,10 @@ public class CorpusApp extends Application {
     @Override
     public void start(Stage stage) {
         this.stage = stage;
+        // Application-wide telemetry from the earliest point this entry point can reach; the
+        // Launcher already booted it before JavaFX — boot() is idempotent, whichever wins.
+        SessionTelemetry.boot(Path.of(System.getProperty("dumbmachine.telemetry.dir", "data/v4/telemetry")));
+        // FX-thread throwables route to the boot() default uncaught handler and are journaled.
         stage.setTitle("DumbMachine V4 — corpus");
         split.getSelectionModel().selectFirst();
 
@@ -105,7 +115,9 @@ public class CorpusApp extends Application {
         evidenceTab.setClosable(false);
         Tab loopTab = new Tab("Learn & Chat", loopPane());
         loopTab.setClosable(false);
-        TabPane tabs = new TabPane(corpusTab, evidenceTab, loopTab);
+        Tab diagnosticsTab = new Tab("Diagnostics", diagnosticsPane());
+        diagnosticsTab.setClosable(false);
+        TabPane tabs = new TabPane(corpusTab, evidenceTab, loopTab, diagnosticsTab);
         VBox.setVgrow(tabs, Priority.ALWAYS);
         VBox root = new VBox(8, statusLine(), tabs);
         stage.setScene(new Scene(root, 980, 640));
@@ -260,6 +272,92 @@ public class CorpusApp extends Application {
         });
     }
 
+    // ---------------------------------------------------------------- diagnostics tab (always on)
+
+    private final TableView<Map<String, Object>> diagCounters = new TableView<>();
+    private final javafx.scene.control.TextArea diagLog = new javafx.scene.control.TextArea();
+    private final Label diagStatus = new Label();
+    private Timeline diagPoller;
+
+    /** Whole-app diagnostics surface, reachable from launch with nothing imported and nothing
+     *  learned: journal state, live stage/spans/counters, copy + pack actions. Reads only the
+     *  in-memory snapshot — never the store — on a 1 s FX poller. */
+    private VBox diagnosticsPane() {
+        diagLog.setEditable(false);
+        diagLog.setStyle("-fx-font-family: monospace; -fx-font-size: 11px;");
+        TableColumn<Map<String, Object>, Object> counterName = new TableColumn<>("Counter");
+        counterName.setCellValueFactory(f -> new javafx.beans.property.SimpleObjectProperty<>(f.getValue().get("name")));
+        TableColumn<Map<String, Object>, Object> counterValue = new TableColumn<>("Value");
+        counterValue.setCellValueFactory(f -> new javafx.beans.property.SimpleObjectProperty<>(f.getValue().get("value")));
+        diagCounters.getColumns().setAll(List.of(counterName, counterValue));
+        diagCounters.setPlaceholder(new Label("no counters yet"));
+        Button exportCopy = button("Export session copy…", this::exportSessionCopy);
+        Button sealJournal = button("Seal journal for packing", this::sealJournal);
+        HBox bar = new HBox(8, exportCopy, sealJournal, diagStatus);
+        bar.setPadding(new Insets(8));
+        VBox pane = new VBox(8, bar, diagLog, diagCounters);
+        pane.setPadding(new Insets(8));
+        diagLog.setPrefHeight(200);
+        VBox.setVgrow(diagLog, Priority.NEVER);
+        VBox.setVgrow(diagCounters, Priority.ALWAYS);
+        diagPoller = new Timeline(new javafx.animation.KeyFrame(javafx.util.Duration.seconds(1), e -> pollDiagnostics()));
+        diagPoller.setCycleCount(Timeline.INDEFINITE);
+        diagPoller.play();
+        return pane;
+    }
+
+    private void pollDiagnostics() {
+        LiveTelemetry.Snapshot snap = LiveTelemetry.snapshot();
+        Path journal = SessionTelemetry.path();
+        diagStatus.setText("journal: " + (journal == null ? "(not recording)" : journal.getFileName().toString())
+            + " · loop=" + snap.runState() + " · stage=" + snap.stage()
+            + (snap.stageAgeMs() > 0 ? " (" + snap.stageAgeMs() / 1000 + "s, progress " + snap.lastProgressAgeMs() / 1000 + "s ago)" : "")
+            + (snap.stallSuspected() ? " · STALL SUSPECTED" : ""));
+        var rows = new ArrayList<Map<String, Object>>();
+        snap.counters().forEach((k, v) -> rows.add(Map.of("name", k, "value", v)));
+        diagCounters.setItems(FXCollections.observableArrayList(rows));
+        var lines = new StringBuilder();
+        for (String recent : snap.recentStages()) lines.append(recent).append('\n');
+        var spans = SessionTelemetry.activeSpans();
+        if (!spans.isEmpty()) lines.append("open spans: ").append(spans).append('\n');
+        if (SessionTelemetry.droppedEvents() > 0)
+            lines.append("dropped journal events (queue overflow): ").append(SessionTelemetry.droppedEvents()).append('\n');
+        String failure = SessionTelemetry.failure();
+        if (!failure.isEmpty()) lines.append("JOURNAL RECORDING FAILED: ").append(failure).append('\n');
+        diagLog.setText(lines.toString());
+    }
+
+    /** Coherent copy of the current journal — works at any moment (idle, importing, failed). */
+    private void exportSessionCopy() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Export session copy");
+        chooser.setInitialFileName("dumbmachine-session.jsonl");
+        File file = chooser.showSaveDialog(stage);
+        if (file == null) return;
+        thread(() -> {
+            try {
+                SessionTelemetry.snapshot(file.toPath());
+                Platform.runLater(() -> diagStatus.setText("exported session copy → " + file));
+            } catch (Exception failure) {
+                Platform.runLater(() -> diagStatus.setText("export FAILED — " + failure.getMessage()));
+                SessionTelemetry.error("diagnostics.export", failure);
+            }
+        });
+    }
+
+    /** Seals the current journal part for archiving; recording continues into the next part. */
+    private void sealJournal() {
+        thread(() -> {
+            try {
+                Path sealed = SessionTelemetry.sealForPacking();
+                Platform.runLater(() -> diagStatus.setText("sealed " + sealed + " — recording continues"));
+            } catch (Exception failure) {
+                Platform.runLater(() -> diagStatus.setText("seal FAILED — " + failure.getMessage()));
+                SessionTelemetry.error("diagnostics.seal", failure);
+            }
+        });
+    }
+
     // ---------------------------------------------------------------- learn & chat tab (milestone 4)
 
     private final Label loopStatus = new Label("loop not started — explicit start/pause/resume/stop");
@@ -275,6 +373,7 @@ public class CorpusApp extends Application {
     private volatile LearningLoop loop;
     private volatile Chat chat;
     private volatile com.microsoft.z3.Context loopZ3;
+    private volatile String importKind = "text";
 
     /** Learning runs on its own worker thread over the SAME embedded store; corpus browsing stays
      *  responsive because every round phase is bounded and the UI is only touched via runLater. */
@@ -421,6 +520,7 @@ public class CorpusApp extends Application {
     private void openStoreInBackground() {
         setState(State.OPENING, storeDir().toString());
         progress.setVisible(true);
+        var op = SessionTelemetry.span("corpus", "open", Map.of("dir", storeDir().toString()));
         thread(() -> {
             try {
                 CorpusStore opened = CorpusStore.openOrCreate(storeDir());
@@ -432,6 +532,7 @@ public class CorpusApp extends Application {
                 List<CorpusStore.SourceRow> sourceRows = opened.sourcesWithStats(200, 0);
                 utteranceOffset = 0;
                 List<CorpusStore.UtteranceRow> page = opened.utterances(200, 0);
+                op.end(LiveTelemetry.OK, Map.of("utterances", s.utterances()));
                 Platform.runLater(() -> {
                     boolean empty = s.sources() == 0;
                     setState(empty ? State.READY_EMPTY : State.READY, describe(s));
@@ -442,6 +543,7 @@ public class CorpusApp extends Application {
                         .toList());
                 });
             } catch (CorpusStore.StoreBusyException busy) {
+                op.end(LiveTelemetry.FAILED, Map.of("reason", "store locked by another process"));
                 Platform.runLater(() -> {
                     setState(State.BUSY, "store in use by another process: " + storeDir()
                         + " — close it there, then Retry");
@@ -451,6 +553,7 @@ public class CorpusApp extends Application {
                     ((HBox) status.getParent()).getChildren().add(retry);
                 });
             } catch (Exception failure) {
+                op.fail(failure);
                 Platform.runLater(() -> {
                     setState(State.FAILED, String.valueOf(failure.getMessage()));
                     progress.setVisible(false);
@@ -485,6 +588,7 @@ public class CorpusApp extends Application {
         chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(title, extension));
         File file = chooser.showOpenDialog(stage);
         if (file == null) return;
+        importKind = archivePicker ? "archive" : "text";
         CorpusStore.Split chosen = CorpusStore.Split.valueOf(split.getValue());
         runImport(() -> {
             CorpusStore corpus = store.get();
@@ -501,6 +605,7 @@ public class CorpusApp extends Application {
         chooser.setTitle("Source folder snapshot");
         File dir = chooser.showDialog(stage);
         if (dir == null) return;
+        importKind = "folder";
         runImport(() -> {
             CorpusStore corpus = store.get();
             CorpusStore.FolderImport result = corpus.importFolder(dir.toPath(),
@@ -517,9 +622,11 @@ public class CorpusApp extends Application {
     private void runImport(java.util.concurrent.Callable<CorpusStore.TextImport> work) {
         setState(State.IMPORTING, "starting");
         progress.setVisible(true);
+        var op = SessionTelemetry.span("corpus", "import", Map.of("kind", importKind));
         thread(() -> {
             try {
                 CorpusStore.TextImport result = work.call();
+                op.end(LiveTelemetry.OK, Map.of("alreadyImported", result.alreadyImported()));
                 Platform.runLater(() -> {
                     setState(result.alreadyImported() ? State.READY : State.READY,
                         result.alreadyImported() ? "already imported: " + result.name()
@@ -528,6 +635,7 @@ public class CorpusApp extends Application {
                     refreshInBackground();
                 });
             } catch (Exception failure) {
+                op.fail(failure);
                 Platform.runLater(() -> {
                     setState(State.FAILED, String.valueOf(failure.getMessage()));
                     progress.setVisible(false);
@@ -599,12 +707,15 @@ public class CorpusApp extends Application {
 
     @Override
     public void stop() {
+        if (diagPoller != null) diagPoller.stop();
         LearningLoop current = loop;
         if (current != null) current.close();
         com.microsoft.z3.Context context = loopZ3;
         if (context != null) context.close();
         CorpusStore corpus = store.get();
         if (corpus != null) corpus.close();
+        SessionTelemetry.event("app.shutdown", Map.of("reason", "JavaFX stop"));
+        SessionTelemetry.stop(); // flush exactly once (shutdown hook path is idempotent)
     }
 
     public static void main(String[] args) {
