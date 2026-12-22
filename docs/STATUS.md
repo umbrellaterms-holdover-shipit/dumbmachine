@@ -1,5 +1,8 @@
 # Status: V4 foundation
 
+## Current owner validation — 2026-12-22 (NOT ACCEPTED)
+The owner imported a real corpus and reports Learn appears nonfunctional; Evidence is unclear. Their IntelliJ/JDK 27 console recorded recurrent ArcadeDB Utterance type scans (246.13 MB type; cumulative count 701 at 07:49:53), missing SLF4J provider and JavaFX classpath/Unsafe warnings. Prior synthetic scale fixes did not establish operational readiness. Source inspection verified launch telemetry lifecycle is unwired, the evidence local-run button remains disabled, paid criterion routing is mismatched, the deterministic continuous queue repeats, and pause may terminate its worker. Exact cause of each scan requires execution-plan attribution. **Milestones 2–4 component tests below are historical, not complete operational gates.** Current assignment: [REAL_CORPUS_RECOVERY.md](REAL_CORPUS_RECOVERY.md). Do not erase the corpus or claim actual learning/telemetry acceptance until the gates there pass. No new implementation or runtime verification has occurred in this documentation update.
+
 ## Milestone 0 — Toolchain proof (COMPLETE, verified on target platform)
 
 Environment: Windows (win32), Oracle JDK 27.0.1.1 (`javac` present; Maven compiles with release 21 per pom), Maven wrapper 3.9.12, ordinary laptop. Maven Central reachable; `setup.ps1` + `tools/setup-tokenizer.ps1` both ran successfully (proxy issue from preparation environment no longer applies). The pinned HF tokenizer asset is present at `data/v4/assets/tokenizer.json` with SHA-256 `8414cab9…478a6` verified on every load.
