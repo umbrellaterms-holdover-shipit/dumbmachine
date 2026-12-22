@@ -1,4 +1,6 @@
-# V4 architecture
+# V4 architecture — retained foundations
+
+**[Production learner design](LEARNER_DESIGN.md) controls exact evidence, acquisition, rule induction, grammar and solve semantics.** This document defines compatible storage, library roles and resource principles. Where a general statement here conflicts with the concrete learner design, use the latter. In particular, local occurrence/absence is not semantic validity and a slot has its own corpus-backed query guard.
 
 ## Purpose
 Learn an executable, reusable grammar from observed substitutions in arbitrary corpora (English and Java first). Recognize input by deriving structured colors/productions; generate by satisfying partial goals through the same grammar. Ultimately exchange structured signals with Ganglion, not raw LLM prose. No requirement to preserve V3 interfaces, schema, or learner state. The LLM is a bounded oracle/theory author, not the operational grammar. A color is a testable generalizing predicate, not an arbitrary ID list. Grammar transitions are heuristic, not assumed probabilistic.
