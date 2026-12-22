@@ -139,6 +139,60 @@ class CorpusStoreIntegrationTest {
             assertEquals("user", occurrences.get(0).role());
             assertEquals("assistant", occurrences.get(1).role());
             assertFalse(occurrences.get(0).text().isBlank());
+
+            // Per-source tallies are persisted WITH the import (regression: counters stayed 0
+            // forever, so the sources table showed 0 items / 0 utterances on real corpora).
+            assertEquals(3, source.items(), "items = messages contributed");
+            assertTrue(source.utterances() > 0, "utterances tally persisted");
+        }
+    }
+
+    @Test
+    void legacySourcesGetStatsBackfilledFromDurableProvenance(@TempDir Path temp) throws Exception {
+        assumeTokenizerAsset();
+        Path store = temp.resolve("corpus");
+        String transcript = writeTranscript(temp, "chat-legacy.txt", TRANSCRIPT);
+        String sourceRid;
+        try (CorpusStore corpus = CorpusStore.openOrCreate(store)) {
+            corpus.importTranscript(Path.of(transcript), CorpusStore.Split.TRAIN, p -> {});
+            // Simulate a store written by the old code: counters never persisted.
+            String digest = corpus.sources(10, 0).get(0).digest();
+            corpus.database().transaction(() -> corpus.database().command("sql",
+                "update Source set items = 0, utterances = 0 where digest = :d", Map.of("d", digest)));
+            sourceRid = corpus.sources(10, 0).get(0).rid();
+        }
+        try (CorpusStore reopened = CorpusStore.openOrCreate(store)) {
+            CorpusStore.SourceRow row = reopened.sourcesWithStats(10, 0).get(0);
+            assertEquals(3, row.items(), "recomputed from indexed occurrence provenance");
+            assertTrue(row.utterances() > 0, "recomputed from durable Says edges");
+            // Written back: a second read serves the persisted tallies.
+            assertEquals(row.items(), reopened.sources(10, 0).get(0).items());
+            assertEquals(row.utterances(), reopened.sources(10, 0).get(0).utterances());
+        }
+    }
+
+    @Test
+    void denseIdsAreUniversalSoEverySplitIsBrowsable(@TempDir Path temp) throws Exception {
+        assumeTokenizerAsset();
+        Path store = temp.resolve("corpus");
+        try (CorpusStore corpus = CorpusStore.openOrCreate(store)) {
+            String train = writeTranscript(temp, "train.txt", TRANSCRIPT);
+            corpus.importTranscript(Path.of(train), CorpusStore.Split.TRAIN, p -> {});
+            // DEV content must be disjoint (cross-split duplicates are rejected, never re-split).
+            String dev = writeTranscript(temp, "dev.txt", "USER: A very different dev-only sentence!");
+            corpus.importTranscript(Path.of(dev), CorpusStore.Split.DEV, p -> {});
+
+            var browsable = corpus.utterances(1000, 0);
+            assertEquals(corpus.summary().utterances(), browsable.size(),
+                "pagination covers every utterance, not only TRAIN rows");
+            long dense = -1;
+            for (CorpusStore.UtteranceRow row : browsable) {
+                assertTrue(row.denseId() > dense, "dense ids ascend across splits");
+                dense = row.denseId();
+            }
+            // Deep-page lookup stays exact (dense-id detail fetch).
+            CorpusStore.UtteranceRow last = browsable.get(browsable.size() - 1);
+            assertEquals(last.surface(), corpus.utteranceByDenseId(last.denseId()).surface());
         }
     }
 
@@ -183,7 +237,8 @@ class CorpusStoreIntegrationTest {
             var devUtterances = corpus.utterances(100, 0).stream()
                 .filter(r -> "DEV".equals(r.split())).toList();
             assertEquals(2, devUtterances.size());
-            assertEquals(-1, devUtterances.get(0).denseId(), "DEV rows never claim TRAIN dense ids");
+            assertTrue(devUtterances.get(0).denseId() >= 0,
+                "dense ids are universal: DEV rows are browsable in the same index order");
             assertEquals("First line of plain text.", devUtterances.get(0).surface());
 
             CorpusStore.TextImport archiveImport = corpus.importArchive(archive, CorpusStore.Split.TRAIN, p -> {});

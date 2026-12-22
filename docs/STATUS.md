@@ -85,7 +85,18 @@ Still missing for milestone 1's full intent: import of a real user corpus (none 
 
 **Measurements** (synthetic 1,008-utterance corpus, single probe run, JDK 27, laptop; probe deleted after recording): import 6.2 s; COLD round (mine 12 + induce + adopt + native validation) 1.27 s; WARM round (cache reused, queue deduped) 88 ms; chat turn ≈2.3–2.5 s (two worker JVM spawns dominate: recognition + verification); session export 82 ms; DB 5 MiB; heap 17 MiB; paid external calls 0. Worker-JVM spawn per solve remains the measured bottleneck (same as milestone 3) — batching solves into one worker session is the deliberate next optimization, not built.
 
-**Remaining for milestone 4's full intent**: a real imported user corpus end-to-end (all gates above run on synthetic corpora with real libraries); a first user-authorized paid experiment (path implemented and gated, never exercised against the live provider); worker-session batching; the acceptance section's cold/warm comparison on real data.
+**Remaining for milestone 4's full intent**: a first user-authorized paid experiment (path implemented and gated, never exercised against the live provider); worker-session batching; the acceptance section's cold/warm comparison reported on real data.
+
+## Real-corpus scale fixes (first real import: 443,596 utterances / 333 MiB)
+
+The first real user corpus immediately exposed four defects the synthetic-scale gates could not see; all fixed and gated:
+
+- **Sources table showed Items=0 / Utterances=0 forever** — per-source tallies were initialized at source creation and never persisted (`finalizeSource` wrote only `complete`/`failure`). Tallies now persist with every batch transaction (interrupted imports leave truthful partials, resumes continue them), and `sourcesWithStats` backfills legacy sources ONCE from durable provenance — indexed occurrence counts for items, the Says-edge traversal for utterances — then writes the tallies back.
+- **Browser freeze on page turns** — `utterances()` ordered by `denseId asc, @rid asc`; the `@rid` tiebreak defeated the unique denseId index and forced a full-type sort per page (ArcadeDB's own "very expensive scan" warning, 179 MB at the real scale). Now orders by the index alone; measured on a 60k-utterance probe: first page 145 ms, deep page (offset 59,800) 391 ms, zero scan warnings.
+- **dense ids are universal** (every split), so index-ordered pagination is total — a row without a dense id would be invisible to it. Legacy stores are guarded at open by two cheap lookups (meta aggregate vs index max); backfill runs only when they disagree.
+- **All store reads moved off the JavaFX thread** — `openStoreInBackground` ran `summary()` (which sizes the DB directory) and the first pages inside `Platform.runLater`; the launch stall the user reported was that, not the learning loop.
+
+Durable library knowledge: in ArcadeDB 26.12.1 the `out_Says` property projection returns nothing even for committed edges — traversal SQL must use the `out('Says')` function form (measured both ways on a two-edge store).
 
 ## Retained (unverified beyond milestone 0)
 

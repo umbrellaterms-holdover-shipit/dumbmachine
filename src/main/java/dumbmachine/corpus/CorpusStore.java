@@ -227,6 +227,30 @@ public final class CorpusStore implements AutoCloseable {
         property(meta, "totalTokens", Type.LONG);
         property(meta, "tokenizerIdentity", Type.STRING);
         ensureMeta();
+        backfillLegacyDenseIds();
+    }
+
+    /** One-time migration for stores written before dense ids went universal: rows with a null
+     *  denseId are invisible to index-ordered pagination. The guard is two cheap lookups (meta
+     *  aggregate + index max); the backfill itself runs only when they disagree. */
+    private void backfillLegacyDenseIds() {
+        long total = aggregate("totalUtterances");
+        long max = maxDenseId();
+        if (total == 0 || total == max + 1) return;
+        long assigned = max;
+        while (true) {
+            var batch = new ArrayList<Vertex>();
+            try (ResultSet rs = db.query("sql", "select from " + T_UTTERANCE + " where denseId is null limit 2000")) {
+                while (rs.hasNext()) batch.add(vertexOf(rs.next()));
+            }
+            if (batch.isEmpty()) return;
+            final long base = assigned;
+            db.transaction(() -> {
+                for (int i = 0; i < batch.size(); i++)
+                    batch.get(i).modify().set("denseId", (int) (base + 1 + i)).save();
+            });
+            assigned += batch.size();
+        }
     }
 
     /** Idempotent schema step: create only what the reopened store is missing. */
@@ -357,7 +381,7 @@ public final class CorpusStore implements AutoCloseable {
                 if (stats[2] == 1) break;
             }
         }
-        finalizeSource(sourceRid);
+        finalizeSource(sourceRid, stats[0]);
         return new FolderImport(sourceRid, name, false,
             new FolderProgress(stats[0], stats[1], secretCount(reasons), reasons.size(), stats[2] == 1));
     }
@@ -394,6 +418,8 @@ public final class CorpusStore implements AutoCloseable {
         HfTokenizer tokenizer = HfTokenizer.shared();
         recordTokenizerIdentity(tokenizer.identity());
         long[] counters = new long[4]; // items, duplicates, utterancesSeen, newUtterances
+        long denseBase = maxDenseId() + 1; // fixed for the whole import: ids stay unique across batches/resumes
+        long denseAssigned = 0;
         int batchStart = resumeFrom;
         while (batchStart < messages.size()) {
             if (Thread.currentThread().isInterrupted()) {
@@ -403,7 +429,7 @@ public final class CorpusStore implements AutoCloseable {
             int batchEnd = Math.min(messages.size(), batchStart + BATCH_MESSAGES);
             final int from = batchStart, to = batchEnd;
             BatchDeltas deltas = new BatchDeltas();
-            deltas.denseBase = split == Split.TRAIN ? aggregate("trainUtterances") : 0;
+            deltas.denseBase = denseBase + denseAssigned;
             try {
                 db.transaction(() -> {
                     for (int i = from; i < to; i++)
@@ -412,13 +438,18 @@ public final class CorpusStore implements AutoCloseable {
                     bumpAggregate("totalUtterances", deltas.newUtterances);
                     bumpAggregate("totalTokens", deltas.tokens);
                     bumpAggregate("trainUtterances", deltas.trainUtterances);
-                    db.command("sql", "update " + T_SOURCE + " set messagesDone = :done where @rid = :rid",
-                        Map.of("done", (long) to, "rid", rid(sourceRid)));
+                    // Per-source tallies persist WITH the batch: interrupted imports leave
+                    // truthful partials, never zeros.
+                    db.command("sql", "update " + T_SOURCE + " set messagesDone = :done, items = :done,"
+                            + " utterances = utterances + :seen, duplicates = duplicates + :dups where @rid = :rid",
+                        Map.of("done", (long) to, "seen", deltas.utterancesSeen,
+                            "dups", deltas.dupMessages, "rid", rid(sourceRid)));
                 });
             } catch (RuntimeException failure) {
                 markSourceFailure(sourceRid, failure);
                 throw failure;
             }
+            denseAssigned += deltas.denseSeq;
             batchStart = batchEnd;
             progress.accept(new TextProgress(batchEnd, counters[1], counters[2], counters[3]));
         }
@@ -448,11 +479,13 @@ public final class CorpusStore implements AutoCloseable {
                 if (utteranceRid != null) {
                     if (internUtteranceCreatedLast) counters[3]++;
                     counters[2]++;
+                    deltas.utterancesSeen++;
                     from.newEdge(E_SAYS, utteranceRid.getRecord().asVertex(), "position", utterancePosition++);
                 }
             }
         } else {
             counters[1]++;
+            deltas.dupMessages++;
         }
         MutableVertex occurrence = db.newVertex(T_OCCURRENCE)
             .set("sourceId", rid(sourceRid)).set("ordinal", (long) position)
@@ -462,12 +495,17 @@ public final class CorpusStore implements AutoCloseable {
         occurrence.save();
     }
 
-    /** Per-batch aggregate deltas, flushed as single updates (never per-utterance SQL). */
+    /** Per-batch aggregate deltas, flushed as single updates (never per-utterance SQL).
+     *  denseSeq accumulates across the whole import; {@code denseBase} is fixed at import start
+     *  from the durable max dense id, so ids are unique and dense even across resumes. */
     private static final class BatchDeltas {
         long denseBase;
+        long denseSeq;
         long newUtterances;
         long tokens;
         long trainUtterances;
+        long utterancesSeen;
+        long dupMessages;
     }
 
     /** True after {@link #internUtterance} created a new row (dedup returns false). */
@@ -497,7 +535,10 @@ public final class CorpusStore implements AutoCloseable {
             .set("tokenIds", sequence.ids())
             .set("tokenOffsets", sequence.offsets())
             .set("tokenizerIdentity", tokenizer.identity());
-        if (split == Split.TRAIN) row.set("denseId", (int) (deltas.denseBase + deltas.trainUtterances++));
+        // Dense ids are universal (every split): the browse pane orders by the unique denseId
+        // index, so a row without one would be invisible to index-ordered pagination.
+        row.set("denseId", (int) (deltas.denseBase + deltas.denseSeq++));
+        if (split == Split.TRAIN) deltas.trainUtterances++;
         row.save();
         deltas.newUtterances++;
         deltas.tokens += tokens.size();
@@ -653,11 +694,56 @@ public final class CorpusStore implements AutoCloseable {
         return List.copyOf(out);
     }
 
-    /** Bounded utterance pagination: TRAIN rows (with dense ids) first, then the rest. */
+    /** Sources with durable per-source tallies. Message-kind sources written by code that did not
+     *  persist counters (all show items=0) are recomputed ONCE from durable provenance — indexed
+     *  occurrence counts for items, the Says-edge traversal for utterances seen — and written
+     *  back, so the table never lies about an already-imported store. */
+    public List<SourceRow> sourcesWithStats(int limit, int offset) {
+        List<SourceRow> rows = new ArrayList<>(sources(limit, offset));
+        for (int i = 0; i < rows.size(); i++) {
+            SourceRow row = rows.get(i);
+            if (row.items() != 0 || "FOLDER".equals(row.kind())) continue;
+            long occurrences = countOccurrences(row.rid());
+            if (occurrences == 0) continue; // nothing durably attributable: keep as-is
+            long utterances = countUtterancesViaSays(row.rid());
+            long duplicates = row.duplicates();
+            db.transaction(() -> db.command("sql",
+                "update " + T_SOURCE + " set items = :i, utterances = :u where @rid = :rid",
+                Map.of("i", occurrences, "u", utterances, "rid", rid(row.rid()))));
+            rows.set(i, new SourceRow(row.rid(), row.name(), row.kind(), row.split(), row.digest(),
+                occurrences, utterances, duplicates, row.complete(), row.failure()));
+        }
+        return List.copyOf(rows);
+    }
+
+    /** Indexed count of one source's occurrence provenance rows. */
+    private long countOccurrences(String sourceRid) {
+        try (ResultSet rs = db.query("sql", "select count() as c from " + T_OCCURRENCE + " where sourceId = :s",
+            rid(sourceRid))) {
+            return rs.hasNext() ? ((Number) rs.next().getProperty("c")).longValue() : 0;
+        }
+    }
+
+    /** Utterances reachable from one source's messages over durable Says edges (a shared interned
+     *  message counts once per occurrence, matching the import-time utterancesSeen tally). Uses
+     *  the out('Says') function form: the out_Says property projection returns nothing in this
+     *  ArcadeDB build even for committed edges (measured). */
+    private long countUtterancesViaSays(String sourceRid) {
+        try (ResultSet rs = db.query("sql", "select count() as c from (select expand(out('Says')) from"
+            + " (select expand(messageId) from " + T_OCCURRENCE + " where sourceId = :s))", rid(sourceRid))) {
+            return rs.hasNext() ? ((Number) rs.next().getProperty("c")).longValue() : 0;
+        }
+    }
+
+    /** Bounded utterance pagination: TRAIN rows (with dense ids) first, then the rest. Ordered by
+     *  the unique denseId index ONLY — the former {@code @rid} tiebreak defeated index-ordered
+     *  scans and forced a full-type sort on every page (measured: 179 MB scan on a 443k-utterance
+     *  store, freezing the browser). denseId is assigned to every utterance since dense ids went
+     *  universal, so index order is total. */
     public List<UtteranceRow> utterances(int limit, int offset) {
         var out = new ArrayList<UtteranceRow>();
         try (ResultSet rs = db.query("sql", "select from " + T_UTTERANCE
-                + " order by denseId asc, @rid asc skip :skip limit :limit", offset, limit)) {
+                + " order by denseId asc skip :skip limit :limit", offset, limit)) {
             while (rs.hasNext()) {
                 Result result = rs.next();
                 Vertex v = vertexOf(result);
@@ -746,6 +832,13 @@ public final class CorpusStore implements AutoCloseable {
             Map.of("c", true, "f", "", "rid", rid(sourceRid))));
     }
 
+    /** Folder sources persist their durable item tally at completion (files are their items). */
+    private void finalizeSource(String sourceRid, long items) {
+        db.transaction(() -> db.command("sql",
+            "update " + T_SOURCE + " set complete = :c, failure = :f, items = :i where @rid = :rid",
+            Map.of("c", true, "f", "", "i", items, "rid", rid(sourceRid))));
+    }
+
     private void markSourceFailure(String sourceRid, RuntimeException failure) {
         try {
             String reason = truncate(String.valueOf(failure.getMessage() != null ? failure.getMessage() : failure), 512);
@@ -821,6 +914,15 @@ public final class CorpusStore implements AutoCloseable {
         ensureMeta();
         try (ResultSet rs = db.query("sql", "select " + field + " from " + T_META + " where singleton = 1")) {
             return rs.hasNext() ? ((Number) rs.next().getProperty(field)).longValue() : 0;
+        }
+    }
+
+    /** Highest assigned dense id (index-backed max; -1 when the store has no utterances). */
+    private long maxDenseId() {
+        try (ResultSet rs = db.query("sql", "select max(denseId) as m from " + T_UTTERANCE)) {
+            if (!rs.hasNext()) return -1;
+            Object max = rs.next().getProperty("m");
+            return max == null ? -1 : ((Number) max).longValue();
         }
     }
 

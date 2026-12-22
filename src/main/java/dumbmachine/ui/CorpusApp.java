@@ -426,12 +426,20 @@ public class CorpusApp extends Application {
                 CorpusStore opened = CorpusStore.openOrCreate(storeDir());
                 CorpusStore previous = store.getAndSet(opened);
                 if (previous != null) previous.close();
+                // Every store read happens on this thread — including summary() (which sizes the
+                // database directory) and the first pages. The FX thread only touches controls.
+                CorpusStore.CorpusSummary s = opened.summary();
+                List<CorpusStore.SourceRow> sourceRows = opened.sourcesWithStats(200, 0);
+                utteranceOffset = 0;
+                List<CorpusStore.UtteranceRow> page = opened.utterances(200, 0);
                 Platform.runLater(() -> {
-                    CorpusStore.CorpusSummary s = opened.summary();
                     boolean empty = s.sources() == 0;
                     setState(empty ? State.READY_EMPTY : State.READY, describe(s));
                     progress.setVisible(false);
-                    fillTables(opened);
+                    sources.setItems(FXCollections.observableArrayList(sourceRows));
+                    utterances.getItems().setAll(page.stream()
+                        .map(CorpusApp::utteranceLine)
+                        .toList());
                 });
             } catch (CorpusStore.StoreBusyException busy) {
                 Platform.runLater(() -> {
@@ -536,9 +544,18 @@ public class CorpusApp extends Application {
             if (corpus == null) return;
             try {
                 CorpusStore.CorpusSummary s = corpus.summary();
+                // Every store read happens on this thread — the FX thread only touches controls.
+                // sourcesWithStats also backfills tallies for sources imported before stat
+                // persistence (one Says-traversal per legacy source, then written back).
+                List<CorpusStore.SourceRow> sourceRows = corpus.sourcesWithStats(200, 0);
+                utteranceOffset = 0;
+                List<CorpusStore.UtteranceRow> page = corpus.utterances(200, 0);
                 Platform.runLater(() -> {
                     setState(State.READY, describe(s));
-                    fillTables(corpus);
+                    sources.setItems(FXCollections.observableArrayList(sourceRows));
+                    utterances.getItems().setAll(page.stream()
+                        .map(CorpusApp::utteranceLine)
+                        .toList());
                 });
             } catch (Exception failure) {
                 Platform.runLater(() -> setState(State.FAILED, String.valueOf(failure.getMessage())));
@@ -546,17 +563,8 @@ public class CorpusApp extends Application {
         });
     }
 
-    private void fillTables(CorpusStore corpus) {
-        sources.setItems(FXCollections.observableArrayList(corpus.sources(200, 0)));
-        utteranceOffset = 0;
-        fillUtterancePage(corpus);
-    }
-
-    private void fillUtterancePage(CorpusStore corpus) {
-        List<CorpusStore.UtteranceRow> page = corpus.utterances(200, utteranceOffset);
-        utterances.getItems().setAll(page.stream()
-            .map(r -> "%s  [%s#%d] %s".formatted(r.rid(), r.split(), r.denseId(), abbreviate(r.surface())))
-            .toList());
+    private static String utteranceLine(CorpusStore.UtteranceRow r) {
+        return "%s  [%s#%d] %s".formatted(r.rid(), r.split(), r.denseId(), abbreviate(r.surface()));
     }
 
     private void moveUtterancePage(int delta) {
@@ -568,7 +576,7 @@ public class CorpusApp extends Application {
             if (rows.isEmpty() && delta > 0) return;
             utteranceOffset = page;
             Platform.runLater(() -> utterances.getItems().setAll(rows.stream()
-                .map(r -> "%s  [%s#%d] %s".formatted(r.rid(), r.split(), r.denseId(), abbreviate(r.surface())))
+                .map(CorpusApp::utteranceLine)
                 .toList()));
         });
     }
