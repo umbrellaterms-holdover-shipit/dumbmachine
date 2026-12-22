@@ -92,4 +92,21 @@ class TelemetryIntegrationTest {
         }
         assertTrue(seen, "heartbeat must tick within ~3s of boot, independent of any learning run");
     }
+
+    @Test
+    void blockedWorkerDoesNotStopHeartbeatAndExportIdentifiesIt() throws Exception {
+        // A deliberately stuck operation (span opened, never ended): the independent heartbeat
+        // keeps ticking, and the exported journal identifies the stuck operation by name — the
+        // REAL_CORPUS_RECOVERY gate-2 shape (block a worker, prove observability continues).
+        SessionTelemetry.Span blocked = SessionTelemetry.span("probe", "blocked-import");
+        LiveTelemetry.start();
+        int before = events("telemetry.heartbeat").size();
+        Thread.sleep(2500);
+        int after = events("telemetry.heartbeat").size();
+        assertTrue(after > before, "heartbeat continues while a worker is blocked ("
+            + before + " → " + after + ")");
+        assertTrue(events("op.begin").stream().anyMatch(l -> l.contains("blocked-import")),
+            "the exported timeline identifies the stuck operation");
+        blocked.end(LiveTelemetry.CANCELLED, java.util.Map.of("reason", "test cleanup"));
+    }
 }

@@ -35,6 +35,8 @@ Gates: `unknownJudgmentsAreRetryableUntilTerminalOrAttemptCap` (retry until term
 - Footprint: 462 MiB DB; probe JVM heap peak ~1.4 GiB of 4 GiB max (bounded batch working sets; no full-corpus materialization).
 - Limitations of this evidence: headless (loop machinery, not the interactive window — UI launch on owner's IntelliJ/JDK 27 remains owner validation); pagination-while-importing concurrency is covered by executor isolation + lifecycle tests, not a dedicated 400k concurrent probe; DEV rows (20k) stayed browsable and out of the TRAIN bitmap domain.
 
+**Gate-2 resilience test added** (`blockedWorkerDoesNotStopHeartbeatAndExportIdentifiesIt`): with an operation deliberately stuck open, the independent heartbeat keeps ticking and the exported journal identifies the stuck operation by name — observability survives worker failure, independent of any learning run. Full suite 44/44 twice.
+
 **Remaining for the recovery gates** (REAL_CORPUS_RECOVERY): reproduce on the owner's actual store/scale with exported telemetry review; multiple contextual rule populations and composition growth (single goal color + pair remains); experiments across multiple contextual axes beyond forward/backward enumeration; paid-mode settings surfaced in UI beyond VM properties; before/after owner validation. Milestones below are historical.
 
 ## Current owner validation — 2026-12-22 (NOT ACCEPTED)
