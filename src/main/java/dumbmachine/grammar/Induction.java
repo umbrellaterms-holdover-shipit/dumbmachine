@@ -100,8 +100,10 @@ public final class Induction {
             }
             if (seen.add("len≤" + material.length()))
                 addCandidate(out, new CompositionRule.LenAtMost(material.length()), 1, positives, negatives);
+            // LenAtLeast costs one extra: it generalizes infinitely upward with zero evidence,
+            // so on a tie the bounded form must win (an open lower bound accepted "zzqqw").
             if (seen.add("len≥" + material.length()))
-                addCandidate(out, new CompositionRule.LenAtLeast(material.length()), 1, positives, negatives);
+                addCandidate(out, new CompositionRule.LenAtLeast(material.length()), 2, positives, negatives);
             if (++index >= 64 || out.size() >= MAX_ATOMS) break; // bounded generation over real material
         }
         return out;

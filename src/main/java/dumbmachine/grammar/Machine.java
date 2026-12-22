@@ -39,6 +39,12 @@ public final class Machine {
     /** One candidate fact the loop may bind: a handle (material reference) with its color. */
     public record CandidateFact(long handle, long color, String material) {}
 
+    /** Fault-injection seam for the loop's native-validation step (milestone-4 crash gate);
+     *  the production value is always {@code machine::recognize}. */
+    public interface Recognizer {
+        Result recognize(List<CandidateFact> facts, int cap) throws Exception;
+    }
+
     private static final int MAX_DEPTH = 12;
     private static final int CLIPS_CAP = 100;
     private static final Duration CLIPS_TIMEOUT = Duration.ofSeconds(30);

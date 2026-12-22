@@ -43,6 +43,14 @@ Total source files in active tree: 19 main + 12 test java files (7 toolchain pro
 | Binder.java | Z3 finite-domain slot assignment: per-slot candidate domains, distinctness pairs, exclusions; Params timeout; SAT/UNSAT/UNKNOWN distinct | bind, SlotDomain, Binding, Outcome |
 | Induction.java | Machine-owned color induction from real evidence: atoms from real positive material, RoaringBitmap coverage pruning, ONE minimized Z3 objective (complexity + negatives×weight), two competing regimes, measured selection, disagreement counterexamples; OR-of-atoms CLASSIFY winner re-validated by parse | learnColor, holds, Hypothesis, MAX_ATOMS |
 
+## src/main/java/dumbmachine/loop/ (3 files)
+
+| File | Purpose | Key Symbols |
+|---|---|---|
+| LearningLoop.java | Continuous learning: start/pause/resume/stop worker; rounds = real mined queue + re-learn from durable evidence; revisions looped-r<N> (prior SUPERSEDED), revision counter derived from grammar; fingerprint-keyed induction cache (judged rows only); native CLIPS validation gate on adoption; adjacency-measured COMPOSE pair adoption | runOnce, start, pause, resume, stop, State, RoundReport, Recognizer, STATE_ARTIFACT, INDUCTION_ARTIFACT |
+| Chat.java | Chat/generation surface over the shared Machine: HF-tokenizer segmentation (exact spans), native recognition, learned-COMPOSE generation over evidence-validated pools, bounded paragraphs, durable provenance, explicit failures | turn, Turn, Provenance, MAX_PARAGRAPH |
+| SessionExport.java | Session export: truthful JSON summary (corpus, productions+lineage, evidence counts incl. paid cost, loop state) + sealed telemetry JSONL copy; telemetry failure recorded, never dropped | export |
+
 ## src/main/java/dumbmachine/ui/ (1 file)
 
 | File | Purpose | Key Symbols |

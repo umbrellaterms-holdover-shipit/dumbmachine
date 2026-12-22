@@ -1,9 +1,15 @@
 package dumbmachine.ui;
 
 import dumbmachine.corpus.CorpusStore;
+import dumbmachine.corpus.HfTokenizer;
 import dumbmachine.evidence.EvidenceStore;
 import dumbmachine.evidence.ExperimentRunner;
 import dumbmachine.evidence.PostingsIndex;
+import dumbmachine.grammar.GrammarStore;
+import dumbmachine.grammar.Machine;
+import dumbmachine.loop.Chat;
+import dumbmachine.loop.LearningLoop;
+import dumbmachine.loop.SessionExport;
 import dumbmachine.oracle.OracleBudget;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -97,7 +103,9 @@ public class CorpusApp extends Application {
         corpusTab.setClosable(false);
         Tab evidenceTab = new Tab("Evidence", evidencePane());
         evidenceTab.setClosable(false);
-        TabPane tabs = new TabPane(corpusTab, evidenceTab);
+        Tab loopTab = new Tab("Learn & Chat", loopPane());
+        loopTab.setClosable(false);
+        TabPane tabs = new TabPane(corpusTab, evidenceTab, loopTab);
         VBox.setVgrow(tabs, Priority.ALWAYS);
         VBox root = new VBox(8, statusLine(), tabs);
         stage.setScene(new Scene(root, 980, 640));
@@ -248,6 +256,145 @@ public class CorpusApp extends Application {
                 Platform.runLater(() -> evidenceRows.setItems(FXCollections.observableArrayList(rows)));
             } catch (Exception ignored) {
                 // store closed during shutdown; the status line already reports state
+            }
+        });
+    }
+
+    // ---------------------------------------------------------------- learn & chat tab (milestone 4)
+
+    private final Label loopStatus = new Label("loop not started — explicit start/pause/resume/stop");
+    private final ListView<String> timeline = new ListView<>();
+    private final ListView<String> chatLog = new ListView<>();
+    private final javafx.scene.control.TextField chatInput = new javafx.scene.control.TextField();
+    private final Label provenance = new Label("provenance: (no turn yet)");
+    private final Button loopStart = button("Start", this::loopStartClicked);
+    private final Button loopPause = button("Pause", () -> withLoop(LearningLoop::pause));
+    private final Button loopResume = button("Resume", () -> withLoop(LearningLoop::resume));
+    private final Button loopStop = button("Stop", () -> withLoop(LearningLoop::stop));
+    private final Button exportButton = button("Export session…", this::exportSession);
+    private volatile LearningLoop loop;
+    private volatile Chat chat;
+    private volatile com.microsoft.z3.Context loopZ3;
+
+    /** Learning runs on its own worker thread over the SAME embedded store; corpus browsing stays
+     *  responsive because every round phase is bounded and the UI is only touched via runLater. */
+    private VBox loopPane() {
+        timeline.setPlaceholder(new Label("telemetry timeline (learning rounds, measured)"));
+        chatLog.setPlaceholder(new Label("chat — replies come from learned rules only; failures are explicit"));
+        chatInput.setPromptText("say something…");
+        HBox bar = new HBox(8, loopStart, loopPause, loopResume, loopStop, exportButton, loopStatus);
+        bar.setPadding(new Insets(8));
+        Button send = button("Send", this::sendChat);
+        HBox chatBar = new HBox(8, chatInput, send);
+        chatBar.setPadding(new Insets(8));
+        HBox.setHgrow(chatInput, Priority.ALWAYS);
+        VBox pane = new VBox(8, bar, timeline, chatBar, chatLog, provenance);
+        pane.setPadding(new Insets(8));
+        VBox.setVgrow(timeline, Priority.ALWAYS);
+        VBox.setVgrow(chatLog, Priority.ALWAYS);
+        timeline.prefHeightProperty().bind(pane.heightProperty().multiply(0.35));
+        chatLog.prefHeightProperty().bind(pane.heightProperty().multiply(0.35));
+        return pane;
+    }
+
+    private void loopStartClicked() {
+        CorpusStore corpus = store.get();
+        if (corpus == null) {
+            loopStatus.setText("store not ready");
+            return;
+        }
+        LearningLoop current = loop;
+        if (current == null || current.state() == LearningLoop.State.STOPPED
+            || current.state() == LearningLoop.State.FAILED) {
+            loopZ3 = new com.microsoft.z3.Context();
+            Machine machine = new Machine(new GrammarStore(corpus), new EvidenceStore(corpus),
+                loopZ3, 5_000);
+            LearningLoop created = new LearningLoop(corpus, machine, HfTokenizer.shared());
+            created.addListener(line -> Platform.runLater(() -> {
+                if (timeline.getItems().size() > 500) timeline.getItems().remove(0);
+                timeline.getItems().add(line);
+                refreshLoopStatus();
+            }));
+            loop = created;
+            chat = new Chat(machine, new GrammarStore(corpus), new EvidenceStore(corpus),
+                HfTokenizer.shared());
+            current = created;
+        }
+        current.start();
+        refreshLoopStatus();
+    }
+
+    private void withLoop(java.util.function.Consumer<LearningLoop> action) {
+        LearningLoop current = loop;
+        if (current == null) {
+            loopStatus.setText("loop not started");
+            return;
+        }
+        action.accept(current);
+        refreshLoopStatus();
+    }
+
+    private void refreshLoopStatus() {
+        LearningLoop current = loop;
+        if (current == null) return;
+        LearningLoop.State state = current.state();
+        loopStatus.setText("loop " + state + (current.failureReason().isEmpty() ? ""
+            : " — " + current.failureReason()) + " (last round " + current.lastRoundMs() + " ms)");
+        loopPause.setDisable(state != LearningLoop.State.RUNNING);
+        loopResume.setDisable(state != LearningLoop.State.PAUSED);
+        loopStop.setDisable(state == LearningLoop.State.STOPPED || state == LearningLoop.State.IDLE);
+    }
+
+    private void sendChat() {
+        String input = chatInput.getText();
+        if (input == null || input.isBlank()) return;
+        Chat surface = chat;
+        if (surface == null) {
+            chatLog.getItems().add("machine: (start the learning loop first — replies need learned rules)");
+            return;
+        }
+        chatInput.clear();
+        chatLog.getItems().add("you: " + input.strip());
+        if (chatLog.getItems().size() > 500) chatLog.getItems().remove(0);
+        thread(() -> {
+            try {
+                Chat.Turn turn = surface.turn(input);
+                Platform.runLater(() -> {
+                    String reply = turn.derived() ? turn.reply() : "(" + turn.status() + " — " + turn.note() + ")";
+                    chatLog.getItems().add("machine [" + turn.status() + ", " + turn.ms() + " ms]: " + reply);
+                    if (chatLog.getItems().size() > 500) chatLog.getItems().remove(0);
+                    var described = new StringBuilder();
+                    for (Chat.Provenance p : turn.provenance())
+                        described.append(p.name()).append(" (prod").append(p.productionId())
+                            .append(", source=").append(p.source())
+                            .append(", score=").append(p.heldOutScore()).append(") ");
+                    provenance.setText("provenance: " + (described.length() == 0 ? "none — " + turn.note() : described));
+                });
+            } catch (Exception failure) {
+                Platform.runLater(() -> chatLog.getItems().add("machine [FAILED]: " + failure.getMessage()));
+            }
+        });
+    }
+
+    private void exportSession() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Export session");
+        chooser.setInitialFileName("dumbmachine-session.json");
+        File file = chooser.showSaveDialog(stage);
+        if (file == null) return;
+        CorpusStore corpus = store.get();
+        LearningLoop current = loop;
+        if (corpus == null || current == null) {
+            loopStatus.setText("nothing to export — start the loop first");
+            return;
+        }
+        thread(() -> {
+            try {
+                Path written = SessionExport.export(file.toPath(), corpus, new GrammarStore(corpus),
+                    new EvidenceStore(corpus), current);
+                Platform.runLater(() -> loopStatus.setText("exported " + written));
+            } catch (Exception failure) {
+                Platform.runLater(() -> loopStatus.setText("export FAILED — " + failure.getMessage()));
             }
         });
     }
@@ -444,6 +591,10 @@ public class CorpusApp extends Application {
 
     @Override
     public void stop() {
+        LearningLoop current = loop;
+        if (current != null) current.close();
+        com.microsoft.z3.Context context = loopZ3;
+        if (context != null) context.close();
         CorpusStore corpus = store.get();
         if (corpus != null) corpus.close();
     }

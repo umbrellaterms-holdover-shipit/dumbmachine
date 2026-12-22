@@ -31,7 +31,9 @@ import java.util.List;
  * score and rejected-alternative count.
  */
 public final class GrammarStore {
-    public enum Status { PROPOSED, ACCEPTED, REJECTED }
+    /** SUPERSEDED marks a rule replaced by a newer revision of itself — it never serves again,
+     *  but unlike REJECTED it was not contradicted: the lineage chain stays inspectable. */
+    public enum Status { PROPOSED, ACCEPTED, REJECTED, SUPERSEDED }
 
     /** Durable lineage of one rule: where it came from and how it performed. */
     public record Lineage(String source, String derivation, double heldOutScore, long rejectedAlternatives) {}
