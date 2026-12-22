@@ -26,7 +26,7 @@ import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -77,17 +77,17 @@ public class CorpusApp extends Application {
         Button next = button("Next >", () -> moveUtterancePage(1));
 
         TableColumn<CorpusStore.SourceRow, String> name = new TableColumn<>("Name");
-        name.setCellValueFactory(new PropertyValueFactory<>("name"));
+        name.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().name()));
         TableColumn<CorpusStore.SourceRow, String> kind = new TableColumn<>("Kind");
-        kind.setCellValueFactory(new PropertyValueFactory<>("kind"));
+        kind.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().kind()));
         TableColumn<CorpusStore.SourceRow, String> splitCol = new TableColumn<>("Split");
-        splitCol.setCellValueFactory(new PropertyValueFactory<>("split"));
+        splitCol.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().split()));
         TableColumn<CorpusStore.SourceRow, Number> items = new TableColumn<>("Items");
-        items.setCellValueFactory(new PropertyValueFactory<>("items"));
+        items.setCellValueFactory(r -> new javafx.beans.property.SimpleLongProperty(r.getValue().items()));
         TableColumn<CorpusStore.SourceRow, Number> utteranceCount = new TableColumn<>("Utterances");
-        utteranceCount.setCellValueFactory(new PropertyValueFactory<>("utterances"));
+        utteranceCount.setCellValueFactory(r -> new javafx.beans.property.SimpleLongProperty(r.getValue().utterances()));
         TableColumn<CorpusStore.SourceRow, Boolean> complete = new TableColumn<>("Complete");
-        complete.setCellValueFactory(new PropertyValueFactory<>("complete"));
+        complete.setCellValueFactory(r -> new javafx.beans.property.SimpleBooleanProperty(r.getValue().complete()));
         sources.getColumns().setAll(List.of(name, kind, splitCol, items, utteranceCount, complete));
         sources.setPlaceholder(new Label("No sources imported"));
         utterances.setPlaceholder(new Label("No utterances imported"));
@@ -127,18 +127,18 @@ public class CorpusApp extends Application {
     /** Evidence pane: candidate, both contexts, result, why selected and paid budget. */
     private VBox evidencePane() {
         TableColumn<EvidenceStore.EvidenceRow, String> direction = new TableColumn<>("Direction");
-        direction.setCellValueFactory(new PropertyValueFactory<>("direction"));
+        direction.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().direction()));
         TableColumn<EvidenceStore.EvidenceRow, String> context = new TableColumn<>("Context");
         context.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(
             r.getValue().left() + " • " + r.getValue().right()));
         TableColumn<EvidenceStore.EvidenceRow, String> candidate = new TableColumn<>("Candidate");
-        candidate.setCellValueFactory(new PropertyValueFactory<>("candidate"));
+        candidate.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().candidate()));
         TableColumn<EvidenceStore.EvidenceRow, String> result = new TableColumn<>("Result");
-        result.setCellValueFactory(new PropertyValueFactory<>("result"));
+        result.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().result()));
         TableColumn<EvidenceStore.EvidenceRow, String> oracle = new TableColumn<>("Oracle");
-        oracle.setCellValueFactory(new PropertyValueFactory<>("oracleIdentity"));
+        oracle.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().oracleIdentity()));
         TableColumn<EvidenceStore.EvidenceRow, String> why = new TableColumn<>("Why selected / provenance");
-        why.setCellValueFactory(new PropertyValueFactory<>("provenance"));
+        why.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(r.getValue().provenance()));
         TableColumn<EvidenceStore.EvidenceRow, String> cost = new TableColumn<>("Cost µ$");
         cost.setCellValueFactory(r -> new javafx.beans.property.SimpleStringProperty(
             r.getValue().costMicros() == null ? "0 (local)" : String.valueOf(r.getValue().costMicros())));
