@@ -1,4 +1,6 @@
-# Active corrective assignment — V4 real-corpus operation and application-wide observability
+# Operational requirements — V4 real-corpus operation and application-wide observability
+
+**Primary implementation design: [LEARNER_DESIGN.md](LEARNER_DESIGN.md).** This document preserves the real-corpus performance, application-wide telemetry, UI, budget and lifecycle requirements; its earlier milestone terminology and learning algorithm suggestions are superseded by the concrete learner design. The reported scale repair is recorded in STATUS.md. Retain the repaired paths while implementing actual learning.
 
 Owner report 2026-12-22, baseline 59e07f9813addcf7e4ce19206a732390d4c620f1. This assignment supersedes COMPLETE labels for milestones 2–4 in STATUS.md and conflicting milestone sequencing. Component proofs and synthetic timings remain useful historical results, not acceptance of the actual application. Do not start new integration/features until the gates here pass. Preserve the imported V4 corpus (reported earlier at 443,596 utterances), historical observations, expenses and settings; no destructive reset or reimport workaround. No changes to main, no legacy SQL backend, no paid verification. JDK 27 is the owner's default; retain Java 21 compilation target unless a measured incompatibility requires change.
 
