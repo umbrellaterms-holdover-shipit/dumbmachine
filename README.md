@@ -1,12 +1,21 @@
-# DumbMachine V4
+# DumbMachine V5
 
-Ground-up rewrite on the `v4` branch. V3 remains on `main`. This is a foundation, not a working learner or GUI yet. The project retains the `dumbmachine` Java namespace, corpus parsing, native CLIPS integration, and Doxygen configuration. The SQL-backed ingestion adapters and their tests are isolated in `reference/v3` for porting, not compiled.
+A deliberately empty JavaFX application for learning Java by building DumbMachine. The V4 implementation is preserved on the `v4` branch (starting point: `398ced6fe2801dd17a1a340ddc17391d05e5a3c3`); consult it as a parts bin when needed.
 
-## Setup (Windows, IntelliJ)
-Use JDK 21. Open this directory as a Maven project in IntelliJ; Maven resolves JavaFX and the other libraries automatically. No separate Maven installation is required:
+## Run in IntelliJ IDEA
+
+1. Open the repository as a Maven project using `pom.xml`.
+2. Select JDK 21 (or a compatible newer JDK) and let Maven import the JavaFX dependency.
+3. Open `src/main/java/dumbmachine/ui/Launcher.java` and run its `main` method.
+
+Alternatively, from the root on Windows:
+
 ```powershell
-.\setup.ps1
+.\mvnw.cmd javafx:run
 ```
-The wrapper downloads Maven and the pinned Java dependencies; the setup script downloads only the pinned Hugging Face tokenizer asset (not model weights) and checks its SHA-256. Re-running uses cached artifacts. To build/test without fetching the tokenizer: ` .\mvnw.cmd test `. On other platforms run `./mvnw test` (CLIPS native execution requires a compatible native library, currently only the retained Windows DLL is provided).
 
-Start with [documentation index](docs/index.md). The actual implementation is governed by [AGENTS.md](AGENTS.md) and the [V4 assignment](docs/V4_IMPLEMENTATION.md). Do not point V4 at a V3 database or delete existing user data.
+On Linux/macOS use `./mvnw javafx:run`. The Maven wrapper and the pinned JavaFX version come from V4; the first run may need internet access to fetch missing Maven artifacts. On Windows, `setup.ps1` can also compile the application without launching it.
+
+The expected result is a blank 800 × 600 JavaFX scene titled **DumbMachine V5**, running without any database, tokenizer, CLIPS, learner, telemetry, model credentials, or network requests from the application.
+
+Nothing in V5 reads, migrates, or deletes existing V4 data. Keep local data intact and do not commit it.

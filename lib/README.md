@@ -1,1 +1,0 @@
-CLIPSJNI JAR and Windows DLL retained unchanged from V3. Maven manages other libraries. CLIPS remains vendored because the exact existing native binding is not being replaced. System-scoped JAR declaration is intentionally local to this application; this is not a published reusable Maven library. Verify native execution on the target Windows installation.

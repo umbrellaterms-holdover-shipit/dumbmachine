@@ -1,30 +1,35 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>dumbmachine</groupId><artifactId>dumbmachine</artifactId><version>4.0.0-SNAPSHOT</version>
+  <groupId>dumbmachine</groupId>
+  <artifactId>dumbmachine</artifactId>
+  <version>5.0.0-SNAPSHOT</version>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <arcadedb.version>26.12.1</arcadedb.version><jgrapht.version>1.5.3</jgrapht.version>
-    <z3.version>4.14.1</z3.version><roaring.version>1.7.2</roaring.version>
-    <djl.version>0.41.0</djl.version><javafx.version>21.0.9</javafx.version>
-    <junit.version>5.13.4</junit.version><slf4j.version>2.0.20</slf4j.version>
+    <javafx.version>21.0.9</javafx.version>
   </properties>
   <dependencies>
-    <dependency><groupId>com.arcadedb</groupId><artifactId>arcadedb-engine</artifactId><version>${arcadedb.version}</version></dependency>
-    <!-- Pinned to the exact version ArcadeDB pulls transitively; V4 supplies the provider
-         (TelemetryLogProvider) so library warnings land in the session journal. -->
-    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>${slf4j.version}</version></dependency>
-    <dependency><groupId>org.jgrapht</groupId><artifactId>jgrapht-core</artifactId><version>${jgrapht.version}</version></dependency>
-    <dependency><groupId>tools.aqua</groupId><artifactId>z3-turnkey</artifactId><version>${z3.version}</version></dependency>
-    <dependency><groupId>org.roaringbitmap</groupId><artifactId>RoaringBitmap</artifactId><version>${roaring.version}</version></dependency>
-    <dependency><groupId>ai.djl.huggingface</groupId><artifactId>tokenizers</artifactId><version>${djl.version}</version></dependency>
-    <dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId><version>${javafx.version}</version></dependency>
-    <dependency><groupId>local.clips</groupId><artifactId>clipsjni</artifactId><version>6.4.2</version><scope>system</scope><systemPath>${project.basedir}/lib/clips/CLIPSJNI.jar</systemPath></dependency>
-    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>${junit.version}</version><scope>test</scope></dependency>
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <version>${javafx.version}</version>
+    </dependency>
   </dependencies>
-  <build><plugins>
-    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
-    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version><configuration><argLine>--enable-native-access=ALL-UNNAMED -Djava.library.path="${project.basedir}/lib/clips"</argLine></configuration></plugin>
-    <plugin><groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version><configuration><mainClass>dumbmachine.ui.CorpusApp</mainClass><options><option>--enable-native-access=ALL-UNNAMED</option></options></configuration></plugin>
-  </plugins></build>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+      </plugin>
+      <plugin>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-maven-plugin</artifactId>
+        <version>0.0.8</version>
+        <configuration>
+          <mainClass>dumbmachine.ui.DumbmachineApp</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

@@ -1,7 +1,0 @@
-# V4 production implementation
-
-The original milestone sequence has been retired: the toolchain and corpus foundation already exist, and isolated demonstrations did not deliver a grammar learner. **[LEARNER_DESIGN.md](LEARNER_DESIGN.md) is the controlling design and working product definition.** Its section 5 maps existing Java modules to exact replacements; section 6 defines the owner-visible deliverable. Read it directly.
-
-The deliverable is a coherent replacement of evidence, active selection, contextual theory induction and query-backed grammar/solve plumbing, retaining working corpus, toolchain and telemetry. Begin from the canonical Substitution and AcquisitionPolicy classes committed alongside the design; use the historical source paths mapped there to recover original functionality. Do not rebuild the old singleton loop or adapt this architecture to old fixture tests. Follow the design's exact identities, planner, budget, candidate evaluation, grammar mining and shared engine contracts. Use the actual JDK 27 installation and Maven dependencies already proved on Windows. The operational constraints and scale evidence in REAL_CORPUS_RECOVERY remain mandatory.
-
-No new milestone handoff. Complete the product, use actual user-visible workflows, update status with what ran and what remains genuinely blocked. No paid developer verification or Ganglion/AnaCat integration. See version history for the superseded milestone document.
