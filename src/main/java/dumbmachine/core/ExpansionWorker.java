@@ -3,9 +3,7 @@ package dumbmachine.core;
 
 import com.arcadedb.database.RID;
 
-import java.util.ArrayDeque;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Consumer;
 
 public class ExpansionWorker {
@@ -16,11 +14,22 @@ public class ExpansionWorker {
     private final Consumer<DumbMachine.Discovery> onDiscovery;
     private final Consumer<String> onStatus;
 
-    private final ArrayDeque<RID> queue = new ArrayDeque<>();
+    private final List<RID> targets = new ArrayList<>();
     private final Set<RID> known = new HashSet<>();
+
+    private final ArrayDeque<RID> transformers = new ArrayDeque<>();
+    private final Map<RID, Integer> cursors = new HashMap<>();
+    private final Map<RID, Set<RID>> previouslyApplied = new HashMap<>();
+
+
 
     private volatile boolean running;
     private Thread thread;
+
+    private boolean initialized;
+
+    private volatile long applications;
+    private volatile long candidates;
 
     public ExpansionWorker(
             DumbMachine machine,
@@ -43,6 +52,14 @@ public class ExpansionWorker {
         thread.start();
     }
 
+    public long getApplications() {
+        return applications;
+    }
+
+    public long getCandidates() {
+        return candidates;
+    }
+
     public void pause() {
         running = false;
     }
@@ -51,48 +68,93 @@ public class ExpansionWorker {
         return running;
     }
 
+    // Initialization
+
+    private void initialize() {
+        if (initialized) return;
+
+        onStatus.accept("Loading exploration state...");
+
+        for (RID id : graph.getRulesets()) {
+            register(id, Boolean.TRUE.equals(graph.getValidity(id)));
+        }
+
+        initialized = true;
+    }
+
+    private void register(RID id, boolean valid) {
+        if (!known.add(id)) return;
+
+        targets.add(id);
+
+        if (valid) {
+            transformers.addLast(id);
+            cursors.put(id, 0);
+        }
+    }
+
+    // Exploration
+
     private void run() {
         try {
-            while (running) {
-                discoverTransformers();
+            initialize();
 
+            while (running) {
                 if (!expandNext()) {
-                    onStatus.accept("Graph exhausted");
-                    break;
+                    onStatus.accept(
+                            running ? "Graph exhausted" : "Paused"
+                    );
+                    return;
                 }
             }
+
+            onStatus.accept("Paused");
+
         } catch (Exception e) {
             onStatus.accept("Expansion stopped: " + e.getMessage());
         } finally {
             running = false;
-            onStatus.accept("Expansion stopped");
-        }
-    }
-
-    private void discoverTransformers() {
-        for (RID id : graph.getValidRulesets()) {
-            if (known.add(id)) {
-                queue.addLast(id);
-            }
         }
     }
 
     private boolean expandNext() {
-        var targets = graph.getRulesets();
-        int remaining = queue.size();
+        int remaining = transformers.size();
 
         while (remaining-- > 0 && running) {
-            RID transformer = queue.removeFirst();
-            queue.addLast(transformer);
+            RID transformer = transformers.removeFirst();
+            transformers.addLast(transformer);
 
-            var explored = graph.getAppliedTargets(transformer);
+            int cursor = cursors.get(transformer);
 
-            for (RID target : targets) {
-                if (!explored.contains(target)) {
-                    apply(transformer, target);
-                    return true;
-                }
+            if (cursor >= targets.size()) continue;
+
+            Set<RID> explored = previouslyApplied.computeIfAbsent(
+                    transformer, graph::getAppliedTargets
+            );
+
+            while (cursor < targets.size()
+                    && explored.contains(targets.get(cursor))) {
+                cursor++;
             }
+
+            cursors.put(transformer, cursor);
+
+            if (cursor >= targets.size()) {
+                previouslyApplied.remove(transformer);
+                continue;
+            }
+
+            RID target = targets.get(cursor);
+
+            apply(transformer, target);
+
+            cursors.put(transformer, cursor + 1);
+
+            if (cursor + 1 >= targets.size()) {
+                previouslyApplied.remove(transformer);
+            }
+
+            return true;
         }
 
         return false;
@@ -104,14 +166,24 @@ public class ExpansionWorker {
         String status;
 
         try {
-            machine.expand(transformer, target, onDiscovery);
+            machine.expand(transformer, target, discovery -> {
+                register(
+                        discovery.resultingRuleset(),
+                        discovery.valid()
+                );
+                long l = candidates++;
+                onDiscovery.accept(discovery);
+            });
+
             status = "COMPLETED";
+
         } catch (RuntimeException e) {
             status = "FAILED";
             onStatus.accept("Application failed: " + e.getMessage());
         }
 
         graph.recordApplication(transformer, target, status);
+        applications++;
     }
 
     public void awaitStopped() throws InterruptedException {

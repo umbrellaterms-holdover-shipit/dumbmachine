@@ -138,7 +138,8 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <version>0.0.8</version>
         <configuration>
-          <mainClass>dumbmachine.ui.DumbmachineApp</mainClass>
+<!--          <mainClass>dumbmachine.ui.DumbmachineApp</mainClass>-->
+          <mainClass>dumbmachine.ui.DashboardApp</mainClass>
           <options>
             <option>--enable-native-access=javafx.graphics,ALL-UNNAMED</option>
             <option>--sun-misc-unsafe-memory-access=allow</option>
