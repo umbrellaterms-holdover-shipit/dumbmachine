@@ -11,9 +11,19 @@ import com.arcadedb.schema.Schema;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class RuleGraph {
 
     private final Database db;
+
+    public record Transformation(
+            RID id,
+            RID rulesetBeingTransformed,
+            RID resultingRuleset,
+            RID transformingRuleset,
+            int position,
+            String replacement
+    ) {}
 
     public RuleGraph() {
 
@@ -50,7 +60,7 @@ public class RuleGraph {
 
             var type = schema.createEdgeType("Transformation");
 
-            type.createProperty("governor", Type.LINK);
+            type.createProperty("transformingRuleset", Type.LINK);
             type.createProperty("position", Type.INTEGER);
             type.createProperty("replacement", Type.STRING);
         }
@@ -132,7 +142,7 @@ public class RuleGraph {
     public RID connect(
             RID from,
             RID to,
-            RID governor,
+            RID transformingRuleset,
             int position,
             String replacement
     ) {
@@ -147,7 +157,7 @@ public class RuleGraph {
             var edge = source.newEdge(
                     "Transformation",
                     destination,
-                    "governor", governor,
+                    "transformingRuleset", transformingRuleset,
                     "position", position,
                     "replacement", replacement
             );
@@ -201,6 +211,30 @@ public class RuleGraph {
         }
 
         return rulesets;
+    }
+
+    public List<Transformation> getTransformations() {
+        List<Transformation> transformations = new ArrayList<>();
+
+        try (var results = db.query(
+                "sql",
+                "SELECT FROM Transformation"
+        )) {
+            while (results.hasNext()) {
+                var edge = results.next().getEdge().orElseThrow();
+
+                transformations.add(new Transformation(
+                        edge.getIdentity(),
+                        edge.getOut(),
+                        edge.getIn(),
+                        (RID) edge.get("transformingRuleset"),
+                        edge.getInteger("position"),
+                        edge.getString("replacement")
+                ));
+            }
+        }
+
+        return transformations;
     }
 
     public void close() {
