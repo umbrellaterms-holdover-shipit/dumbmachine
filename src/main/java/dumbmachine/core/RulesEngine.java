@@ -82,6 +82,8 @@ public class RulesEngine {
     private boolean loadRuleset(String source)
             throws IOException, CLIPSException {
 
+        if (!RuleSafety.permits(source)) return false;
+
         Path file = Files.createTempFile(
                 "dumbmachine-", ".clp"
         );
@@ -155,10 +157,20 @@ public class RulesEngine {
                 "(find-all-facts ((?s substitute)) TRUE)";
 
         int count = clipsInt("(length$ " + query + ")");
+        boolean hasForbidden = clipsInt(
+                "(if (member$ forbidden (get-deftemplate-list)) then 1 else 0)"
+        ) == 1;
 
         for (int i = 1; i <= count; i++) {
 
             String fact = "(nth$ " + i + " " + query + ")";
+
+            if (hasForbidden && clipsInt("""
+                    (if (any-factp ((?f forbidden))
+                        (and (eq ?f:position (fact-slot-value %s position))
+                             (eq ?f:replacement (fact-slot-value %s replacement))))
+                        then 1 else 0)
+                    """.formatted(fact, fact)) == 1) continue;
 
             int position = clipsInt(
                     "(fact-slot-value " + fact + " position)"
@@ -195,3 +207,4 @@ public class RulesEngine {
         );
     }
 }
+

@@ -95,6 +95,13 @@
       <systemPath>${project.basedir}/lib/clips/CLIPSJNI.jar</systemPath>
     </dependency>
 
+    <!-- LLM request/response JSON -->
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.13.2</version>
+    </dependency>
+
     <!-- Logging -->
     <dependency>
       <groupId>org.slf4j</groupId>

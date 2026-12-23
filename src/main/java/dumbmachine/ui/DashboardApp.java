@@ -4,6 +4,7 @@ package dumbmachine.ui;
 import com.arcadedb.database.RID;
 import dumbmachine.core.DumbMachine;
 import dumbmachine.core.ExpansionWorker;
+import dumbmachine.core.TheoryWorker;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -14,23 +15,38 @@ import javafx.scene.Scene;
 import javafx.scene.chart.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.LineTo;
+import javafx.scene.shape.MoveTo;
+import javafx.scene.shape.Path;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class DashboardApp extends Application {
 
     private DumbMachine machine;
     private ExpansionWorker worker;
+    private TheoryWorker theory;
+    private final Button theoryToggle = new Button("Start LLM");
+    private final TextField delay = new TextField("5");
+    private final TextField model = new TextField(
+            System.getenv().getOrDefault("DUMBMACHINE_MODEL", ""));
+    private final Label theoryStatus = new Label();
+    private final Queue<Double> newMarkers = new ConcurrentLinkedQueue<>();
+    private final Deque<Double> markers = new ArrayDeque<>();
+    private String theoryStartError;
     private Timeline timer;
     private static final double SMOOTHING = 0.25;
 
     private double smoothValid = Double.NaN;
     private double smoothInvalid = Double.NaN;
 
-    private final Set<RID> known = new HashSet<>();
+    private final Set<RID> known = ConcurrentHashMap.newKeySet();
 
     private final AtomicLong valid = new AtomicLong();
     private final AtomicLong invalid = new AtomicLong();
@@ -78,12 +94,22 @@ public class DashboardApp extends Application {
 
         worker = new ExpansionWorker(
                 machine,
-                discovery -> count(
-                        discovery.resultingRuleset(),
-                        discovery.valid()
-                ),
+                discovery -> {
+                    count(discovery.resultingRuleset(), discovery.valid());
+                    if (!discovery.valid()) theory.observe(discovery.resultingRuleset());
+                },
                 message -> workerStatus = message
         );
+
+        theory = new TheoryWorker(worker, result -> {
+            count(result.id(), result.valid());
+            newMarkers.add((result.receivedAtNanos() - started) / 1_000_000_000.0);
+        });
+
+        // Existing invalid nodes are useful even if exploration has converged.
+        for (RID id : known) {
+            if (Boolean.FALSE.equals(graph.getValidity(id))) theory.observe(id);
+        }
 
         updateCounters();
 
@@ -115,9 +141,8 @@ public class DashboardApp extends Application {
 
         stage.setTitle("DumbMachine V5 - Dashboard");
         stage.setScene(new Scene(root, 1400, 700));
-        stage.show();
-
         started = System.nanoTime();
+        stage.show();
         lastPopulation = valid.get() + invalid.get();
 
         update();
@@ -166,7 +191,30 @@ public class DashboardApp extends Application {
         population.setLabel("Rulesets");
 
         LineChart<Number, Number> chart =
-                new LineChart<>(time, population);
+                new LineChart<>(time, population) {
+                    private final Path markerPath = new Path();
+                    {
+                        markerPath.setManaged(false);
+                        markerPath.setMouseTransparent(true);
+                        markerPath.setStroke(Color.web("#9333ea", 0.65));
+                        markerPath.setStrokeWidth(1);
+                        getPlotChildren().add(markerPath);
+                    }
+
+                    @Override
+                    protected void layoutPlotChildren() {
+                        super.layoutPlotChildren();
+                        markerPath.getElements().clear();
+                        for (double marker : markers) {
+                            double x = time.getDisplayPosition(marker);
+                            if (x < 0 || x > time.getWidth()) continue;
+                            markerPath.getElements().addAll(
+                                    new MoveTo(x, 0),
+                                    new LineTo(x, population.getHeight())
+                            );
+                        }
+                    }
+                };
 
         chart.setAnimated(true);
         time.setAnimated(true);
@@ -215,7 +263,7 @@ public class DashboardApp extends Application {
         return chart;
     }
 
-    private HBox createControls() {
+    private VBox createControls() {
         toggle.setOnAction(e -> {
             if (worker.isRunning()) {
                 worker.pause();
@@ -225,11 +273,34 @@ public class DashboardApp extends Application {
         });
 
         HBox controls = new HBox(20, toggle, status);
-
         controls.setAlignment(Pos.CENTER_LEFT);
-        controls.setPadding(new Insets(15, 0, 0, 0));
 
-        return controls;
+        model.setPromptText("OpenRouter model ID");
+        model.setPrefColumnCount(26);
+        delay.setPrefColumnCount(4);
+        theoryToggle.setOnAction(e -> {
+            if (theory.isRunning()) {
+                theory.stop();
+            } else {
+                try {
+                    double seconds = Double.parseDouble(delay.getText());
+                    if (!Double.isFinite(seconds) || seconds < 0 || seconds > 86400) {
+                        throw new IllegalArgumentException("Delay must be 0–86400 seconds");
+                    }
+                    theory.start(model.getText(), Math.round(seconds * 1000));
+                    theoryStartError = null;
+                } catch (RuntimeException failure) {
+                    theoryStartError = failure.getMessage();
+                }
+            }
+        });
+        HBox theoryControls = new HBox(10, theoryToggle, model,
+                new Label("Delay (s)"), delay, theoryStatus);
+        theoryControls.setAlignment(Pos.CENTER_LEFT);
+
+        VBox bottom = new VBox(10, controls, theoryControls);
+        bottom.setPadding(new Insets(15, 0, 0, 0));
+        return bottom;
     }
 
     private void updateCounters() {
@@ -299,8 +370,21 @@ public class DashboardApp extends Application {
 
         updateCounters();
 
-        double elapsed =
-                (System.nanoTime() - started) / 1_000_000_000.0;
+        double elapsed = elapsed();
+        Double marker;
+        while ((marker = newMarkers.poll()) != null) markers.addLast(marker);
+        while (!markers.isEmpty() && markers.peekFirst() < elapsed - 3600) {
+            markers.removeFirst();
+        }
+
+        theoryToggle.setText(theory.isRunning() ? "Stop LLM"
+                : theory.isBusy() ? "Stopping LLM..." : "Start LLM");
+        theoryToggle.setDisable(theory.isBusy() && !theory.isRunning());
+        model.setDisable(theory.isBusy());
+        delay.setDisable(theory.isBusy());
+        theoryStatus.setText(theoryStartError != null ? theoryStartError :
+                String.format("Requests: %,d | Introduced: %,d | %s",
+                        theory.getRequests(), theory.getIntroduced(), theory.getStatus()));
 
         smoothValid = smooth(smoothValid, v);
         smoothInvalid = smooth(smoothInvalid, i);
@@ -316,7 +400,7 @@ public class DashboardApp extends Application {
         trimSeries(validSeries, elapsed);
         trimSeries(invalidSeries, elapsed);
 
-        updateNovelty(elapsed, population, c);
+        updateNovelty(elapsed, worker.getNewRulesets(), c);
 
         double interval = Math.max(0.001, elapsed - lastElapsed);
 
@@ -345,12 +429,16 @@ public class DashboardApp extends Application {
     public void stop() throws Exception {
         if (timer != null) timer.stop();
 
-        if (worker != null) {
-            worker.pause();
-            worker.awaitStopped();
-        }
+        if (theory != null) theory.shutdown();
+        if (worker != null) worker.pause();
+        if (theory != null) theory.awaitStopped();
+        if (worker != null) worker.awaitStopped();
 
         if (machine != null) machine.close();
+    }
+
+    private double elapsed() {
+        return (System.nanoTime() - started) / 1_000_000_000.0;
     }
 
     private double smooth(double previous, double current) {
@@ -363,3 +451,4 @@ public class DashboardApp extends Application {
         launch(args);
     }
 }
+

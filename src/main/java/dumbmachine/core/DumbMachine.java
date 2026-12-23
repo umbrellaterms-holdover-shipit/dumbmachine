@@ -234,6 +234,12 @@ public class DumbMachine {
         );
     }
 
+    public RID introduce(String source) {
+        RID id = graph.storeRuleset(source);
+        validate(id);
+        return id;
+    }
+
     // Access
 
     public RID getRoot() {
@@ -253,3 +259,4 @@ public class DumbMachine {
         }
     }
 }
+

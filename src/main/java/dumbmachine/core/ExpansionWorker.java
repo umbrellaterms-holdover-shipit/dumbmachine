@@ -24,12 +24,16 @@ public class ExpansionWorker {
 
 
     private volatile boolean running;
-    private Thread thread;
+    private volatile Thread thread;
+    private final Object lifecycle = new Object();
 
     private boolean initialized;
 
     private volatile long applications;
     private volatile long candidates;
+    private volatile long newRulesets;
+
+    public record Introduction(RID id, boolean valid, boolean added, long receivedAtNanos) {}
 
     public ExpansionWorker(
             DumbMachine machine,
@@ -42,14 +46,14 @@ public class ExpansionWorker {
         this.onStatus = onStatus;
     }
 
-    public synchronized void start() {
-        if (thread != null && thread.isAlive()) return;
-
-        running = true;
-
-        thread = new Thread(this::run, "DumbMachine-Expansion");
-        thread.setDaemon(true);
-        thread.start();
+    public void start() {
+        synchronized (lifecycle) {
+            if (thread != null && thread.isAlive()) return;
+            running = true;
+            thread = new Thread(this::run, "DumbMachine-Expansion");
+            thread.setDaemon(true);
+            thread.start();
+        }
     }
 
     public long getApplications() {
@@ -60,8 +64,32 @@ public class ExpansionWorker {
         return candidates;
     }
 
+    public long getNewRulesets() {
+        return newRulesets;
+    }
+
     public void pause() {
         running = false;
+    }
+
+    // Both workers share this monitor only for local graph/CLIPS operations.
+    // No HTTP request is made while holding it.
+    public synchronized Introduction introduce(String source) {
+        initialize();
+        RID id = machine.introduce(source);
+        boolean valid = machine.validate(id);
+        return new Introduction(id, valid, register(id, valid), System.nanoTime());
+    }
+
+    public synchronized TheoryAuthor.Example example(RID invalid) {
+        var edge = graph.getIncomingTransformation(invalid);
+        if (edge == null) return null;
+        return new TheoryAuthor.Example(
+                graph.getRuleset(edge.transformingRuleset()),
+                graph.getRuleset(edge.rulesetBeingTransformed()),
+                edge.position(), edge.replacement(),
+                graph.getRuleset(invalid)
+        );
     }
 
     public boolean isRunning() {
@@ -70,7 +98,7 @@ public class ExpansionWorker {
 
     // Initialization
 
-    private void initialize() {
+    private synchronized void initialize() {
         if (initialized) return;
 
         onStatus.accept("Loading exploration state...");
@@ -82,8 +110,8 @@ public class ExpansionWorker {
         initialized = true;
     }
 
-    private void register(RID id, boolean valid) {
-        if (!known.add(id)) return;
+    private boolean register(RID id, boolean valid) {
+        if (!known.add(id)) return false;
 
         targets.add(id);
 
@@ -91,6 +119,7 @@ public class ExpansionWorker {
             transformers.addLast(id);
             cursors.put(id, 0);
         }
+        return true;
     }
 
     // Exploration
@@ -101,10 +130,10 @@ public class ExpansionWorker {
 
             while (running) {
                 if (!expandNext()) {
-                    onStatus.accept(
-                            running ? "Graph exhausted" : "Paused"
-                    );
-                    return;
+                    if (running) {
+                        onStatus.accept("Graph exhausted; waiting for new rulesets");
+                        Thread.sleep(250);
+                    }
                 }
             }
 
@@ -117,7 +146,7 @@ public class ExpansionWorker {
         }
     }
 
-    private boolean expandNext() {
+    private synchronized boolean expandNext() {
         int remaining = transformers.size();
 
         while (remaining-- > 0 && running) {
@@ -167,11 +196,10 @@ public class ExpansionWorker {
 
         try {
             machine.expand(transformer, target, discovery -> {
-                register(
-                        discovery.resultingRuleset(),
-                        discovery.valid()
-                );
-                long l = candidates++;
+                candidates++;
+                if (register(discovery.resultingRuleset(), discovery.valid())) {
+                    newRulesets++;
+                }
                 onDiscovery.accept(discovery);
             });
 
@@ -194,3 +222,4 @@ public class ExpansionWorker {
         }
     }
 }
+

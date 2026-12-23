@@ -129,6 +129,17 @@ public class RuleGraph {
         });
     }
 
+    public Transformation getIncomingTransformation(RID id) {
+        for (var edge : id.asVertex().getEdges(DIRECTION.IN, "Transformation")) {
+            return new Transformation(
+                    edge.getIdentity(), edge.getOut(), edge.getIn(),
+                    (RID) edge.get("transformingRuleset"),
+                    edge.getInteger("position"), edge.getString("replacement")
+            );
+        }
+        return null;
+    }
+
     public List<Transformation> getTransformations() {
         List<Transformation> transformations = new ArrayList<>();
 
@@ -226,3 +237,4 @@ public class RuleGraph {
         db.close();
     }
 }
+
