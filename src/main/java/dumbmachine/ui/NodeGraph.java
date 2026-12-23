@@ -8,6 +8,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.animation.AnimationTimer;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -26,6 +27,7 @@ public class NodeGraph extends Pane {
     public record Point(double x, double y) {}
 
     public record Edge(
+            String id,
             String from,
             String to,
             String transformingRuleset,
@@ -34,6 +36,23 @@ public class NodeGraph extends Pane {
 
     public static final double NODE_WIDTH = 180;
     public static final double NODE_HEIGHT = 76;
+
+    private final Set<String> edgeIds = new HashSet<>();
+
+    private boolean dirty = true;
+
+    private static final double HORIZONTAL_SPACING = 80;
+    private static final double VERTICAL_SPACING = 30;
+
+    private final AnimationTimer renderer = new AnimationTimer() {
+        @Override
+        public void handle(long now) {
+            if (dirty) {
+                dirty = false;
+                draw();
+            }
+        }
+    };
 
     private final Canvas canvas = new Canvas();
 
@@ -85,6 +104,7 @@ public class NodeGraph extends Pane {
         heightProperty().addListener(o -> draw());
 
         configureMouse();
+        renderer.start();
     }
 
     // Graph data
@@ -95,18 +115,23 @@ public class NodeGraph extends Pane {
     ) {
         nodes.clear();
         edges.clear();
+        edgeIds.clear();
 
         for (Node node : newNodes) {
             nodes.put(node.id(), node);
         }
 
-        edges.addAll(newEdges);
+        for (Edge edge : newEdges) {
+            if (edgeIds.add(edge.id())) {
+                edges.add(edge);
+            }
+        }
 
         if (!nodes.containsKey(selected)) {
             selected = null;
         }
 
-        draw();
+        dirty = true;
     }
 
     public void setOnSelect(Consumer<String> callback) {
@@ -120,7 +145,7 @@ public class NodeGraph extends Pane {
     public void select(String id) {
         selected = nodes.containsKey(id) ? id : null;
         onSelect.accept(selected);
-        draw();
+        dirty = true;
     }
 
     // Mouse interaction
@@ -154,7 +179,7 @@ public class NodeGraph extends Pane {
             previousX = event.getX();
             previousY = event.getY();
 
-            draw();
+            dirty = true;
         });
 
         canvas.setOnMouseReleased(event -> {
@@ -176,7 +201,7 @@ public class NodeGraph extends Pane {
             offsetY = event.getY()
                     - (event.getY() - offsetY) * zoom / oldZoom;
 
-            draw();
+            dirty = true;
             event.consume();
         });
     }
@@ -249,7 +274,7 @@ public class NodeGraph extends Pane {
         offsetY = (canvas.getHeight() - height * zoom) / 2
                 - top * zoom;
 
-        draw();
+        dirty = true;
     }
 
     private boolean visible(
@@ -475,5 +500,60 @@ public class NodeGraph extends Pane {
         };
 
         g.fillPolygon(x, y, 3);
+    }
+
+    public void addNode(
+            String id,
+            String title,
+            String subtitle,
+            String parentId,
+            Color color
+    ) {
+        if (nodes.containsKey(id)) return;
+
+        Node parent = nodes.get(parentId);
+
+        double x = parent == null
+                ? 0
+                : parent.x() + NODE_WIDTH + HORIZONTAL_SPACING;
+
+        double y = parent == null ? 0 : parent.y();
+
+        while (occupied(x, y)) {
+            y += NODE_HEIGHT + VERTICAL_SPACING;
+        }
+
+        nodes.put(id, new Node(
+                id, title, subtitle, x, y, color
+        ));
+
+        dirty = true;
+    }
+
+    private boolean occupied(double x, double y) {
+        for (Node node : nodes.values()) {
+            if (Math.abs(node.x() - x) < NODE_WIDTH
+                    && Math.abs(node.y() - y) < NODE_HEIGHT) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void addEdge(
+            String id,
+            String from,
+            String to,
+            String transformingRuleset
+    ) {
+        if (!nodes.containsKey(from) || !nodes.containsKey(to)) return;
+        if (!edgeIds.add(id)) return;
+
+        edges.add(new Edge(
+                id, from, to, transformingRuleset, List.of()
+        ));
+
+        dirty = true;
     }
 }

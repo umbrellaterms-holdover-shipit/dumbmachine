@@ -109,6 +109,7 @@ public class GraphLayout {
             }
 
             routedEdges.add(new NodeGraph.Edge(
+                    edge.id(),
                     edge.from(),
                     edge.to(),
                     edge.transformingRuleset(),

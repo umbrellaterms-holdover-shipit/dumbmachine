@@ -1,19 +1,21 @@
+
 package dumbmachine.core;
 
 import ai.djl.huggingface.tokenizers.Encoding;
 import com.arcadedb.database.RID;
-import net.sf.clipsrules.jni.CLIPSException;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class DumbMachine {
 
     private final Material material;
     private final RulesEngine rules;
     private final RuleGraph graph;
+
     private final RID root;
 
     public record Classification(
@@ -28,6 +30,14 @@ public class DumbMachine {
             String replacement
     ) {}
 
+    public record Discovery(
+            RID rulesetBeingTransformed,
+            RID resultingRuleset,
+            RID transformingRuleset,
+            RID transformation,
+            boolean valid
+    ) {}
+
     public DumbMachine() throws Exception {
 
         material = new Material();
@@ -37,49 +47,36 @@ public class DumbMachine {
         root = graph.storeRuleset(
                 Files.readString(Path.of("data/rules.clp"))
         );
+
+        validate(root);
     }
 
-    private Encoding execute(String text)
-            throws CLIPSException {
+    // Validation
 
-        Encoding encoding = material.tokenize(text);
+    public boolean validate(RID id) {
 
-        rules.reset();
-        rules.observe(encoding.getTokens());
-        rules.run();
+        Boolean existing = graph.getValidity(id);
 
-        return encoding;
-    }
-
-    public List<Classification> classify(String text) {
-
-        List<Classification> results = new ArrayList<>();
+        if (existing != null) {
+            return existing;
+        }
 
         try {
 
-            Encoding encoding = execute(text);
+            boolean valid = rules.validate(
+                    graph.getRuleset(id)
+            );
 
-            for (int i = 0; i < encoding.getIds().length; i++) {
+            graph.setValidity(id, valid);
 
-                var span = material.getSpan(text, encoding, i);
-
-                if (span == null) {
-                    continue;
-                }
-
-                results.add(new Classification(
-                        span.start(),
-                        span.end(),
-                        rules.getColor(i)
-                ));
-            }
-
-            return results;
+            return valid;
 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
+
+    // Classification
 
     public List<Classification> classify(
             RID transformingRuleset,
@@ -90,7 +87,9 @@ public class DumbMachine {
 
         try {
 
-            String source = graph.getRuleset(transformingRuleset);
+            String source = graph.getRuleset(
+                    transformingRuleset
+            );
 
             Encoding encoding = material.tokenize(text);
 
@@ -101,7 +100,9 @@ public class DumbMachine {
 
             for (int i = 0; i < colors.size(); i++) {
 
-                var span = material.getSpan(text, encoding, i);
+                var span = material.getSpan(
+                        text, encoding, i
+                );
 
                 if (span == null) continue;
 
@@ -119,30 +120,43 @@ public class DumbMachine {
         }
     }
 
-    private List<Candidate> generateCandidates(String text) {
+    // Generation
+
+    public List<Candidate> generate(
+            RID transformingRuleset,
+            String text
+    ) {
 
         List<Candidate> results = new ArrayList<>();
 
         try {
 
-            Encoding encoding = execute(text);
+            String source = graph.getRuleset(
+                    transformingRuleset
+            );
 
-            for (var substitution : rules.getSubstitutions()) {
+            Encoding encoding = material.tokenize(text);
 
-                String source = material.substitute(
+            var substitutions = rules.generate(
+                    source,
+                    encoding.getTokens()
+            );
+
+            for (var substitution : substitutions) {
+
+                String candidate = material.substitute(
                         encoding,
                         substitution.position(),
                         substitution.replacement()
                 );
 
-                if (source != null) {
+                if (candidate == null) continue;
 
-                    results.add(new Candidate(
-                            source,
-                            substitution.position(),
-                            substitution.replacement()
-                    ));
-                }
+                results.add(new Candidate(
+                        candidate,
+                        substitution.position(),
+                        substitution.replacement()
+                ));
             }
 
             return results;
@@ -152,52 +166,75 @@ public class DumbMachine {
         }
     }
 
+    // Graph expansion
 
-    public List<RID> expand(RID target) {
+    public List<RID> expand(
+            RID transformingRuleset,
+            RID rulesetBeingTransformed,
+            Consumer<Discovery> onDiscovery
+    ) {
+
+        if (!validate(transformingRuleset)) {
+            throw new IllegalArgumentException(
+                    "Invalid transforming ruleset: "
+                            + transformingRuleset
+            );
+        }
 
         List<RID> results = new ArrayList<>();
 
-        String source = graph.getRuleset(target);
+        String source = graph.getRuleset(
+                rulesetBeingTransformed
+        );
 
-        for (Candidate candidate : generateCandidates(source)) {
+        var candidates = generate(
+                transformingRuleset,
+                source
+        );
 
-            RID destination = graph.storeRuleset(candidate.source());
+        for (Candidate candidate : candidates) {
 
-            validate(destination);
+            RID destination = graph.storeRuleset(
+                    candidate.source()
+            );
 
-            graph.connect(
-                    target,
+            boolean valid = validate(destination);
+
+            RID transformation = graph.connect(
+                    rulesetBeingTransformed,
                     destination,
-                    root,
+                    transformingRuleset,
                     candidate.position(),
                     candidate.replacement()
             );
 
             results.add(destination);
+
+            onDiscovery.accept(new Discovery(
+                    rulesetBeingTransformed,
+                    destination,
+                    transformingRuleset,
+                    transformation,
+                    valid
+            ));
         }
 
         return results;
     }
 
-    public boolean validate(RID id) {
+    public List<RID> expand(
+            RID transformingRuleset,
+            RID rulesetBeingTransformed
+    ) {
 
-        Boolean existing = graph.getValidity(id);
-
-        if (existing != null) {
-            return existing;
-        }
-
-        try {
-            boolean valid = rules.validate(graph.getRuleset(id));
-
-            graph.setValidity(id, valid);
-
-            return valid;
-
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return expand(
+                transformingRuleset,
+                rulesetBeingTransformed,
+                discovery -> {}
+        );
     }
+
+    // Access
 
     public RID getRoot() {
         return root;
