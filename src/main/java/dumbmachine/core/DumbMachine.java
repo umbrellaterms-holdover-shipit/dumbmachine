@@ -1,19 +1,15 @@
 package dumbmachine.core;
 
-import ai.djl.huggingface.tokenizers.HuggingFaceTokenizer;
 import ai.djl.huggingface.tokenizers.Encoding;
-import ai.djl.huggingface.tokenizers.jni.CharSpan;
 import net.sf.clipsrules.jni.CLIPSException;
-import net.sf.clipsrules.jni.Environment;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
 public class DumbMachine {
 
-    private final HuggingFaceTokenizer tokenizer;
-    private final Environment clips;
+    private final Material material;
+    private final RulesEngine rules;
 
     public record Classification(
             int start,
@@ -22,70 +18,43 @@ public class DumbMachine {
     ) {}
 
     public DumbMachine() throws Exception {
-
-        tokenizer = HuggingFaceTokenizer.newInstance(
-                Path.of("data/tokenizer.json")
-        );
-
-        clips = new Environment();
-        clips.load("data/rules.clp");
+        material = new Material();
+        rules = new RulesEngine();
     }
 
-    private void observe(String material) throws Exception {
+    private Encoding execute(String text)
+            throws CLIPSException {
 
-        clips.reset();
+        Encoding encoding = material.tokenize(text);
 
-        Encoding encoding = tokenizer.encode(material);
-        String[] tokens = encoding.getTokens();
+        rules.reset();
+        rules.observe(encoding.getTokens());
+        rules.run();
 
-        for (int i = 0; i < tokens.length; i++) {
-
-            clips.assertString(
-                    "(token" +
-                            " (index " + i + ")" +
-                            " (surface " + quote(tokens[i]) + ")" +
-                            " (length " + tokens[i].length() + "))"
-            );
-        }
-
-        clips.run();
+        return encoding;
     }
 
-    public List<Classification> classify(String material) {
+    public List<Classification> classify(String text) {
 
         List<Classification> results = new ArrayList<>();
 
         try {
-            observe(material);
 
-            Encoding encoding = tokenizer.encode(material);
-            CharSpan[] spans = encoding.getCharTokenSpans();
+            Encoding encoding = execute(text);
 
-            if (spans == null) {
-                return results;
-            }
+            for (int i = 0; i < encoding.getIds().length; i++) {
 
-            for (int i = 0; i < spans.length; i++) {
+                var span = material.getSpan(text, encoding, i);
 
-                if (spans[i] == null) {
+                if (span == null) {
                     continue;
                 }
 
-                int start = material.offsetByCodePoints(
-                        0, spans[i].getStart());
-
-                int end = material.offsetByCodePoints(
-                        0, spans[i].getEnd());
-
-                if (start >= end) {
-                    continue;
-                }
-
-                String color = getColor(i);
-
-                results.add(
-                        new Classification(start, end, color)
-                );
+                results.add(new Classification(
+                        span.start(),
+                        span.end(),
+                        rules.getColor(i)
+                ));
             }
 
             return results;
@@ -95,65 +64,25 @@ public class DumbMachine {
         }
     }
 
-    public List<String> generate(String material) {
+    public List<String> generate(String text) {
 
         List<String> results = new ArrayList<>();
 
         try {
-            observe(material);
 
-            Encoding encoding = tokenizer.encode(material);
-            long[] tokens = encoding.getIds();
+            Encoding encoding = execute(text);
 
-            String query =
-                    "(find-all-facts ((?s substitute)) TRUE)";
+            for (var substitution : rules.getSubstitutions()) {
 
-            int count = clipsInt(
-                    "(length$ " + query + ")"
-            );
-
-            for (int i = 1; i <= count; i++) {
-
-                String fact = "(nth$ " + i + " " + query + ")";
-
-                int position = clipsInt(
-                        "(fact-slot-value " + fact + " position)"
+                String candidate = material.substitute(
+                        encoding,
+                        substitution.position(),
+                        substitution.replacement()
                 );
 
-                String replacement = clips.eval(
-                        "(fact-slot-value " + fact + " replacement)"
-                ).toString();
-
-                long[] replacementTokens =
-                        tokenizer.encode(replacement).getIds();
-
-                if (position < 0 || position >= tokens.length) {
-                    continue;
+                if (candidate != null) {
+                    results.add(candidate);
                 }
-
-                long[] candidate = new long[
-                        tokens.length - 1 + replacementTokens.length
-                        ];
-
-                System.arraycopy(
-                        tokens, 0,
-                        candidate, 0,
-                        position
-                );
-
-                System.arraycopy(
-                        replacementTokens, 0,
-                        candidate, position,
-                        replacementTokens.length
-                );
-
-                System.arraycopy(
-                        tokens, position + 1,
-                        candidate, position + replacementTokens.length,
-                        tokens.length - position - 1
-                );
-
-                results.add(tokenizer.decode(candidate, false));
             }
 
             return results;
@@ -163,36 +92,7 @@ public class DumbMachine {
         }
     }
 
-    private String getColor(int index) throws Exception {
-
-        return clips.eval("""
-            (if (any-factp ((?c color)) (= ?c:index %d))
-                then
-                    (fact-slot-value
-                        (nth$ 1
-                            (find-all-facts ((?c color))
-                                (= ?c:index %d)))
-                        value)
-                else black)
-            """.formatted(index, index)).toString();
-    }
-
-    private String quote(String text) {
-
-        return "\"" +
-                text.replace("\\", "\\\\")
-                        .replace("\"", "\\\"") +
-                "\"";
-    }
-
-    private int clipsInt(String clipsExpression) throws CLIPSException {
-        return Integer.parseInt(
-                clips.eval(clipsExpression).toString()
-        );
-    }
-
     public void close() {
-
-        tokenizer.close();
+        material.close();
     }
 }
