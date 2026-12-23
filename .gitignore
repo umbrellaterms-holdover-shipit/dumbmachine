@@ -11,3 +11,4 @@ data/
 .env
 docs/generated/
 log/
+lib/

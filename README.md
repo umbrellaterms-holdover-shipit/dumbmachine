@@ -6,7 +6,7 @@ A deliberately empty JavaFX application for learning Java by building DumbMachin
 
 1. Open the repository as a Maven project using `pom.xml`.
 2. Select JDK 21 (or a compatible newer JDK) and let Maven import the JavaFX dependency.
-3. Open `src/main/java/dumbmachine/ui/Launcher.java` and run its `main` method.
+3. Open `src/main/java/ui` and run its `main` method.
 
 Alternatively, from the root on Windows:
 
