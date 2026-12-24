@@ -22,6 +22,7 @@ import javafx.scene.shape.Path;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -35,7 +36,7 @@ public class DashboardApp extends Application {
     private final Button theoryToggle = new Button("Start LLM");
     private final TextField delay = new TextField("5");
     private final TextField model = new TextField(
-            System.getenv().getOrDefault("DUMBMACHINE_MODEL", ""));
+            System.getenv().getOrDefault("DUMBMACHINE_MODEL", "deepseek/deepseek-v4-flash"));
     private final Label theoryStatus = new Label();
     private final Queue<Double> newMarkers = new ConcurrentLinkedQueue<>();
     private final Deque<Double> markers = new ArrayDeque<>();
@@ -291,6 +292,8 @@ public class DashboardApp extends Application {
                     theoryStartError = null;
                 } catch (RuntimeException failure) {
                     theoryStartError = failure.getMessage();
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
                 }
             }
         });

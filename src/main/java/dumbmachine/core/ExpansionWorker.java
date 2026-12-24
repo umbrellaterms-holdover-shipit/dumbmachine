@@ -82,13 +82,22 @@ public class ExpansionWorker {
     }
 
     public synchronized TheoryAuthor.Example example(RID invalid) {
+
         var edge = graph.getIncomingTransformation(invalid);
+
         if (edge == null) return null;
+
+        String material = graph.getRuleset(
+                edge.rulesetBeingTransformed()
+        );
+
         return new TheoryAuthor.Example(
                 graph.getRuleset(edge.transformingRuleset()),
-                graph.getRuleset(edge.rulesetBeingTransformed()),
-                edge.position(), edge.replacement(),
-                graph.getRuleset(invalid)
+                material,
+                edge.position(),
+                edge.replacement(),
+                graph.getRuleset(invalid),
+                machine.tokenize(material)
         );
     }
 

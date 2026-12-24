@@ -2,6 +2,7 @@ package dumbmachine.core;
 
 import com.arcadedb.database.RID;
 
+import java.io.IOException;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -30,7 +31,7 @@ public class TheoryWorker {
         if (seen.add(id)) examples.add(id);
     }
 
-    public synchronized void start(String model, long delayMillis) {
+    public synchronized void start(String model, long delayMillis) throws IOException {
         if (isBusy()) return;
         var author = new TheoryAuthor(model);
         if (delayMillis < 0) throw new IllegalArgumentException("Negative delay");

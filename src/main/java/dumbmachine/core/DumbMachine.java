@@ -250,6 +250,10 @@ public class DumbMachine {
         return graph;
     }
 
+    public String[] tokenize(String text) {
+        return material.tokenize(text).getTokens();
+    }
+
     public void close() {
 
         try {
