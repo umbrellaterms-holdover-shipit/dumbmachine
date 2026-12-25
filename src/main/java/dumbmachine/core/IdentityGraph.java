@@ -42,6 +42,9 @@ public final class IdentityGraph implements AutoCloseable {
                 var type = schema.createEdgeType("Member");
                 type.createProperty("position", Type.INTEGER);
             }
+            if (!schema.existsType("InstanceOf")) {
+                schema.createEdgeType("InstanceOf");
+            }
         } catch (RuntimeException e) {
             db.close();
             throw e;
@@ -60,6 +63,37 @@ public final class IdentityGraph implements AutoCloseable {
             }
         }
         return remember(id, kind, label, material.length, null);
+    }
+
+    /** Register only immutable instance identity/provenance, never its live outputs. */
+    public synchronized Entry registerInstance(byte[] seed, Identity definition, String label)
+            throws IOException {
+        if (find(definition) == null) throw new IllegalArgumentException("Unknown definition");
+        Entry instance = register(seed, "instance", label);
+        db.begin();
+        try {
+            Vertex vertex = find(instance.id());
+            Identity existing = instanceDefinition(instance.id());
+            if (existing == null) {
+                vertex.newEdge("InstanceOf", find(definition));
+            } else if (!existing.equals(definition)) {
+                throw new IllegalArgumentException("Instance identity belongs to a different definition");
+            }
+            db.commit();
+            return instance;
+        } catch (RuntimeException error) {
+            db.rollback();
+            throw error;
+        }
+    }
+
+    public synchronized Identity instanceDefinition(Identity instance) {
+        Vertex vertex = find(instance);
+        if (vertex == null) throw new IllegalArgumentException("Unknown instance");
+        for (var edge : vertex.getEdges(Vertex.DIRECTION.OUT, "InstanceOf")) {
+            return Identity.fromHex(edge.getIn().asVertex().getString("id"));
+        }
+        return null;
     }
 
     /** Snapshot and hash the same bytes; no file-size-dependent heap allocation. */

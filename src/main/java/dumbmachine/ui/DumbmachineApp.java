@@ -7,6 +7,7 @@ import dumbmachine.ui.labs.IdentityLab;
 import dumbmachine.ui.labs.NeuralLab;
 import dumbmachine.ui.labs.GrammarLab;
 import dumbmachine.ui.labs.ProbabilityFieldLab;
+import dumbmachine.ui.labs.SelfWiringLab;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -24,6 +25,7 @@ public final class DumbmachineApp extends Application {
     private NeuralLab neuralLab;
     private GrammarLab grammarLab;
     private ProbabilityFieldLab probabilityFieldLab;
+    private SelfWiringLab selfWiringLab;
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -34,6 +36,7 @@ public final class DumbmachineApp extends Application {
         neuralLab = new NeuralLab(graph);
         grammarLab = new GrammarLab(graph);
         probabilityFieldLab = new ProbabilityFieldLab(graph);
+        selfWiringLab = new SelfWiringLab(graph);
 
         Tab identityTab = new Tab(
                 "Lab 1: Identity",
@@ -51,11 +54,14 @@ public final class DumbmachineApp extends Application {
                 "Lab 4: Probability Field",
                 probabilityFieldLab);
 
+        Tab selfWiringTab = new Tab("Lab 5: Self-Wiring", selfWiringLab);
+
         TabPane tabs = new TabPane(
                 identityTab,
                 neuralTab,
                 grammarTab,
-                probabilityFieldTab);
+                probabilityFieldTab,
+                selfWiringTab);
 
         tabs.setTabClosingPolicy(
                 TabPane.TabClosingPolicy.UNAVAILABLE);
@@ -79,6 +85,10 @@ public final class DumbmachineApp extends Application {
                     } else if (selected == probabilityFieldTab) {
 
                         probabilityFieldLab.refresh();
+
+                    } else if (selected == selfWiringTab) {
+
+                        selfWiringLab.refresh();
                     }
                 });
 
@@ -93,6 +103,14 @@ public final class DumbmachineApp extends Application {
 
     @Override
     public void stop() throws Exception {
+        try {
+            if (selfWiringLab != null) selfWiringLab.close();
+        } finally {
+            closeEarlierLabs();
+        }
+    }
+
+    private void closeEarlierLabs() throws Exception {
 
         try {
 

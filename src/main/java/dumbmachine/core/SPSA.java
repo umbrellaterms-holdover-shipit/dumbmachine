@@ -73,6 +73,20 @@ public final class SPSA {
     }
 
     public synchronized void observeLoss(double loss) {
+        observeLoss(loss, true);
+    }
+
+    /**
+     * Lab 5 samples the next perturbation from a live port at the start of
+     * each pair. Commit a completed pair and leave the trainer idle so the
+     * consumer can supply that magnitude before the next firing.
+     * The original observeLoss method remains continuous for Labs 2 and 4.
+     */
+    public synchronized void observeLossAndPauseAfterIteration(double loss) {
+        observeLoss(loss, false);
+    }
+
+    private void observeLoss(double loss, boolean continueImmediately) {
         if (!Double.isFinite(loss)) {
             throw new IllegalArgumentException(
                     "Loss must be finite"
@@ -103,7 +117,12 @@ public final class SPSA {
 
                 iterations++;
 
-                beginIteration();
+                phase = Phase.IDLE;
+                baseline = null;
+                direction = null;
+                if (continueImmediately) {
+                    beginIteration();
+                }
             }
 
             case IDLE -> throw new IllegalStateException(
