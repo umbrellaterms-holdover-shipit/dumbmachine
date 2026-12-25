@@ -6,25 +6,27 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-import java.util.function.DoubleConsumer;
+import java.util.function.Consumer;
 
 public final class NetworkRunner implements AutoCloseable {
 
     private final NeuralNetwork network;
+
     private final ScheduledExecutorService scheduler;
 
-    private final CopyOnWriteArrayList<DoubleConsumer> listeners =
-            new CopyOnWriteArrayList<>();
+    private final CopyOnWriteArrayList<Consumer<Identity>>
+            listeners = new CopyOnWriteArrayList<>();
+
+    private volatile long intervalMillis;
+
+    private volatile Throwable lastError;
 
     private ScheduledFuture<?> task;
 
-    private long intervalMillis;
-    private long generation;
-
     private volatile double firingsPerSecond;
-    private volatile Throwable lastError;
 
     private long measurementStart;
+
     private long measurementFirings;
 
     public NetworkRunner(
@@ -32,7 +34,9 @@ public final class NetworkRunner implements AutoCloseable {
             ScheduledExecutorService scheduler,
             long intervalMillis
     ) {
+
         this.network = Objects.requireNonNull(network);
+
         this.scheduler = Objects.requireNonNull(scheduler);
 
         validateInterval(intervalMillis);
@@ -41,79 +45,90 @@ public final class NetworkRunner implements AutoCloseable {
     }
 
     public synchronized void start() {
+
         if (isRunning()) {
             return;
         }
 
         lastError = null;
 
-        measurementStart = System.nanoTime();
-        measurementFirings = 0;
         firingsPerSecond = 0.0;
 
-        long currentGeneration = ++generation;
+        measurementStart = System.nanoTime();
+
+        measurementFirings = network.getFirings();
 
         task = scheduler.scheduleWithFixedDelay(
-                () -> tick(currentGeneration),
+                this::tick,
                 0,
                 intervalMillis,
                 TimeUnit.MILLISECONDS
         );
     }
 
-    private synchronized void tick(long currentGeneration) {
-        if (currentGeneration != generation) {
-            return;
-        }
-
-        try {
-            if (network.getInput() != null) {
-                double output = network.fire();
-
-                measurementFirings++;
-
-                for (DoubleConsumer listener : listeners) {
-                    listener.accept(output);
-                }
-            }
-
-            updateMeasurement();
-
-        } catch (RuntimeException error) {
-            lastError = error;
-            stop();
-        }
-    }
-
-    private void updateMeasurement() {
-        long now = System.nanoTime();
-        long elapsed = now - measurementStart;
-
-        if (elapsed >= 1_000_000_000L) {
-            double seconds = elapsed / 1_000_000_000.0;
-
-            firingsPerSecond = measurementFirings / seconds;
-
-            measurementStart = now;
-            measurementFirings = 0;
-        }
-    }
-
     public synchronized void stop() {
-        generation++;
 
         if (task != null) {
+
             task.cancel(false);
+
             task = null;
         }
 
         firingsPerSecond = 0.0;
     }
 
-    public synchronized void setIntervalMillis(long value) {
-        validateInterval(value);
+    private void tick() {
 
-        if (intervalMillis == value) {
+        try {
+
+            if (network.getInput() == null) {
+                return;
+            }
+
+            Identity output = network.fire();
+
+            updateFiringRate();
+
+            for (Consumer<Identity> listener : listeners) {
+
+                listener.accept(output);
+            }
+
+        } catch (Exception exception) {
+
+            lastError = exception;
+        }
+    }
+
+    private void updateFiringRate() {
+
+        long now = System.nanoTime();
+
+        long elapsed = now - measurementStart;
+
+        if (elapsed >= 1_000_000_000L) {
+
+            long currentFirings = network.getFirings();
+
+            firingsPerSecond =
+                    (currentFirings - measurementFirings)
+                            * 1_000_000_000.0
+                            / elapsed;
+
+            measurementStart = now;
+
+            measurementFirings = currentFirings;
+        }
+    }
+
+    public synchronized void setIntervalMillis(
+            long intervalMillis
+    ) {
+
+        validateInterval(intervalMillis);
+
+        if (this.intervalMillis == intervalMillis) {
             return;
         }
 
@@ -123,60 +138,74 @@ public final class NetworkRunner implements AutoCloseable {
             stop();
         }
 
-        intervalMillis = value;
+        this.intervalMillis = intervalMillis;
 
         if (running) {
             start();
         }
     }
 
-    private static void validateInterval(long value) {
-        if (value <= 0) {
+    private static void validateInterval(long intervalMillis) {
+
+        if (intervalMillis <= 0) {
+
             throw new IllegalArgumentException(
                     "Firing interval must be positive"
             );
         }
     }
 
-    public void addOutputListener(DoubleConsumer listener) {
-        listeners.addIfAbsent(
-                Objects.requireNonNull(listener)
-        );
+    public void addOutputListener(
+            Consumer<Identity> listener
+    ) {
+
+        listeners.add(Objects.requireNonNull(listener));
     }
 
-    public void removeOutputListener(DoubleConsumer listener) {
+    public void removeOutputListener(
+            Consumer<Identity> listener
+    ) {
+
         listeners.remove(listener);
     }
 
     public synchronized boolean isRunning() {
+
         return task != null
                 && !task.isCancelled()
                 && !task.isDone();
     }
 
-    public synchronized long getIntervalMillis() {
+    public long getIntervalMillis() {
+
         return intervalMillis;
     }
 
     public double getFiringsPerSecond() {
+
         return firingsPerSecond;
     }
 
-    public double getOutput() {
+    public Identity getOutput() {
+
         return network.getOutput();
     }
 
     public Throwable getLastError() {
+
         return lastError;
     }
 
     public NeuralNetwork getNetwork() {
+
         return network;
     }
 
     @Override
     public void close() {
+
         stop();
+
         listeners.clear();
     }
 }

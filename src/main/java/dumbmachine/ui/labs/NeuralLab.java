@@ -66,6 +66,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
     private final TextField interval = new TextField("10");
     private final TextField learningRate = new TextField("0.0001");
     private final TextField perturbation = new TextField("0.01");
+    private final TextField observations = new TextField("10");
 
     private final TextField stimulus = new TextField("Cat");
     private final TextField target = new TextField("1");
@@ -105,6 +106,16 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
     private long lastChartIteration = -1;
 
     private long evaluatedFirings;
+    private int observationsPerPerturbation = 10;
+
+    private int accumulatedObservations = 0;
+
+    private double accumulatedLoss = 0.0;
+
+    private void resetObservations() {
+        accumulatedObservations = 0;
+        accumulatedLoss = 0.0;
+    }
 
     public NeuralLab(IdentityGraph graph) {
         this.graph = graph;
@@ -250,6 +261,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
 
                 field("Learning rate", learningRate),
                 field("Perturbation", perturbation),
+                field("Observations per perturbation", observations),
 
                 buttons(
                         action("Start learning", this::startLearning),
@@ -402,6 +414,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         stopFiring();
 
         synchronized (lock) {
+            resetObservations();
             if (trainer != null) {
                 trainer.stop();
             }
@@ -478,6 +491,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         requireNetwork();
 
         synchronized (lock) {
+            resetObservations();
             boolean learning =
                     trainer.getPhase() != SPSA.Phase.IDLE;
 
@@ -542,6 +556,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         requireNetwork();
 
         synchronized (lock) {
+            resetObservations();
             trainer.start();
 
             evaluatedFirings = network.getFirings();
@@ -554,6 +569,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         requireNetwork();
 
         synchronized (lock) {
+            resetObservations();
             trainer.stop();
         }
 
@@ -578,11 +594,25 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
             );
         }
 
+        int count = Integer.parseInt(
+                observations.getText().strip()
+        );
+
+        if (count <= 0) {
+            throw new IllegalArgumentException(
+                    "Observation count must be positive."
+            );
+        }
+
         synchronized (lock) {
             boolean learning =
                     trainer.getPhase() != SPSA.Phase.IDLE;
 
             trainer.stop();
+
+            observationsPerPerturbation = count;
+
+            resetObservations();
 
             trainer.setLearningRate(rate);
             trainer.setPerturbation(magnitude);
@@ -598,6 +628,9 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
     }
 
     private void restartPerturbation() {
+
+        resetObservations();
+
         if (trainer == null) {
             return;
         }
@@ -703,8 +736,13 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         status.setText("Manual loss accepted.");
     }
 
-    private void onOutput(double output) {
+
+    private void onOutput(Identity identity) {
+
+        double output = decodeScalar(identity);
+
         synchronized (lock) {
+
             if (!automaticEnabled
                     || trainer.getPhase() == SPSA.Phase.IDLE) {
                 return;
@@ -721,28 +759,50 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
                 return;
             }
 
-            double difference = output - association.target();
+            double difference =
+                    (output - association.target()) / 32768.0;
 
             double loss = difference * difference;
 
             if (!Double.isFinite(loss)) {
                 trainer.stop();
+                resetObservations();
                 return;
             }
+
+            accumulatedLoss += loss;
+
+            accumulatedObservations++;
+
+            evaluatedFirings = network.getFirings();
+
+            // Continue observing the current perturbation
+            // until we have collected enough evidence.
+
+            if (accumulatedObservations
+                    < observationsPerPerturbation) {
+                return;
+            }
+
+            double meanLoss =
+                    accumulatedLoss / accumulatedObservations;
 
             boolean completedIteration =
                     trainer.getPhase() == SPSA.Phase.NEGATIVE;
 
-            recordLoss(loss);
+            resetObservations();
 
-            evaluatedFirings = network.getFirings();
+            // Only now does SPSA receive a loss event
+            // and advance to its next perturbation.
 
-            // Both perturbations must evaluate the same association.
+            recordLoss(meanLoss);
+
             if (completedIteration && cycleEnabled) {
                 selectNextAssociation();
             }
         }
     }
+
 
     private void recordLoss(double loss) {
         SPSA.Phase phase = trainer.getPhase();
@@ -799,7 +859,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
             );
 
             outputInfo.setText(
-                    "Output: " + format(network.getOutput())
+                    "Output: " + format(decodeScalar(network.getOutput()))
                             + " | " + format(frequency)
                             + " firings/sec"
                             + " | Total: " + network.getFirings()
@@ -809,9 +869,11 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
             trainingInfo.setText(
                     "Learning: " + trainer.getPhase()
                             + " | Iterations: " + trainer.getIterations()
+                            + " | Observations: "
+                            + accumulatedObservations
+                            + "/" + observationsPerPerturbation
                             + " | Latest loss: " + format(latestLoss)
             );
-
             stimulusInfo.setText(
                     "Current stimulus: "
                             + (currentStimulus == null
@@ -822,12 +884,12 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
             List<Observation> rows = new ArrayList<>();
 
             for (Association association : associations.values()) {
-                double output = network.evaluate(
-                        association.identity()
+                double output = decodeScalar(
+                        network.evaluate(association.identity())
                 );
 
                 double difference =
-                        output - association.target();
+                        (output - association.target()) / 32768.0;
 
                 rows.add(new Observation(
                         association.label(),
@@ -895,6 +957,27 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
     private static String describe(IdentityGraph.Entry entry) {
         return entry.kind() + ": " + entry.label()
                 + " [" + entry.id().hex().substring(0, 12) + "]";
+    }
+
+    private static double decodeScalar(Identity identity) {
+
+        if (identity == null) {
+            return Double.NaN;
+        }
+
+        float[] bits = identity.bits();
+
+        double value = 0.0;
+
+        for (int i = 1; i < bits.length; i++) {
+
+            if (bits[i] != 0.0f) {
+
+                value += Math.scalb(1.0, 15 - i);
+            }
+        }
+
+        return bits[0] != 0.0f ? -value : value;
     }
 
     private static String format(double value) {

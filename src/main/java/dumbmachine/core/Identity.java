@@ -57,6 +57,10 @@ public final class Identity implements Comparable<Identity> {
         return new Identity(HexFormat.of().parseHex(hex));
     }
 
+    public static Identity fromBytes(byte[] bytes) {
+        return new Identity(bytes);
+    }
+
     public byte[] bytes() { return bytes.clone(); }
     public String hex() { return HexFormat.of().formatHex(bytes); }
 
