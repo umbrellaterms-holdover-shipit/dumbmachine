@@ -11,7 +11,7 @@ public final class SPSA {
         NEGATIVE
     }
 
-    private final NeuralNetwork network;
+    private final NeuralNetwork<?> network;
     private final Random random = new Random();
 
     private double learningRate;
@@ -30,7 +30,7 @@ public final class SPSA {
     private long observations;
 
     public SPSA(
-            NeuralNetwork network,
+            NeuralNetwork<?> network,
             double learningRate,
             double perturbation
     ) {

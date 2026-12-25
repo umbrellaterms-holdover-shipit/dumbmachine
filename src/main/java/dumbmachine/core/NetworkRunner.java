@@ -8,13 +8,13 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
-public final class NetworkRunner implements AutoCloseable {
+public final class NetworkRunner<T> implements AutoCloseable {
 
-    private final NeuralNetwork network;
+    private final NeuralNetwork<T> network;
 
     private final ScheduledExecutorService scheduler;
 
-    private final CopyOnWriteArrayList<Consumer<Identity>>
+    private final CopyOnWriteArrayList<Consumer<T>>
             listeners = new CopyOnWriteArrayList<>();
 
     private volatile long intervalMillis;
@@ -30,7 +30,7 @@ public final class NetworkRunner implements AutoCloseable {
     private long measurementFirings;
 
     public NetworkRunner(
-            NeuralNetwork network,
+            NeuralNetwork<T> network,
             ScheduledExecutorService scheduler,
             long intervalMillis
     ) {
@@ -86,11 +86,11 @@ public final class NetworkRunner implements AutoCloseable {
                 return;
             }
 
-            Identity output = network.fire();
+            T output = network.fire();
 
             updateFiringRate();
 
-            for (Consumer<Identity> listener : listeners) {
+            for (Consumer<T> listener : listeners) {
 
                 listener.accept(output);
             }
@@ -156,14 +156,14 @@ public final class NetworkRunner implements AutoCloseable {
     }
 
     public void addOutputListener(
-            Consumer<Identity> listener
+            Consumer<T> listener
     ) {
 
         listeners.add(Objects.requireNonNull(listener));
     }
 
     public void removeOutputListener(
-            Consumer<Identity> listener
+            Consumer<T> listener
     ) {
 
         listeners.remove(listener);
@@ -186,7 +186,7 @@ public final class NetworkRunner implements AutoCloseable {
         return firingsPerSecond;
     }
 
-    public Identity getOutput() {
+    public T getOutput() {
 
         return network.getOutput();
     }
@@ -196,7 +196,7 @@ public final class NetworkRunner implements AutoCloseable {
         return lastError;
     }
 
-    public NeuralNetwork getNetwork() {
+    public NeuralNetwork<T> getNetwork() {
 
         return network;
     }

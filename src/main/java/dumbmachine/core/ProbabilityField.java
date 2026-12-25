@@ -53,8 +53,8 @@ public final class ProbabilityField implements AutoCloseable {
 
         final String name;
 
-        final NeuralNetwork network;
-        final NetworkRunner runner;
+        final IdentityNetwork network;
+        final NetworkRunner<Identity> runner;
         final SPSA trainer;
 
         final Set<Identity> population =
@@ -90,8 +90,8 @@ public final class ProbabilityField implements AutoCloseable {
 
         Participant(
                 String name,
-                NeuralNetwork network,
-                NetworkRunner runner,
+                IdentityNetwork network,
+                NetworkRunner<Identity> runner,
                 SPSA trainer
         ) {
             this.name = name;
@@ -178,11 +178,11 @@ public final class ProbabilityField implements AutoCloseable {
                         "Participant already exists: " + name);
             }
 
-            NeuralNetwork network =
-                    new NeuralNetwork(hiddenLayers);
+            IdentityNetwork network =
+                    new IdentityNetwork(hiddenLayers);
 
-            NetworkRunner runner =
-                    new NetworkRunner(
+            NetworkRunner<Identity> runner =
+                    new NetworkRunner<>(
                             network,
                             scheduler,
                             intervalMillis);

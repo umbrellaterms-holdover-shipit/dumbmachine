@@ -4,7 +4,7 @@ V6 is an independent experiment. It replaces CLIPS with a deliberately restricte
 language and independently operating neural networks. V5 remains on `v5`; its runtime
 data is not migrated or removed. Ganglion is a related project, not a dependency.
 
-## Run Lab 1
+## Run the laboratories
 
 Open the Maven project in IntelliJ IDEA with JDK 21, then run `javafx:run` or
 `dumbmachine.ui.Launcher`. Windows: `.\mvnw.cmd javafx:run`. Linux/macOS:
@@ -90,11 +90,14 @@ their experimental design is agreed.
 | 5. Self-wiring machine | Can networks discover useful computational connections? | Change the candidate population and observe dynamic wiring, output and loss relationships. | Sorted-ID index selection, dynamic graph and structural exploration |
 | 6. Inventor | Can the machine create useful new computation and make it available to itself? | Give it tasks, evaluate results, inspect generated structures and emergent compositions. | Autonomous grammar selection, growth and recursive composition |
 
-### Agreed target model (not implemented in Lab 1)
+### Agreed target model (partially implemented)
 
-- Every network receives 336 binary inputs derived from SHAKE256 identity, and
-  produces a numeric output. Any material, network weights, value or function
-  can be stimulus. No privileged external entry point.
+- Every network receives 336 binary inputs derived from SHAKE256 identity.
+  Scalar networks have one linear double output for quantities; identity networks
+  have 336 sigmoid outputs thresholded at 0.5 for identity selection. Both use
+  the same dense hidden layers, independent runners and SPSA. Any material,
+  network weights, value or function can be stimulus. No privileged external
+  entry point.
 - Code is a restricted Java subset: int/float slot declarations, arithmetic,
   comparison, conditionals, loops, sleep and returns. No numeric literals or
   variable assignments in the generated language. A declaration binds a live
@@ -109,14 +112,31 @@ their experimental design is agreed.
   It does not require differentiating the loss source or the hash. Credit
   assignment and noisy/nonstationary loss remain experiments. Learning and
   firing schedules are independent.
-- Wiring is also selection. Eligible objects sort by unsigned ID and a numeric
-  network output selects an index; dynamic resolution can change when the
-  population changes. The handling of invalid indexes, recursive wiring,
-  function invocation and object growth must be investigated in later labs.
+- Wiring is also selection. Eligible objects have deterministic unsigned-ID order.
+  Identity outputs can select the closest eligible identity by Hamming distance,
+  as demonstrated in Lab 4; an exact match has zero distance. The raw output
+  remains available for normalized Hamming loss, and the selected identity is
+  propagated. Numeric index selection remains an available operation from
+  Lab 1. Dynamic resolution, recursive wiring, function invocation and object
+  growth remain questions for later labs.
 - Retain a graph database for discovered structure and material provenance.
   Live computation belongs in memory; no database transaction per neuron firing.
   Start with primitive Java neural math; compare ND4J or vectorized alternatives
   only when a performance experiment justifies it.
 
+### Output experiments (Labs 2 and 4)
+
+Lab 2 uses a native scalar network with squared-error automatic evaluation, or
+manually supplied loss events. Lab 4 uses identity networks with independent
+loss events and normalized Hamming distance. The identity output is constructed
+directly from bits, never hashed again. Deterministic thresholding is the active
+implementation; probabilistic bit sampling remains commented out for comparison.
+
+The owner observed that identity-to-scalar decoding could plateau and that
+deterministic identity outputs learned more effectively than stochastic sampling
+in Lab 4. These observations motivated separate output types, not separate
+learning engines. Scalar loss is no longer divided by the identity encoding's
+arbitrary range, so learning rates and histories from that experiment should
+not be compared directly with the restored scalar lab.
+
 No general Turing-completeness or useful learning claim is made by this design.
-Lab 1 is an identity instrument, not yet a learning system.

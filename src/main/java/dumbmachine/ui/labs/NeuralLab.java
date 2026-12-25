@@ -4,7 +4,7 @@ package dumbmachine.ui.labs;
 import dumbmachine.core.Identity;
 import dumbmachine.core.IdentityGraph;
 import dumbmachine.core.Material;
-import dumbmachine.core.NeuralNetwork;
+import dumbmachine.core.ScalarNetwork;
 import dumbmachine.core.NetworkRunner;
 import dumbmachine.core.SPSA;
 
@@ -42,8 +42,8 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
 
     private final Object lock = new Object();
 
-    private NeuralNetwork network;
-    private NetworkRunner runner;
+    private ScalarNetwork network;
+    private NetworkRunner<Double> runner;
     private SPSA trainer;
 
     private final Map<Identity, Association> associations =
@@ -122,7 +122,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
 
         setPadding(new Insets(12));
 
-        Label title = new Label("Neural laboratory");
+        Label title = new Label("Neural laboratory — scalar output");
         title.setStyle(
                 "-fx-font-size: 23px; -fx-font-weight: bold;"
         );
@@ -397,7 +397,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         );
 
         // Construct replacements before discarding the old network.
-        var replacement = new NeuralNetwork(hidden);
+        var replacement = new ScalarNetwork(hidden);
 
         var replacementTrainer = new SPSA(
                 replacement,
@@ -405,7 +405,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
                 magnitude
         );
 
-        var replacementRunner = new NetworkRunner(
+        var replacementRunner = new NetworkRunner<>(
                 replacement,
                 scheduler,
                 millis
@@ -427,7 +427,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
             trainer = replacementTrainer;
             runner = replacementRunner;
 
-            runner.addOutputListener(this::onOutput);
+            runner.addOutputListener(output -> onOutput(replacement, output));
 
             if (currentStimulus != null) {
                 network.stimulate(currentStimulus);
@@ -737,13 +737,12 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
     }
 
 
-    private void onOutput(Identity identity) {
-
-        double output = decodeScalar(identity);
+    private void onOutput(ScalarNetwork source, double output) {
 
         synchronized (lock) {
 
-            if (!automaticEnabled
+            // A stopped runner may still have a callback in flight.
+            if (source != network || !automaticEnabled
                     || trainer.getPhase() == SPSA.Phase.IDLE) {
                 return;
             }
@@ -760,7 +759,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
             }
 
             double difference =
-                    (output - association.target()) / 32768.0;
+                    output - association.target();
 
             double loss = difference * difference;
 
@@ -859,7 +858,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
             );
 
             outputInfo.setText(
-                    "Output: " + format(decodeScalar(network.getOutput()))
+                    "Output: " + format(network.getOutput() == null ? Double.NaN : network.getOutput())
                             + " | " + format(frequency)
                             + " firings/sec"
                             + " | Total: " + network.getFirings()
@@ -884,12 +883,10 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
             List<Observation> rows = new ArrayList<>();
 
             for (Association association : associations.values()) {
-                double output = decodeScalar(
-                        network.evaluate(association.identity())
-                );
+                double output = network.evaluate(association.identity());
 
                 double difference =
-                        (output - association.target()) / 32768.0;
+                        output - association.target();
 
                 rows.add(new Observation(
                         association.label(),
@@ -957,27 +954,6 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
     private static String describe(IdentityGraph.Entry entry) {
         return entry.kind() + ": " + entry.label()
                 + " [" + entry.id().hex().substring(0, 12) + "]";
-    }
-
-    private static double decodeScalar(Identity identity) {
-
-        if (identity == null) {
-            return Double.NaN;
-        }
-
-        float[] bits = identity.bits();
-
-        double value = 0.0;
-
-        for (int i = 1; i < bits.length; i++) {
-
-            if (bits[i] != 0.0f) {
-
-                value += Math.scalb(1.0, 15 - i);
-            }
-        }
-
-        return bits[0] != 0.0f ? -value : value;
     }
 
     private static String format(double value) {

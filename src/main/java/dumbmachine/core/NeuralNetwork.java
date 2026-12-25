@@ -5,10 +5,10 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.Random;
 
-public final class NeuralNetwork {
+/** Shared dense network and firing state for both output types. */
+public abstract class NeuralNetwork<T> {
 
-    public static final int INPUT_SIZE = 336;
-    public static final int OUTPUT_SIZE = 336;
+    public static final int INPUT_SIZE = Identity.BITS;
 
     private final int[] layers;
 
@@ -18,11 +18,11 @@ public final class NeuralNetwork {
 
     private Identity input;
 
-    private Identity output;
+    private T output;
 
     private long firings;
 
-    public NeuralNetwork(int... hiddenLayers) {
+    protected NeuralNetwork(int outputSize, int... hiddenLayers) {
 
         Objects.requireNonNull(hiddenLayers);
 
@@ -42,7 +42,10 @@ public final class NeuralNetwork {
             layers[i + 1] = hiddenLayers[i];
         }
 
-        layers[layers.length - 1] = OUTPUT_SIZE;
+        if (outputSize <= 0) {
+            throw new IllegalArgumentException("Output size must be positive");
+        }
+        layers[layers.length - 1] = outputSize;
 
         long weightCount = 0;
 
@@ -65,7 +68,7 @@ public final class NeuralNetwork {
         randomize();
     }
 
-    public synchronized void randomize() {
+    public final synchronized void randomize() {
 
         int offset = 0;
 
@@ -104,7 +107,7 @@ public final class NeuralNetwork {
         input = Objects.requireNonNull(identity);
     }
 
-    public synchronized Identity fire() {
+    public synchronized T fire() {
 
         if (input == null) {
 
@@ -120,16 +123,14 @@ public final class NeuralNetwork {
         return output;
     }
 
-    public synchronized Identity evaluate(Identity identity) {
-
-        double[] outputs = evaluateProbabilities(identity);
-
-        return encodeOutput(outputs);
+    public synchronized T evaluate(Identity identity) {
+        return decodeOutput(forward(identity));
     }
 
-    public synchronized double[] evaluateProbabilities(
-            Identity identity
-    ) {
+    protected abstract T decodeOutput(double[] outputs);
+
+    /** Hidden layers use tanh; the output layer returns unactivated values. */
+    protected final synchronized double[] forward(Identity identity) {
 
         Objects.requireNonNull(identity);
 
@@ -171,7 +172,7 @@ public final class NeuralNetwork {
                 }
 
                 current[neuron] = outputLayer
-                        ? sigmoid(sum)
+                        ? sum
                         : Math.tanh(sum);
             }
 
@@ -179,67 +180,6 @@ public final class NeuralNetwork {
         }
 
         return previous;
-    }
-
-    private Identity encodeOutput(double[] outputs) {
-
-        byte[] bytes = new byte[OUTPUT_SIZE / 8];
-
-        // Two alternative mechanisms for converting neural
-        // outputs into a binary identity.
-        //
-        // Deterministic thresholding produces the same
-        // identity for the same outputs and requires no
-        // random sampling.
-        //
-        // Probabilistic sampling interprets each output as
-        // the probability that its corresponding bit is 1,
-        // allowing uncertainty and exploration between
-        // firings.
-        //
-        // Both mechanisms are retained for experimentation.
-        // Sigmoid constrains the outputs to [0, 1].
-
-        for (int i = 0; i < OUTPUT_SIZE; i++) {
-
-            // Deterministic
-            boolean bit = outputs[i] >= 0.5;
-
-            // Probabilistic
-//             boolean bit = random.nextDouble() < outputs[i];
-
-            if (bit) {
-
-                int byteIndex = i / 8;
-
-                int bitIndex = 7 - (i % 8);
-
-                bytes[byteIndex] |=
-                        (byte) (1 << bitIndex);
-            }
-        }
-
-        // Construct an identity directly from the output
-        // bits. Do not hash them.
-        //
-        // Hashing would destroy the relationship between
-        // the neural outputs and the resulting identity.
-
-        return Identity.fromBytes(bytes);
-    }
-
-    private static double sigmoid(double value) {
-
-        // Numerically stable sigmoid.
-
-        if (value >= 0.0) {
-
-            return 1.0 / (1.0 + Math.exp(-value));
-        }
-
-        double exponential = Math.exp(value);
-
-        return exponential / (1.0 + exponential);
     }
 
     public synchronized double[] getWeights() {
@@ -295,7 +235,7 @@ public final class NeuralNetwork {
         return input;
     }
 
-    public synchronized Identity getOutput() {
+    public synchronized T getOutput() {
 
         return output;
     }
@@ -308,7 +248,7 @@ public final class NeuralNetwork {
     @Override
     public String toString() {
 
-        return "NeuralNetwork"
+        return getClass().getSimpleName()
                 + Arrays.toString(layers);
     }
 }
