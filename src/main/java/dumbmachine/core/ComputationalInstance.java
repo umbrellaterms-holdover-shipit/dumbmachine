@@ -176,7 +176,7 @@ public final class ComputationalInstance implements AutoCloseable {
         synchronized (lifecycle) {
             if (disposed) throw new IllegalStateException("Instance removed");
             publish(value);
-            status = "Published";
+            status = Saturation.is(publication.value()) ? "Published (saturated)" : "Published";
         }
     }
 
@@ -279,15 +279,20 @@ public final class ComputationalInstance implements AutoCloseable {
                     status = "Executing";
                     if (network != null) {
                         executeNetwork();
+                    } else if (program != null) {
+                        var result = executeGrammar();
+                        publishAttempt(result.value(), result.succeeded() ? null : result.outcome() + ": " + result.message());
                     } else {
-                        Object output = program != null ? executeGrammar() : executeCompositor();
-                        publishIfRunning(output);
+                        publishAttempt(executeCompositor(), null);
                     }
-                    if (requested && !Thread.currentThread().isInterrupted()) status = "Running";
-                } catch (Waiting unavailable) {
-                    status = "Waiting: " + unavailable.getMessage();
-                } catch (RuntimeException error) {
-                    status = "Error: " + message(error);
+                } catch (RuntimeException | StackOverflowError error) {
+                    if (validInterval) {
+                        publishAttempt(Saturation.forType(outputType), message(error));
+                    } else {
+                        // An invalid/unbound scheduling interval is not an
+                        // execution attempt. Retry scheduling without firing.
+                        status = "Waiting: " + message(error);
+                    }
                 } finally {
                     executing = false;
                 }
@@ -342,7 +347,7 @@ public final class ComputationalInstance implements AutoCloseable {
     }
 
     private long intervalMillis() {
-        double value = ((Number) required(INTERVAL)).doubleValue();
+        double value = Saturation.asDouble((Number) required(INTERVAL));
         if (!Double.isFinite(value) || value <= 0.0 || value >= Long.MAX_VALUE / 1_000_000.0) {
             throw new Waiting(INTERVAL + " must be positive and representable");
         }
@@ -350,11 +355,8 @@ public final class ComputationalInstance implements AutoCloseable {
     }
 
     private void executeNetwork() {
-        Identity stimulus = (Identity) required(STIMULUS);
-
         synchronized (modelLock) {
             if (!requested || Thread.currentThread().isInterrupted()) return;
-            network.stimulate(stimulus);
 
             // A perturbed firing belongs to a single pair even if the stimulus
             // changes between observations. Do not restart on rewiring.
@@ -375,14 +377,17 @@ public final class ComputationalInstance implements AutoCloseable {
             }
 
             try {
-                Object value = network.fire();
-                if (!outputType.accepts(value)) {
-                    trainer.stop();
-                    resetSamples();
-                    learningStatus = "Non-finite output; unfinished perturbation discarded";
-                    throw new IllegalStateException("Network produced a non-finite output");
+                Object value;
+                String failure;
+                try {
+                    network.stimulate((Identity) required(STIMULUS));
+                    value = network.fire();
+                    failure = network.getLastFailure();
+                } catch (RuntimeException error) {
+                    value = Saturation.forType(outputType);
+                    failure = message(error);
                 }
-                boolean published = publishIfRunning(value);
+                boolean published = publishAttempt(value, failure);
                 if (published && learningEnabled && trainer.getPhase() != SPSA.Phase.IDLE) {
                     consumeLoss();
                 }
@@ -394,8 +399,7 @@ public final class ComputationalInstance implements AutoCloseable {
 
     private void consumeLoss() {
         try {
-            double loss = ((Number) required(LOSS)).doubleValue();
-            if (!Double.isFinite(loss)) throw new Waiting("Loss must be finite");
+            double loss = Saturation.asDouble((Number) required(LOSS));
             latestLoss = loss;
 
             // Sample the rate when it is actually needed by a weight update.
@@ -404,23 +408,23 @@ public final class ComputationalInstance implements AutoCloseable {
                 trainer.setLearningRate(rate);
                 appliedRate = rate;
             }
-            // An arithmetic mean without a potentially overflowing sum.
-            double nextMean = meanLoss * ((double) samples / (samples + 1))
-                    + loss / (samples + 1);
-            if (!Double.isFinite(nextMean)) throw new Waiting("Mean loss is not representable");
-            meanLoss = nextMean;
+            // Decode saturation before averaging; equal saturated samples
+            // remain exactly MAX, and no sum of huge losses can overflow.
+            meanLoss = Saturation.mean(meanLoss, samples, loss);
             samples++;
-            learningStatus = "Observing";
+            learningStatus = trainer.getLastUpdateFailure() == null ? "Observing"
+                    : "Observing; last update failed: " + trainer.getLastUpdateFailure();
             if (samples >= samplesPerPhase) {
                 trainer.observeLossAndPauseAfterIteration(meanLoss);
                 resetSamples();
                 if (trainer.getPhase() == SPSA.Phase.IDLE) {
-                    learningStatus = "Pair committed";
+                    learningStatus = trainer.getLastUpdateFailure() == null
+                            ? "Pair committed" : "Update failed: " + trainer.getLastUpdateFailure();
                 }
             }
         } catch (Waiting unavailable) {
-            // Firing continues. An absent, invalid, or stale loss is NOT
-            // replaced by zero. Stale finite publications may be read again.
+            // Firing continues. A loss source that has never published is
+            // still absent; a published saturation is a valid numeric loss.
             learningStatus = unavailable.getMessage();
         } catch (RuntimeException error) {
             trainer.stop();
@@ -430,7 +434,7 @@ public final class ComputationalInstance implements AutoCloseable {
     }
 
     private double positiveParameter(String name) {
-        double value = ((Number) required(name)).doubleValue();
+        double value = Saturation.asDouble((Number) required(name));
         if (!Double.isFinite(value) || value <= 0.0) {
             throw new Waiting(name + " must be positive and finite");
         }
@@ -450,22 +454,10 @@ public final class ComputationalInstance implements AutoCloseable {
                 appliedRate, appliedPerturbation, learningStatus);
     }
 
-    private Number executeGrammar() {
-        String[] missing = {null};
-        var result = program.execute(index -> {
-            try {
-                return (Number) required(slot(index));
-            } catch (Waiting unavailable) {
-                missing[0] = unavailable.getMessage();
-                throw unavailable;
-            }
-        }, limits);
+    private GrammarExecutor.Result executeGrammar() {
+        var result = program.execute(index -> (Number) required(slot(index)), limits);
         lastExecution = result;
-        if (missing[0] != null) throw new Waiting(missing[0]);
-        if (!result.succeeded()) {
-            throw new IllegalStateException(result.outcome() + ": " + result.message());
-        }
-        return result.value();
+        return result;
     }
 
     private Identity executeCompositor() {
@@ -476,11 +468,13 @@ public final class ComputationalInstance implements AutoCloseable {
         return compositor.compose(inputs);
     }
 
-    private boolean publishIfRunning(Object output) {
+    private boolean publishAttempt(Object output, String failure) {
         synchronized (lifecycle) {
             if (!requested || disposed || Thread.currentThread().isInterrupted()) return false;
             if (!outputType.accepts(output)) throw new IllegalArgumentException("Invalid publication");
             publish(output);
+            status = failure != null ? "Saturated: " + failure
+                    : Saturation.is(publication.value()) ? "Running (saturated)" : "Running";
             return true;
         }
     }
@@ -489,6 +483,7 @@ public final class ComputationalInstance implements AutoCloseable {
     private void publish(Object output) {
         long now = System.nanoTime();
         long sequence = firings() + 1;
+        if (outputType == OutputType.SCALAR) output = Saturation.encodeScalar((Number) output);
         publication = new Publication(output, sequence, now);
         if (!isConstant() && now - rateStart >= 1_000_000_000L) {
             firingRate = (sequence - rateFirings) * 1_000_000_000.0 / (now - rateStart);

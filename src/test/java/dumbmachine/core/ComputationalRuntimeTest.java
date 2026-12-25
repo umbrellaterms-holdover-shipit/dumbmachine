@@ -126,11 +126,10 @@ class ComputationalRuntimeTest {
             bind(composite, slot(1), sa);
 
             composite.start();
-            await(() -> composite.status().contains("Slot 2"));
-            assertNull(composite.output());
+            await(() -> composite.status().contains("Slot 2") && composite.firings() > 0);
+            assertEquals(Saturation.IDENTITY, composite.output());
             bind(composite, slot(2), sa);
-            await(() -> composite.output() != null);
-            assertEquals(Identity.combine(List.of(a, b, a)), composite.output());
+            await(() -> Identity.combine(List.of(a, b, a)).equals(composite.output()));
 
             bind(composite, slot(0), sa);
             await(() -> Identity.combine(List.of(a, a, a)).equals(composite.output()));
@@ -181,9 +180,9 @@ class ComputationalRuntimeTest {
 
             function.setLimits(new GrammarExecutor.Limits(100, 30));
             function.start();
-            await(() -> function.lastExecution() != null);
+            await(() -> function.lastExecution() != null && function.firings() >= 1);
             assertEquals(GrammarExecutor.Outcome.TIME_LIMIT, function.lastExecution().outcome());
-            assertNull(function.output());
+            assertTrue(Saturation.isScalar(function.output()));
             function.stop();
             await(() -> function.status().equals("Stopped"));
 
@@ -194,9 +193,8 @@ class ComputationalRuntimeTest {
             delay.setConstant(1);
             function.start(); // while cancellation may still be unwinding
 
-            await(() -> function.output() != null);
-            assertEquals(BigInteger.valueOf(12), function.output());
-            assertEquals(1, function.firings(), "Cancelled execution must not publish");
+            await(() -> BigInteger.valueOf(12).equals(function.output()));
+            assertEquals(2, function.firings(), "Cancelled execution must not publish");
             function.stop();
             await(() -> !function.executing() && function.status().equals("Stopped"));
             assertEquals(BigInteger.valueOf(12), function.output(), "Stopping retains last publication");
@@ -216,11 +214,10 @@ class ComputationalRuntimeTest {
             bind(addOne, slot(0), addOne);
             bind(addOne, slot(1), one);
             addOne.start();
-            await(() -> addOne.status().contains("has not published"));
-            assertNull(addOne.output());
+            await(() -> Saturation.isScalar(addOne.output()));
 
             bind(addOne, slot(0), seed);
-            await(() -> addOne.output() != null);
+            await(() -> BigInteger.valueOf(5).equals(addOne.output()));
             bind(addOne, slot(0), addOne);
             await(() -> ((Number) addOne.output()).intValue() >= 8);
             assertTrue(addOne.firings() >= 4);
@@ -311,8 +308,7 @@ class ComputationalRuntimeTest {
             bind(receiver, slot(0), function);
             runtime.startAll();
 
-            await(() -> receiver.output() != null && neural.output() != null);
-            assertEquals(BigInteger.TEN, receiver.output());
+            await(() -> BigInteger.TEN.equals(receiver.output()) && neural.output() != null);
             assertInstanceOf(Double.class, neural.output());
             bind(receiver, slot(0), neural);
             await(() -> neural.id().equals(receiver.port(slot(0)).lastRead().source()));

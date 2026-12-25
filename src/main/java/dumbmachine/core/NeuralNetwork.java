@@ -21,6 +21,7 @@ public abstract class NeuralNetwork<T> {
     private T output;
 
     private long firings;
+    private String lastFailure;
 
     protected NeuralNetwork(int outputSize, int... hiddenLayers) {
 
@@ -124,10 +125,21 @@ public abstract class NeuralNetwork<T> {
     }
 
     public synchronized T evaluate(Identity identity) {
-        return decodeOutput(forward(identity));
+        try {
+            T result = decodeOutput(forward(identity));
+            lastFailure = null;
+            return result;
+        } catch (RuntimeException failure) {
+            lastFailure = failure.getMessage() == null ? failure.getClass().getSimpleName() : failure.getMessage();
+            return saturationOutput();
+        }
     }
 
+    public synchronized String getLastFailure() { return lastFailure; }
+
     protected abstract T decodeOutput(double[] outputs);
+
+    protected abstract T saturationOutput();
 
     /** Hidden layers use tanh; the output layer returns unactivated values. */
     protected final synchronized double[] forward(Identity identity) {
@@ -169,6 +181,10 @@ public abstract class NeuralNetwork<T> {
 
                     sum += previous[i]
                             * weights[offset++];
+                }
+
+                if (!Double.isFinite(sum)) {
+                    throw new ArithmeticException("Non-finite activation at layer " + layer + ", neuron " + neuron);
                 }
 
                 current[neuron] = outputLayer

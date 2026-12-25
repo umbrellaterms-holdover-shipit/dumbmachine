@@ -12,8 +12,8 @@ public enum OutputType {
                     || value instanceof java.math.BigDecimal
                     || value instanceof Byte || value instanceof Short
                     || value instanceof Integer || value instanceof Long
-                    || (value instanceof Double d && Double.isFinite(d))
-                    || (value instanceof Float f && Float.isFinite(f));
+                    || (value instanceof Double)
+                    || (value instanceof Float);
         };
     }
 }

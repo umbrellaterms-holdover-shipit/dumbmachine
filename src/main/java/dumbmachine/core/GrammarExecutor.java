@@ -212,6 +212,9 @@ public final class GrammarExecutor {
                     "Slot " + slot + " has no value"
             );
 
+            // Decode the wire representation before converting to an integer
+            // or decimal. Saturation is a real numeric operand, not a NaN.
+            value = Saturation.decode(value);
             checkNumeric(value);
             check();
 
@@ -314,7 +317,7 @@ public final class GrammarExecutor {
 
             return new Result(
                     outcome,
-                    value,
+                    outcome == Outcome.RETURNED ? Saturation.encodeScalar(value) : Saturation.SCALAR,
                     operations,
                     elapsedNanos(),
                     message
@@ -365,6 +368,10 @@ public final class GrammarExecutor {
                     );
                 }
 
+                if (Saturation.exceedsScalarRange(result)) {
+                    return context.result(Outcome.NUMERIC_LIMIT, null, "Scalar output exceeds representable range");
+                }
+
                 return context.result(
                         Outcome.RETURNED,
                         result,
@@ -389,7 +396,7 @@ public final class GrammarExecutor {
                         "Execution interrupted"
                 );
 
-            } catch (RuntimeException error) {
+            } catch (RuntimeException | StackOverflowError error) {
 
                 String message = error.getMessage();
 
@@ -423,21 +430,13 @@ public final class GrammarExecutor {
                     DEFAULT_LIMITS
             );
 
-            if (result.succeeded()) {
-                return result.value();
-            }
-
             if (result.outcome() == Outcome.CANCELLED) {
                 throw new InterruptedException(
                         result.message()
                 );
             }
 
-            throw new IllegalStateException(
-                    result.outcome()
-                            + ": "
-                            + result.message()
-            );
+            return result.value();
         }
 
         public int getSlotCount() {

@@ -2,6 +2,7 @@
 package dumbmachine.ui.labs;
 
 import dumbmachine.core.Grammar;
+import dumbmachine.core.Saturation;
 import dumbmachine.core.GrammarToken;
 import dumbmachine.core.GrammarValidator;
 import dumbmachine.core.GrammarExecutor;
@@ -171,6 +172,10 @@ public final class GrammarLab
         }
 
         private Number parse(String text) {
+
+            if (text.strip().equalsIgnoreCase("NaN") || text.strip().equalsIgnoreCase("saturation")) {
+                return Saturation.SCALAR;
+            }
 
             if (declaration ==
                     GrammarToken.DECLARE_INTEGER) {
@@ -1113,8 +1118,8 @@ public final class GrammarLab
                     );
 
                     executionOutput.setText(
-                            result.value() == null
-                                    ? result.message()
+                            Saturation.is(result.value())
+                                    ? "SATURATION (0xffffffffffffffff)\n" + result.message()
                                     : result.value().toString()
                     );
 

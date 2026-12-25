@@ -2,6 +2,8 @@
 package dumbmachine.core;
 
 import java.util.Random;
+import java.math.BigDecimal;
+import java.math.MathContext;
 
 public final class SPSA {
 
@@ -23,6 +25,7 @@ public final class SPSA {
     private double positiveLoss = Double.NaN;
     private double negativeLoss = Double.NaN;
     private double lastGradientMagnitude = Double.NaN;
+    private String lastUpdateFailure;
 
     private Phase phase = Phase.IDLE;
 
@@ -87,11 +90,7 @@ public final class SPSA {
     }
 
     private void observeLoss(double loss, boolean continueImmediately) {
-        if (!Double.isFinite(loss)) {
-            throw new IllegalArgumentException(
-                    "Loss must be finite"
-            );
-        }
+        loss = Saturation.asDouble(loss);
 
         if (phase == Phase.IDLE) {
             throw new IllegalStateException(
@@ -113,10 +112,16 @@ public final class SPSA {
             case NEGATIVE -> {
                 negativeLoss = loss;
 
-                updateWeights();
-
-                iterations++;
-
+                try {
+                    updateWeights();
+                    iterations++;
+                    lastUpdateFailure = null;
+                } catch (ArithmeticException | IllegalArgumentException failure) {
+                    // A genuinely unrepresentable weight update cannot be
+                    // committed. Keep the baseline and try the next pair.
+                    network.setWeights(baseline);
+                    lastUpdateFailure = failure.getMessage();
+                }
                 phase = Phase.IDLE;
                 baseline = null;
                 direction = null;
@@ -132,24 +137,49 @@ public final class SPSA {
     }
 
     private void updateWeights() {
-        double gradientScale =
-                (positiveLoss - negativeLoss)
-                        / (2.0 * perturbation);
+        double difference = positiveLoss - negativeLoss;
+        double denominator = 2.0 * perturbation;
+        double gradientScale = difference / denominator;
+        double step = learningRate * gradientScale;
+        BigDecimal wideStep = null;
 
-        double[] updated = new double[baseline.length];
-
-        for (int i = 0; i < updated.length; i++) {
-            double gradient = gradientScale * direction[i];
-
-            updated[i] = baseline[i]
-                    - learningRate * gradient;
+        // Keep the normal dense-network path cheap. Use wider intermediates
+        // only where the double formula overflowed/underflowed. In particular,
+        // MAX / (2*c) may overflow even though rate * MAX / (2*c) fits.
+        if (!Double.isFinite(difference) || !Double.isFinite(denominator)
+                || !Double.isFinite(gradientScale) || !Double.isFinite(step)
+                || (positiveLoss != negativeLoss && (gradientScale == 0 || step == 0))) {
+            BigDecimal wideDifference = BigDecimal.valueOf(positiveLoss).subtract(BigDecimal.valueOf(negativeLoss));
+            BigDecimal wideDenominator = BigDecimal.valueOf(perturbation).multiply(BigDecimal.valueOf(2));
+            var wideGradient = wideDifference.divide(wideDenominator, MathContext.DECIMAL128);
+            gradientScale = wideGradient.doubleValue();
+            wideStep = wideDifference.multiply(BigDecimal.valueOf(learningRate))
+                    .divide(wideDenominator, MathContext.DECIMAL128);
+            step = wideStep.doubleValue();
         }
 
+        double[] updated = new double[baseline.length];
+        for (int i = 0; i < updated.length; i++) {
+            double proposed = Math.fma(-step, direction[i], baseline[i]);
+            if (!Double.isFinite(proposed) && wideStep != null) {
+                // The scaled step alone can exceed MAX while its difference
+                // with a baseline still fits. Check the actual final weight.
+                proposed = BigDecimal.valueOf(baseline[i])
+                        .subtract(direction[i] > 0 ? wideStep : wideStep.negate()).doubleValue();
+            }
+            if (!Double.isFinite(proposed)) {
+                throw new ArithmeticException("Weight update exceeds finite scalar range");
+            }
+            updated[i] = proposed;
+        }
         network.setWeights(updated);
 
-        lastGradientMagnitude =
-                Math.abs(gradientScale)
-                        * Math.sqrt(direction.length);
+        lastGradientMagnitude = Saturation.encodeScalar(
+                Math.abs(gradientScale) * Math.sqrt(direction.length)).doubleValue();
+    }
+
+    public synchronized String getLastUpdateFailure() {
+        return lastUpdateFailure;
     }
 
     public synchronized void stop() {
@@ -167,12 +197,14 @@ public final class SPSA {
     }
 
     public synchronized void setLearningRate(double value) {
+        value = Saturation.asDouble(value);
         requirePositive(value, "Learning rate");
 
         learningRate = value;
     }
 
     public synchronized void setPerturbation(double value) {
+        value = Saturation.asDouble(value);
         requirePositive(value, "Perturbation");
 
         if (phase != Phase.IDLE) {

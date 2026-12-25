@@ -418,6 +418,7 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     }
 
     private static Number number(String text) {
+        if (text.strip().equalsIgnoreCase("NaN") || text.strip().equalsIgnoreCase("saturation")) return Saturation.SCALAR;
         return new BigDecimal(text.strip(), GrammarExecutor.PRECISION);
     }
 
@@ -886,9 +887,8 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
             return;
         }
         chartValue.setText(instance.name() + ": " + sample.output());
-        if (publication.sequence() != chartSequence && publication.value() instanceof Number n
-                && Double.isFinite(n.doubleValue())) {
-            history.append((System.nanoTime() - chartStart) / 1e9, n.doubleValue(), historyTab.isSelected());
+        if (publication.sequence() != chartSequence && publication.value() instanceof Number n) {
+            history.append((System.nanoTime() - chartStart) / 1e9, Saturation.asDouble(n), historyTab.isSelected());
             chartSequence = publication.sequence();
         }
     }
@@ -919,12 +919,14 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
 
     private static String format(Object output, String full) {
         if (output == null) return "Unavailable";
+        if (Saturation.is(output)) return "SATURATION";
         if (output instanceof Identity id) return id.hex().substring(0, 16) + "…";
         if (output instanceof Double value) return shortNumber(value);
         return full.length() > 48 ? full.substring(0, 45) + "…" : full;
     }
 
     private static String shortNumber(double value) {
+        if (Saturation.isCanonicalScalar(value) || value == Saturation.MAX) return "SATURATION";
         return Double.isFinite(value) ? String.format("%.5g", value) : "—";
     }
 

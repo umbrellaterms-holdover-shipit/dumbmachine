@@ -19,7 +19,8 @@ class GrammarNumericLimitTest {
             var result = assertTimeoutPreemptively(Duration.ofSeconds(2),
                     () -> program.execute(slot -> new BigDecimal(value), GrammarExecutor.DEFAULT_LIMITS));
             assertEquals(GrammarExecutor.Outcome.NUMERIC_LIMIT, result.outcome());
-            assertNull(result.value());
+            assertTrue(Saturation.isScalar(result.value()));
+            assertEquals(-1L, Double.doubleToRawLongBits(result.value().doubleValue()));
         }
     }
 

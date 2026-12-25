@@ -182,9 +182,10 @@ perturbation restarts on input changes).
 - Scalar networks and executable grammars publish scalars; identity networks and
   fixed-positive-arity compositors publish identities. A manual source publishes
   either type and its owner may replace its value. Grammars retain their existing
-  integer/decimal precision; network outputs are finite doubles. A compositor
-  hashes sorted, concatenated input identities, preserving repetition; an explicit
-  one-input compositor also hashes its input. A missing input prevents publication.
+  integer/decimal arithmetic within the scalar boundary; network outputs are doubles.
+  A compositor hashes sorted, concatenated input identities, preserving repetition;
+  an explicit one-input compositor also hashes its input. A failed attempt
+  publishes saturation in the corresponding output domain.
 - Definitions identify fixed structure (ordered grammar, network type and layer
   widths, compositor arity, manual-source type). Each instance has a distinct
   stable SHAKE256 identity generated from 42 random bytes. A port's address is
@@ -199,9 +200,10 @@ perturbation restarts on input changes).
   does not count as consumption; the port displays its last actual read.
 - Every executing instance uses one independently scheduled Java 21 virtual
   thread. A read cannot invoke a source. A stop interrupts a sleeping grammar;
-  a rapid restart waits for the old execution to finish. The previous successful
-  publication survives stopping or failed execution. Unseeded cycles can wait
-  forever; bootstrap using a genuine manual binding and then rewire. Intervals
+  a rapid restart waits for the old execution to finish. Stopping retains the most
+  recent publication. A failed execution publishes a new saturation value, even
+  if the previous value was saturated. An unseeded cycle may initially saturate
+  when a required data input has not published. Intervals
   read live before execution and again for the subsequent delay, rounding
   positive fractions up to whole milliseconds; missing, invalid or unrepresentable
   intervals wait and retry without firing. Very long sampled delays are
@@ -210,8 +212,9 @@ perturbation restarts on input changes).
 - A network fires independently of the availability of valid learning inputs.
   It samples a positive finite perturbation magnitude when a new SPSA pair
   begins, and the positive finite learning rate at the weight update. It reads
-  its latest finite loss after publishing, even if already consumed previously.
-  Missing/nonfinite loss and invalid settings prevent the corresponding learning
+  its latest loss after publishing, even if already consumed previously. A
+  saturated loss is interpreted as the maximum finite double. Missing loss
+  (no publication) and unusable settings prevent the corresponding learning
   operation, not the production of an invented loss. Observations per phase
   remain an operator experiment setting (default 10); grammar operation and
   time limits remain operator-controlled safety budgets.
@@ -254,9 +257,42 @@ their monitoring while hidden; existing computational runners continue.
 Both grammar laboratories expose a **numeric digit budget** (default 4096,
 configurable from 1 to 65536) in addition to the operation and time budgets.
 A grammar that exceeds the budget for integer magnitude or decimal
-precision/scale reports NUMERIC_LIMIT and retains its last successful output
+precision/scale reports NUMERIC_LIMIT and publishes saturation
 in the live runtime. The guard prevents runaway feedback from allocating
 unbounded integer or decimal representations in a single operation before
 the timeout can be checked. This is a resource limit, not silent clipping,
 wraparound, or a change to DECIMAL128 significant-digit precision. Sources
 remain globally eligible, including self-references.
+
+### Universal computational saturation
+
+A failed computational attempt publishes an ordinary value with every bit set:
+42 bytes of FF for an identity and the raw IEEE-754 double bits
+FFFFFFFFFFFFFFFF for a scalar. Any incoming NaN is canonicalized on publication.
+Saturation is not missing data, an assigned loss, an extra output type or a
+status port. An identity consisting of all ones is still an ordinary candidate
+in Hamming selection and an ordinary input to a compositor.
+
+Scalar consumers decode saturation as Double.MAX_VALUE (the decimal
+representation 1.7976931348623157E308 for integer/decimal grammar arithmetic).
+This positive boundary is reserved: it encodes back to saturation, as do results
+outside the signed scalar range. Grammar operations retain their existing integer
+and DECIMAL128 behavior and configured resource budgets before the final
+publication; arithmetic is not clamped at every operation. Subtracting two
+saturated operands can therefore return zero. Arithmetic errors, numerical
+limits, operation/time budgets and missing required data inputs all produce the
+same encoded failure value; detailed reasons remain available for inspection.
+An unavailable/invalid interval has not scheduled a computation, rather than
+failed one; a manual stop does not start a new publication. JVM-fatal errors
+remain outside the recoverable execution contract.
+
+SPSA consumes the decoded value in exactly the same way as any other loss.
+Means use a running weighted calculation; extreme gradients use wider decimal
+intermediates so a representable final weight update is not lost to intermediate
+double overflow. If the final proposed weights themselves cannot fit, the
+update is rejected atomically, the prior weights retained, and the next pair can
+be attempted. This is not a loss penalty or a restriction on wiring.
+The node graph and output readouts explicitly label saturation, and the Lab 5
+history plots the decoded numeric value. Earlier labs' JavaFX NumberAxis charts
+omit values of magnitude 1e100 or greater to avoid unsafe auto-ranging; these
+losses remain visible in the readouts and are fully consumed by the trainer.

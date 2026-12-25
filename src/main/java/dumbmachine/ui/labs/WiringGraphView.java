@@ -309,9 +309,10 @@ final class WiringGraphView extends Region {
         if (p == null || !visible(p.getX(), p.getY(), p.getX() + W, p.getY() + H)) return;
         double x = p.getX(), y = p.getY();
         boolean active = Objects.equals(node.id(), selected);
-        Color accent = node.constant() ? Color.web("#64748b")
+        boolean saturated = node.output().equals("SATURATION");
+        Color accent = saturated ? Color.web("#b45309") : node.constant() ? Color.web("#64748b")
                 : node.identity() ? Color.web("#6657ab") : Color.web("#177c83");
-        g.setFill(Color.WHITE);
+        g.setFill(saturated ? Color.web("#fff7ed") : Color.WHITE);
         g.fillRoundRect(x, y, W, H, 9, 9);
         g.setStroke(active ? Color.web("#2563eb") : accent);
         g.setLineWidth((active ? 2.7 : 1.1) / Math.max(zoom, .35));
@@ -326,7 +327,7 @@ final class WiringGraphView extends Region {
         g.setFont(Font.font(10.5));
         g.setFill(Color.web("#607086"));
         g.fillText(node.kind(), x + 13, y + 30, W - 24);
-        g.setFill(node.published() ? Color.web("#15364b") : Color.web("#a46720"));
+        g.setFill(saturated ? accent : node.published() ? Color.web("#15364b") : Color.web("#a46720"));
         g.setFont(Font.font(12));
         g.fillText(shorten(node.output(), 24), x + 13, y + 46, W - 24);
         g.setFill(Color.web("#64748b"));

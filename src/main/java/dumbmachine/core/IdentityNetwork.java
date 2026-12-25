@@ -25,8 +25,14 @@ public final class IdentityNetwork extends NeuralNetwork<Identity> {
     }
 
     @Override
+    protected Identity saturationOutput() { return Saturation.IDENTITY; }
+
+    @Override
     protected Identity decodeOutput(double[] logits) {
 
+        for (double logit : logits) {
+            if (!Double.isFinite(logit)) throw new ArithmeticException("Non-finite identity logit");
+        }
         double[] outputs = probabilities(logits);
         byte[] bytes = new byte[Identity.BYTES];
 

@@ -773,11 +773,7 @@ public final class ProbabilityField implements AutoCloseable {
             double loss
     ) {
 
-        if (!Double.isFinite(loss)) {
-
-            throw new IllegalArgumentException(
-                    "Loss must be finite.");
-        }
+        loss = Saturation.asDouble(loss);
 
         synchronized (lock) {
 
@@ -815,7 +811,8 @@ public final class ProbabilityField implements AutoCloseable {
             double loss
     ) {
 
-        participant.accumulatedLoss += loss;
+        participant.accumulatedLoss = Saturation.mean(participant.accumulatedLoss,
+                participant.accumulatedObservations, loss);
         participant.accumulatedObservations++;
 
         if (participant.accumulatedObservations <
@@ -824,9 +821,7 @@ public final class ProbabilityField implements AutoCloseable {
             return;
         }
 
-        double meanLoss =
-                participant.accumulatedLoss /
-                        participant.accumulatedObservations;
+        double meanLoss = participant.accumulatedLoss;
 
         participant.resetObservations();
 

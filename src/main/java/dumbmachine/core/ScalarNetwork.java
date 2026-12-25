@@ -10,7 +10,10 @@ public final class ScalarNetwork extends NeuralNetwork<Double> {
     }
 
     @Override
+    protected Double saturationOutput() { return Saturation.SCALAR; }
+
+    @Override
     protected Double decodeOutput(double[] outputs) {
-        return outputs[0];
+        return Saturation.encodeScalar(outputs[0]).doubleValue();
     }
 }

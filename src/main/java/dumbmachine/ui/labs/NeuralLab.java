@@ -7,6 +7,7 @@ import dumbmachine.core.Material;
 import dumbmachine.core.ScalarNetwork;
 import dumbmachine.core.NetworkRunner;
 import dumbmachine.core.SPSA;
+import dumbmachine.core.Saturation;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -352,6 +353,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         y.setForceZeroInRange(false);
 
         var chart = new LineChart<Number, Number>(x, y);
+        chart.setTitle("Loss history (extreme values in readout)");
 
         chart.setAnimated(false);
         chart.setCreateSymbols(false);
@@ -759,18 +761,9 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
                 return;
             }
 
-            double difference =
-                    output - association.target();
-
-            double loss = difference * difference;
-
-            if (!Double.isFinite(loss)) {
-                trainer.stop();
-                resetObservations();
-                return;
-            }
-
-            accumulatedLoss += loss;
+            double difference = Saturation.asDouble(output) - association.target();
+            double loss = Saturation.asDouble(difference * difference);
+            accumulatedLoss = Saturation.mean(accumulatedLoss, accumulatedObservations, loss);
 
             accumulatedObservations++;
 
@@ -784,8 +777,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
                 return;
             }
 
-            double meanLoss =
-                    accumulatedLoss / accumulatedObservations;
+            double meanLoss = accumulatedLoss;
 
             boolean completedIteration =
                     trainer.getPhase() == SPSA.Phase.NEGATIVE;
@@ -807,6 +799,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
     private void recordLoss(double loss) {
         SPSA.Phase phase = trainer.getPhase();
 
+        loss = Saturation.asDouble(loss);
         trainer.observeLoss(loss);
 
         latestLoss = loss;
@@ -864,6 +857,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
                             + " firings/sec"
                             + " | Total: " + network.getFirings()
                             + " | " + (running ? "Running" : "Stopped")
+                            + (network.getLastFailure() == null ? "" : " | " + network.getLastFailure())
             );
 
             trainingInfo.setText(
@@ -873,6 +867,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
                             + accumulatedObservations
                             + "/" + observationsPerPerturbation
                             + " | Latest loss: " + format(latestLoss)
+                            + (trainer.getLastUpdateFailure() == null ? "" : " | Update failed: " + trainer.getLastUpdateFailure())
             );
             stimulusInfo.setText(
                     "Current stimulus: "
@@ -887,13 +882,13 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
                 double output = network.evaluate(association.identity());
 
                 double difference =
-                        output - association.target();
+                        Saturation.asDouble(output) - association.target();
 
                 rows.add(new Observation(
                         association.label(),
                         association.target(),
                         output,
-                        difference * difference
+                        Saturation.encodeScalar(difference * difference).doubleValue()
                 ));
             }
 
@@ -909,9 +904,11 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
                 double mean =
                         positiveLoss / 2.0 + negativeLoss / 2.0;
 
-                lossSeries.getData().add(
-                        new XYChart.Data<>(iteration, mean)
-                );
+                // JavaFX NumberAxis cannot safely auto-range near MAX.
+                // The loss readout still reports the exact decoded observation.
+                if (Math.abs(mean) < 1e100) {
+                    lossSeries.getData().add(new XYChart.Data<>(iteration, mean));
+                }
 
                 while (lossSeries.getData().size()
                         > MAX_CHART_POINTS) {
@@ -963,6 +960,7 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
     }
 
     private static String format(double value) {
+        if (Saturation.isCanonicalScalar(value) || value == Saturation.MAX) return "SATURATION";
         return Double.isFinite(value)
                 ? String.format("%.5g", value)
                 : Double.toString(value);

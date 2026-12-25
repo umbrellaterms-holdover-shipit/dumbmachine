@@ -4,6 +4,7 @@ package dumbmachine.ui.labs;
 import dumbmachine.core.Identity;
 import dumbmachine.core.IdentityGraph;
 import dumbmachine.core.ProbabilityField;
+import dumbmachine.core.Saturation;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -163,7 +164,7 @@ public final class ProbabilityFieldLab
         lossChart.setAnimated(false);
         lossChart.setCreateSymbols(false);
         lossChart.setLegendVisible(true);
-        lossChart.setTitle("Learning");
+        lossChart.setTitle("Learning (extreme losses in readout)");
 
         configureIdentityControls();
         configureOverview();
@@ -684,6 +685,7 @@ public final class ProbabilityFieldLab
             return "None";
         }
 
+        if (Saturation.is(identity)) return "SATURATION";
         String label = identityLabels.get(identity);
 
         if (label == null || label.isBlank()) {
@@ -702,6 +704,7 @@ public final class ProbabilityFieldLab
             return "None";
         }
 
+        if (Saturation.is(identity)) return "SATURATION\n" + identity.hex();
         String label = identityLabels.get(identity);
 
         if (label == null || label.isBlank()) {
@@ -1488,11 +1491,11 @@ public final class ProbabilityFieldLab
 
         double mean =
 
-                (snapshot.positiveLoss()
-                        + snapshot.negativeLoss()) / 2.0;
+                snapshot.positiveLoss() / 2.0 + snapshot.negativeLoss() / 2.0;
 
-        series.getData().add(
-                new XYChart.Data<>(iteration, mean));
+        if (Math.abs(mean) < 1e100) {
+            series.getData().add(new XYChart.Data<>(iteration, mean));
+        }
 
         while (series.getData().size() > MAX_CHART_POINTS) {
 
@@ -1514,6 +1517,7 @@ public final class ProbabilityFieldLab
 
     private String format(double value) {
 
+        if (Saturation.isCanonicalScalar(value) || value == Saturation.MAX) return "SATURATION";
         return Double.isFinite(value)
                 ? String.format("%.6g", value)
                 : "-";
