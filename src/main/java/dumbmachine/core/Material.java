@@ -1,96 +1,43 @@
 package dumbmachine.core;
 
 import ai.djl.huggingface.tokenizers.HuggingFaceTokenizer;
-import ai.djl.huggingface.tokenizers.Encoding;
-import ai.djl.huggingface.tokenizers.jni.CharSpan;
-
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
-public class Material {
-
+/** Byte encodings are explicit; identity never implies semantic similarity. */
+public final class Material implements AutoCloseable {
+    public record Token(int position, long vocabularyId, String surface, Identity identity) {}
     private final HuggingFaceTokenizer tokenizer;
 
-    public record Span(int start, int end) {}
-
-    public Material() throws Exception {
-
-        tokenizer = HuggingFaceTokenizer.newInstance(
-                Path.of("data/tokenizer.json")
-        );
+    public Material(Path tokenizerFile) throws Exception {
+        tokenizer = HuggingFaceTokenizer.newInstance(tokenizerFile);
     }
 
-    public Encoding tokenize(String text) {
-        return tokenizer.encode(text);
-    }
-
-    public String decode(long[] tokens) {
-        return tokenizer.decode(tokens, false);
-    }
-
-    public Span getSpan(
-            String text,
-            Encoding encoding,
-            int position
-    ) {
-
-        CharSpan[] spans = encoding.getCharTokenSpans();
-
-        if (spans == null ||
-                position < 0 ||
-                position >= spans.length ||
-                spans[position] == null) {
-            return null;
+    public List<Token> tokenize(String text) {
+        var encoding = tokenizer.encode(text);
+        String[] surfaces = encoding.getTokens();
+        long[] ids = encoding.getIds();
+        var result = new ArrayList<Token>();
+        for (int i = 0; i < surfaces.length; i++) {
+            result.add(new Token(i, ids[i], surfaces[i], Identity.hash(text(surfaces[i]))));
         }
-
-        int start = text.offsetByCodePoints(
-                0, spans[position].getStart());
-
-        int end = text.offsetByCodePoints(
-                0, spans[position].getEnd());
-
-        return start < end ? new Span(start, end) : null;
+        return List.copyOf(result);
     }
 
-    public String substitute(
-            Encoding encoding,
-            int position,
-            String replacement
-    ) {
-
-        long[] tokens = encoding.getIds();
-
-        if (position < 0 || position >= tokens.length) {
-            return null;
-        }
-
-        long[] inserted = tokenize(replacement).getIds();
-
-        long[] result = new long[
-                tokens.length - 1 + inserted.length
-                ];
-
-        System.arraycopy(
-                tokens, 0,
-                result, 0,
-                position
-        );
-
-        System.arraycopy(
-                inserted, 0,
-                result, position,
-                inserted.length
-        );
-
-        System.arraycopy(
-                tokens, position + 1,
-                result, position + inserted.length,
-                tokens.length - position - 1
-        );
-
-        return decode(result);
+    public static byte[] text(String value) {
+        return value.getBytes(StandardCharsets.UTF_8);
     }
 
-    public void close() {
-        tokenizer.close();
+    public static byte[] integer(int value) {
+        return ByteBuffer.allocate(Integer.BYTES).putInt(value).array();
     }
+
+    public static byte[] floating(float value) {
+        return ByteBuffer.allocate(Float.BYTES).putInt(Float.floatToRawIntBits(value)).array();
+    }
+
+    @Override public void close() { tokenizer.close(); }
 }

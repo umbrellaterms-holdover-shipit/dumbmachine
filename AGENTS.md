@@ -1,10 +1,16 @@
-# DumbMachine V5 — owner-led development
+# DumbMachine V6 — owner-led experiments
 
-V5 starts with a blank JavaFX window and the V4 build toolchain. The purpose is for the owner to understand and construct the machine while learning Java, not to receive another opaque full rewrite.
-
-- Follow the owner's current assignment. Do not implement the V4 mandate or autonomously add subsystems.
-- Treat V4 as a reference and parts bin; consult specific source code when requested, and transplant or rewrite only the functionality the owner chooses.
-- Prefer straightforward readable Java. Explain unfamiliar language constructs when asked. Do not add layers, frameworks, services, or scaffolding without a concrete need.
-- Keep the Maven wrapper, pinned JavaFX setup, and IntelliJ-friendly launcher working.
-- Do not erase or migrate any existing runtime data or modify other branches. No automatic paid inference.
-- Report what was actually verified; do not claim a successful build or GUI launch without running it.
+- Implement only the currently assigned experiment. README.md is the research plan,
+  not authorization to build all six laboratories.
+- Every experiment must give the owner something usable to manipulate and observe.
+  Report outcomes honestly, including negative results and limitations.
+- Prefer straightforward, readable Java. Do not add layers, frameworks or scaffolding
+  without a concrete experimental need.
+- Preserve the deliberate opacity of SHAKE256 identities; do not introduce semantic
+  embeddings or approximate identity matching. Preserve subword tokenization.
+- V6 is standalone. Do not bring CLIPS, LLM authoring or Ganglion back as dependencies.
+- Keep the Maven wrapper and IntelliJ-friendly JavaFX launcher working. No paid inference.
+- Do not erase, migrate or open earlier versions' runtime databases. V6 uses data/v6.
+  Do not modify other branches.
+- Distinguish source inspection, successful compilation, automated tests, and actual
+  GUI/runtime verification. Do not claim a check that was not run.
