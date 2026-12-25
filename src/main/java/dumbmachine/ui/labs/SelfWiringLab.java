@@ -5,9 +5,8 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.geometry.Insets;
-import javafx.scene.chart.LineChart;
-import javafx.scene.chart.NumberAxis;
-import javafx.scene.chart.XYChart;
+import javafx.application.Platform;
+import javafx.geometry.Orientation;
 import javafx.scene.control.*;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
@@ -22,6 +21,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Consumer;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static dumbmachine.core.ComputationalInstance.*;
 import static dumbmachine.core.GrammarToken.*;
@@ -35,7 +37,29 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     private final Label populationInfo = new Label();
     private final TableView<ComputationalInstance> populationTable = new TableView<>();
     private final TableView<Port> portsTable = new TableView<>();
-    private final Map<Port, Port.Reading> readings = new LinkedHashMap<>();
+    private final List<LiveColumn<ComputationalInstance>> instanceColumns = new ArrayList<>();
+    private final List<LiveColumn<Port>> portColumns = new ArrayList<>();
+    private final ExecutorService commands = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "wiring-lab-commands"); t.setDaemon(true); return t;
+    });
+    private final ScheduledExecutorService sampler = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "wiring-lab-telemetry"); t.setDaemon(true); return t;
+    });
+    private volatile boolean monitoring, closed;
+    private boolean busy, stopQueued;
+    private boolean fitNextGraph;
+    private final AtomicBoolean materialQueued = new AtomicBoolean();
+    private volatile ComputationalInstance observed;
+    private ComputationalInstance pendingConstantText;
+    private volatile Telemetry newest;
+    private Telemetry rendered;
+    private record InstanceSample(ComputationalInstance.Publication publication, String output, String full,
+                                  String status, String hz, String count, String iterations,
+                                  String details, String execution, String learning) {}
+    private record PortSample(Port.Reading live, String binding, String source, String value,
+                              String distance, String changes, String details) {}
+    private record Telemetry(Map<Identity, InstanceSample> instances, Map<Port, PortSample> ports,
+                             WiringGraphView.Graph graph, String count) {}
 
     private final ComboBox<Kind> kind = new ComboBox<>();
     private final TextField name = new TextField("Source");
@@ -65,6 +89,7 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     private final TextField sampleCount = new TextField("10");
     private final TextField operationLimit = new TextField("100000");
     private final TextField timeLimit = new TextField("5000");
+    private final TextField numericLimit = new TextField(Integer.toString(GrammarExecutor.DEFAULT_NUMERIC_DIGITS));
     private final VBox constantControls = new VBox(5);
     private final VBox networkControls = new VBox(5);
     private final VBox grammarLimitControls = new VBox(5);
@@ -79,7 +104,11 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     private final Button portAddress = action("Create port address constant", this::createPortAddressConstant);
 
     private final ComboBox<ComputationalInstance> chartSource = new ComboBox<>();
-    private final XYChart.Series<Number, Number> chartSeries = new XYChart.Series<>();
+    private final ScalarHistoryView history = new ScalarHistoryView();
+    private final WiringGraphView wiringGraph = new WiringGraphView(this::selectGraphNode);
+    private final Tab graphTab = new Tab("Node graph");
+    private final Tab tableTab = new Tab("Population table");
+    private final Tab historyTab = new Tab("Scalar history");
     private final Label chartValue = new Label("No scalar selected.");
     private long chartStart = System.nanoTime();
     private long chartSequence = -1;
@@ -102,23 +131,32 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         title.setStyle("-fx-font-size: 23px; -fx-font-weight: bold;");
         var header = new VBox(6, title, status, populationInfo,
                 buttons(action("Load subtraction experiment", this::loadExperiment),
-                        action("Start all", () -> { requireSeedComplete(); runtime.startAll(); report("Population started."); }),
-                        action("Stop all", () -> { cancelSeed(); runtime.stopAll(); report("Population stopped."); }),
+                        action("Start all", () -> { requireSeedComplete(); command("Starting population", runtime::startAll, "Population started."); }),
+                        action("Stop all", () -> { stopAll(); }),
                         action("Clear population", this::clearPopulation)));
         header.setPadding(new Insets(0, 0, 10, 0));
         setTop(header);
 
-        var split = new SplitPane(scroll(buildCreator()), scroll(buildInspector()));
+        var split = new SplitPane(scroll(buildCreator()), buildInspector());
         split.setDividerPositions(0.27);
         setCenter(split);
 
         refresh();
         monitor = new Timeline(new KeyFrame(Duration.millis(250), e -> {
             finishSeed();
-            updateTelemetry();
+            if (monitoring) updateTelemetry();
+            else if (pendingSeed == null) pauseMonitor();
         }));
         monitor.setCycleCount(Timeline.INDEFINITE);
-        monitor.play();
+        sampler.scheduleWithFixedDelay(this::sampleTelemetry, 0, 250, TimeUnit.MILLISECONDS);
+    }
+
+    private void pauseMonitor() { monitor.pause(); }
+
+    public void setMonitoring(boolean visible) {
+        monitoring = visible;
+        if (visible) monitor.play();
+        else if (pendingSeed == null) pauseMonitor();
     }
 
     private VBox buildCreator() {
@@ -157,8 +195,8 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
                         action("Refresh registered material", this::refresh)),
                 new Separator(),
                 heading("Instance controls"),
-                buttons(action("Start selected", () -> { requireSeedComplete(); selected().start(); }),
-                        action("Stop selected", () -> { cancelSeed(); selected().stop(); })),
+                buttons(action("Start selected", () -> { requireSeedComplete(); var i = selected(); command("Starting " + i.name(), i::start, "Started " + i.name()); }),
+                        action("Stop selected", () -> { cancelSeed(); var i = selected(); command("Stopping " + i.name(), i::stop, "Stopped " + i.name()); })),
                 buttons(action("Remove selected", this::removeSelected),
                         action("Create address constant", this::createAddressConstant)),
                 new Separator(),
@@ -174,20 +212,25 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
 
         networkControls.getChildren().setAll(
                 heading("Network learning"),
-                buttons(action("Enable", () -> selected().setLearningEnabled(true)),
-                        action("Disable", () -> selected().setLearningEnabled(false))),
+                buttons(action("Enable", () -> changeSelected(i -> i.setLearningEnabled(true), "Learning enabled")),
+                        action("Disable", () -> changeSelected(i -> i.setLearningEnabled(false), "Learning disabled"))),
                 field("Observations per phase", sampleCount),
-                action("Apply observation count", () ->
-                        selected().setSamplesPerPhase(Integer.parseInt(sampleCount.getText().strip()))),
-                action("Randomize weights", () -> selected().randomizeWeights()));
+                action("Apply observation count", () -> {
+                    int count = Integer.parseInt(sampleCount.getText().strip());
+                    changeSelected(i -> i.setSamplesPerPhase(count), "Observation count updated");
+                }),
+                action("Randomize weights", () -> changeSelected(ComputationalInstance::randomizeWeights, "Weights randomized")));
 
         grammarLimitControls.getChildren().setAll(
                 heading("Grammar execution limits"),
                 field("Maximum operations", operationLimit),
                 field("Timeout (ms)", timeLimit),
-                action("Apply limits", () -> selected().setLimits(new GrammarExecutor.Limits(
-                        Long.parseLong(operationLimit.getText().strip()),
-                        Long.parseLong(timeLimit.getText().strip())))));
+                field("Maximum numeric digits", numericLimit),
+                action("Apply limits", () -> {
+                    var limits = new GrammarExecutor.Limits(Long.parseLong(operationLimit.getText().strip()),
+                            Long.parseLong(timeLimit.getText().strip()), Integer.parseInt(numericLimit.getText().strip()));
+                    changeSelected(i -> i.setLimits(limits), "Execution limits updated");
+                }));
 
         show(constantControls, false);
         show(networkControls, false);
@@ -195,16 +238,15 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         return panel;
     }
 
-    private VBox buildInspector() {
+    private SplitPane buildInspector() {
         populationTable.getColumns().setAll(
-                column("Name", ComputationalInstance::name, 130),
-                column("Type", i -> label(i.kind()), 113),
-                column("Published output", i -> format(i.output()), 150),
-                column("State", ComputationalInstance::status, 170),
-                column("Hz", i -> i.isConstant() ? "—" : shortNumber(i.firingsPerSecond()), 65),
-                column("Publications", i -> Long.toString(i.firings()), 90),
-                column("Iterations", i -> i.learning() == null
-                        ? "—" : Long.toString(i.learning().iterations()), 85)
+                column(instanceColumns, "Name", ComputationalInstance::name, 130),
+                column(instanceColumns, "Type", i -> label(i.kind()), 113),
+                column(instanceColumns, "Published output", i -> sampled(i, InstanceSample::output), 150),
+                column(instanceColumns, "State", i -> sampled(i, InstanceSample::status), 170),
+                column(instanceColumns, "Hz", i -> sampled(i, InstanceSample::hz), 65),
+                column(instanceColumns, "Publications", i -> sampled(i, InstanceSample::count), 90),
+                column(instanceColumns, "Iterations", i -> sampled(i, InstanceSample::iterations), 85)
         );
         populationTable.setPrefHeight(172);
         populationTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
@@ -219,20 +261,23 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         ids.setVgap(5);
         ids.addRow(0, new Label("Instance ID"), instanceId, action("Copy", () -> copy(instanceId.getText())));
         ids.addRow(1, new Label("Definition ID"), definitionId, action("Copy", () -> copy(definitionId.getText())));
-        ids.addRow(2, new Label("Output"), publishedOutput, action("Copy", () -> copy(publishedOutput.getText())));
+        ids.addRow(2, new Label("Output"), publishedOutput, action("Copy", () -> {
+            var instance = selected();
+            var sample = rendered == null ? null : rendered.instances().get(instance.id());
+            if (sample != null) copy(sample.full());
+        }));
         GridPane.setHgrow(publishedOutput, Priority.ALWAYS);
         GridPane.setHgrow(instanceId, Priority.ALWAYS);
         GridPane.setHgrow(definitionId, Priority.ALWAYS);
 
         portsTable.getColumns().setAll(
-                column("Port", Port::name, 120),
-                column("Type", p -> p.type().toString(), 80),
-                column("Binding", p -> describeBinding(p.binding()), 135),
-                column("Resolved source", p -> sourceName(reading(p).source()), 135),
-                column("Live value", p -> format(reading(p).value()), 110),
-                column("Distance", p -> reading(p).distance() < 0
-                        ? "—" : Integer.toString(reading(p).distance()), 70),
-                column("Changes", p -> Long.toString(p.selectionChanges()), 75)
+                column(portColumns, "Port", Port::name, 120),
+                column(portColumns, "Type", p -> p.type().toString(), 80),
+                column(portColumns, "Binding", p -> describeBinding(p.binding()), 135),
+                column(portColumns, "Resolved source", p -> sampled(p, PortSample::source), 135),
+                column(portColumns, "Live value", p -> sampled(p, PortSample::value), 110),
+                column(portColumns, "Distance", p -> sampled(p, PortSample::distance), 70),
+                column(portColumns, "Changes", p -> sampled(p, PortSample::changes), 75)
         );
         portsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         portsTable.setPrefHeight(170);
@@ -256,18 +301,6 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
 
         chartSource.setMaxWidth(Double.MAX_VALUE);
         chartSource.valueProperty().addListener((obs, old, next) -> resetChart());
-        NumberAxis time = new NumberAxis();
-        time.setLabel("Seconds");
-        NumberAxis value = new NumberAxis();
-        value.setForceZeroInRange(false);
-        value.setLabel("Published scalar");
-        var chart = new LineChart<Number, Number>(time, value);
-        chart.setAnimated(false);
-        chart.setCreateSymbols(false);
-        chart.setLegendVisible(false);
-        chart.setPrefHeight(210);
-        chart.getData().add(chartSeries);
-
         var chartRow = new HBox(7, chartSource, action("Clear plot", this::resetChart));
         HBox.setHgrow(chartSource, Priority.ALWAYS);
 
@@ -278,18 +311,42 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         show(executionDetails, false);
         show(learningDetails, false);
 
-        var panel = new VBox(7,
-                heading("Global population"),
-                populationTable,
-                instanceDetails, executionDetails, learningDetails,
-                heading("Live ports"),
-                portsTable, bindingRow, portDetails,
-                addressPanel, portAddressPanel,
-                new Separator(),
-                heading("Scalar history"),
-                chartRow, chartValue, chart);
+        var selectedOnly = new CheckBox("Selected connections only");
+        selectedOnly.selectedProperty().addListener((o, a, b) -> wiringGraph.setFocusOnly(b));
+        var tools = buttons(action("Fit", wiringGraph::fit), action("Reset layout", wiringGraph::resetLayout),
+                action("Zoom +", () -> wiringGraph.zoom(1.25)), action("Zoom −", () -> wiringGraph.zoom(0.8)));
+        var legend = new Label("Solid gray: direct   ·   Teal: last consumed source   ·   Dashed amber: selector");
+        legend.setWrapText(true);
+        tools.getChildren().add(selectedOnly);
+        var graphPanel = new VBox(5, tools, legend, wiringGraph);
+        graphPanel.setPadding(new Insets(5));
+        VBox.setVgrow(wiringGraph, Priority.ALWAYS);
+        var chartPanel = new VBox(6, chartRow, chartValue, history);
+        chartPanel.setPadding(new Insets(5));
+        VBox.setVgrow(history, Priority.ALWAYS);
+        graphTab.setContent(graphPanel);
+        tableTab.setContent(populationTable);
+        historyTab.setContent(chartPanel);
+        var views = new TabPane(graphTab, tableTab, historyTab);
+        views.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+        views.getSelectionModel().selectedItemProperty().addListener((o, a, b) -> {
+            if (b == graphTab && rendered != null) wiringGraph.setGraph(rendered.graph());
+            if (b == tableTab) instanceColumns.forEach(LiveColumn::update);
+            if (b == historyTab) history.redraw();
+        });
+        var panel = new VBox(7, instanceDetails, executionDetails, learningDetails,
+                heading("Live ports"), portsTable, bindingRow, portDetails, addressPanel, portAddressPanel);
         panel.setPadding(new Insets(6));
-        return panel;
+        var split = new SplitPane(views, scroll(panel));
+        split.setOrientation(Orientation.VERTICAL);
+        split.setDividerPositions(0.68);
+        return split;
+    }
+
+    private void selectGraphNode(Identity id) {
+        var instance = id == null ? null : runtime.population().get(id);
+        if (instance == null) populationTable.getSelectionModel().clearSelection();
+        else populationTable.getSelectionModel().select(instance);
     }
 
     private void configureCreator() {
@@ -320,34 +377,36 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         }
     }
 
-    private void createInstance() throws Exception {
-        String label = name.getText().strip();
-        ComputationalInstance instance = switch (kind.getValue()) {
-            case SCALAR_CONSTANT -> runtime.addScalarConstant(label, number(creationValue.getText()));
-            case IDENTITY_CONSTANT -> runtime.addIdentityConstant(label,
-                    material.getValue() == null ? identity(creationValue.getText()) : material.getValue().id());
-            case SCALAR_NETWORK -> runtime.addScalarNetwork(label, hiddenLayers());
-            case IDENTITY_NETWORK -> runtime.addIdentityNetwork(label, hiddenLayers());
-            case GRAMMAR -> runtime.addGrammar(label, loadGrammar());
-            case COMPOSITOR -> runtime.addCompositor(label, Integer.parseInt(creationValue.getText().strip()));
-        };
-        updatePopulation(instance);
-        refreshMaterial();
-        report("Created " + instance + ". Bind its ports before starting.");
+    private void createInstance() {
+        String label = name.getText().strip(), value = creationValue.getText(), tokens = grammarTokens.getText();
+        Kind type = kind.getValue();
+        Identity materialId = material.getValue() == null ? null : material.getValue().id();
+        Identity grammarId = registeredGrammar.getValue() == null ? null : registeredGrammar.getValue().id();
+        submit("Creating " + label, () -> switch (type) {
+            case SCALAR_CONSTANT -> runtime.addScalarConstant(label, number(value));
+            case IDENTITY_CONSTANT -> runtime.addIdentityConstant(label, materialId == null ? identity(value) : materialId);
+            case SCALAR_NETWORK -> runtime.addScalarNetwork(label, hiddenLayers(value));
+            case IDENTITY_NETWORK -> runtime.addIdentityNetwork(label, hiddenLayers(value));
+            case GRAMMAR -> runtime.addGrammar(label, loadGrammar(grammarId, tokens));
+            case COMPOSITOR -> runtime.addCompositor(label, Integer.parseInt(value.strip()));
+        }, instance -> {
+            updatePopulation(instance);
+            refreshMaterial();
+            report("Created " + instance + ". Bind its ports before starting.");
+        });
     }
 
-    private int[] hiddenLayers() {
-        String text = creationValue.getText().strip();
-        if (text.isEmpty()) return new int[0];
+    private int[] hiddenLayers(String text) {
+        if (text.isBlank()) return new int[0];
         return Arrays.stream(text.split(",")).map(String::strip).mapToInt(Integer::parseInt).toArray();
     }
 
-    private Grammar loadGrammar() throws Exception {
-        if (registeredGrammar.getValue() != null) {
-            return Grammar.fromBytes(Files.readAllBytes(graph.materialPath(registeredGrammar.getValue().id())));
+    private Grammar loadGrammar(Identity registered, String tokens) throws Exception {
+        if (registered != null) {
+            return Grammar.fromBytes(Files.readAllBytes(graph.materialPath(registered)));
         }
         var elements = new ArrayList<Grammar.Element>();
-        for (String part : grammarTokens.getText().strip().split("\\s+")) {
+        for (String part : tokens.strip().split("\\s+")) {
             if (part.startsWith("READ_SLOT(") && part.endsWith(")")) {
                 elements.add(new Grammar.Element(READ_SLOT,
                         Integer.parseInt(part.substring(10, part.length() - 1))));
@@ -368,35 +427,38 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     }
 
     private void publishConstant() {
-        var selected = selected();
-        selected.setConstant(selected.outputType() == OutputType.SCALAR
-                ? number(constantValue.getText()) : identity(constantValue.getText()));
-        report("Published value for " + selected.name());
+        var instance = selected();
+        pendingConstantText = null;
+        String text = constantValue.getText();
+        command("Publishing " + instance.name(), () -> instance.setConstant(instance.outputType() == OutputType.SCALAR
+                ? number(text) : identity(text)), "Published value for " + instance.name());
     }
 
     private void createAddressConstant() {
-        var selected = selected();
-        var address = runtime.addIdentityConstant("Address of " + selected.name(), selected.id());
-        updatePopulation(address);
-        refreshMaterial();
-        report("Published the instance identity as an ordinary identity source.");
+        var instance = selected();
+        createAddress("Address of " + instance.name(), instance.id());
     }
 
     private void createPortAddressConstant() {
         Port port = portsTable.getSelectionModel().getSelectedItem();
         if (port == null) throw new IllegalStateException("Select a port");
-        var address = runtime.addIdentityConstant("Address of " + selected().name() + " / " + port.name(), port.id());
-        updatePopulation(address);
-        refreshMaterial();
-        report("Published the port identity as an ordinary identity source.");
+        createAddress("Address of " + selected().name() + " / " + port.name(), port.id());
+    }
+
+    private void createAddress(String label, Identity id) {
+        submit("Creating address", () -> runtime.addIdentityConstant(label, id), address -> {
+            updatePopulation(address); refreshMaterial();
+            report("Published address as an ordinary identity source.");
+        });
     }
 
     private void removeSelected() {
         cancelSeed();
-        var selected = selected();
-        runtime.remove(selected.id());
-        updatePopulation(null);
-        report("Removed " + selected.name() + ". Direct bindings to it are now unavailable.");
+        var instance = selected();
+        submit("Removing " + instance.name(), () -> { runtime.remove(instance.id()); return null; }, unused -> {
+            updatePopulation(null);
+            report("Removed " + instance.name() + ". Direct bindings to it are now unavailable.");
+        });
     }
 
     private void clearPopulation() {
@@ -404,18 +466,28 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         if (!confirm("Remove all running instances and their learned weights from this lab? "
                 + "Registered definitions and other Lab 1 material will remain.")) return;
         cancelSeed();
-        runtime.clear();
-        updatePopulation(null);
-        resetChart();
-        report("Population cleared.");
+        submit("Clearing population", () -> { runtime.clear(); return null; }, unused -> {
+            updatePopulation(null); resetChart(); report("Population cleared.");
+        });
     }
 
     private void loadExperiment() {
-        if (!runtime.population().instances().isEmpty()) {
-            if (!confirm("Replace this lab's current population with the subtraction experiment?")) return;
-            cancelSeed();
-            runtime.clear();
-        }
+        if (!runtime.population().instances().isEmpty()
+                && !confirm("Replace this lab's current population with the subtraction experiment?")) return;
+        cancelSeed();
+        submit("Creating subtraction experiment", this::buildExperiment, seed -> {
+            pendingSeed = seed;
+            monitor.play();
+            updatePopulation(seed.a());
+            fitNextGraph = true;
+            chartSource.setValue(seed.loss());
+            resetChart(); refreshMaterial();
+            report("Seeding Subtract and Loss with real executions. Selectors will be wired when both publish.");
+        });
+    }
+
+    private Seed buildExperiment() {
+        runtime.clear();
         // Everything that affects computation is represented by ordinary sources.
         var values = new ArrayList<ComputationalInstance>();
         for (int i = 0; i <= 9; i++) values.add(runtime.addScalarConstant("Value " + i, i));
@@ -463,19 +535,14 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
             selector.setLearningEnabled(true);
         }
 
-        pendingSeed = new Seed(subtract, loss, a, b, values.get(2), values.get(1));
         subtract.start();
         loss.start();
-        updatePopulation(a);
-        chartSource.setValue(loss);
-        resetChart();
-        refreshMaterial();
-        report("Seeding Subtract and Loss with real executions. Selectors will be wired when both publish.");
+        return new Seed(subtract, loss, a, b, values.get(2), values.get(1));
     }
 
     private void finishSeed() {
         Seed seed = pendingSeed;
-        if (seed == null) return;
+        if (seed == null || busy) return;
         if (!new Port.Binding(Port.Mode.DIRECT, seed.initialA().id()).equals(seed.subtract().port(slot(0)).binding())
                 || !new Port.Binding(Port.Mode.DIRECT, seed.initialB().id()).equals(seed.subtract().port(slot(1)).binding())
                 || !seed.subtract().running() || !seed.loss().running()) {
@@ -485,19 +552,23 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         }
         if (seed.subtract().output() == null || seed.loss().output() == null) return;
         pendingSeed = null;
-        seed.subtract().stop();
-        seed.loss().stop();
-        seed.subtract().port(slot(0)).bindSelected(seed.a().id());
-        seed.subtract().port(slot(1)).bindSelected(seed.b().id());
-        var selectedPort = portsTable.getSelectionModel().getSelectedItem();
-        if (selectedPort != null) selectPort(selectedPort);
-        report("Experiment ready. Start all, then inspect Subtract's slots or change Target. "
-                + "Every scalar producer, including parameters and loss, is eligible.");
+        submit("Finishing experiment seeding", () -> {
+            seed.subtract().stop();
+            seed.loss().stop();
+            seed.subtract().port(slot(0)).bindSelected(seed.a().id());
+            seed.subtract().port(slot(1)).bindSelected(seed.b().id());
+            return null;
+        }, unused -> {
+            var selectedPort = portsTable.getSelectionModel().getSelectedItem();
+            if (selectedPort != null) selectPort(selectedPort);
+            report("Experiment ready. Start all, then inspect Subtract's slots or change Target. "
+                    + "Every scalar producer, including parameters and loss, is eligible.");
+        });
     }
 
     private void requireSeedComplete() {
         finishSeed();
-        if (pendingSeed != null) throw new IllegalStateException("Wait for the initial grammar publications.");
+        if (pendingSeed != null || busy) throw new IllegalStateException("Wait for the current operation to finish.");
     }
 
     private void cancelSeed() {
@@ -510,9 +581,12 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     }
 
     private void selectInstance(ComputationalInstance instance) {
-        readings.clear();
+        observed = instance;
+        pendingConstantText = null;
+        wiringGraph.select(instance == null ? null : instance.id());
         portsTable.getSelectionModel().clearSelection();
         portsTable.getItems().setAll(instance == null ? List.of() : instance.ports());
+        portColumns.forEach(c -> c.retain(portsTable.getItems()));
         selectPort(null);
 
         show(constantControls, instance != null && instance.isConstant());
@@ -521,7 +595,7 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
 
         instanceId.setText(instance == null ? "" : instance.id().hex());
         definitionId.setText(instance == null ? "" : instance.definition().hex());
-        publishedOutput.setText(instance == null || instance.output() == null ? "" : instance.output().toString());
+        publishedOutput.setText(instance == null ? "" : sampled(instance, InstanceSample::full));
         if (instance == null) {
             instanceDetails.setText("Select a computational instance.");
             executionDetails.setText("");
@@ -532,12 +606,17 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         }
         if (instance.isConstant()) {
             constantValue.setText(instance.output() instanceof Identity id
-                    ? "hex:" + id.hex() : String.valueOf(instance.output()));
+                    ? "hex:" + id.hex() : sampled(instance, InstanceSample::full));
+            if (instance.outputType() == OutputType.SCALAR && constantValue.getText().equals("—")) {
+                constantValue.clear();
+                pendingConstantText = instance;
+            }
         }
         if (instance.isNetwork()) sampleCount.setText(Integer.toString(instance.learning().samplesPerPhase()));
         if (instance.kind() == Kind.GRAMMAR) {
             operationLimit.setText(Long.toString(instance.limits().maxOperations()));
             timeLimit.setText(Long.toString(instance.limits().timeoutMillis()));
+            numericLimit.setText(Integer.toString(instance.limits().maxNumericDigits()));
         }
         updateTelemetry();
     }
@@ -556,6 +635,7 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         bindingMode.setValue(port.binding().mode());
         updateBindingChoices(port.binding().source());
         updatePortDetails(port);
+        portColumns.forEach(LiveColumn::update);
     }
 
     private void updateBindingChoices(Identity preferred) {
@@ -582,6 +662,7 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     private void applyBinding() {
         Port port = portsTable.getSelectionModel().getSelectedItem();
         if (port == null) throw new IllegalStateException("Select a port");
+        if (busy || stopQueued) throw new IllegalStateException("Wait for the current operation to finish.");
         if (pendingSeed != null) cancelSeed();
         if (bindingMode.getValue() == Port.Mode.UNBOUND) {
             port.unbind();
@@ -591,7 +672,8 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
             if (bindingMode.getValue() == Port.Mode.DIRECT) port.bindDirect(source.id());
             else port.bindSelected(source.id());
         }
-        updateTelemetry();
+        portColumns.forEach(LiveColumn::update);
+        updatePortDetails(port);
         report("Binding updated: " + selected().name() + " / " + port.name());
     }
 
@@ -603,7 +685,12 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         List<ComputationalInstance> instances = runtime.population().instances().stream()
                 .sorted(java.util.Comparator.comparing(ComputationalInstance::isConstant))
                 .toList();
+        if (populationTable.getItems().equals(instances)) {
+            if (preferred != null && instances.contains(preferred)) populationTable.getSelectionModel().select(preferred);
+            return;
+        }
         populationTable.getItems().setAll(instances);
+        instanceColumns.forEach(c -> c.retain(instances));
         if (preferred != null && instances.contains(preferred)) {
             populationTable.getSelectionModel().select(preferred);
             populationTable.scrollTo(preferred);
@@ -627,7 +714,18 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     }
 
     private void refreshMaterial() {
-        List<IdentityGraph.Entry> entries = graph.entries();
+        if (!materialQueued.compareAndSet(false, true) || closed) return;
+        commands.execute(() -> {
+            try {
+                var entries = graph.entries();
+                Platform.runLater(() -> { materialQueued.set(false); if (!closed) applyMaterial(entries); });
+            } catch (Exception error) {
+                Platform.runLater(() -> { materialQueued.set(false); if (!closed) report("Material refresh failed: " + error.getMessage()); });
+            }
+        });
+    }
+
+    private void applyMaterial(List<IdentityGraph.Entry> entries) {
         var oldMaterial = material.getValue();
         var oldGrammar = registeredGrammar.getValue();
         material.getItems().setAll(entries);
@@ -638,66 +736,138 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         if (registeredGrammar.getItems().contains(oldGrammar)) registeredGrammar.setValue(oldGrammar);
     }
 
-    private Port.Reading reading(Port port) {
-        var result = readings.get(port);
-        return result == null ? port.inspect() : result;
+    /** Only immutable snapshots cross to the JavaFX thread. No resolution scans or
+     * network locks are taken by table cells or graph drawing. Latest sample wins. */
+    private void sampleTelemetry() {
+        if (!monitoring || closed) return;
+        try {
+            var view = runtime.population().view();
+            var nodes = new ArrayList<WiringGraphView.Node>();
+            var edges = new ArrayList<WiringGraphView.Edge>();
+            var stats = new LinkedHashMap<Identity, InstanceSample>();
+            var ports = new LinkedHashMap<Port, PortSample>();
+            var selected = observed;
+            for (var instance : view.instances().values()) {
+                var publication = instance.publication();
+                Object value = publication == null ? null : publication.value();
+                String state = instance.status();
+                String full = value == null ? "" : value.toString();
+                String output = format(value, full);
+                String structure = instance.isNetwork()
+                        ? "  |  " + Arrays.toString(instance.layers()) + "  |  " + instance.weightCount() + " weights"
+                        : instance.kind() == Kind.COMPOSITOR ? "  |  arity " + instance.arity() : "";
+                var execution = instance.lastExecution();
+                var learner = instance.learning();
+                stats.put(instance.id(), new InstanceSample(publication, output, full, state,
+                        instance.isConstant() ? "—" : shortNumber(instance.firingsPerSecond()),
+                        Long.toString(instance.firings()), learner == null ? "—" : Long.toString(learner.iterations()),
+                        instance.name() + " — " + label(instance.kind()) + structure + "  |  " + state,
+                        execution == null ? "" : "Last execution: " + execution.outcome()
+                                + "  |  " + execution.operations() + " operations  |  "
+                                + shortNumber(execution.elapsedMillis()) + " ms  |  " + execution.message(),
+                        learner == null ? "" : "Learning " + (learner.enabled() ? "enabled" : "disabled")
+                                + " — " + learner.phase() + "  |  " + learner.iterations() + " pairs, "
+                                + learner.observations() + " loss events  |  samples " + learner.samples() + "/" + learner.samplesPerPhase()
+                                + "\nLatest loss: " + shortNumber(learner.latestLoss()) + "  |  L+: " + shortNumber(learner.positiveLoss())
+                                + "  |  L−: " + shortNumber(learner.negativeLoss()) + "  |  rate: " + shortNumber(learner.learningRate())
+                                + "  |  magnitude: " + shortNumber(learner.perturbation()) + "\n" + learner.status()));
+                nodes.add(new WiringGraphView.Node(instance.id(), instance.name(), label(instance.kind()), output, state,
+                        instance.isConstant(), instance.outputType() == OutputType.IDENTITY, publication != null));
+                var allPorts = instance.ports();
+                for (int i = 0; i < allPorts.size(); i++) {
+                    var port = allPorts.get(i);
+                    var binding = port.binding();
+                    var last = port.lastRead();
+                    if (binding.mode() != Port.Mode.UNBOUND && view.instances().containsKey(binding.source())) {
+                        var edgeKind = binding.mode() == Port.Mode.DIRECT
+                                ? WiringGraphView.EdgeKind.DIRECT : WiringGraphView.EdgeKind.SELECTOR;
+                        edges.add(new WiringGraphView.Edge(binding.source(), instance.id(), port.name(), i, allPorts.size(), edgeKind));
+                    }
+                    if (binding.mode() == Port.Mode.SELECTED && last != null && binding.equals(last.binding())
+                            && last.source() != null && view.instances().containsKey(last.source())) {
+                        edges.add(new WiringGraphView.Edge(last.source(), instance.id(), port.name(), i,
+                                allPorts.size(), WiringGraphView.EdgeKind.SELECTED_SOURCE));
+                    }
+                    if (instance == selected) {
+                        var live = port.inspect();
+                        String source = sourceName(live.source()), display = format(live.value());
+                        String changes = Long.toString(port.selectionChanges());
+                        ports.put(port, new PortSample(live, describeBinding(live.binding()), source, display,
+                                live.distance() < 0 ? "—" : Integer.toString(live.distance()), changes,
+                                port.name() + ": " + live.status() + " — " + source + " → " + display
+                                        + "\nLast consumed: " + (last == null ? "not read yet" : sourceName(last.source()) + " → " + format(last.value()))
+                                        + "  |  " + changes + " source changes"));
+                    }
+                }
+            }
+            newest = new Telemetry(Map.copyOf(stats), Map.copyOf(ports),
+                    new WiringGraphView.Graph(List.copyOf(nodes), List.copyOf(edges)),
+                    view.instances().size() + " sources  |  " + view.scalars().size()
+                            + " scalar  |  " + view.identities().size() + " identity");
+        } catch (RuntimeException error) {
+            // Keep sampling even if a changing population produces an unexpected transient exception.
+            System.err.println("Wiring lab telemetry: " + error);
+        }
+    }
+
+    private String sampled(ComputationalInstance instance, Function<InstanceSample, String> field) {
+        var sample = rendered == null ? null : rendered.instances().get(instance.id());
+        return sample == null ? "—" : field.apply(sample);
+    }
+
+    private String sampled(Port port, Function<PortSample, String> field) {
+        var sample = rendered == null ? null : rendered.ports().get(port);
+        return sample == null || !sample.live().binding().equals(port.binding()) ? "—" : field.apply(sample);
     }
 
     private void updateTelemetry() {
-        var view = runtime.population().view();
-        populationInfo.setText(view.instances().size() + " sources  |  "
-                + view.scalars().size() + " scalar  |  " + view.identities().size() + " identity");
-        populationTable.refresh();
-
-        var instance = populationTable.getSelectionModel().getSelectedItem();
-        if (instance != null) {
-            readings.clear();
-            for (var port : instance.ports()) readings.put(port, port.inspect());
-            portsTable.refresh();
-
-            String structure = instance.isNetwork()
-                    ? "  |  " + Arrays.toString(instance.layers()) + "  |  " + instance.weightCount() + " weights"
-                    : instance.kind() == Kind.COMPOSITOR ? "  |  arity " + instance.arity() : "";
-            instanceDetails.setText(instance.name() + " — " + label(instance.kind()) + structure
-                    + "  |  " + instance.status());
-            Object output = instance.output();
-            String text = output == null ? "Unavailable" : output.toString();
-            if (!publishedOutput.getText().equals(text)) publishedOutput.setText(text);
-            var execution = instance.lastExecution();
-            show(executionDetails, execution != null);
-            executionDetails.setText(execution == null ? "" : "Last execution: " + execution.outcome()
-                    + "  |  " + execution.operations() + " operations  |  "
-                    + shortNumber(execution.elapsedMillis()) + " ms  |  " + execution.message());
-            var learner = instance.learning();
-            show(learningDetails, learner != null);
-            learningDetails.setText(learner == null ? "" :
-                    "Learning " + (learner.enabled() ? "enabled" : "disabled") + " — " + learner.phase()
-                            + "  |  " + learner.iterations() + " pairs, " + learner.observations() + " loss events"
-                            + "  |  samples " + learner.samples() + "/" + learner.samplesPerPhase()
-                            + "\nLatest loss: " + shortNumber(learner.latestLoss())
-                            + "  |  L+: " + shortNumber(learner.positiveLoss())
-                            + "  |  L−: " + shortNumber(learner.negativeLoss())
-                            + "  |  rate: " + shortNumber(learner.learningRate())
-                            + "  |  magnitude: " + shortNumber(learner.perturbation())
-                            + "\n" + learner.status());
-            var port = portsTable.getSelectionModel().getSelectedItem();
-            if (port != null) updatePortDetails(port);
+        var sample = newest;
+        if (sample != null && sample != rendered) {
+            rendered = sample;
+            populationInfo.setText(sample.count());
+            if (graphTab.isSelected()) {
+                wiringGraph.setGraph(sample.graph());
+                if (fitNextGraph && sample.instances().size() == populationTable.getItems().size()) {
+                    wiringGraph.resetLayout();
+                    fitNextGraph = false;
+                }
+            }
+            if (tableTab.isSelected()) instanceColumns.forEach(LiveColumn::update);
+            portColumns.forEach(LiveColumn::update);
+            updateChart();
         }
-        updateChart();
+        var instance = populationTable.getSelectionModel().getSelectedItem();
+        if (instance == null) return;
+        var info = rendered == null ? null : rendered.instances().get(instance.id());
+        if (info == null) {
+            instanceDetails.setText(instance.name() + " — " + label(instance.kind()));
+            publishedOutput.setText("");
+            show(executionDetails, false); show(learningDetails, false);
+        } else {
+            if (instance == pendingConstantText) {
+                if (constantValue.getText().isEmpty()) constantValue.setText(info.full());
+                pendingConstantText = null;
+            }
+            instanceDetails.setText(info.details());
+            String displayed = info.full().length() > 1024
+                    ? info.full().substring(0, 1024) + "… (Copy for full value)" : info.full();
+            if (!publishedOutput.getText().equals(displayed)) publishedOutput.setText(displayed);
+            show(executionDetails, !info.execution().isEmpty());
+            executionDetails.setText(info.execution());
+            show(learningDetails, !info.learning().isEmpty());
+            learningDetails.setText(info.learning());
+        }
+        var port = portsTable.getSelectionModel().getSelectedItem();
+        if (port != null) updatePortDetails(port);
     }
 
     private void updatePortDetails(Port port) {
-        Port.Reading live = reading(port);
-        Port.Reading last = port.lastRead();
-        portDetails.setText(port.name() + ": " + live.status()
-                + " — " + sourceName(live.source()) + " → " + format(live.value())
-                + "\nLast consumed: " + (last == null ? "not read yet"
-                : sourceName(last.source()) + " → " + format(last.value()))
-                + "  |  " + port.selectionChanges() + " source changes");
+        String details = sampled(port, PortSample::details);
+        portDetails.setText(details.equals("—") ? port.name() + ": " + describeBinding(port.binding()) + " (awaiting sample)" : details);
     }
 
     private void resetChart() {
-        chartSeries.getData().clear();
+        history.clear();
         chartStart = System.nanoTime();
         chartSequence = -1;
         chartValue.setText("Waiting for a scalar publication.");
@@ -709,18 +879,17 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
             chartValue.setText("Select a scalar source to observe.");
             return;
         }
-        var publication = instance.publication();
+        var sample = rendered.instances().get(instance.id());
+        var publication = sample == null ? null : sample.publication();
         if (publication == null) {
             chartValue.setText("Waiting for " + instance.name());
             return;
         }
-        chartValue.setText(instance.name() + ": " + format(publication.value()));
+        chartValue.setText(instance.name() + ": " + sample.output());
         if (publication.sequence() != chartSequence && publication.value() instanceof Number n
                 && Double.isFinite(n.doubleValue())) {
-            double seconds = (System.nanoTime() - chartStart) / 1e9;
-            chartSeries.getData().add(new XYChart.Data<>(seconds, n.doubleValue()));
+            history.append((System.nanoTime() - chartStart) / 1e9, n.doubleValue(), historyTab.isSelected());
             chartSequence = publication.sequence();
-            if (chartSeries.getData().size() > 300) chartSeries.getData().remove(0);
         }
     }
 
@@ -745,10 +914,14 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
     }
 
     private static String format(Object output) {
+        return format(output, output == null ? "" : output.toString());
+    }
+
+    private static String format(Object output, String full) {
         if (output == null) return "Unavailable";
         if (output instanceof Identity id) return id.hex().substring(0, 16) + "…";
         if (output instanceof Double value) return shortNumber(value);
-        return output.toString();
+        return full.length() > 48 ? full.substring(0, 45) + "…" : full;
     }
 
     private static String shortNumber(double value) {
@@ -819,9 +992,27 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         return result;
     }
 
-    private static <T> TableColumn<T, String> column(String header, Function<T, String> value, double width) {
+    private static final class LiveColumn<T> {
+        private final Function<T, String> value;
+        private final Map<T, ReadOnlyStringWrapper> cells = new LinkedHashMap<>();
+        LiveColumn(Function<T, String> value) { this.value = value; }
+        ReadOnlyStringWrapper property(T item) {
+            return cells.computeIfAbsent(item, key -> new ReadOnlyStringWrapper(value.apply(key)));
+        }
+        void update() {
+            cells.forEach((item, property) -> {
+                String next = value.apply(item);
+                if (!next.equals(property.get())) property.set(next);
+            });
+        }
+        void retain(List<T> items) { cells.keySet().retainAll(items); }
+    }
+
+    private static <T> TableColumn<T, String> column(List<LiveColumn<T>> columns, String header, Function<T, String> value, double width) {
         var column = new TableColumn<T, String>(header);
-        column.setCellValueFactory(cell -> new ReadOnlyStringWrapper(value.apply(cell.getValue())));
+        var live = new LiveColumn<>(value);
+        columns.add(live);
+        column.setCellValueFactory(cell -> live.property(cell.getValue()));
         column.setCellFactory(ignored -> new TableCell<>() {
             @Override protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
@@ -857,10 +1048,76 @@ public final class SelfWiringLab extends BorderPane implements AutoCloseable {
         return button;
     }
 
+    private void changeSelected(Consumer<ComputationalInstance> change, String message) {
+        var instance = selected();
+        command(message + " for " + instance.name(), () -> change.accept(instance), message);
+    }
+
+    private void command(String working, Runnable action, String done) {
+        submit(working, () -> { action.run(); return null; }, unused -> report(done));
+    }
+
+    private <T> void submit(String working, Callable<T> action, Consumer<T> success) {
+        if (busy || stopQueued || closed) throw new IllegalStateException("Wait for the current operation to finish.");
+        busy = true;
+        report(working + "…");
+        commands.execute(() -> {
+            try {
+                T result = action.call();
+                Platform.runLater(() -> {
+                    busy = false;
+                    if (!closed) {
+                        try { success.accept(result); }
+                        catch (Exception error) { report("Error: " + error.getMessage()); }
+                    }
+                });
+            } catch (Exception error) {
+                Platform.runLater(() -> {
+                    busy = false;
+                    if (!closed) {
+                        updatePopulation(null);
+                        report("Error: " + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+                    }
+                });
+            }
+        });
+    }
+
+    private void stopAll() {
+        cancelSeed();
+        if (stopQueued || closed) return;
+        stopQueued = true;
+        report("Stopping population…");
+        // Interrupt current executions immediately, even if the command queue
+        // is constructing another instance; then stop any newly created ones.
+        var immediateStop = Thread.ofVirtual().start(() -> runtime.population().instances().forEach(ComputationalInstance::stop));
+        commands.execute(() -> {
+            try { immediateStop.join(); runtime.stopAll(); }
+            catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); runtime.stopAll(); }
+            finally {
+                Platform.runLater(() -> {
+                    stopQueued = false;
+                    if (!closed) { cancelSeed(); report("Population stopped."); }
+                });
+            }
+        });
+    }
+
     private void report(String text) { status.setText(text); }
 
     @Override public void close() {
+        closed = true;
+        monitoring = false;
         monitor.stop();
-        runtime.close();
+        sampler.shutdownNow();
+        // Serialize shutdown behind any already-submitted mutation.
+        runtime.population().instances().forEach(ComputationalInstance::stop);
+        commands.execute(runtime::close);
+        commands.shutdown();
+        try {
+            commands.awaitTermination(5, TimeUnit.SECONDS);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

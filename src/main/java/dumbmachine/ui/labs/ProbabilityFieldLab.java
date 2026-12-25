@@ -213,7 +213,8 @@ public final class ProbabilityFieldLab
                         event -> updateDisplay()));
 
         monitor.setCycleCount(Timeline.INDEFINITE);
-        monitor.play();
+        // The application enables monitoring only for the visible lab.
+        // Firing/learning continue when its monitor is paused.
     }
 
     // ---------------------------------------------------------
@@ -596,6 +597,11 @@ public final class ProbabilityFieldLab
                         : describe(identity));
             }
         });
+    }
+
+    public void setMonitoring(boolean visible) {
+        if (visible) monitor.play();
+        else monitor.pause();
     }
 
     public void refresh() {

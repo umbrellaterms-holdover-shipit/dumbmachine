@@ -70,6 +70,10 @@ public final class DumbmachineApp extends Application {
                 .selectedItemProperty()
                 .addListener((observable, previous, selected) -> {
 
+                    neuralLab.setMonitoring(selected == neuralTab);
+                    probabilityFieldLab.setMonitoring(selected == probabilityFieldTab);
+                    selfWiringLab.setMonitoring(selected == selfWiringTab);
+
                     if (selected == identityTab) {
 
                         identityLab.refresh();

@@ -16,12 +16,17 @@ public final class GrammarExecutor {
     public static final MathContext PRECISION =
             new MathContext(34, RoundingMode.HALF_EVEN);
 
+    // Execution resource budget, not numeric precision. BigInteger and
+    // DECIMAL128 semantics are unchanged inside the admitted range.
+    public static final int DEFAULT_NUMERIC_DIGITS = 4096;
+    public static final int MAX_NUMERIC_DIGITS = 65_536;
     public static final Limits DEFAULT_LIMITS =
-            new Limits(100_000, 5_000);
+            new Limits(100_000, 5_000, DEFAULT_NUMERIC_DIGITS);
 
     public enum Outcome {
         RETURNED,
         OPERATION_LIMIT,
+        NUMERIC_LIMIT,
         TIME_LIMIT,
         CANCELLED,
         ERROR
@@ -29,9 +34,17 @@ public final class GrammarExecutor {
 
     public record Limits(
             long maxOperations,
-            long timeoutMillis
+            long timeoutMillis,
+            int maxNumericDigits
     ) {
+        public Limits(long maxOperations, long timeoutMillis) {
+            this(maxOperations, timeoutMillis, DEFAULT_NUMERIC_DIGITS);
+        }
+
         public Limits {
+            if (maxNumericDigits <= 0 || maxNumericDigits > MAX_NUMERIC_DIGITS) {
+                throw new IllegalArgumentException("Numeric digit budget must be 1–" + MAX_NUMERIC_DIGITS);
+            }
 
             if (maxOperations <= 0) {
                 throw new IllegalArgumentException(
@@ -199,9 +212,41 @@ public final class GrammarExecutor {
                     "Slot " + slot + " has no value"
             );
 
+            checkNumeric(value);
             check();
 
             return value;
+        }
+
+        /**
+         * Check operands before any conversion or arithmetic, and results
+         * before they can be used by the next expression. In particular,
+         * 1E+1000000000 is compact as a decimal but enormous as an integer.
+         * A timeout alone cannot interrupt that allocation inside BigDecimal.
+         */
+        private void checkNumeric(Object value) {
+            int digits = limits.maxNumericDigits();
+            // A conservative bit-length estimate avoids constructing a large
+            // base-ten string. Exact decimal precision is checked separately.
+            long bits = (long) Math.ceil(digits * 3.321928094887362);
+            boolean tooLarge = false;
+            if (value instanceof BigInteger integer) {
+                int size = integer.abs().bitLength();
+                tooLarge = size > bits || (size == bits
+                        && integer.abs().compareTo(BigInteger.TEN.pow(digits)) >= 0);
+            } else if (value instanceof BigDecimal decimal) {
+                long scale = decimal.scale();
+                tooLarge = Math.abs(scale) > digits
+                        || decimal.unscaledValue().bitLength() > bits;
+                if (!tooLarge) {
+                    int precision = decimal.precision();
+                    tooLarge = precision > digits || (long) precision - scale > digits;
+                }
+            }
+            if (tooLarge) {
+                throw new ExecutionHalt(Outcome.NUMERIC_LIMIT,
+                        "Numeric digit/scale budget exceeded (" + digits + ")");
+            }
         }
 
         private void sleep(Number duration)
@@ -778,6 +823,7 @@ public final class GrammarExecutor {
                 Object result =
                         implementation.evaluate(context);
 
+                context.checkNumeric(result);
                 context.check();
 
                 return result;

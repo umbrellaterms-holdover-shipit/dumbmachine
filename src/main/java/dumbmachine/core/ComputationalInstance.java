@@ -265,6 +265,7 @@ public final class ComputationalInstance implements AutoCloseable {
     }
 
     private void run() {
+        Error fatalError = null;
         try {
             while (requested && !Thread.currentThread().isInterrupted()) {
                 long delay = RETRY_MILLIS;
@@ -305,8 +306,14 @@ public final class ComputationalInstance implements AutoCloseable {
             }
         } catch (InterruptedException ignored) {
             Thread.currentThread().interrupt();
+        } catch (Error fatal) {
+            // Do not endlessly relaunch a worker that failed with a VM/stack
+            // error. Preserve its last valid publication and permit manual restart.
+            fatalError = fatal;
+            throw fatal;
         } finally {
             synchronized (lifecycle) {
+                if (fatalError != null) requested = false;
                 worker = null;
                 executing = false;
                 // A start issued while stopping must not launch a second
@@ -314,7 +321,7 @@ public final class ComputationalInstance implements AutoCloseable {
                 if (requested && !disposed) {
                     launch();
                 } else {
-                    status = disposed ? "Removed" : "Stopped";
+                    status = disposed ? "Removed" : fatalError != null ? "Error: " + fatalError.getClass().getSimpleName() : "Stopped";
                 }
             }
         }

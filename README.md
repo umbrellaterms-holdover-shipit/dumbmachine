@@ -232,3 +232,31 @@ Lab 6 (inventing and automatically introducing new computational definitions
 and instances) is deliberately not implemented.
 
 No general Turing-completeness or useful learning claim is made by this design.
+
+### Lab 5 live node graph and responsiveness
+
+The default **Node graph** view shows actual active instances and their bindings.
+Click an instance to inspect and wire its ports below. Drag an instance to move
+it; drag the background to pan, scroll to zoom, or use Fit/Reset layout. Positions
+are retained across publications and rewires. Solid gray edges are direct
+bindings, dashed amber edges link a selector to its consumer, and teal edges
+show the most recently consumed source for a selected binding (not a prediction
+of the next read). The population table and scalar history are separate views.
+The inspector still distinguishes the current resolved source from its last
+actual read. Dense views can show only the selected instance's connections.
+
+The laboratory samples telemetry off the JavaFX thread and renders the latest
+snapshot, without rebuilding table cells or laying out the graph on each
+publication. Model construction, database registration, and weight-changing
+commands run on a separate command worker. Other laboratory displays pause
+their monitoring while hidden; existing computational runners continue.
+
+Both grammar laboratories expose a **numeric digit budget** (default 4096,
+configurable from 1 to 65536) in addition to the operation and time budgets.
+A grammar that exceeds the budget for integer magnitude or decimal
+precision/scale reports NUMERIC_LIMIT and retains its last successful output
+in the live runtime. The guard prevents runaway feedback from allocating
+unbounded integer or decimal representations in a single operation before
+the timeout can be checked. This is a resource limit, not silent clipping,
+wraparound, or a change to DECIMAL128 significant-digit precision. Sources
+remain globally eligible, including self-references.

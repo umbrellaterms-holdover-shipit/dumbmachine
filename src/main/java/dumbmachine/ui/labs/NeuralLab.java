@@ -179,7 +179,8 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         );
 
         monitor.setCycleCount(Timeline.INDEFINITE);
-        monitor.play();
+        // The application enables monitoring only for the visible lab.
+        // Firing/learning continue when its monitor is paused.
 
         perform(this::createNetwork);
     }
@@ -924,6 +925,11 @@ public final class NeuralLab extends BorderPane implements AutoCloseable {
         if (error != null) {
             status.setText("Runner error: " + error.getMessage());
         }
+    }
+
+    public void setMonitoring(boolean visible) {
+        if (visible) monitor.play();
+        else monitor.pause();
     }
 
     public void refresh() {

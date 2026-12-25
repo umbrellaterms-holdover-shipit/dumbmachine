@@ -103,6 +103,9 @@ public final class GrammarLab
     private final TextField executionTimeout =
             new TextField("5000");
 
+    private final TextField numericDigits =
+            new TextField(Integer.toString(GrammarExecutor.DEFAULT_NUMERIC_DIGITS));
+
     private final VBox slotPanel =
             new VBox(8);
 
@@ -529,6 +532,7 @@ public final class GrammarLab
                         "Execution timeout (ms)",
                         executionTimeout
                 ),
+                field("Numeric digit budget", numericDigits),
 
                 new HBox(
                         6,
@@ -1049,7 +1053,8 @@ public final class GrammarLab
                                 executionTimeout
                                         .getText()
                                         .strip()
-                        )
+                        ),
+                        Integer.parseInt(numericDigits.getText().strip())
                 );
 
         Grammar snapshot = grammar;
@@ -1238,6 +1243,7 @@ public final class GrammarLab
         maxOperations.setDisable(busy);
 
         executionTimeout.setDisable(busy);
+        numericDigits.setDisable(busy);
 
         // Deliberately do not disable slot controls.
         // Their values can change during execution.
